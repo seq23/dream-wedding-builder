@@ -83,5 +83,17 @@
     "sales": 0,
     "signups": 0,
     "by_variant": {}
+  },
+  {
+    "generated_at": "2026-11-28T20:58:36.179Z",
+    "status": "MEASURED",
+    "window": "7 day(s), 2026-11-21 to 2026-11-27",
+    "window_from": "2026-11-21",
+    "window_to": "2026-11-27",
+    "total": 0,
+    "pins_released": 23,
+    "sales": 0,
+    "signups": 0,
+    "by_variant": {}
   }
 ]
