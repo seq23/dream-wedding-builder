@@ -4,7 +4,7 @@ import { sharingDeadline } from '../../../src/sharing/deadline';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import release from '../../../release/config.json';
 import { useCallback, useState } from 'react';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Linking, Platform, Pressable, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { emptyProgress } from '@core/plan-progress';
@@ -71,7 +71,9 @@ export default function More() {
     let resume: (() => void) | undefined;
     try {
       resume = await pauseSharing();
-      await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => phoneArchives.clear(), async () => {
+      // The web build (the tap-through preview) has no phone file system, so it never saved purchased files and has none to
+      // clear; expo-file-system throws there, which failed the whole delete (tap-through run 46179363317, 28 Nov 2026).
+      await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => (Platform.OS === 'web' ? Promise.resolve() : phoneArchives.clear()), async () => {
         const api = await phoneSharing();
         if ((await api.read())?.role === 'owner') await sharingDeadline(() => api.stop(), 5000);
       });
