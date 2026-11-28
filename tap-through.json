@@ -128,6 +128,26 @@
         },
         {
           "sweep": true
+        },
+        {
+          "goto": "/more"
+        },
+        {
+          "tap": "Delete my plan from this phone",
+          "then": "Delete this plan from this phone?",
+          "id": "confirm-delete"
+        },
+        {
+          "tap": "Yes, delete from this phone",
+          "then": "I already know what I want. Just give me my plan ›",
+          "id": "deleted"
+        },
+        {
+          "goto": "/"
+        },
+        {
+          "see": "I already know what I want. Just give me my plan ›",
+          "id": "plan-gone"
         }
       ]
     }
