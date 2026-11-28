@@ -139,14 +139,14 @@
         },
         {
           "tap": "Yes, delete from this phone",
-          "then": "I already know what I want. Just give me my plan ›",
+          "then": "When is your wedding?",
           "id": "deleted"
         },
         {
-          "goto": "/"
+          "goto": "/more"
         },
         {
-          "see": "I already know what I want. Just give me my plan ›",
+          "see": "You have not chosen a wedding date yet.",
           "id": "plan-gone"
         }
       ]
