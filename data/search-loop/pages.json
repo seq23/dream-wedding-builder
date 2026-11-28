@@ -2349,6 +2349,42 @@
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.consumer.ftc.gov/articles/wedding-arrangements (HTTP 403: this site refuses automated checks, so cite a different publisher)",
         "invented: unsourced price \"The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 wri\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
+    },
+    {
+      "query": "how much do wedding planners cost on average",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.brides.com/story/how-much-does-a-wedding-planner-cost (HTTP 402)",
+        "invented: unsourced price \"The Wedding Checklist PDF costs five dollars, paid once, and arrives dated from your wedding date wi\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "wedding planner cost bay area",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://sf.gov/step-by-step/get-marriage-license (HTTP 202); https://www.cdph.ca.gov/Programs/CHSI/Pages/Vital-Records.aspx (no answer)"
+      ]
+    },
+    {
+      "query": "how to make wedding planning easier",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 29 words (aim 40-60): \"How far in advance should I start planning?\"",
+        "b5 FAQ answer is 25 words (aim 40-60): \"Do I need a professional wedding planner to stay o\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"How can I keep my wedding budget under control?\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-license (HTTP 404); https://www.ssa.gov/number-card/change-name-marriage (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "destination wedding checklist printable",
+      "at": "2026-11-28",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
     }
   ],
   "redirected": [
@@ -3030,6 +3066,66 @@
       "kind": "sitemap",
       "matched_by": "same wording",
       "matched_text": "wedding planning timeline",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner cost average",
+      "at": "2026-11-28",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner cost",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner cost chicago",
+      "at": "2026-11-28",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner cost",
+      "stage": "search"
+    },
+    {
+      "query": "what does wedding planner cost include",
+      "at": "2026-11-28",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner cost",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner cost per hour",
+      "at": "2026-11-28",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner cost",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner cost nyc",
+      "at": "2026-11-28",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner cost",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner cost nj",
+      "at": "2026-11-28",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner cost",
       "stage": "search"
     }
   ]

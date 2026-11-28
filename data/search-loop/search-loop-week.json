@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W48",
   "site": "weddingchecklistpdf.com",
-  "generated_at": "2026-11-27T21:05:33.080Z",
+  "generated_at": "2026-11-28T19:54:51.586Z",
   "state": "slow",
-  "published": 2,
+  "published": 1,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 216,
+  "ai_bot_hits": 231,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -128,6 +128,42 @@
       "strengthen": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
       "matched_by": "same wording",
       "at": "2026-11-24"
+    },
+    {
+      "query": "wedding planner cost average",
+      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost chicago",
+      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "what does wedding planner cost include",
+      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost per hour",
+      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost nyc",
+      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost nj",
+      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
     }
   ],
   "cap": {
@@ -138,6 +174,7 @@
   },
   "notes": [
     "site config lowers the mode to slow",
+    "BUILD distinct gate: 6 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
     "BUILD published 0 of quota 1: 4 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-11-27"
   ],
@@ -224,5 +261,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46067968516"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46183606273"
 }

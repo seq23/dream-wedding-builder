@@ -2306,6 +2306,60 @@
   ],
   "strengthen": [
     {
+      "query": "wedding planner cost nj",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "score": 43.2,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost nyc",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "score": 46,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost per hour",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "score": 46,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "what does wedding planner cost include",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "score": 49.2,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost chicago",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "score": 52.4,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "wedding planner cost average",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "score": 55.2,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
       "query": "wedding planning checklist and timeline",
       "page": "/guides/wedding-planning-timeline",
       "url": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
