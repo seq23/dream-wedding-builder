@@ -64,9 +64,9 @@ describe('AI draft: very limited free use, enforced on the server', () => {
     expect(r.body).toMatchObject({ code: 'DISABLED' });
     expect(fetchImpl).not.toHaveBeenCalled();
     expect(rows()).toEqual([]);
-    expect(aiDraftEnabled('weddingchecklistpdf.com', undefined)).toBe(false);
-    expect(aiDraftEnabled('weddingchecklistpdf.com', 'yes')).toBe(false);
-    expect(aiDraftEnabled('weddingchecklistpdf.com', 'on')).toBe(true);
+    expect(aiDraftEnabled('weddingplannerfree.com', undefined)).toBe(false);
+    expect(aiDraftEnabled('weddingplannerfree.com', 'yes')).toBe(false);
+    expect(aiDraftEnabled('weddingplannerfree.com', 'on')).toBe(true);
     expect(aiDraftEnabled('abc123-dream-wedding-builder.example.workers.dev', undefined)).toBe(true);
     expect(aiDraftEnabled('abc123-dream-wedding-builder.example.workers.dev', 'off')).toBe(false);
     expect(aiDraftEnabled('someone-else.com', 'on')).toBe(false);

@@ -6,10 +6,10 @@
     "url": "https://billionairehighperformancecoach.com/spry-labs"
   },
   "brand": {
-    "@id": "https://weddingchecklistpdf.com/#organization",
+    "@id": "https://weddingplannerfree.com/#organization",
     "name": "Dream Wedding Builder",
-    "url": "https://weddingchecklistpdf.com/",
-    "logo": "https://weddingchecklistpdf.com/icon-512.png",
+    "url": "https://weddingplannerfree.com/",
+    "logo": "https://weddingplannerfree.com/icon-512.png",
     "description": "Dream Wedding Builder publishes wedding planning guides and editable planning files across four single-purpose sites: a checklist, a budget spreadsheet, a seating chart and a timeline.",
     "sameAs": [
       "https://www.pinterest.com/weddingchecklistpdf/",
@@ -20,14 +20,14 @@
     "profiles_pending": []
   },
   "sites": {
-    "weddingchecklistpdf.com": {
-      "@id": "https://weddingchecklistpdf.com/#site",
+    "weddingplannerfree.com": {
+      "@id": "https://weddingplannerfree.com/#site",
       "name": "Wedding Checklist PDF",
-      "url": "https://weddingchecklistpdf.com/",
-      "logo": "https://weddingchecklistpdf.com/icon-512.png",
+      "url": "https://weddingplannerfree.com/",
+      "logo": "https://weddingplannerfree.com/icon-512.png",
       "description": "Wedding Checklist PDF publishes wedding planning checklist guides and sells a $9 editable checklist with a 13-page printable packet.",
       "sameAs": [],
-      "parentOrganization": "https://weddingchecklistpdf.com/#organization",
+      "parentOrganization": "https://weddingplannerfree.com/#organization",
       "profiles_pending": []
     },
     "weddingbudgetspreadsheet.com": {
@@ -37,7 +37,7 @@
       "logo": "https://weddingbudgetspreadsheet.com/icon-512.png",
       "description": "Wedding Budget Spreadsheet publishes wedding budget guides and sells an editable wedding budget workbook.",
       "sameAs": [],
-      "parentOrganization": "https://weddingchecklistpdf.com/#organization",
+      "parentOrganization": "https://weddingplannerfree.com/#organization",
       "profiles_pending": []
     },
     "weddingseatingchartmaker.com": {
@@ -47,7 +47,7 @@
       "logo": "https://weddingseatingchartmaker.com/icon-512.png",
       "description": "Wedding Seating Chart Maker publishes seating plan guides and sells an editable seating chart workbook and printable packet.",
       "sameAs": [],
-      "parentOrganization": "https://weddingchecklistpdf.com/#organization",
+      "parentOrganization": "https://weddingplannerfree.com/#organization",
       "profiles_pending": []
     },
     "weddingtimelinetemplate.com": {
@@ -57,7 +57,7 @@
       "logo": "https://weddingtimelinetemplate.com/icon-512.png",
       "description": "Wedding Timeline Template publishes wedding-day timeline guides and sells an editable timeline workbook.",
       "sameAs": [],
-      "parentOrganization": "https://weddingchecklistpdf.com/#organization",
+      "parentOrganization": "https://weddingplannerfree.com/#organization",
       "profiles_pending": []
     }
   }

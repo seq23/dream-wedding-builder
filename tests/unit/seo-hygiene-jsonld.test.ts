@@ -1,5 +1,5 @@
 // Guard: every canonical host's homepage emits the same JSON-LD type set.
-// Origin (2026-10-11): weddingchecklistpdf.com renders its own `/` (app/page.tsx,
+// Origin (2026-10-11): weddingplannerfree.com renders its own `/` (app/page.tsx,
 // root_action "render") and shipped no JSON-LD at all, while the three hosts whose
 // `/` redirects to a HubPage carried Article/FAQPage/BreadcrumbList (+HowTo on two).
 // Both templates now call lib/site-home.ts homeSchemaNodes(); this renders both.

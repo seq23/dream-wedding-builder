@@ -27,7 +27,7 @@ export function alertBody(run: RetryRun | null, runError: string | null, base: s
 
 export async function alertOwnerIfFailed(env: AlertEnv, run: RetryRun | null, runError: string | null, fetchImpl: typeof fetch = fetch): Promise<AlertOutcome> {
   if (!runError && (!run || run.failed === 0)) return { status: 'NOT_NEEDED', error: null };
-  const base = (env.APP_BASE_URL || 'https://weddingchecklistpdf.com').replace(/\/$/, '');
+  const base = (env.APP_BASE_URL || 'https://weddingplannerfree.com').replace(/\/$/, '');
   const fail = (error: string): AlertOutcome => {
     console.error(JSON.stringify({ event: 'DELIVERY_ALERT_FAILED', error }));
     return { status: 'FAILED', error };

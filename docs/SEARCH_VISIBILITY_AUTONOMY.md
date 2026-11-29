@@ -46,7 +46,7 @@ The scheduled GitHub workflow uses the already-supported GSC service-account sec
 Owner ruling 1 Nov 2026: the shared engine `seq23/search-loop` (pinned `@v1`) runs here daily
 (`.github/workflows/search-loop.yml`, 06:11 CT). One config, `search-loop.config.json`, covers all
 four domains: pages are static files `public/questions/<slug>.html`, canonical on
-weddingchecklistpdf.com at `/questions/<slug>`, and may link to any of the four hosts. Every page
+weddingplannerfree.com at `/questions/<slug>`, and may link to any of the four hosts. Every page
 ends in the one action, the Wedding Checklist PDF checkout (`/products/checklist-pdf#look-inside`).
 Pace starts at 10/day (+5/week while most are indexed, cap 30); no approval step; no health gate.
 

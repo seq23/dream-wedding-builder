@@ -14,10 +14,10 @@ import { TrendCatalogue } from '@/components/TrendCatalogue';
 import TrendSubmitForm from '@/components/TrendSubmitForm';
 import { trends, standoutIdeaCategories } from '@/data/trends';
 
-// weddingchecklistpdf.com is the one host whose `/` renders this page instead of
+// weddingplannerfree.com is the one host whose `/` renders this page instead of
 // redirecting to a hub, so it shares the hub template's homepage node set through
 // lib/site-home.ts rather than keeping its own (it had none until 2026-10-11).
-const HOST = 'weddingchecklistpdf.com' as const;
+const HOST = 'weddingplannerfree.com' as const;
 const home = siteHome(HOST);
 // 66 characters until 2026-10-25, which is past the band a desktop result shows
 // (Search Readiness item b1). "Planning" was the word carrying no query weight.
@@ -27,10 +27,10 @@ const DESCRIPTION = 'The $9 Wedding Checklist PDF: about 100 tasks dated from yo
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: 'https://weddingchecklistpdf.com/' },
+  alternates: { canonical: 'https://weddingplannerfree.com/' },
   // Pinterest domain claim (owner-approved 16 Oct 2026); guarded by tests/unit/pinfeed.test.ts and validate:pinterest.
   other: { 'p:domain_verify': '0fcfdee391238788157a7120c048a945' },
-  openGraph: { title: 'Wedding Checklist PDF — $9', description: 'Every task dated from your wedding date: about 100 tasks, plus an editable spreadsheet and a 13-page printable packet. One-time $9.', url: 'https://weddingchecklistpdf.com/', siteName: 'Wedding Checklist PDF', type: 'website', images: ogImages(HOST, 'Wedding Checklist PDF') },
+  openGraph: { title: 'Wedding Checklist PDF — $9', description: 'Every task dated from your wedding date: about 100 tasks, plus an editable spreadsheet and a 13-page printable packet. One-time $9.', url: 'https://weddingplannerfree.com/', siteName: 'Wedding Checklist PDF', type: 'website', images: ogImages(HOST, 'Wedding Checklist PDF') },
   twitter: { card: 'summary_large_image', title: 'Wedding Checklist PDF — $9', description: 'Every task dated from your wedding date: about 100 tasks, plus an editable spreadsheet and a 13-page printable packet. One-time $9.', images: [ogImageUrl(HOST)] }
 };
 
@@ -160,5 +160,5 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
   </section>
 
   <section aria-labelledby="home-faq"><p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Questions couples ask</p><h2 id="home-faq" className="mt-3 font-serif text-4xl md:text-5xl">Wedding Checklist PDF questions</h2><div className="mt-6 grid gap-4">{(home.faqs ?? []).map((item) => <details key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-4 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
-  <JsonLd data={homeSchemaNodes({ host: HOST, path: '/', headline: TITLE, description: DESCRIPTION, faqs: home.faqs ?? [], steps: home.steps ?? [], breadcrumbs: [{ name: 'Dream Wedding Builder', canonical: 'https://weddingchecklistpdf.com/' }], ...dateModifiedFor('/') })} />
+  <JsonLd data={homeSchemaNodes({ host: HOST, path: '/', headline: TITLE, description: DESCRIPTION, faqs: home.faqs ?? [], steps: home.steps ?? [], breadcrumbs: [{ name: 'Dream Wedding Builder', canonical: 'https://weddingplannerfree.com/' }], ...dateModifiedFor('/') })} />
 </div>}

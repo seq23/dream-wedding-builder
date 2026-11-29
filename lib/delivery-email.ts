@@ -39,7 +39,7 @@ export function planUrlFor(productName: string, downloadUrl: string) {
 
 /** Where a buyer asks for her links again (app/order/link), on the same site as her download link. */
 export function freshLinkUrl(downloadUrl: string) {
-  try { return `${new URL(downloadUrl).origin}/order/link`; } catch { return 'https://weddingchecklistpdf.com/order/link'; }
+  try { return `${new URL(downloadUrl).origin}/order/link`; } catch { return 'https://weddingplannerfree.com/order/link'; }
 }
 
 export function deliveryEmailBody(productName: string, downloadUrl: string) {

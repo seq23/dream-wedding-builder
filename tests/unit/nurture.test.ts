@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DatabaseSync } from 'node:sqlite';
 import { NO_MARKETING_TEXT, storeBuilderSignup } from '@/lib/builder-signup';
-import { MAILING_ADDRESS, REVIEW_ASK_SINCE, SEQUENCE, confirmAddress, confirmUrl, emailHash, optOut, renderEmail, runNurture, sendSample, signupCounts, unsubscribeUrl, verifyConfirm, verifyUnsubscribe, type NurtureDB } from '@/lib/nurture';
+import { MAILING_ADDRESS, REVIEW_ASK_SINCE, SEQUENCE, WELCOME, confirmAddress, confirmUrl, emailHash, optOut, renderEmail, runNurture, sendSample, signupCounts, unsubscribeUrl, verifyConfirm, verifyUnsubscribe, type NurtureDB } from '@/lib/nurture';
 
 // A D1-shaped wrapper over an in-memory SQLite, so the real SQL in lib/nurture.ts runs.
 function fakeD1(): NurtureDB & { raw: DatabaseSync } {
@@ -137,9 +137,9 @@ describe('free sample -> email -> paid', () => {
     expect(first.sent).toBe(2); // the welcome is counted in the run's result
     expect(sent.map((s) => s.to).sort()).toEqual(['new@example.com', 'tool@example.com']);
     for (const mail of sent) {
-      expect(mail.text).toContain('https://weddingchecklistpdf.com/free-wedding-planner');
+      expect(mail.text).toContain('https://weddingplannerfree.com/free-wedding-planner');
       expect(mail.text).toContain(MAILING_ADDRESS);
-      expect(mail.headers['List-Unsubscribe']).toMatch(/^<https:\/\/weddingchecklistpdf\.com\/api\/unsubscribe\?id=[0-9a-f]{64}&t=[0-9a-f]{32}>$/);
+      expect(mail.headers['List-Unsubscribe']).toMatch(/^<https:\/\/weddingplannerfree\.com\/api\/unsubscribe\?id=[0-9a-f]{64}&t=[0-9a-f]{32}>$/);
       expect(mail.text).toContain(mail.headers['List-Unsubscribe'].slice(1, -1));
     }
     // Hourly re-runs and a month of later runs: no second welcome, and no seq step, ever.
@@ -163,7 +163,7 @@ describe('free sample -> email -> paid', () => {
     await sendSample(env, 't@example.com', fetchImpl);
     const hash = await emailHash('t@example.com');
     // The sample's download button is the confirm link: hash and signature only, never the address.
-    const link = sent[0].text.match(/https:\/\/weddingchecklistpdf\.com\/api\/sample\/confirm\?id=[0-9a-f]{64}&t=[0-9a-f]{32}/)?.[0];
+    const link = sent[0].text.match(/https:\/\/weddingplannerfree\.com\/api\/sample\/confirm\?id=[0-9a-f]{64}&t=[0-9a-f]{32}/)?.[0];
     expect(link).toBe(await confirmUrl('s', hash));
     for (let d = 1; d <= 15; d++) await runNurture(env, Date.now() + d * DAY, fetchImpl);
     expect(sent.length).toBe(1);
@@ -234,9 +234,21 @@ describe('free sample -> email -> paid', () => {
 
   it('the venue email reads as a numbered list, one question per line', () => {
     const tip = SEQUENCE.find((s) => s.kind === 'tip1')!;
-    const { html, text } = renderEmail(tip, 'https://weddingchecklistpdf.com/api/unsubscribe?id=x&t=y');
+    const { html, text } = renderEmail(tip, 'https://weddingplannerfree.com/api/unsubscribe?id=x&t=y');
     expect((html.match(/<li /g) ?? []).length).toBe(tip.list!.length);
     expect(text).toContain(`\n1. ${tip.list![0]}\n2. ${tip.list![1]}`);
     expect(text.indexOf('Open the free wedding planner')).toBeGreaterThan(text.indexOf(tip.list!.at(-1)!)); // the link after the body
+  });
+});
+
+// The main site moved to weddingplannerfree.com on 28 Nov 2026. A plan lives in the
+// browser on the domain it was made on, so the welcome email names the domain to go
+// back to and every link in it points there, never at the old weddingchecklistpdf.com.
+describe('welcome email after the domain move', () => {
+  it('names weddingplannerfree.com as where the saved plan is, and links only there', () => {
+    const { text, html } = renderEmail(WELCOME, 'https://weddingplannerfree.com/api/unsubscribe?x=1');
+    expect(text).toContain('Open the planner at weddingplannerfree.com on that same phone or computer');
+    for (const body of [text, html]) expect(body).not.toMatch(/weddingchecklistpdf\.com\/(?!api)/);
+    expect(WELCOME.link!.url).toBe('https://weddingplannerfree.com/free-wedding-planner');
   });
 });

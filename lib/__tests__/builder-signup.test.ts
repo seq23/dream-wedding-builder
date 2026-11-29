@@ -19,7 +19,7 @@ function fakeDb() {
   };
 }
 
-const req = (body: unknown) => new NextRequest('https://weddingchecklistpdf.com/api/builder-signup', { method: 'POST', headers: { 'content-type': 'application/json', host: 'weddingchecklistpdf.com' }, body: JSON.stringify(body) });
+const req = (body: unknown) => new NextRequest('https://weddingplannerfree.com/api/builder-signup', { method: 'POST', headers: { 'content-type': 'application/json', host: 'weddingplannerfree.com' }, body: JSON.stringify(body) });
 
 afterEach(() => { state.db = undefined; });
 
@@ -34,7 +34,7 @@ describe('builder signup', () => {
     const res = await POST(req({ email: 'Ana@example.com', marketing: true }));
     expect(res.status).toBe(200);
     const insert = db.calls.find((c) => c.sql.startsWith('INSERT INTO builder_signups'));
-    expect(insert?.binds).toEqual(['ana@example.com', CONSENT_TEXT, 'free-wedding-planner', 'weddingchecklistpdf.com', 1]);
+    expect(insert?.binds).toEqual(['ana@example.com', CONSENT_TEXT, 'free-wedding-planner', 'weddingplannerfree.com', 1]);
     expect(db.calls.findIndex((c) => c.sql.includes('CREATE TABLE IF NOT EXISTS builder_signups'))).toBeLessThan(db.calls.findIndex((c) => c.sql.startsWith('INSERT INTO builder_signups')));
   });
 
@@ -43,7 +43,7 @@ describe('builder signup', () => {
     const res = await POST(req({ email: 'ana@example.com' }));
     expect(res.status).toBe(200);
     const insert = db.calls.find((c) => c.sql.startsWith('INSERT INTO builder_signups'));
-    expect(insert?.binds).toEqual(['ana@example.com', NO_MARKETING_TEXT, 'free-wedding-planner', 'weddingchecklistpdf.com', 0]);
+    expect(insert?.binds).toEqual(['ana@example.com', NO_MARKETING_TEXT, 'free-wedding-planner', 'weddingplannerfree.com', 0]);
     expect(NO_MARKETING_TEXT).not.toBe(CONSENT_TEXT);
   });
 

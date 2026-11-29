@@ -1,7 +1,7 @@
 // Guard: every indexable route carries a complete structured-data frame.
 //
 // Origin (Search Readiness audit, 2026-10-25, items c1/c2/c3/c5 on
-// weddingchecklistpdf.com): the Organization node on every page lacked sameAs and
+// weddingplannerfree.com): the Organization node on every page lacked sameAs and
 // five page kinds emitted their own publisher stub with no logo either; /guides,
 // /photos and /trends had no WebPage and no BreadcrumbList because they emitted no
 // JSON-LD at all; and no sampled page carried a priced Offer although all four

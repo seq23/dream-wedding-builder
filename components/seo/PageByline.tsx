@@ -26,7 +26,7 @@ export const PUBLISHER_NAME = 'Dream Wedding Builder';
 
 /** A route's own host, falling back to the parent site for anything off the four canonical domains. */
 const resolveHost = (host: string): SiteHost => (isCanonicalHost(host) ? host : PARENT_HOST);
-const ABOUT_URL = 'https://weddingchecklistpdf.com/about';
+const ABOUT_URL = 'https://weddingplannerfree.com/about';
 
 /** Spreads into a JSON-LD node: the author, and the real change date when known. */
 export function bylineAuthorFields(host: string, path: string) {

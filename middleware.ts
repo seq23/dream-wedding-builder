@@ -1,7 +1,7 @@
 import pageRescue from '@/data/seo/page_rescue.json';
 import budgetRescue from '@/data/seo/budget_rescue.json';
 import { NextRequest, NextResponse } from 'next/server';
-import { aliasRedirectTarget, apexHost, builderRedirectUrl, canonicalHostForPath, hostConfig, isCanonicalHost, isPreviewHost, retiredTargetHost } from '@/lib/site-config';
+import { aliasKeepsServing, aliasRedirectTarget, aliasRedirectUrl, apexHost, builderRedirectUrl, canonicalHostForPath, hostConfig, isCanonicalHost, isPreviewHost, retiredTargetHost } from '@/lib/site-config';
 import { PATHNAME_HEADER } from '@/lib/pathname-header';
 import { PIN_COOKIE, PIN_COOKIE_MAX_AGE, pinRefFromUrl } from '@/lib/pinterest-conversions';
 
@@ -14,7 +14,7 @@ const passthroughPrefixes = ['/api/', '/_next/', '/google'];
 // unknown path from a real one before Next's router sees it. Kept honest by
 // tests/unit/middleware-trailing-slash.test.ts, which reads the app directory and
 // fails if a route segment is missing here or a dead one is left behind.
-// The 8 Nov 2026 Kindle books print https://weddingchecklistpdf.com/amazon/<slug>/ (with a slash).
+// The 8 Nov 2026 Kindle books print https://weddingplannerfree.com/amazon/<slug>/ (with a slash).
 export const KINDLE_SLASH_PATHS = ['/amazon/courthouse-wedding-planner', '/amazon/wedding-vows', '/amazon/maid-of-honor-handbook'];
 
 export const ROUTE_SEGMENTS = [
@@ -139,14 +139,17 @@ function route(request: NextRequest) {
   const builderTarget = builderRedirectUrl(originalHost, pathname, request.nextUrl.search);
   if (builderTarget) return NextResponse.redirect(builderTarget, 301);
 
-  const aliasTarget = aliasRedirectTarget(originalHost);
-  if (aliasTarget) {
-    const url = request.nextUrl.clone();
-    url.protocol = 'https:';
-    url.host = aliasTarget;
-    url.port = '';
-    return NextResponse.redirect(url, 301);
+  // weddingplannerfree.com was the main site until 28 Nov 2026: it 301s page for
+  // page like the Kindle alias, except /api/, which keeps answering in place for
+  // shipped app builds, payment webhooks and old email links (a 301 turns a POST
+  // into a GET). Those answers are never indexed.
+  if (aliasKeepsServing(originalHost, pathname)) {
+    const res = NextResponse.next();
+    res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return res;
   }
+  const aliasTarget = aliasRedirectUrl(originalHost, pathname, request.nextUrl.search);
+  if (aliasTarget) return NextResponse.redirect(aliasTarget, 301);
 
   // Plain http must never render. Cloudflare's "Always Use HTTPS" is off for these
   // zones, so until 2026-09-25 http://<host>/<path> answered 200 with the same

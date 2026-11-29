@@ -8,7 +8,7 @@
  * Workers custom domain on both the apex and the www form, which is what creates
  * the proxied DNS record and provisions the TLS certificate. Nothing else is
  * needed: middleware.ts already answers every request on that host with a 301 to
- * the same path on weddingchecklistpdf.com, so the host resolves but never
+ * the same path on weddingplannerfree.com, so the host resolves but never
  * publishes a second copy of the site.
  *
  * Why a custom domain rather than a zone-level Redirect Rule

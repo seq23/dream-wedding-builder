@@ -7,7 +7,7 @@ const originalEnv = { ...process.env };
 const originalFetch = global.fetch;
 
 function applyCheckoutEnv() {
-  process.env.APP_BASE_URL = 'https://weddingchecklistpdf.com';
+  process.env.APP_BASE_URL = 'https://weddingplannerfree.com';
   process.env.STRIPE_MODE = 'test';
   process.env.STRIPE_SECRET_KEY = 'sk_test_checkout_contract_only';
   process.env.STRIPE_SEATING_CHART_MAKER_PRICE_ID = 'price_test_seating';
@@ -18,7 +18,7 @@ function applyCheckoutEnv() {
 }
 
 function jsonRequest(sku: string) {
-  return new NextRequest('https://weddingchecklistpdf.com/api/checkout', {
+  return new NextRequest('https://weddingplannerfree.com/api/checkout', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ sku })
@@ -74,15 +74,15 @@ describe('checkout environment contract', () => {
       expect(params.get('line_items[0][price]')).toBe(expectedPrices[productId]);
       expect(params.get('line_items[0][quantity]')).toBe('1');
       expect(params.get('mode')).toBe('payment');
-      expect(params.get('success_url')).toBe('https://weddingchecklistpdf.com/order/success?session_id={CHECKOUT_SESSION_ID}');
-      expect(params.get('cancel_url')).toContain('https://weddingchecklistpdf.com/');
+      expect(params.get('success_url')).toBe('https://weddingplannerfree.com/order/success?session_id={CHECKOUT_SESSION_ID}');
+      expect(params.get('cancel_url')).toContain('https://weddingplannerfree.com/');
       expect(params.get('metadata[stripe_mode]')).toBe('test');
     }
   });
 
   it('accepts the browser form-encoded checkout contract', async () => {
     const form = new URLSearchParams({ sku: 'DWB-CHECKLIST-001' });
-    const request = new NextRequest('https://weddingchecklistpdf.com/api/checkout', {
+    const request = new NextRequest('https://weddingplannerfree.com/api/checkout', {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: form

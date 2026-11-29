@@ -2,7 +2,7 @@
  * The one template for every canonical host's homepage: the definition paragraph
  * under the H1, the JSON-LD node set, and the per-host icon/share-card files.
  *
- * Why it exists: weddingchecklistpdf.com is the only host whose `/` renders its own
+ * Why it exists: weddingplannerfree.com is the only host whose `/` renders its own
  * page (app/page.tsx, root_action "render"); the other three redirect `/` to a hub
  * rendered by components/seo/HubPage.tsx, which carried the JSON-LD. The bespoke
  * page never had any, so one site of four shipped no structured data and no

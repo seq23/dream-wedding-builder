@@ -20,7 +20,7 @@ describe('budget consolidation', () => {
       // landing that now lives on the main site: one hop to whichever owns it.
       const owner = canonicalHostForPath(target);
       expect(owner).toBe(ownToolPaths(rescue.host).includes(target) ? rescue.host : pageRescue.main_host);
-      for (const host of [rescue.host, 'weddingchecklistpdf.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com']) {
+      for (const host of [rescue.host, 'weddingplannerfree.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com']) {
         for (const suffix of ['', '/']) {
           const response = middleware(new NextRequest(`https://${host}${path}${suffix}?utm_source=test`, { headers: { host } }));
           expect(response.status).toBe(301);

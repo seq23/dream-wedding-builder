@@ -6,7 +6,7 @@ import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'weddingchecklistpdf.com' }) }));
+vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'weddingplannerfree.com' }) }));
 const env: { APP_SHARING_ENABLED?: string } = {};
 let envFails = false;
 vi.mock('@/lib/cloudflare-runtime', () => ({ runtimeEnv: async () => { if (envFails) throw new Error('no context'); return env; } }));

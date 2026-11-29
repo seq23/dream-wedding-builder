@@ -340,7 +340,7 @@
       "id": "checklist-pdf",
       "sku": "DWB-CHECKLIST-001",
       "name": "Wedding Checklist PDF",
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "price": 9,
       "route": "/products/checklist-pdf",
       "headline": "A checklist built around your actual wedding date.",
@@ -431,7 +431,7 @@
         }
       ],
       "parent_host": true,
-      "canonical_url": "https://weddingchecklistpdf.com/products/checklist-pdf",
+      "canonical_url": "https://weddingplannerfree.com/products/checklist-pdf",
       "inventory": {
         "pdf": "13-page printable PDF",
         "workbook": "Editable XLSX workbook",
@@ -474,7 +474,7 @@
       "id": "courthouse-wedding-kit",
       "sku": "DWB-COURTHOUSE-001",
       "name": "The Courthouse Wedding Kit",
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "price": 9,
       "route": "/products/courthouse-wedding-kit",
       "kind": "book_kit",
@@ -492,7 +492,7 @@
       ],
       "image": "/product-previews/courthouse-wedding-kit/courthouse-wedding-kit-preview-1.png",
       "hero_image": "/product-previews/courthouse-wedding-kit/courthouse-wedding-kit-preview-1.png",
-      "canonical_url": "https://weddingchecklistpdf.com/products/courthouse-wedding-kit",
+      "canonical_url": "https://weddingplannerfree.com/products/courthouse-wedding-kit",
       "parent_host": true,
       "cta": "Get the Courthouse Wedding Kit — $9"
     },
@@ -500,7 +500,7 @@
       "id": "wedding-vows-workbook",
       "sku": "DWB-VOWS-001",
       "name": "The Wedding Vows Workbook",
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "price": 9,
       "route": "/products/wedding-vows-workbook",
       "kind": "book_kit",
@@ -517,7 +517,7 @@
       ],
       "image": "/product-previews/wedding-vows-workbook/wedding-vows-workbook-preview-1.png",
       "hero_image": "/product-previews/wedding-vows-workbook/wedding-vows-workbook-preview-1.png",
-      "canonical_url": "https://weddingchecklistpdf.com/products/wedding-vows-workbook",
+      "canonical_url": "https://weddingplannerfree.com/products/wedding-vows-workbook",
       "parent_host": true,
       "cta": "Get the Wedding Vows Workbook — $9"
     },
@@ -525,7 +525,7 @@
       "id": "maid-of-honor-kit",
       "sku": "DWB-MOH-001",
       "name": "The Maid of Honor Kit",
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "price": 9,
       "route": "/products/maid-of-honor-kit",
       "kind": "book_kit",
@@ -543,7 +543,7 @@
       ],
       "image": "/product-previews/maid-of-honor-kit/maid-of-honor-kit-preview-1.png",
       "hero_image": "/product-previews/maid-of-honor-kit/maid-of-honor-kit-preview-1.png",
-      "canonical_url": "https://weddingchecklistpdf.com/products/maid-of-honor-kit",
+      "canonical_url": "https://weddingplannerfree.com/products/maid-of-honor-kit",
       "parent_host": true,
       "cta": "Get the Maid of Honor Kit — $9"
     }

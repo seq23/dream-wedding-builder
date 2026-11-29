@@ -1,7 +1,7 @@
 import { callerKey, takeSlot, type LimitDB } from './abuse-limits';
 
 export interface MetricsEnv { APP_METRICS_ENABLED?: string; DB?: LimitDB }
-export const METRICS_HOST = 'weddingchecklistpdf.com';
+export const METRICS_HOST = 'weddingplannerfree.com';
 const headers = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
 export const metricsEnabled = (req: Request, env: MetricsEnv) =>
   env.APP_METRICS_ENABLED === 'true' && new URL(req.url).hostname === METRICS_HOST;

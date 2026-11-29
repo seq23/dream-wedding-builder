@@ -24,10 +24,10 @@ describe('delivery email', () => {
   it('records FAILED, logs DELIVERY_EMAIL_FAILED with domain only, and throws when Resend rejects', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const db = fakeDb();
-    await expect(sendDeliveryEmail({ DB: db, RESEND_API_KEY: 'k' }, 'ord-1', 'buyer@gmail.com', 'Checklist', 'https://x/d', json(403, { message: 'The weddingchecklistpdf.com domain is not verified.' })))
+    await expect(sendDeliveryEmail({ DB: db, RESEND_API_KEY: 'k' }, 'ord-1', 'buyer@gmail.com', 'Checklist', 'https://x/d', json(403, { message: 'The weddingplannerfree.com domain is not verified.' })))
       .rejects.toThrow(/not verified/);
     expect(db.writes).toHaveLength(1);
-    expect(db.writes[0].slice(1)).toEqual(['ord-1', 'email', 'FAILED', null, 'The weddingchecklistpdf.com domain is not verified.']);
+    expect(db.writes[0].slice(1)).toEqual(['ord-1', 'email', 'FAILED', null, 'The weddingplannerfree.com domain is not verified.']);
     expect(log).toHaveBeenCalledTimes(1);
     const line = JSON.parse(String(log.mock.calls[0][0]));
     expect(line).toMatchObject({ event: 'DELIVERY_EMAIL_FAILED', order_id: 'ord-1', status: 'FAILED', email_domain: '@gmail.com' });

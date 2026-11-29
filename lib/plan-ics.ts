@@ -18,7 +18,7 @@ export function buildIcs(plan: DatedPlan, weddingDate: string, openTasks: (windo
   for (const w of plan.windows) {
     const open = openTasks(w.id, w.tasks);
     if (!open.length) continue;
-    event(`dwb-${weddingDate}-${w.id}`, w.startsOn, `Wedding plan: ${w.label}`, `${open.map(t => `- ${t}`).join('\n')}\n\nYour plan: https://weddingchecklistpdf.com/free-wedding-planner#your-date`);
+    event(`dwb-${weddingDate}-${w.id}`, w.startsOn, `Wedding plan: ${w.label}`, `${open.map(t => `- ${t}`).join('\n')}\n\nYour plan: https://weddingplannerfree.com/free-wedding-planner#your-date`);
   }
   event(`dwb-${weddingDate}-day`, weddingDate, 'Our wedding day', 'Enjoy it.');
   lines.push('END:VCALENDAR');

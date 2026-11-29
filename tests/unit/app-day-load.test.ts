@@ -31,7 +31,7 @@ it('replays the complete day through the real handler and SQL, detects read corr
     corrupt = true;
     await expect(replayAppDay(options)).rejects.toThrow('Plan read lost content or revision');
     expect(raw.prepare('SELECT COUNT(*) AS n FROM app_plan_shares').get()?.n).toBe(0);
-    expect(() => previewOrigin('https://weddingchecklistpdf.com')).toThrow();
+    expect(() => previewOrigin('https://weddingplannerfree.com')).toThrow();
     expect(() => previewOrigin('https://example.workers.dev@weddingchecklistpdf.com')).toThrow();
   } finally { raw.close(); }
 }, 20000);

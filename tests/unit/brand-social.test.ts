@@ -77,8 +77,8 @@ describe('visits tally', () => {
   });
 
   it('resolves site tags by zone name, never by token', () => {
-    const list = [{ site_tag: 'tagA', site_token: TOKEN, ruleset: { zone_name: 'weddingchecklistpdf.com' } }, { site_tag: 'tagB', ruleset: { zone_name: 'other.com' } }];
-    expect(resolveSiteTags(list, ['weddingchecklistpdf.com', 'missing.com'])).toEqual({ 'weddingchecklistpdf.com': 'tagA' });
+    const list = [{ site_tag: 'tagA', site_token: TOKEN, ruleset: { zone_name: 'weddingplannerfree.com' } }, { site_tag: 'tagB', ruleset: { zone_name: 'other.com' } }];
+    expect(resolveSiteTags(list, ['weddingplannerfree.com', 'missing.com'])).toEqual({ 'weddingplannerfree.com': 'tagA' });
   });
 
   it('sums social visits per host and platform, and counts every page load', () => {
@@ -89,8 +89,8 @@ describe('visits tally', () => {
       { count: 7, sum: { visits: 7 }, dimensions: { siteTag: 'tagB', refererHost: 'instagram.com', date: '2026-11-09' } },
       { count: 9, sum: { visits: 9 }, dimensions: { siteTag: 'unknown', refererHost: 'instagram.com', date: '2026-11-09' } }
     ];
-    const tally = tallyVisits(rows, { 'weddingchecklistpdf.com': 'tagA', 'weddingbudgetspreadsheet.com': 'tagB' }, referrers);
-    expect(tally['weddingchecklistpdf.com']).toMatchObject({ pageloads: 63, social_visits: 6, first_pageload_date: '2026-11-07', by_platform: { instagram: 4, tiktok: 2 } });
+    const tally = tallyVisits(rows, { 'weddingplannerfree.com': 'tagA', 'weddingbudgetspreadsheet.com': 'tagB' }, referrers);
+    expect(tally['weddingplannerfree.com']).toMatchObject({ pageloads: 63, social_visits: 6, first_pageload_date: '2026-11-07', by_platform: { instagram: 4, tiktok: 2 } });
     expect(tally['weddingbudgetspreadsheet.com']).toMatchObject({ pageloads: 7, social_visits: 7 });
   });
 });

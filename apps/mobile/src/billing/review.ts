@@ -3,7 +3,7 @@
 // a 10-digit code box. The app sends only the typed code and RevenueCat's anonymous purchase ID; the server
 // (lib/review-unlock.ts) checks the code and asks RevenueCat for a 7-day grant. Then the app verifies exactly like
 // Restore (checkout 'review'): the server door decides what is delivered. Nothing here decides "paid".
-export const REVIEW_URL = 'https://weddingchecklistpdf.com/api/review';
+export const REVIEW_URL = 'https://weddingplannerfree.com/api/review';
 export type ReviewResult = 'unlocked' | 'wrong' | 'usedUp' | 'slow' | 'tryAgain';
 export const REVIEW_LINK = 'Have a review code?';
 export const REVIEW_BUTTON = 'Use this code';

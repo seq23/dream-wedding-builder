@@ -186,8 +186,8 @@ export default function FullPlan() {
       <Text style={[type.sub, { color: color.midnightMuted }]}>{REVIEW_LINK}</Text>
     </Pressable>) : null}
     <View style={{ flexDirection: 'row', gap: space[4] }}>
-      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingchecklistpdf.com/terms')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Terms</Text></Pressable>
-      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingchecklistpdf.com/privacy')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Privacy</Text></Pressable>
+      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/terms')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Terms</Text></Pressable>
+      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/privacy')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Privacy</Text></Pressable>
     </View>
   </PlannedScreen>;
 }

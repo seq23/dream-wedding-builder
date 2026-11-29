@@ -6,7 +6,7 @@
  * --------------------
  * Five finished Kindle titles print `https://weddingpdfchecklist.com/amazon/<slug>`
  * on their last page. That host transposes the canonical one
- * (weddingchecklistpdf.com), and the link is baked into EPUBs that are already
+ * (weddingplannerfree.com), and the link is baked into EPUBs that are already
  * on sale, so it cannot be corrected from this repo - the only remedy for a
  * broken link is re-uploading five books. It is the one hostname on this
  * property whose correctness is enforced by files outside the repo.
@@ -52,7 +52,7 @@ const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 // The exact host and paths printed in the five published EPUBs. Do not derive
 // these from repo data; they are an external contract with files already on sale.
 const BOOK_HOST = 'weddingpdfchecklist.com';
-const CANONICAL_HOST = 'weddingchecklistpdf.com';
+const CANONICAL_HOST = 'weddingplannerfree.com';
 const BOOK_PATHS = [
   '/amazon/wedding-day-timeline',
   '/amazon/wedding-vendor-questions',

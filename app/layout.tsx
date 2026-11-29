@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = resolveSiteHost(requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host'));
   const origin = `https://${host}`;
   return {
-  metadataBase: new URL('https://weddingchecklistpdf.com'),
+  metadataBase: new URL('https://weddingplannerfree.com'),
   title: { default: siteHome(host).name, template: `%s | ${siteHome(host).name}` },
   description: 'Free wedding planning guides and paid execution tools for checklists, budgets, timelines, guest lists, and seating charts.',
   robots: { index: true, follow: true },

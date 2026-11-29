@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Ask the live site
         run: |
-          code=$(curl -sS -o body.json -w '%{http_code}' https://weddingchecklistpdf.com/api/health/email)
+          code=$(curl -sS -o body.json -w '%{http_code}' https://weddingplannerfree.com/api/health/email)
           cat body.json; echo
-          if [ "$code" != "200" ]; then echo "NAMED STOP [EMAIL_HEALTH_RED] /api/health/email answered $code. The reason: sign in at https://weddingchecklistpdf.com/admin and open this URL, or read the Worker's NURTURE_STOPPED log line"; exit 1; fi
+          if [ "$code" != "200" ]; then echo "NAMED STOP [EMAIL_HEALTH_RED] /api/health/email answered $code. The reason: sign in at https://weddingplannerfree.com/admin and open this URL, or read the Worker's NURTURE_STOPPED log line"; exit 1; fi
           echo "OUTPUT 1 email health check passed"

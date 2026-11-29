@@ -2,7 +2,7 @@ name: Search Loop
 
 # The shared search growth engine (seq23/search-loop @v1), owner ruling 1 Nov 2026:
 # find easy wedding-planning searches weekly, publish one gated page per search
-# daily as public/questions/<slug>.html (served at weddingchecklistpdf.com/questions/<slug>),
+# daily as public/questions/<slug>.html (served at weddingplannerfree.com/questions/<slug>),
 # check every page at 2/4/8 weeks and 90 days, strengthen / undo / merge, and
 # upload the weekly report artifact "search-loop-week". One config covers all four
 # wedding domains (search-loop.config.json). New pages publish straight away and are

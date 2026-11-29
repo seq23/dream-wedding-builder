@@ -16,7 +16,7 @@ test('plan reach excludes non-production builds, deduplicates restart, and retri
   let succeed = false;
   const transport: typeof fetch = async (url, init) => {
     calls++;
-    assert.equal(url, 'https://weddingchecklistpdf.com/api/app-plan-reach');
+    assert.equal(url, 'https://weddingplannerfree.com/api/app-plan-reach');
     assert.equal(new Headers(init?.headers).get('x-dw-installation'), 'a'.repeat(32));
     assert.equal(init?.body, undefined);
     if (!succeed) throw Error('offline');

@@ -22,7 +22,7 @@
 import { BUILDER_SIGNUPS_DDL, MARKETING_OK_SQL, ensureSignupTable } from './builder-signup';
 
 export const MAILING_ADDRESS = '2055 Lombard St #471024, San Francisco, CA 94147';
-export const SITE = 'https://weddingchecklistpdf.com';
+export const SITE = 'https://weddingplannerfree.com';
 export const MARKETING_FROM = 'Dream Wedding Builder <hello@mail.weddingchecklistpdf.com>';
 export const REPLY_TO = 'info@weddingchecklistpdf.com';
 export const SAMPLE_URL = `${SITE}/samples/wedding-checklist-sample.pdf`;
@@ -145,7 +145,7 @@ export const WELCOME: Step = {
   kind: 'welcome', subject: 'Your free wedding planner is ready when you are',
   heading: 'Thanks for opening the free wedding planner.',
   paragraphs: [
-    'Your plan is saved in the browser you used, not on our servers, so go back on the same phone or computer to pick up where you left off.',
+    'Your plan is saved in the browser you used, not on our servers. Open the planner at weddingplannerfree.com on that same phone or computer to pick up where you left off.',
     'If you would like every task, the Wedding Checklist PDF is $9: about 100 tasks dated from your wedding date, with final payments, ready to print, plus a 13-page printable PDF and an editable spreadsheet.'
   ],
   link: { label: 'Open the free wedding planner', url: `${SITE}/free-wedding-planner` },

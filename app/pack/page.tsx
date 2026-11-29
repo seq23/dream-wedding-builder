@@ -97,7 +97,7 @@ export default function PackPage() {
     {!nothingYet && <Card className="print-card" data-testid="pack-letter"><h2 className="font-serif text-3xl">A first email to a venue or vendor</h2><p className="mt-3 whitespace-pre-line rounded-2xl bg-ivory p-4 text-sm leading-7">{letter}</p></Card>}
 
     <p className="text-xs leading-5 text-midnight-muted" data-testid="pack-disclaimer">{disclaimers.cost} {disclaimers.professional}</p>
-    <p className="hidden text-xs print:block" data-testid="pack-print-foot">Made free at weddingchecklistpdf.com</p>
+    <p className="hidden text-xs print:block" data-testid="pack-print-foot">Made free at weddingplannerfree.com</p>
     <FullPlanCard />
   </div></EmailAsk>;
 }

@@ -2,7 +2,7 @@
 
 Published in App Store Connect on 16 Nov 2026 (app 6834891267). Every answer comes from the code in `apps/mobile` on `main` at that date. The label is a legal statement to Apple, so when the app starts collecting something new, or stops, update this file and the label together.
 
-Privacy policy URL on the label: `https://weddingchecklistpdf.com/privacy`.
+Privacy policy URL on the label: `https://weddingplannerfree.com/privacy`.
 
 ## Declared: Data Not Linked to You (none of it is used for tracking)
 

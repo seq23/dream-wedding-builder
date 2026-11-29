@@ -10,9 +10,9 @@ hosts reached Cloudflare Web Analytics.
 - `beacon.min.js` chooses its endpoint as
   `send.to ?? (version === undefined ? "https://cloudflareinsights.com/cdn-cgi/rum" : "/cdn-cgi/rum")`.
   With only a token it posts **cross-origin**.
-- A real Chromium load of `https://weddingchecklistpdf.com/` on 2026-11-09 logged:
+- A real Chromium load of `https://weddingplannerfree.com/` on 2026-11-09 logged:
   `Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin
-  'https://weddingchecklistpdf.com' has been blocked by CORS policy` → `net::ERR_FAILED`.
+  'https://weddingplannerfree.com' has been blocked by CORS policy` → `net::ERR_FAILED`.
 - Cloudflare's own data agreed: page loads for the four site tags stop at **2026-10-07**.
   The auto-install stops injecting once a page already carries a beacon, so the broken
   one was the only one.
@@ -23,7 +23,7 @@ hosts reached Cloudflare Web Analytics.
 `lib/web-analytics.ts` `beaconPayload()` renders `{"token":"…","send":{"to":"/cdn-cgi/rum"}}`.
 The beacon reads `send.to` first, so the endpoint does not depend on the `version`
 heuristic. Tested live on 2026-11-09: the same page patched in-browser posted to
-`https://weddingchecklistpdf.com/cdn-cgi/rum` → **204**, and Cloudflare showed the load
+`https://weddingplannerfree.com/cdn-cgi/rum` → **204**, and Cloudflare showed the load
 (with its referrer host) within minutes. A fake `version` string also gave 204; it was not
 chosen because it relies on an undocumented branch.
 
@@ -43,7 +43,7 @@ writes `data/brand-social/metrics.json` for the Boss OS scorecard row `dw-brand-
 | field | source | not readable → |
 |---|---|---|
 | `posts_published_28d` | brands Buffer, `api.buffer.com/graphql`, sent posts on the `dreamweddingbuilder` Instagram and TikTok channels, counted on `sentAt` | absent; `unread.posts_published_28d` (today: `BUFFER_BRANDS_ACCESS_TOKEN` not set) |
-| `social_visits_28d` | Web Analytics `rumPageloadEventsAdaptiveGroups` `sum.visits` for weddingchecklistpdf.com where `refererHost` is in `data/brand-social/social_referrers.json` | absent unless the live beacon can record **and** Cloudflare holds ≥1 page load in the window |
+| `social_visits_28d` | Web Analytics `rumPageloadEventsAdaptiveGroups` `sum.visits` for weddingplannerfree.com where `refererHost` is in `data/brand-social/social_referrers.json` | absent unless the live beacon can record **and** Cloudflare holds ≥1 page load in the window |
 | `updatedAt` | every run | — (the scorecard refuses a file older than 9 days) |
 
 The other three hosts are recorded under `by_host`, never added to the headline. Site tags

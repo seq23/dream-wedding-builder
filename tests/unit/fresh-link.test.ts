@@ -44,18 +44,18 @@ function purchase(id: string, email: string, status = 'ACTIVE') {
   raw.run(`INSERT INTO orders (id, stripe_session_id, sku, product_id, customer_email, payment_status) VALUES (?, ?, ?, 'checklist-pdf', ?, 'paid')`, [id, `cs_${id}`, SKU, email]);
   raw.run(`INSERT INTO entitlements (id, order_id, sku, product_id, customer_email, release_key, status) VALUES (?, ?, ?, 'checklist-pdf', ?, 'k', ?)`, [`ent-${id}`, id, SKU, email, status]);
 }
-const ask = (email: unknown, ip = '203.0.113.1') => freshLink(new NextRequest('https://weddingchecklistpdf.com/api/fresh-link', {
+const ask = (email: unknown, ip = '203.0.113.1') => freshLink(new NextRequest('https://weddingplannerfree.com/api/fresh-link', {
   method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip }, body: JSON.stringify({ email })
 }));
-const plan = (token: string) => getPlan(new NextRequest('https://weddingchecklistpdf.com/api/full-plan/x'), { params: Promise.resolve({ token }) });
-const download = (token: string) => getDownload(new NextRequest('https://weddingchecklistpdf.com/api/download/x'), { params: Promise.resolve({ token }) });
+const plan = (token: string) => getPlan(new NextRequest('https://weddingplannerfree.com/api/full-plan/x'), { params: Promise.resolve({ token }) });
+const download = (token: string) => getDownload(new NextRequest('https://weddingplannerfree.com/api/download/x'), { params: Promise.resolve({ token }) });
 
 beforeEach(() => {
   raw = new SQL.Database();
   raw.exec(readFileSync('migrations/0001_fulfillment.sql', 'utf8').replace('PRAGMA foreign_keys = ON;', ''));
   sends = [];
   state.env = {
-    DB: d1(raw), RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: SECRET, APP_BASE_URL: 'https://weddingchecklistpdf.com',
+    DB: d1(raw), RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: SECRET, APP_BASE_URL: 'https://weddingplannerfree.com',
     PRODUCT_RELEASES: { get: async (key: string) => (key === FULL_PLAN_KEY ? { text: async () => LIST } : null) }
   };
   vi.stubGlobal('fetch', async (url: string, init: any) => {
@@ -79,7 +79,7 @@ describe('a buyer can always get back to what she paid for', () => {
     expect(await expiredPlan.json()).toMatchObject({ ok: false, expired: true });
     const expiredDownload = await download(old);
     expect(expiredDownload.status).toBe(303);
-    expect(expiredDownload.headers.get('location')).toBe('https://weddingchecklistpdf.com/order/link?expired=1');
+    expect(expiredDownload.headers.get('location')).toBe('https://weddingplannerfree.com/order/link?expired=1');
 
     // She types the email she bought with (any capitals): one order email, to her, with fresh links.
     const res = await ask('  Bride@Example.com ');
@@ -88,9 +88,9 @@ describe('a buyer can always get back to what she paid for', () => {
     expect(sends).toHaveLength(1);
     expect(sends[0].to).toEqual([BUYER]);
     const token = sends[0].html.match(/\/full-plan\?t=([A-Za-z0-9_-]+)/)[1];
-    expect(sends[0].html).toContain(`https://weddingchecklistpdf.com/api/download/${token}`);
+    expect(sends[0].html).toContain(`https://weddingplannerfree.com/api/download/${token}`);
     // The email tells her how to do this again later.
-    expect(sends[0].html).toContain('https://weddingchecklistpdf.com/order/link');
+    expect(sends[0].html).toContain('https://weddingplannerfree.com/order/link');
 
     // The fresh link opens her plan now and on day 6, and has run out by day 8.
     const opened = await plan(token);

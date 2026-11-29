@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-export const HOST = 'weddingchecklistpdf.com';
+export const HOST = 'weddingplannerfree.com';
 const ROOT = process.cwd();
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 

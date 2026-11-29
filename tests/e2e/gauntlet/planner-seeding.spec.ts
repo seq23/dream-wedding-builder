@@ -15,7 +15,7 @@ test('every landing page opens the planner with its own constraint entered', asy
   expect(plannerLandings.length, 'zero landing pages examined').toBeGreaterThan(0);
 
   // Landings on the three product hosts link the planner at its final URL on
-  // weddingchecklistpdf.com rather than a relative path the middleware would 308
+  // weddingplannerfree.com rather than a relative path the middleware would 308
   // across hosts (Bing/site audit, 2026-09-25). Serve that origin from the server
   // under test, so the click below still lands on the planner this build ships.
   await page.route(`https://${PARENT_HOST}/**`, async (route) => {

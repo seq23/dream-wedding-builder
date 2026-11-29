@@ -42,7 +42,7 @@
         }
       ],
       "price": 9,
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "route": "/products/courthouse-wedding-kit",
       "on_sale": true,
       "price_env_key": "STRIPE_COURTHOUSE_WEDDING_KIT_PRICE_ID",
@@ -97,7 +97,7 @@
         }
       ],
       "price": 9,
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "route": "/products/wedding-vows-workbook",
       "on_sale": true,
       "price_env_key": "STRIPE_WEDDING_VOWS_WORKBOOK_PRICE_ID",
@@ -153,7 +153,7 @@
         }
       ],
       "price": 9,
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "route": "/products/maid-of-honor-kit",
       "on_sale": true,
       "price_env_key": "STRIPE_MAID_OF_HONOR_KIT_PRICE_ID",

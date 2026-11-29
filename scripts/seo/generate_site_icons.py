@@ -100,7 +100,7 @@ def main():
     data = json.load(open(os.path.join(ROOT, 'data/seo/site_homes.json')))
     out = {}
     for host, site in data['hosts'].items():
-        site = dict(site, mark_initial='' if host == 'weddingchecklistpdf.com' else site['initial'])
+        site = dict(site, mark_initial='' if host == 'weddingplannerfree.com' else site['initial'])
         out[host] = {
             'favicon.ico': ico(site),
             'apple-touch-icon.png': png(square(site, 180), 64),

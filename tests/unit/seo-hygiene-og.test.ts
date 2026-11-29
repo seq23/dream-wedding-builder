@@ -1,5 +1,5 @@
 // Guard: every page's og:image is its own host's 1200x630 /og.png with width/height,
-// plus twitter:image. Origin (2026-10-11): weddingchecklistpdf.com's homepage set its
+// plus twitter:image. Origin (2026-10-11): weddingplannerfree.com's homepage set its
 // own openGraph without images (Next replaces the layout's openGraph wholesale), so
 // it had no og:image while the three hub homepages did.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { HOSTS, pngSize } from './helpers/site-homes';
 import { seoMetadata } from '@/lib/seo';
 
-let currentHost = 'weddingchecklistpdf.com';
+let currentHost = 'weddingplannerfree.com';
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: currentHost }) }));
 
 type Og = { images: Array<{ url: string; width: number; height: number }> };
@@ -42,9 +42,9 @@ describe('og:image on every page', () => {
   it('seoMetadata (hubs, guides, products) uses the host og.png', () => {
     for (const host of HOSTS) expectOg(seoMetadata({ title: 't', description: 'd', host, path: '/x' }), host);
   });
-  it('weddingchecklistpdf.com homepage uses its og.png', async () => {
+  it('weddingplannerfree.com homepage uses its og.png', async () => {
     const { metadata } = await import('@/app/page');
-    expectOg(metadata, 'weddingchecklistpdf.com');
+    expectOg(metadata, 'weddingplannerfree.com');
   });
   it('no page declares an openGraph block outside the two helpers above', () => {
     const offenders = walk('app').filter((f) => /\.(tsx?|mts)$/.test(f) && /openGraph\s*:/.test(readFileSync(f, 'utf8')) && f !== join('app', 'page.tsx') && f !== join('app', 'layout.tsx'));

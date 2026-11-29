@@ -28,8 +28,8 @@ import { POST as loginPOST } from '@/app/api/admin/login/route';
 import { createPasswordHash } from '@/lib/admin-auth';
 import { NURTURE_DAILY_SEND_CEILING, runNurture, sendSample } from '@/lib/nurture';
 
-const post = (path: string, body: unknown, ip: string) => new NextRequest(`https://weddingchecklistpdf.com${path}`, {
-  method: 'POST', headers: { 'content-type': 'application/json', host: 'weddingchecklistpdf.com', 'cf-connecting-ip': ip }, body: JSON.stringify(body)
+const post = (path: string, body: unknown, ip: string) => new NextRequest(`https://weddingplannerfree.com${path}`, {
+  method: 'POST', headers: { 'content-type': 'application/json', host: 'weddingplannerfree.com', 'cf-connecting-ip': ip }, body: JSON.stringify(body)
 });
 
 // Fake Cloudflare siteverify: only the token 'solved' passes. Any other URL is refused (no email can go out).

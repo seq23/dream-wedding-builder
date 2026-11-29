@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the 1000x1500 (2:3) Pinterest pin images for weddingchecklistpdf.com's
+"""Generates the 1000x1500 (2:3) Pinterest pin images for weddingplannerfree.com's
 /pinfeed.xml from the site's own product art, in the Dream Wedding design system.
 
 Each pin is a text panel (Instrument Serif title, DM Mono eyebrow, Instrument Sans

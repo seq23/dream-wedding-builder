@@ -3,7 +3,7 @@
  * Generate the Microsoft Clarity loader served by this Worker.
  *
  * Purpose:
- * - The four domains served from this repo (weddingchecklistpdf.com,
+ * - The four domains served from this repo (weddingplannerfree.com,
  *   weddingbudgetspreadsheet.com, weddingtimelinetemplate.com,
  *   weddingseatingchartmaker.com) each have a Clarity project, but no tag was
  *   ever installed, so all four projects sat on "Almost there!" with zero

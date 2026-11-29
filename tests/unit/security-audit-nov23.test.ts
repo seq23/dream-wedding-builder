@@ -64,7 +64,7 @@ describe('/api/health/email', () => {
   /** A healthy hourly run and three sign-ups, so every count the old body carried is non-zero. */
   async function healthy(db: Fake) {
     await recordRun(db as unknown as NurtureDB, 7, 2, null);
-    for (const who of ['a', 'b', 'c']) await storeBuilderSignup(db as never, { email: `${who}@example.com`, source: 'free-wedding-planner', host: 'weddingchecklistpdf.com', marketing: true });
+    for (const who of ['a', 'b', 'c']) await storeBuilderSignup(db as never, { email: `${who}@example.com`, source: 'free-wedding-planner', host: 'weddingplannerfree.com', marketing: true });
     db.sql.length = 0;
   }
 
@@ -205,8 +205,8 @@ describe('/api/health/delivery', () => {
 
 describe('/api/submit-trend', () => {
   const idea = (n: number | string, extra: Record<string, unknown> = {}) => ({ idea_name: `Idea ${n}`, description: 'A champagne tower', category: 'Reception', ...extra });
-  const post = (body: unknown, headers: Record<string, string>) => trendPOST(new NextRequest('https://weddingchecklistpdf.com/api/submit-trend', {
-    method: 'POST', headers: { 'content-type': 'application/json', host: 'weddingchecklistpdf.com', ...headers }, body: JSON.stringify(body)
+  const post = (body: unknown, headers: Record<string, string>) => trendPOST(new NextRequest('https://weddingplannerfree.com/api/submit-trend', {
+    method: 'POST', headers: { 'content-type': 'application/json', host: 'weddingplannerfree.com', ...headers }, body: JSON.stringify(body)
   }));
   const from = (ip: string) => ({ 'cf-connecting-ip': ip });
   const MAX = LIMITS.trendSubmit.max;

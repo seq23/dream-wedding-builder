@@ -101,9 +101,9 @@ export default function Disclaimer() {
 
       <p className="mt-10 leading-7 text-charcoal/70">These boundaries apply to the free planning tools and to every paid product and the app alike. The paid files are organisational structure — checklists, budget lines, schedules, guest records and kits — not quotes, contracts, or professional advice: <Link className="underline underline-offset-4" href="/shop">see what each wedding tool contains</Link>.</p>
       <p className="mt-6 text-sm leading-6 text-midnight-muted">
-        See also the <a className="underline underline-offset-4" href="https://weddingchecklistpdf.com/terms">terms of use</a>, the{' '}
-        <a className="underline underline-offset-4" href="https://weddingchecklistpdf.com/privacy">privacy policy</a> and the{' '}
-        <a className="underline underline-offset-4" href="https://weddingchecklistpdf.com/refund-policy">refund policy</a>.
+        See also the <a className="underline underline-offset-4" href="https://weddingplannerfree.com/terms">terms of use</a>, the{' '}
+        <a className="underline underline-offset-4" href="https://weddingplannerfree.com/privacy">privacy policy</a> and the{' '}
+        <a className="underline underline-offset-4" href="https://weddingplannerfree.com/refund-policy">refund policy</a>.
       </p>
     </article>
   );

@@ -1,10 +1,10 @@
 {
   "version": "1.0.0",
   "canonical_scheme": "https",
-  "parent_host": "weddingchecklistpdf.com",
-  "satellite_rule": "Owner ruling 2026-11-03 (spry brain): weddingchecklistpdf.com is the canonical main wedding site. Shared or general wedding guides live there only; a satellite host keeps only pages about its own tool (its hub, its product page and the guides about the tool itself), listed in hosts.<host>.own_tool_paths. Every other path requested on a satellite 301s to the main site. tests/unit/satellite-own-tool-only.test.ts fails on any satellite-owned route outside that list.",
+  "parent_host": "weddingplannerfree.com",
+  "satellite_rule": "Owner ruling 2026-11-03 (spry brain), main site moved 2026-11-28 (\"lets just make weddingplannerfree the main site (in lieu of weddingplanningchecklistpdf)\"): weddingplannerfree.com is the canonical main wedding site. Shared or general wedding guides live there only; a satellite host keeps only pages about its own tool (its hub, its product page and the guides about the tool itself), listed in hosts.<host>.own_tool_paths. Every other path requested on a satellite 301s to the main site. tests/unit/satellite-own-tool-only.test.ts fails on any satellite-owned route outside that list.",
   "hosts": {
-    "weddingchecklistpdf.com": {
+    "weddingplannerfree.com": {
       "root_action": "render",
       "root_target": "/",
       "product_id": "checklist-pdf"
@@ -44,7 +44,7 @@
   },
   "alias_hosts": {
     "weddingpdfchecklist.com": {
-      "redirects_to": "weddingchecklistpdf.com",
+      "redirects_to": "weddingplannerfree.com",
       "status": 301,
       "indexable": false,
       "reason": "Five published Kindle EPUBs print https://weddingpdfchecklist.com/amazon/<slug> on their last page. The domain transposes the canonical one and the link is baked into files that are already on sale, so the path cannot be edited from this repo. The host is served only as a permanent redirect that preserves the path: it is never a second indexable copy of the site, and the per-slug path survives the hop so the canonical page records the visit.",
@@ -55,30 +55,40 @@
         "/amazon/wedding-budget-line-by-line",
         "/amazon/wedding-guest-list-problem"
       ]
+    },
+    "weddingchecklistpdf.com": {
+      "redirects_to": "weddingplannerfree.com",
+      "status": 301,
+      "indexable": false,
+      "reason": "The main site until 28 Nov 2026, when the owner moved it to weddingplannerfree.com. Every path answers with ONE 301 to the same path on the host that owns it now (query kept), so search standing and every printed, emailed or linked URL carry over page for page. /api/ keeps answering in place: shipped app builds, Stripe and RevenueCat webhooks and old email links post there, and a redirect would turn their POSTs into failed GETs.",
+      "keeps_serving": [
+        "/api/"
+      ],
+      "book_paths": []
     }
   },
   "routes": [
     {
       "path": "/wedding-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/wedding-planning-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/wedding-checklist-pdf",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/printable-wedding-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
@@ -102,31 +112,31 @@
     },
     {
       "path": "/wedding-guest-list-template",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/guides/wedding-seating-chart-accessibility",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/guides/destination-wedding-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/guides/courthouse-wedding-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/guides/wedding-day-timeline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
@@ -150,73 +160,73 @@
     },
     {
       "path": "/products/checklist-pdf",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "product",
       "indexable": true
     },
     {
       "path": "/",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/free-wedding-planner",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/photos",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/shop",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/shop/compare",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": false
     },
     {
       "path": "/products/operations-suite",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/privacy",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/disclaimer",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/terms",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/refund-policy",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/guides/wedding-planning-timeline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
@@ -246,193 +256,193 @@
     },
     {
       "path": "/guides/wedding-rehearsal-timeline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/guides/bridal-shower-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/guides/wedding-emergency-kit",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/guides/day-of-coordinator-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/guides/rehearsal-dinner-timeline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
     {
       "path": "/amazon/wedding-day-timeline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/amazon/wedding-vendor-questions",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/amazon/wedding-seating-chart",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/amazon/wedding-budget-line-by-line",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/amazon/wedding-guest-list-problem",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/amazon/courthouse-wedding-planner",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/amazon/wedding-vows",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/amazon/maid-of-honor-handbook",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/methodology",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/readiness-score",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/about",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/questions",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "hub",
       "indexable": true
     },
     {
       "path": "/wedding-cost-per-guest",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/wedding-budget-tradeoffs",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/what-to-do-6-months-before-the-wedding",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/backyard-wedding-planning",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/micro-wedding-planning",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/courthouse-wedding",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/maid-of-honor-duties",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/zola-vs-the-knot",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/wedding-without-a-coordinator",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/wedding-to-do-list",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/nigerian-traditional-and-white-wedding",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/who-pays-for-what-wedding",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/wedding-planner-cost",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/wedding-planning-reality-check",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "landing",
       "indexable": true
     },
     {
       "path": "/guides/elopement-planning-checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "guide",
       "indexable": true
     },
@@ -444,13 +454,13 @@
     },
     {
       "path": "/guides",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     },
     {
       "path": "/editorial-policy",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
     }
@@ -474,11 +484,7 @@
     "/full-plan"
   ],
   "builder_hosts": {
-    "_why": "Domains bought for the free Builder (6 Nov 2026). Each answers with one 301 to the Builder on weddingchecklistpdf.com, so the Builder keeps ONE canonical URL and couples keep the plan saved in their browser (localStorage is per domain: moving the Builder's home would strand every saved plan). The query string is kept so seeded links still seed. Paths other than / go to the same path on the parent host.",
-    "weddingplannerfree.com": {
-      "target": "/free-wedding-planner",
-      "fragment": ""
-    },
+    "_why": "Domains bought for the free Builder (6 Nov 2026). Each answers with one 301 to the Builder on the main site (weddingplannerfree.com since 28 Nov 2026), at the step the domain is named for, so the Builder keeps ONE canonical URL. aiweddingplannerfree.com is the one that points at the free tool (owner, 28 Nov 2026: \"lets make aiweddingplanner the site that points to the free tool\"). The query string is kept so seeded links still seed. Paths other than / go to the same path on the parent host.",
     "weddingplanningtimeline.com": {
       "target": "/free-wedding-planner",
       "fragment": "your-date"

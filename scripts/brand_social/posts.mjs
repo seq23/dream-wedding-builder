@@ -14,7 +14,7 @@
 // - no couple photos (brand: "no stock couples"), so slides are type on ivory;
 // - free planner first, then the $9 checklist PDF.
 
-export const SITE = 'https://weddingchecklistpdf.com';
+export const SITE = 'https://weddingplannerfree.com';
 export const PLANNER_PATH = '/free-wedding-planner';
 export const MIN_ANGLES = 4;
 export const BODY_SLIDES = 4; // cover + 4 + closing = 6 slides (the brain's 4-6)
@@ -68,7 +68,7 @@ export function carouselFor(pagePath, angles, pageName, hashtags) {
   const slides = [
     { kind: 'cover', eyebrow, headline: clean(pageName), subline: `${list.length} things to get right` },
     ...body,
-    { kind: 'close', headline: 'Plan it in one place.', primary: 'Open the free wedding planner ›', secondary: 'Get the Wedding Checklist PDF — $9 ›', site: 'weddingchecklistpdf.com' }
+    { kind: 'close', headline: 'Plan it in one place.', primary: 'Open the free wedding planner ›', secondary: 'Get the Wedding Checklist PDF — $9 ›', site: 'weddingplannerfree.com' }
   ];
   const lines = body.map((b) => `${b.step.split(' ')[0]}. ${b.headline}${/[.?!]$/.test(b.headline) ? '' : '.'}`);
   const caption = [

@@ -3,7 +3,7 @@ import { runtimeEnv } from '@/lib/cloudflare-runtime';
 import { LIMITS, TOO_MANY, callerKey, takeSlot, type LimitDB } from '@/lib/abuse-limits';
 import { IDEA_BODY_MAX_BYTES, IDEA_NOT_SAVED, cleanIdea, ideaIpHash, saveIdea, type IdeasDB } from '@/lib/trend-ideas';
 
-// The standout-idea form on the weddingchecklistpdf.com homepage. Each idea is one row in the
+// The standout-idea form on the weddingplannerfree.com homepage. Each idea is one row in the
 // site's own D1 (lib/trend-ideas.ts), read on the owner-signed-in /admin page; the visitor is
 // told it was received only after that row is written. It replaced an Apps Script forward that
 // was never configured, so for months the form said "received" and kept nothing (27 Nov 2026).

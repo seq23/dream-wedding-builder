@@ -91,7 +91,7 @@ export function slideHtml(slide, index, total) {
   if (slide.kind === 'cover') {
     inner = `${brand}<div class="mid"><div class="eyebrow">${esc(slide.eyebrow)}</div><h1>${esc(slide.headline)}</h1><p class="sub">${esc(slide.subline)}</p></div>${foot('Swipe ›')}`;
   } else if (slide.kind === 'point') {
-    inner = `${brand}<div class="mid"><div class="tabrow"><span class="on">${esc(slide.step.toUpperCase())}</span></div><h2>${esc(slide.headline)}</h2><p class="sub">${esc(slide.subline)}</p></div>${foot('weddingchecklistpdf.com')}`;
+    inner = `${brand}<div class="mid"><div class="tabrow"><span class="on">${esc(slide.step.toUpperCase())}</span></div><h2>${esc(slide.headline)}</h2><p class="sub">${esc(slide.subline)}</p></div>${foot('weddingplannerfree.com')}`;
   } else {
     inner = `${brand}<div class="mid"><h1>${esc(slide.headline)}</h1><p class="tag">The planner's whole system, without the planner's fee.</p><div><span class="btn">${esc(slide.primary)}</span></div><div class="btn2">${esc(slide.secondary)}</div></div>${foot(slide.site)}`;
   }
@@ -145,7 +145,7 @@ async function drawVideo(browser, post) {
   const scroll = async (px, steps, each) => {
     for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, px / steps); await page.waitForTimeout(120); await shot(each); }
   };
-  await page.goto(`https://weddingchecklistpdf.com${post.page}`, { waitUntil: 'networkidle' });
+  await page.goto(`https://weddingplannerfree.com${post.page}`, { waitUntil: 'networkidle' });
   await band(page, 'A wedding plan, free, from a few taps'); await shot(2.2);
   await page.getByText('I don’t know yet').click(); await page.waitForTimeout(400);
   await band(page, 'Not sure what you want? Tap what you like'); await shot(1.2);
@@ -165,7 +165,7 @@ async function drawVideo(browser, post) {
   await ctx.close();
   // Closing card: the carousel close slide, scaled into the frame.
   const end = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  const close = { kind: 'close', headline: 'Free, with no account.', primary: 'Open the free wedding planner ›', secondary: 'Get the Wedding Checklist PDF — $9 ›', site: 'weddingchecklistpdf.com' };
+  const close = { kind: 'close', headline: 'Free, with no account.', primary: 'Open the free wedding planner ›', secondary: 'Get the Wedding Checklist PDF — $9 ›', site: 'weddingplannerfree.com' };
   await end.setContent(slideHtml(close, 0, 1).replace('height:1350px;padding', 'height:1920px;padding').replace(/height:1350px/g, 'height:1920px').replace('<span>1 / 1</span>', '<span>link in bio</span>'), { waitUntil: 'load' });
   await end.evaluate(() => document.fonts.ready);
   const last = path.join(frames, `${String(n++).padStart(3, '0')}.png`);

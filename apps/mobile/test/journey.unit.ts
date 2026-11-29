@@ -41,7 +41,7 @@ test('the client sends her answers to the website, marks preview calls as tests,
   const send = async (url: string, init: RequestInit) => { calls.push({ url, init }); return { ok: true, json: async () => ({ ok: true, read, reason: 'ai', remaining: 2, limit: 3 }) }; };
   const reply = await weddingReadClient(true, send).request(answers);
   assert.equal(reply.ok, true);
-  assert.equal(calls[0].url, 'https://weddingchecklistpdf.com/api/wedding-read');
+  assert.equal(calls[0].url, 'https://weddingplannerfree.com/api/wedding-read');
   assert.equal((calls[0].init.headers as Record<string, string>)['x-dw-test'], '1');
   const body = JSON.parse(String(calls[0].init.body));
   assert.deepEqual(body.photos, [], 'no photo is sent unless she adds one');

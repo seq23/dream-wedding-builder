@@ -2,7 +2,7 @@
 
 Paste-ready answers for the Play Console "App content" forms, read from the code on `main` (19 Nov 2026; re-read 27 Nov 2026).
 Paths are under `apps/mobile/` unless they start with `/` (repo root). They match the App Store privacy
-label in `/docs/app-privacy.md` and the policy at https://weddingchecklistpdf.com/privacy
+label in `/docs/app-privacy.md` and the policy at https://weddingplannerfree.com/privacy
 (`/app/privacy/page.tsx`); when the app starts or stops sending something, change all three and both
 store forms together. The app is in Google review in the company Play account since 24 Nov 2026; these are
 the answers to keep there.
@@ -38,12 +38,12 @@ Location. No location permission exists (`app.config.ts:18`).
 - **Crash logs, diagnostics, advertising ID:** no analytics, crash or ad SDK; RevenueCat diagnostics and automatic device identifiers are off (`src/billing/revenuecat.ts:18`).
 - The server keeps a salted one-way hash of the connection's address to count three free AI answers a day (`/migrations/0011_wedding_reads.sql`, `ip_hash`); not used for location.
 
-**Is all user data collected by your app encrypted in transit?** Yes: every call goes to `https://weddingchecklistpdf.com` (`src/journey.ts:20`, `src/aiDraft.ts:1`, `src/planReach.ts:28`, `src/billing/downloadStore.ts:7`, `src/billing/review.ts:6`), plus RevenueCat and Google Play over HTTPS.
+**Is all user data collected by your app encrypted in transit?** Yes: every call goes to `https://weddingplannerfree.com` (`src/journey.ts:20`, `src/aiDraft.ts:1`, `src/planReach.ts:28`, `src/billing/downloadStore.ts:7`, `src/billing/review.ts:6`), plus RevenueCat and Google Play over HTTPS.
 
 **Do you provide a way for users to request that their data be deleted?** Yes.
 - On the phone: More › "Delete my plan from this phone" (`app/(tabs)/more/index.tsx:117`).
 - We do not store what she wrote (`/app/privacy/page.tsx:87`). For anything else (purchase record, hashes), email info@weddingchecklistpdf.com (`/data/products/product_catalog.json:4`), with the Google Play order number (GPA.…) for a purchase.
-- Deletion URL (Play requires one only for apps with accounts; this app has none): `https://weddingchecklistpdf.com/privacy`.
+- Deletion URL (Play requires one only for apps with accounts; this app has none): `https://weddingplannerfree.com/privacy`.
 
 **Account creation:** none. **Independent security review:** no. **Families policy:** not in the Families program.
 

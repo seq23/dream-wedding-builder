@@ -16,7 +16,7 @@ export function BudgetEvidence({ slug }: { slug: string }) {
       <li><a href="https://support.microsoft.com/en-us/excel/subtract-numbers-in-excel">Microsoft’s subtraction documentation</a> explains the minus operator used to calculate a balance from an agreed total and payments.</li>
     </ul>
     <p>Sources checked November 2, 2026. Planning information only, not financial or legal advice. Verify payment terms with your vendor.</p>
-    <p>By <Link href="https://weddingchecklistpdf.com/about">Dream Wedding Builder</Link> · Publisher: Dream Wedding Builder, a Spry Labs company.</p>
+    <p>By <Link href="https://weddingplannerfree.com/about">Dream Wedding Builder</Link> · Publisher: Dream Wedding Builder, a Spry Labs company.</p>
     <p>Published <time dateTime={shape.published}>{shape.published}</time> · Updated <time dateTime={shape.updated}>{shape.updated}</time></p>
   </footer>;
 }
@@ -24,7 +24,7 @@ export function BudgetEvidence({ slug }: { slug: string }) {
 export function budgetArticleFields(slug: string) {
   const shape = budgetShape(slug);
   return shape ? {
-    author: { '@type': 'Organization', name: 'Dream Wedding Builder', url: 'https://weddingchecklistpdf.com/about' },
+    author: { '@type': 'Organization', name: 'Dream Wedding Builder', url: 'https://weddingplannerfree.com/about' },
     datePublished: shape.published, dateModified: shape.updated,
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.definition', '#budget-faq'] }
   } : {};

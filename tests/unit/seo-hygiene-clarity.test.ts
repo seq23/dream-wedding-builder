@@ -12,7 +12,7 @@ import TrendSubmitForm from '@/components/TrendSubmitForm';
 import { HOSTS, renderHome } from './helpers/site-homes';
 
 const EXPECTED: Record<string, string> = {
-  'weddingchecklistpdf.com': 'y7kxxtr48q',
+  'weddingplannerfree.com': 'y7kxxtr48q',
   'weddingbudgetspreadsheet.com': 'y7kzpu45jb',
   'weddingseatingchartmaker.com': 'y7kyy3fwc0',
   'weddingtimelinetemplate.com': 'y7l01t5b04'

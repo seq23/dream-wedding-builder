@@ -23,11 +23,11 @@
       "url_file": "artifacts/distribution/weddingtimelinetemplate.com-urls.txt"
     },
     {
-      "host": "weddingchecklistpdf.com",
-      "sitemap": "https://weddingchecklistpdf.com/sitemap.xml",
+      "host": "weddingplannerfree.com",
+      "sitemap": "https://weddingplannerfree.com/sitemap.xml",
       "gsc_env": "GSC_SITE_URL_CHECKLIST",
       "url_count": 54,
-      "url_file": "artifacts/distribution/weddingchecklistpdf.com-urls.txt"
+      "url_file": "artifacts/distribution/weddingplannerfree.com-urls.txt"
     }
   ]
 }

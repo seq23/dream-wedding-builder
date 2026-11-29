@@ -1,6 +1,6 @@
 APP_ENV=development
-APP_BASE_URL=https://weddingchecklistpdf.com
-PUBLIC_SITE_URL=https://weddingchecklistpdf.com
+APP_BASE_URL=https://weddingplannerfree.com
+PUBLIC_SITE_URL=https://weddingplannerfree.com
 CONTACT_EMAIL=info@weddingchecklistpdf.com
 SUPPORT_EMAIL=info@weddingchecklistpdf.com
 APP_FROM_EMAIL=Dream Wedding Builder <info@weddingchecklistpdf.com>
@@ -30,11 +30,11 @@ ADMIN_SESSION_SECRET=
 ADMIN_ACTION_SIGNING_SECRET=
 INDEXNOW_KEY=
 GSC_SERVICE_ACCOUNT_JSON=
-GSC_SITE_URL_DWB=sc-domain:weddingchecklistpdf.com
+GSC_SITE_URL_DWB=sc-domain:weddingplannerfree.com
 GSC_SITE_URL_SEATING=https://weddingseatingchartmaker.com/
 GSC_SITE_URL_BUDGET=https://weddingbudgetspreadsheet.com/
 GSC_SITE_URL_TIMELINE=https://weddingtimelinetemplate.com/
-GSC_SITE_URL_CHECKLIST=https://weddingchecklistpdf.com/
+GSC_SITE_URL_CHECKLIST=https://weddingplannerfree.com/
 AUTONOMY_MODE=FULL_SAFE_AUTONOMY
 CONTENT_RELEASE_ENABLED=false
 CONTENT_EMERGENCY_STOP=false
@@ -51,7 +51,7 @@ GITHUB_REPOSITORY=
 GITHUB_DEFAULT_BRANCH=main
 
 # Option B canonical hosting
-PARENT_HOST_DOMAIN=weddingchecklistpdf.com
+PARENT_HOST_DOMAIN=weddingplannerfree.com
 CHECKLIST_CANONICAL_PATH=/products/checklist-pdf
 ADMIN_BINARY_STORAGE_MODE=local
 CLOUDFLARE_PAGES_PROJECT_NAME=dream-wedding-builder

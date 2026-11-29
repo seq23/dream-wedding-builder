@@ -122,7 +122,7 @@ describe('a self-heal stop says what failed', () => {
 
 describe('index coverage is measured against the sitemap the run ships', () => {
   // Run 40307832325 (2026-10-26): search:coverage ran before authority:sitemaps, so
-  // it inspected the committed 54-URL weddingchecklistpdf.com sitemap; the rebuild
+  // it inspected the committed 54-URL weddingplannerfree.com sitemap; the rebuild
   // then added /about and validate:demand-repoint failed "1 sitemap URL(s) absent".
   it('full-safe-autonomy.yml runs search:coverage after the last sitemap build and before the gate', () => {
     const wf = workflows.find((w) => w.name === 'full-safe-autonomy.yml')!.body;

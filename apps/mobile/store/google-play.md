@@ -25,7 +25,7 @@ A wedding checklist dated to your day. Free, no account, never a subscription.
 ## Other listing fields
 
 - App category: Lifestyle (suggested) · Contact email: info@weddingchecklistpdf.com
-- Website: https://weddingchecklistpdf.com · Privacy policy: https://weddingchecklistpdf.com/privacy
+- Website: https://weddingplannerfree.com · Privacy policy: https://weddingplannerfree.com/privacy
 
 ## In-app products (the shared `~/bin/play-products` tool, catalog `scripts/store/play-products.mjs`)
 

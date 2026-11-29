@@ -20,7 +20,7 @@ const purchase = (product: string, extra: object = {}) => ({ object: 'purchase',
 const list = (items: unknown[]) => ({ object: 'list', items, next_page: null, url: '/v2/fictional' });
 function customer(product = 'dw_full_plan', sandbox = false) { return list([purchase(product, sandbox ? { environment: 'sandbox' } : {})]); }
 const owned = (value: unknown) => storePurchases(value, products);
-function post(id = identity) { return new Request('https://weddingchecklistpdf.com/api/app-unlock', { method: 'POST', headers: { authorization: `Bearer ${id}`, 'cf-connecting-ip': '203.0.113.1' } }); }
+function post(id = identity) { return new Request('https://weddingplannerfree.com/api/app-unlock', { method: 'POST', headers: { authorization: `Bearer ${id}`, 'cf-connecting-ip': '203.0.113.1' } }); }
 // Mirrors the Workers runtime, which throws on redirect 'error' (measured in workerd, 14 Nov 2026).
 const workersFetch = (init?: RequestInit) => { if (init?.redirect === 'error') throw new TypeError('Invalid redirect value, must be one of "follow" or "manual"'); };
 const source = (value: unknown, status = 200) => vi.fn<typeof fetch>().mockImplementation(async (input, init) => {
@@ -96,7 +96,7 @@ it('checks only the anonymous bearer identity server-side, then streams only its
   expect(upstream).toHaveBeenCalledWith(`https://api.revenuecat.com/v2/projects/${REVENUECAT_PROJECT}/customers/${encodeURIComponent(identity)}/purchases?limit=1000`, sent);
   expect(upstream).toHaveBeenCalledWith(`https://api.revenuecat.com/v2/projects/${REVENUECAT_PROJECT}/products?limit=1000`, sent);
   expect(JSON.stringify(body)).not.toContain(identity);
-  const download = await call(new Request('https://weddingchecklistpdf.com' + body.downloads[0].path), upstream);
+  const download = await call(new Request('https://weddingplannerfree.com' + body.downloads[0].path), upstream);
   expect(download.status).toBe(200);
   expect(await download.text()).toBe('fictional paid fixture');
   expect(env.PRODUCT_RELEASES!.get).toHaveBeenCalledExactlyOnceWith('plans/checklist-full-plan-v1.json');
@@ -107,7 +107,7 @@ it('a real confirmed printable purchase alone permits printables; full-plan buye
   expect(paid.active).toEqual(['printables']);
   expect(paid.downloads).toHaveLength(1);
   expect(paid.downloads[0].id).toBe('printables');
-  expect((await call(new Request('https://weddingchecklistpdf.com' + paid.downloads[0].path))).status).toBe(200);
+  expect((await call(new Request('https://weddingplannerfree.com' + paid.downloads[0].path))).status).toBe(200);
   expect(env.PRODUCT_RELEASES!.get).toHaveBeenCalledWith('app/printables-v1.zip');
   expect(confirmedEntitlements(owned(customer('dw_planner_printables')), now)).toEqual(['full_plan', 'printables', 'day_of_kit']);
   expect(confirmedEntitlements(owned(customer('dw_full_plan')), now)).toEqual(['full_plan']);
@@ -143,8 +143,8 @@ it('expired, tampered, unsigned, cross-purpose and unknown-asset links never rea
     '/api/app-unlock?token=' + createDownloadToken('dwapp:printables', now + 60000, 'test-delivery-secret'),
     '/api/app-unlock?token=' + createDownloadToken('dwapp:unknown', now + 60000, 'app-unlock-v1:test-delivery-secret'),
   ];
-  for (const path of requests) expect((await call(new Request('https://weddingchecklistpdf.com' + path))).status).toBe(403);
-  expect((await call(new Request('https://weddingchecklistpdf.com' + original), undefined, body.expiresAt)).status).toBe(403);
+  for (const path of requests) expect((await call(new Request('https://weddingplannerfree.com' + path))).status).toBe(403);
+  expect((await call(new Request('https://weddingplannerfree.com' + original), undefined, body.expiresAt)).status).toBe(403);
   expect(env.PRODUCT_RELEASES!.get).not.toHaveBeenCalled();
 });
 it('refuses predictable IDs, caps verification calls, and fails closed on upstream or storage failure', async () => {
@@ -162,7 +162,7 @@ it('refuses predictable IDs, caps verification calls, and fails closed on upstre
   const body = await (await call(post())).json();
   env.PRODUCT_RELEASES!.get = vi.fn(async () => null);
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  const missing = await call(new Request('https://weddingchecklistpdf.com' + body.downloads[0].path));
+  const missing = await call(new Request('https://weddingplannerfree.com' + body.downloads[0].path));
   expect(missing.status).toBe(503);
   expect((await missing.json()).stop).toBe('APP_PAID_ASSET_MISSING');
 });

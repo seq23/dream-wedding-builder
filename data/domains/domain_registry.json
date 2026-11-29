@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "parent": {
     "name": "Dream Wedding Builder",
-    "domain": "weddingchecklistpdf.com",
+    "domain": "weddingplannerfree.com",
     "canonical_route": "/",
     "hosting_model": "OPTION_B_CHECKLIST_PARENT_HOST"
   },
@@ -33,12 +33,12 @@
       "llms": "https://weddingtimelinetemplate.com/llms.txt"
     },
     {
-      "domain": "weddingchecklistpdf.com",
+      "domain": "weddingplannerfree.com",
       "product_id": "checklist-pdf",
       "canonical_route": "/products/checklist-pdf",
       "parent_brand": "Dream Wedding Builder",
-      "sitemap": "https://weddingchecklistpdf.com/sitemap.xml",
-      "llms": "https://weddingchecklistpdf.com/llms.txt",
+      "sitemap": "https://weddingplannerfree.com/sitemap.xml",
+      "llms": "https://weddingplannerfree.com/llms.txt",
       "parent_host": true,
       "relationship": "parent host plus paid checklist authority destination"
     }

@@ -51,7 +51,7 @@ Dream Wedding turns a wedding date into a checklist with a real date on every ta
 
 5. EXTERNAL SERVICES
 - Apple In-App Purchase, managed through RevenueCat (anonymous IDs, diagnostics off).
-- weddingchecklistpdf.com (our own site): verifies each purchase server-side with RevenueCat and then delivers the paid task list and files; hosts the privacy, terms and disclaimer pages.
+- weddingplannerfree.com (our own site): verifies each purchase server-side with RevenueCat and then delivers the paid task list and files; hosts the privacy, terms and disclaimer pages.
 - AI (section 2): free Google Gemini or OpenRouter models, called from our server; they may use the text to improve them (step 1 says so). Emails, phone numbers, street addresses and links are removed first. Three AI answers a day; the plan never needs AI.
 - Picked photos are read for colors on the phone; none is uploaded.
 - Reminders are local notifications. No sign-in, ads or analytics SDK.

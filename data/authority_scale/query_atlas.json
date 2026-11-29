@@ -135,7 +135,7 @@
       "weak_incumbent_score": 0.68,
       "intent": "informational",
       "intent_method": "derived_from_modifier_syntax_and_cpc",
-      "target_domain": "weddingchecklistpdf.com",
+      "target_domain": "weddingplannerfree.com",
       "inherited": {
         "taxonomy_source": "fanout_dimensions",
         "topic": "wedding planning",
@@ -245,7 +245,7 @@
       "weak_incumbent_score": 0.77,
       "intent": "transactional",
       "intent_method": "derived_from_modifier_syntax_and_cpc",
-      "target_domain": "weddingchecklistpdf.com",
+      "target_domain": "weddingplannerfree.com",
       "inherited": {
         "taxonomy_source": "fanout_dimensions",
         "topic": "wedding checklist",
@@ -333,7 +333,7 @@
       "weak_incumbent_score": 0.67,
       "intent": "transactional",
       "intent_method": "derived_from_modifier_syntax_and_cpc",
-      "target_domain": "weddingchecklistpdf.com",
+      "target_domain": "weddingplannerfree.com",
       "inherited": {
         "taxonomy_source": "fanout_dimensions",
         "topic": "wedding checklist",

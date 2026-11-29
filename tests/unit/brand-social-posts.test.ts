@@ -70,7 +70,7 @@ describe('the Buffer queue stays inside the free plan', () => {
 
   it('builds an Instagram carousel, a reel and a TikTok post Buffer accepts', () => {
     const c = carouselFor('/guides/wedding-day-timeline', angles, 'Wedding Day Timeline', tags)!;
-    const url = (p: { id: string }, f: string) => `https://weddingchecklistpdf.com/social/${p.id}/${f}`;
+    const url = (p: { id: string }, f: string) => `https://weddingplannerfree.com/social/${p.id}/${f}`;
     const ig = postInput(c, 'instagram', 'ch1', url);
     expect(ig.metadata.instagram.type).toBe('post'); // Buffer refuses 'carousel' (18 Nov 2026 live run)
     expect(ig.assets).toHaveLength(6);

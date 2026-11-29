@@ -55,7 +55,7 @@
  * conversion page was broken.
  *
  * Local use: `node scripts/validate/live-check.mjs`, or
- * `LIVE_CHECK_HOSTS=weddingchecklistpdf.com node scripts/validate/live-check.mjs`
+ * `LIVE_CHECK_HOSTS=weddingplannerfree.com node scripts/validate/live-check.mjs`
  * for one host. Read-only: every request is a GET or HEAD with no credentials.
  */
 import fs from 'node:fs';
@@ -63,7 +63,7 @@ import path from 'node:path';
 import { BEACON_ENDPOINT, cloudflareBeacons } from '../brand_social/lib.mjs';
 
 const ROOT = process.cwd();
-const UA = 'Mozilla/5.0 (compatible; DreamWeddingBuilder-live-check/1.0; +https://weddingchecklistpdf.com/)';
+const UA = 'Mozilla/5.0 (compatible; DreamWeddingBuilder-live-check/1.0; +https://weddingplannerfree.com/)';
 const SITEMAP_SAMPLE = Number(process.env.LIVE_CHECK_SAMPLE ?? 8);
 
 const ownership = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo/route_ownership.json'), 'utf8'));
@@ -284,10 +284,10 @@ for (const host of hosts) {
 
 // The paid full plan's task list is a private object the Worker reads. If it is missing,
 // buyers quietly get only the zip, so its public counts route must answer with tasks.
-if (hosts.includes('weddingchecklistpdf.com')) {
-  const res = await fetchOnce('https://weddingchecklistpdf.com/api/health/full-plan');
+if (hosts.includes('weddingplannerfree.com')) {
+  const res = await fetchOnce('https://weddingplannerfree.com/api/health/full-plan');
   let total = 0; try { total = JSON.parse(res.body).total ?? 0; } catch { /* reported below */ }
-  assert('weddingchecklistpdf.com', res.status === 200 && total > 0, `NAMED STOP [FULL_PLAN_LIST_MISSING] /api/health/full-plan answered ${res.status} with ${total} tasks; upload the task list to plans/checklist-full-plan-v1.json in the product bucket`);
+  assert('weddingplannerfree.com', res.status === 200 && total > 0, `NAMED STOP [FULL_PLAN_LIST_MISSING] /api/health/full-plan answered ${res.status} with ${total} tasks; upload the task list to plans/checklist-full-plan-v1.json in the product bucket`);
 }
 
 if (assertions === 0) {

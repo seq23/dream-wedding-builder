@@ -14,7 +14,7 @@ describe('edge cache for public pages', () => {
   it('a stored copy that comes back with a longer browser lifetime is served with ours', async () => {
     // Cloudflare hands a stored page back with the zone's 4-hour browser lifetime.
     const cache = { match: async () => new Response('<html>x</html>', { status: 200, headers: { 'content-type': 'text/html', 'cache-control': 'public, max-age=14400, s-maxage=3600' } }), put: async () => undefined };
-    const hit = await serveWithEdgeCache(get('https://weddingchecklistpdf.com/'), 'v1', cache, ctx(), () => page('fresh'));
+    const hit = await serveWithEdgeCache(get('https://weddingplannerfree.com/'), 'v1', cache, ctx(), () => page('fresh'));
     expect(hit.headers.get('x-edge-cache')).toBe('HIT');
     expect(hit.headers.get('cache-control')).toBe(PUBLIC_PAGE_CACHE_CONTROL);
   });
@@ -23,13 +23,13 @@ describe('edge cache for public pages', () => {
     const app = (host: string) => () => { renders++; return page(`<html>${host}</html>`); };
     for (const path of ['/', '/free-wedding-planner', '/products/checklist-pdf']) {
       const c = ctx();
-      const first = await serveWithEdgeCache(get(`https://weddingchecklistpdf.com${path}`), 'v1', cache, c, app('checklist'));
+      const first = await serveWithEdgeCache(get(`https://weddingplannerfree.com${path}`), 'v1', cache, c, app('checklist'));
       await Promise.all(c.pending);
       expect(first.headers.get('cache-control')).toBe(PUBLIC_PAGE_CACHE_CONTROL);
       expect(first.headers.get('cache-control')).not.toMatch(/no-store|private/);
       expect(first.headers.get('x-edge-cache')).toBe('MISS');
       const before = renders;
-      const second = await serveWithEdgeCache(get(`https://weddingchecklistpdf.com${path}`), 'v1', cache, ctx(), app('checklist'));
+      const second = await serveWithEdgeCache(get(`https://weddingplannerfree.com${path}`), 'v1', cache, ctx(), app('checklist'));
       expect(second.headers.get('x-edge-cache')).toBe('HIT');
       expect(renders).toBe(before);
       expect(await second.text()).toBe('<html>checklist</html>');
@@ -38,24 +38,24 @@ describe('edge cache for public pages', () => {
     const other = await serveWithEdgeCache(get('https://weddingbudgetspreadsheet.com/'), 'v1', cache, ctx(), app('budget'));
     expect(await other.text()).toBe('<html>budget</html>');
     // A new deploy never serves the old deploy's page.
-    const next = await serveWithEdgeCache(get('https://weddingchecklistpdf.com/'), 'v2', cache, ctx(), app('checklist v2'));
+    const next = await serveWithEdgeCache(get('https://weddingplannerfree.com/'), 'v2', cache, ctx(), app('checklist v2'));
     expect(await next.text()).toBe('<html>checklist v2</html>');
   });
 
   it('nothing private is cached or served from cache', async () => {
     const privateRequests: Request[] = [
-      get('https://weddingchecklistpdf.com/api/ai-draft'),
-      get('https://weddingchecklistpdf.com/api/download/abc'),
-      get('https://weddingchecklistpdf.com/api/full-plan/abc'),
-      get('https://weddingchecklistpdf.com/admin'),
-      get('https://weddingchecklistpdf.com/order/success'),
-      get('https://weddingchecklistpdf.com/?utm_source=pinterest&pin=a'),
-      get('https://weddingchecklistpdf.com/', { cookie: 'dwb_pin=a' }),
-      get('https://weddingchecklistpdf.com/', { cookie: '_clck=1; dwb_admin_session=x' }),
-      get('https://weddingchecklistpdf.com/api/wedding-read'),
-      get('https://weddingchecklistpdf.com/', { authorization: 'Bearer x' }),
-      get('https://weddingchecklistpdf.com/', { 'x-forwarded-host': 'weddingbudgetspreadsheet.com' }),
-      new Request('https://weddingchecklistpdf.com/', { method: 'POST' })
+      get('https://weddingplannerfree.com/api/ai-draft'),
+      get('https://weddingplannerfree.com/api/download/abc'),
+      get('https://weddingplannerfree.com/api/full-plan/abc'),
+      get('https://weddingplannerfree.com/admin'),
+      get('https://weddingplannerfree.com/order/success'),
+      get('https://weddingplannerfree.com/?utm_source=pinterest&pin=a'),
+      get('https://weddingplannerfree.com/', { cookie: 'dwb_pin=a' }),
+      get('https://weddingplannerfree.com/', { cookie: '_clck=1; dwb_admin_session=x' }),
+      get('https://weddingplannerfree.com/api/wedding-read'),
+      get('https://weddingplannerfree.com/', { authorization: 'Bearer x' }),
+      get('https://weddingplannerfree.com/', { 'x-forwarded-host': 'weddingbudgetspreadsheet.com' }),
+      new Request('https://weddingplannerfree.com/', { method: 'POST' })
     ];
     for (const request of privateRequests) {
       expect(edgeCacheKey(request, 'v1'), request.url).toBeNull();
@@ -68,14 +68,14 @@ describe('edge cache for public pages', () => {
     // A public URL whose response sets a cookie, is not HTML, or is not a 200 is passed through untouched.
     for (const response of [page('x', { 'set-cookie': 'a=b' }), new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } }), new Response('', { status: 301, headers: { location: '/x', 'content-type': 'text/html' } })]) {
       const cache = memoryCache(); const c = ctx();
-      const out = await serveWithEdgeCache(get('https://weddingchecklistpdf.com/'), 'v1', cache, c, () => response);
+      const out = await serveWithEdgeCache(get('https://weddingplannerfree.com/'), 'v1', cache, c, () => response);
       await Promise.all(c.pending);
       expect(cache.store.size).toBe(0);
       expect(out.headers.get('x-edge-cache')).toBeNull();
     }
     // No deploy version, no caching at all.
     const cache = memoryCache();
-    await serveWithEdgeCache(get('https://weddingchecklistpdf.com/'), '', undefined, ctx(), () => page('x'));
+    await serveWithEdgeCache(get('https://weddingplannerfree.com/'), '', undefined, ctx(), () => page('x'));
     expect(cache.store.size).toBe(0);
   });
 
@@ -83,28 +83,28 @@ describe('edge cache for public pages', () => {
     const cache = memoryCache(); let renders = 0;
     const app = () => { renders++; return page('<html>home</html>'); };
     const c = ctx();
-    await serveWithEdgeCache(get('https://weddingchecklistpdf.com/'), 'v1', cache, c, app);
+    await serveWithEdgeCache(get('https://weddingplannerfree.com/'), 'v1', cache, c, app);
     await Promise.all(c.pending);
-    const withClarity = await serveWithEdgeCache(get('https://weddingchecklistpdf.com/', { cookie: '_clck=abc; _clsk=def' }), 'v1', cache, ctx(), app);
+    const withClarity = await serveWithEdgeCache(get('https://weddingplannerfree.com/', { cookie: '_clck=abc; _clsk=def' }), 'v1', cache, ctx(), app);
     expect(withClarity.headers.get('x-edge-cache')).toBe('HIT');
     expect(renders).toBe(1);
     for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt']) {
       const type = path.endsWith('.xml') ? 'application/xml' : 'text/plain; charset=utf-8';
       let n = 0; const file = () => { n++; return new Response('x', { status: 200, headers: { 'content-type': type } }); };
       const c2 = ctx();
-      await serveWithEdgeCache(get(`https://weddingchecklistpdf.com${path}`), 'v1', cache, c2, file);
+      await serveWithEdgeCache(get(`https://weddingplannerfree.com${path}`), 'v1', cache, c2, file);
       await Promise.all(c2.pending);
-      expect((await serveWithEdgeCache(get(`https://weddingchecklistpdf.com${path}`), 'v1', cache, ctx(), file)).headers.get('x-edge-cache'), path).toBe('HIT');
+      expect((await serveWithEdgeCache(get(`https://weddingplannerfree.com${path}`), 'v1', cache, ctx(), file)).headers.get('x-edge-cache'), path).toBe('HIT');
       expect(n).toBe(1);
     }
     // A JSON or text response anywhere else is still never kept.
     const c3 = ctx(); const other = memoryCache();
-    await serveWithEdgeCache(get('https://weddingchecklistpdf.com/feed.txt'), 'v1', other, c3, () => new Response('x', { status: 200, headers: { 'content-type': 'text/plain' } }));
+    await serveWithEdgeCache(get('https://weddingplannerfree.com/feed.txt'), 'v1', other, c3, () => new Response('x', { status: 200, headers: { 'content-type': 'text/plain' } }));
     await Promise.all(c3.pending);
     expect(other.store.size).toBe(0);
     for (const probe of ['/wp-admin/install.php?step=1', '/wp-login.php', '/xmlrpc.php', '/.env', '/.git/config', '/index.php', '/cgi-bin/x']) {
       let rendered = false;
-      const r = await serveWithEdgeCache(get(`https://weddingchecklistpdf.com${probe}`), 'v1', memoryCache(), ctx(), () => { rendered = true; return page('x'); });
+      const r = await serveWithEdgeCache(get(`https://weddingplannerfree.com${probe}`), 'v1', memoryCache(), ctx(), () => { rendered = true; return page('x'); });
       expect(r.status, probe).toBe(404);
       expect(rendered, probe).toBe(false);
     }
@@ -127,7 +127,7 @@ describe('edge cache for public pages', () => {
       const isFile = path.endsWith('.txt') || path.endsWith('.xml');
       const render = isFile ? () => { renders++; return new Response('file', { status: 200, headers: { 'content-type': path.endsWith('.xml') ? 'application/xml' : 'text/plain' } }); } : app(path);
       const c = ctx();
-      await serveWithEdgeCache(get(`https://weddingchecklistpdf.com${path}`), 'v1', memoryCache(), c, render, shared);
+      await serveWithEdgeCache(get(`https://weddingplannerfree.com${path}`), 'v1', memoryCache(), c, render, shared);
       await Promise.all(c.pending);
     }
     expect(renders).toBe(paths.length);
@@ -135,7 +135,7 @@ describe('edge cache for public pages', () => {
     // Ten other data centres, each with an empty local cache: nothing renders.
     for (let dc = 0; dc < 10; dc++) for (const path of paths) {
       const local = memoryCache(); const c = ctx();
-      const r = await serveWithEdgeCache(get(`https://weddingchecklistpdf.com${path}`), 'v1', local, c, app('never'), shared);
+      const r = await serveWithEdgeCache(get(`https://weddingplannerfree.com${path}`), 'v1', local, c, app('never'), shared);
       await Promise.all(c.pending);
       expect(r.headers.get('x-edge-cache'), path).toBe('SHARED');
       expect(r.headers.get('cache-control')).toBe(PUBLIC_PAGE_CACHE_CONTROL);
@@ -144,17 +144,17 @@ describe('edge cache for public pages', () => {
     }
     expect(renders).toBe(paths.length);
     // Another host on the same path never gets this host's copy.
-    expect(sharedCopyKey(get('https://weddingbudgetspreadsheet.com/'))).not.toBe(sharedCopyKey(get('https://weddingchecklistpdf.com/')));
+    expect(sharedCopyKey(get('https://weddingbudgetspreadsheet.com/'))).not.toBe(sharedCopyKey(get('https://weddingplannerfree.com/')));
     const other = await serveWithEdgeCache(get('https://weddingbudgetspreadsheet.com/'), 'v1', memoryCache(), ctx(), app('budget'), shared);
     expect(await other.text()).toBe('<html>budget</html>');
     // A new deploy renders again and overwrites the one object (storage never grows).
     const before = objects.size; const c = ctx();
-    const fresh = await serveWithEdgeCache(get('https://weddingchecklistpdf.com/'), 'v2', memoryCache(), c, app('v2'), shared);
+    const fresh = await serveWithEdgeCache(get('https://weddingplannerfree.com/'), 'v2', memoryCache(), c, app('v2'), shared);
     await Promise.all(c.pending);
     expect(await fresh.text()).toBe('<html>v2</html>');
-    expect(objects.get(sharedCopyKey(get('https://weddingchecklistpdf.com/')))?.meta.version).toBe('v2');
+    expect(objects.get(sharedCopyKey(get('https://weddingplannerfree.com/')))?.meta.version).toBe('v2');
     // Private requests never read or write the shared copy.
-    for (const request of [get('https://weddingchecklistpdf.com/api/wedding-read'), get('https://weddingchecklistpdf.com/', { cookie: 'dwb_admin_session=x' }), get('https://weddingchecklistpdf.com/?utm_source=pinterest')]) {
+    for (const request of [get('https://weddingplannerfree.com/api/wedding-read'), get('https://weddingplannerfree.com/', { cookie: 'dwb_admin_session=x' }), get('https://weddingplannerfree.com/?utm_source=pinterest')]) {
       const c2 = ctx(); const r = await serveWithEdgeCache(request, 'v2', memoryCache(), c2, () => page('private'), shared);
       await Promise.all(c2.pending);
       expect(await r.text(), request.url).toBe('private');

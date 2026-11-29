@@ -60,7 +60,7 @@ test('invite key stays in the fragment; server receives ciphertext and capabilit
     assert.ok(!request.body.includes('Fictional robot party'));
     if (request.body) assert.deepEqual(Object.keys(JSON.parse(request.body)).sort(), request.body.includes('revision') ? ['ciphertext', 'revision'] : ['ciphertext']);
   }
-  assert.throws(() => parseInvite(invite.replace('weddingchecklistpdf.com', 'example.org')), { message: SHARE_UNAVAILABLE });
+  assert.throws(() => parseInvite(invite.replace('weddingplannerfree.com', 'example.org')), { message: SHARE_UNAVAILABLE });
   assert.throws(() => parseInvite(invite.split('#')[0]), { message: SHARE_UNAVAILABLE });
 });
 

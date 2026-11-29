@@ -1,6 +1,6 @@
 {
   "schema": "search-loop-targets-v1",
-  "site": "weddingchecklistpdf.com",
+  "site": "weddingplannerfree.com",
   "week": "2026-W48",
   "generated_at": "2026-11-23T23:47:27.090Z",
   "sources": {
@@ -65,7 +65,7 @@
         "question": false,
         "gsc_position": 9.3,
         "gsc_impressions": 4,
-        "gsc_page": "https://weddingchecklistpdf.com/backyard-wedding-planning",
+        "gsc_page": "https://weddingplannerfree.com/backyard-wedding-planning",
         "google_suggest": true,
         "unanswered": {
           "words": 4,
@@ -199,7 +199,7 @@
         "question": true,
         "gsc_position": 8,
         "gsc_impressions": 1,
-        "gsc_page": "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+        "gsc_page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
         "unanswered": {
           "words": 8,
           "covered": 0.25,
@@ -2308,7 +2308,7 @@
     {
       "query": "wedding planner cost nj",
       "page": "/wedding-planner-cost",
-      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
       "score": 43.2,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2317,7 +2317,7 @@
     {
       "query": "wedding planner cost nyc",
       "page": "/wedding-planner-cost",
-      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
       "score": 46,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2326,7 +2326,7 @@
     {
       "query": "wedding planner cost per hour",
       "page": "/wedding-planner-cost",
-      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
       "score": 46,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2335,7 +2335,7 @@
     {
       "query": "what does wedding planner cost include",
       "page": "/wedding-planner-cost",
-      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
       "score": 49.2,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2344,7 +2344,7 @@
     {
       "query": "wedding planner cost chicago",
       "page": "/wedding-planner-cost",
-      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
       "score": 52.4,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2353,7 +2353,7 @@
     {
       "query": "wedding planner cost average",
       "page": "/wedding-planner-cost",
-      "url": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
       "score": 55.2,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2362,7 +2362,7 @@
     {
       "query": "wedding planning checklist and timeline",
       "page": "/guides/wedding-planning-timeline",
-      "url": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
+      "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
       "score": 25,
       "from": "distinct-gate",
       "matched_by": "same wording",
@@ -2371,7 +2371,7 @@
     {
       "query": "diy wedding planning timeline",
       "page": "/questions/diy-wedding-planning-checklist-printable",
-      "url": "https://weddingchecklistpdf.com/questions/diy-wedding-planning-checklist-printable",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
       "score": 25,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2380,7 +2380,7 @@
     {
       "query": "what is a day of wedding coordinator",
       "page": "/guides/day-of-coordinator-checklist",
-      "url": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "same wording",
@@ -2389,7 +2389,7 @@
     {
       "query": "what is a typical wedding planning timeline",
       "page": "/guides/wedding-planning-timeline",
-      "url": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
+      "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2398,7 +2398,7 @@
     {
       "query": "what is the wedding planning timeline",
       "page": "/guides/wedding-planning-timeline",
-      "url": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
+      "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "same wording",
@@ -2407,7 +2407,7 @@
     {
       "query": "how to diy wedding seating chart",
       "page": "/amazon/wedding-seating-chart",
-      "url": "https://weddingchecklistpdf.com/amazon/wedding-seating-chart",
+      "url": "https://weddingplannerfree.com/amazon/wedding-seating-chart",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2416,7 +2416,7 @@
     {
       "query": "how to plan your own wedding checklist",
       "page": "/questions/free-wedding-checklist-pdf",
-      "url": "https://weddingchecklistpdf.com/questions/free-wedding-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/free-wedding-checklist-pdf",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2425,7 +2425,7 @@
     {
       "query": "how to plan a wedding without a planner",
       "page": "/questions/can-you-plan-a-wedding-without-a-wedding-planner",
-      "url": "https://weddingchecklistpdf.com/questions/can-you-plan-a-wedding-without-a-wedding-planner",
+      "url": "https://weddingplannerfree.com/questions/can-you-plan-a-wedding-without-a-wedding-planner",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "same wording",
@@ -2434,7 +2434,7 @@
     {
       "query": "do i need a wedding coordinator",
       "page": "/questions/wedding-coordinator-checklist-pdf",
-      "url": "https://weddingchecklistpdf.com/questions/wedding-coordinator-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/wedding-coordinator-checklist-pdf",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "same wording",
@@ -2443,7 +2443,7 @@
     {
       "query": "do i need a wedding planner or coordinator",
       "page": "/questions/wedding-coordinator-checklist-pdf",
-      "url": "https://weddingchecklistpdf.com/questions/wedding-coordinator-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/wedding-coordinator-checklist-pdf",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2452,7 +2452,7 @@
     {
       "query": "do i need a wedding planner",
       "page": "/questions/what-do-you-need-to-consider-when-planning-a-wedding",
-      "url": "https://weddingchecklistpdf.com/questions/what-do-you-need-to-consider-when-planning-a-wedding",
+      "url": "https://weddingplannerfree.com/questions/what-do-you-need-to-consider-when-planning-a-wedding",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2461,7 +2461,7 @@
     {
       "query": "is a partial wedding planner worth it",
       "page": "/questions/is-a-wedding-planner-worth-it",
-      "url": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
+      "url": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2470,7 +2470,7 @@
     {
       "query": "is getting a wedding planner worth it",
       "page": "/questions/is-a-wedding-planner-worth-it",
-      "url": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
+      "url": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2479,7 +2479,7 @@
     {
       "query": "is hiring a wedding planner worth it",
       "page": "/questions/is-a-wedding-planner-worth-it",
-      "url": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
+      "url": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2488,7 +2488,7 @@
     {
       "query": "is a wedding planner worth the money",
       "page": "/questions/is-a-wedding-planner-worth-it",
-      "url": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
+      "url": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.67 >= 0.6)",
@@ -2497,7 +2497,7 @@
     {
       "query": "is a wedding coordinator worth it",
       "page": "/questions/is-a-wedding-planner-worth-it",
-      "url": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
+      "url": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
       "score": 30,
       "from": "distinct-gate",
       "matched_by": "high token overlap (0.60 >= 0.6)",
@@ -2506,7 +2506,7 @@
     {
       "query": "backyard wedding checklist pdf",
       "page": "/backyard-wedding-planning",
-      "url": "https://weddingchecklistpdf.com/backyard-wedding-planning",
+      "url": "https://weddingplannerfree.com/backyard-wedding-planning",
       "score": 71.9,
       "from": "distinct-gate",
       "matched_by": "same wording",

@@ -11,7 +11,7 @@
   "owned_domains": [
     "weddingtimelinetemplate.com",
     "weddingbudgetspreadsheet.com",
-    "weddingchecklistpdf.com",
+    "weddingplannerfree.com",
     "weddingseatingchartmaker.com"
   ],
   "queries": [
@@ -74,7 +74,7 @@
       "intent_method": "derived_from_modifier_syntax_and_cpc",
       "serp_features": [],
       "vertical": "wedding",
-      "target_domain": "weddingchecklistpdf.com",
+      "target_domain": "weddingplannerfree.com",
       "cpc_usd": 1.05,
       "paid_competition": 1.0,
       "competitor_ranking_url": "NO_DATA"
@@ -170,7 +170,7 @@
       "intent_method": "derived_from_modifier_syntax_and_cpc",
       "serp_features": [],
       "vertical": "wedding",
-      "target_domain": "weddingchecklistpdf.com",
+      "target_domain": "weddingplannerfree.com",
       "cpc_usd": 0.87,
       "paid_competition": 1.0,
       "competitor_ranking_url": "NO_DATA"
@@ -202,7 +202,7 @@
       "intent_method": "derived_from_modifier_syntax_and_cpc",
       "serp_features": [],
       "vertical": "wedding",
-      "target_domain": "weddingchecklistpdf.com",
+      "target_domain": "weddingplannerfree.com",
       "cpc_usd": 1.42,
       "paid_competition": 1.0,
       "competitor_ranking_url": "NO_DATA"

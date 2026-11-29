@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { stops } from '../scripts/release-gate.mjs';
 import { acceptedKey } from '../src/billing/provider';
-const config = { bundleId: 'com.weddingchecklistpdf.dreamwedding', privacyUrl: 'https://weddingchecklistpdf.com/privacy', termsUrl: 'https://weddingchecklistpdf.com/terms' };
+const config = { bundleId: 'com.weddingchecklistpdf.dreamwedding', privacyUrl: 'https://weddingplannerfree.com/privacy', termsUrl: 'https://weddingplannerfree.com/terms' };
 const receipt = { bossOsRowId: 'dw-phone-app', recordedAt: '2026-11-11' };
 // Test-only stand-ins with the store prefixes; real keys live in the EAS production environment.
 const keys = { EXPO_PUBLIC_REVENUECAT_IOS_API_KEY: 'appl_test', EXPO_PUBLIC_REVENUECAT_ANDROID_API_KEY: 'goog_test' };

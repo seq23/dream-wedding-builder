@@ -55,7 +55,7 @@ export function PlannerCta({ label, seed }: { label: string; seed: PlannerSeed }
   return null;
 }
 
-// plannerAbsolute: the planner lives on weddingchecklistpdf.com only, so on the
+// plannerAbsolute: the planner lives on weddingplannerfree.com only, so on the
 // three product hosts the pill links its absolute URL instead of a relative path
 // the middleware would 308 across hosts.
 export function PlannerCtaProvider({ children, plannerAbsolute = false }: { children: ReactNode; plannerAbsolute?: boolean }) {

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { CANONICAL_HOSTS, canonicalUrl, guidesForHost } from '@/lib/site-config';
 import { products, suite } from '@/lib/products';
-let host = 'weddingchecklistpdf.com';
+let host = 'weddingplannerfree.com';
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ host }) }));
 import GuidesIndex from '@/app/guides/page';
 import ShopPage from '@/app/shop/page';
@@ -16,7 +16,7 @@ function list(html: string) {
 describe('collection schema matches visible cards', () => {
   // The guide index is a main-site page since 2026-11-06 (satellites 301 /guides to it,
   // pinned in tests/unit/satellite-own-tool-only.test.ts).
-  for (const domain of CANONICAL_HOSTS.filter((h) => h === 'weddingchecklistpdf.com')) it(`${domain} guide index lists its own guides in order`, async () => {
+  for (const domain of CANONICAL_HOSTS.filter((h) => h === 'weddingplannerfree.com')) it(`${domain} guide index lists its own guides in order`, async () => {
     host = domain;
     const html = renderToStaticMarkup(await GuidesIndex());
     const entries = guidesForHost(domain);
@@ -28,7 +28,7 @@ describe('collection schema matches visible cards', () => {
   it('the guide index is only ever the main site\'s', async () => {
     for (const domain of CANONICAL_HOSTS) {
       host = domain;
-      expect(list(renderToStaticMarkup(await GuidesIndex())).url).toBe(canonicalUrl('weddingchecklistpdf.com', '/guides'));
+      expect(list(renderToStaticMarkup(await GuidesIndex())).url).toBe(canonicalUrl('weddingplannerfree.com', '/guides'));
     }
   });
   it('shop lists the four visible products and its bundle, at canonical destinations', () => {
@@ -37,7 +37,7 @@ describe('collection schema matches visible cards', () => {
     expect(node.numberOfItems).toBe(products.length + 1);
     expect(node.itemListElement.map((item: {name: string; url: string}) => [item.name, item.url])).toEqual([
       ...products.map(product => [product.name, product.canonical_url]),
-      [suite.name, 'https://weddingchecklistpdf.com/shop']
+      [suite.name, 'https://weddingplannerfree.com/shop']
     ]);
     for (const product of products) expect(html).toContain(product.name);
     expect(html).toContain(suite.name);

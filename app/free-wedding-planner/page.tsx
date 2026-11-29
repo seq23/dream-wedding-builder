@@ -152,7 +152,7 @@ function BuildPage() {
     return [...picked, ...ordered.filter(trend => !plan.selectedTrends.includes(trend.id))].slice(0, Math.max(6, picked.length));
   }, [plan.selectedTrends, ranking.wants.destination, lowCostFirst]);
 
-  // The planner renders only on weddingchecklistpdf.com; the three sibling products
+  // The planner renders only on weddingplannerfree.com; the three sibling products
   // are linked at their own host so the click is not a cross-host 308.
   const workingFiles = [
     { id: 'checklist-pdf', name: 'Wedding Checklist PDF', price: 9, route: '/products/checklist-pdf', reason: 'Every task dated from your wedding day, ready to print, plus the checklist files.' },

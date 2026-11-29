@@ -14,7 +14,7 @@ Source ZIP SHA256: `0ad8a4697b6ae27bf6050d2faa9b32dc8caeaa842c8a9bbaa363ec91258c
 
 A four-domain wedding-planning authority and commerce system in one Next.js/Cloudflare repo:
 
-- `weddingchecklistpdf.com` owns checklist, planning, binder, and vendor-list intent.
+- `weddingplannerfree.com` owns checklist, planning, binder, and vendor-list intent.
 - `weddingtimelinetemplate.com` owns wedding timeline intent.
 - `weddingbudgetspreadsheet.com` owns wedding budget intent.
 - `weddingseatingchartmaker.com` owns seating-chart and guest-list intent.

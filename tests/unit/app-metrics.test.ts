@@ -6,7 +6,7 @@ import { appPlanReach, type MetricsEnv } from '@/lib/app-metrics';
 let db: DatabaseSync;
 let env: MetricsEnv;
 const now = Date.parse('2026-11-12T02:00:00Z');
-const request = (id = 'a'.repeat(32), host = 'weddingchecklistpdf.com') => new Request(`https://${host}/api/app-plan-reach`, {
+const request = (id = 'a'.repeat(32), host = 'weddingplannerfree.com') => new Request(`https://${host}/api/app-plan-reach`, {
   method: 'POST', headers: { 'x-dw-installation': id, 'cf-connecting-ip': '203.0.113.1' },
 });
 beforeEach(() => {
