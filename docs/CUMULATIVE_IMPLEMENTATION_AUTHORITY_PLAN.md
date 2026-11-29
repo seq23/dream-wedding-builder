@@ -1,7 +1,7 @@
 # Dream Wedding Builder - Implementation Authority
 
 ## Locked model
-Dream Wedding Builder is the only free product. Wedding Seating Chart Maker, Wedding Budget Spreadsheet, Wedding Timeline Template, and Wedding Checklist PDF are paid. All four domains run from one shared repository and support operation. Customer contact: `info@weddingchecklistpdf.com`.
+Dream Wedding Builder is the only free product. Wedding Seating Chart Maker, Wedding Budget Spreadsheet, Wedding Timeline Template, and Wedding Checklist PDF are paid. All four domains run from one shared repository and support operation. Customer contact: `info@weddingplannerfree.com`.
 
 ## Autonomy
 Content discovery, Atlas/fanout, safe generation, repair, publishing, distribution, measurement, and refresh target `FULL_SAFE_AUTONOMY`. Price, refund-policy, legal, provider, credential, and destructive order mutations remain protected.

@@ -88,7 +88,7 @@ export default function Page() {
         We may update these terms as the products change; the version on this page is the one that applies to new use and
         new purchases.
       </p>
-      <p className="mt-6 text-sm">Support: <a className="underline" href="mailto:info@weddingchecklistpdf.com">info@weddingchecklistpdf.com</a> · Mail: {MAILING_ADDRESS}</p>
+      <p className="mt-6 text-sm">Support: <a className="underline" href="mailto:info@weddingplannerfree.com">info@weddingplannerfree.com</a> · Mail: {MAILING_ADDRESS}</p>
     </article>
   );
 }

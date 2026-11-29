@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   const secret = process.env.DOWNLOAD_SIGNING_SECRET || env.DOWNLOAD_SIGNING_SECRET;
   if (!env.DB || !secret) {
     console.error(JSON.stringify({ event: 'NAMED_STOP', stop: 'FRESH_LINK_UNAVAILABLE', reason: !env.DB ? 'D1 binding DB is unavailable' : 'DOWNLOAD_SIGNING_SECRET is not configured' }));
-    return NextResponse.json({ ok: false, error: 'We could not send your link just now. Please try again in a few minutes, or write to info@weddingchecklistpdf.com.' }, { status: 503, headers: PRIVATE });
+    return NextResponse.json({ ok: false, error: 'We could not send your link just now. Please try again in a few minutes, or write to info@weddingplannerfree.com.' }, { status: 503, headers: PRIVATE });
   }
   const db = env.DB as unknown as LimitDB;
   if (!(await takeSlot(db, 'freshLink', await callerKey(req.headers), LIMITS.freshLink))) {

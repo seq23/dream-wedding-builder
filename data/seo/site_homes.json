@@ -21,7 +21,7 @@
         },
         {
           "question": "How are the files delivered?",
-          "answer": "Stripe handles checkout and payment verification. A verified purchase opens the protected files on the success page and sends them by email, and order and access help goes to info@weddingchecklistpdf.com."
+          "answer": "Stripe handles checkout and payment verification. A verified purchase opens the protected files on the success page and sends them by email, and order and access help goes to info@weddingplannerfree.com."
         },
         {
           "question": "Do I need a wedding planner to use this?",
