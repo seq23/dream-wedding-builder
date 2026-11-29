@@ -282,9 +282,24 @@ for (const host of hosts) {
   assert(host, /public/.test(control) && !/no-store|private/.test(control), `home page is not edge-cacheable: cache-control is "${control}" (expected public; see lib/edge-cache.ts and the CF_VERSION_METADATA binding)`);
 }
 
+// weddingchecklistpdf.com was the main site until 28 Nov 2026. Every old URL must be
+// ONE 301 to the same path on weddingplannerfree.com (never the home page, never a
+// chain), and aiweddingplannerfree.com one 301 to the free planner's AI draft.
+if (!process.env.LIVE_CHECK_HOSTS) {
+  const NEW = ownership.parent_host;
+  for (const p of ['/', '/wedding-checklist', '/free-wedding-planner?seed=1', '/questions/free-wedding-checklist-pdf', '/products/checklist-pdf', '/privacy']) {
+    const res = await fetchOnce(`https://weddingchecklistpdf.com${p}`);
+    assert('weddingchecklistpdf.com', res.status === 301 && res.location === `https://${NEW}${p}`, `NAMED STOP [OLD_MAIN_NOT_PAGE_FOR_PAGE] ${p} answered ${res.status} → ${res.location}; expected one 301 to https://${NEW}${p}`);
+    const landed = await fetchOnce(`https://${NEW}${p}`);
+    assert(NEW, landed.status === 200, `NAMED STOP [OLD_MAIN_CHAIN] https://${NEW}${p} answered ${landed.status} (a second hop or a dead page)`);
+  }
+  const ai = await fetchOnce('https://aiweddingplannerfree.com/');
+  assert('aiweddingplannerfree.com', ai.status === 301 && ai.location === `https://${NEW}/free-wedding-planner#ai-draft`, `NAMED STOP [AI_DOMAIN_NOT_TO_TOOL] answered ${ai.status} → ${ai.location}`);
+}
+
 // The paid full plan's task list is a private object the Worker reads. If it is missing,
 // buyers quietly get only the zip, so its public counts route must answer with tasks.
-if (hosts.includes('weddingplannerfree.com')) {
+if (hosts.some((h) => h === 'weddingplannerfree.com')) {
   const res = await fetchOnce('https://weddingplannerfree.com/api/health/full-plan');
   let total = 0; try { total = JSON.parse(res.body).total ?? 0; } catch { /* reported below */ }
   assert('weddingplannerfree.com', res.status === 200 && total > 0, `NAMED STOP [FULL_PLAN_LIST_MISSING] /api/health/full-plan answered ${res.status} with ${total} tasks; upload the task list to plans/checklist-full-plan-v1.json in the product bucket`);
