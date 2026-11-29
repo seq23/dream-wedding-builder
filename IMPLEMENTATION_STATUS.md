@@ -61,7 +61,7 @@ Dependency-backed `npm run validate:all`, Next/OpenNext build, Playwright, real 
 
 - Guard landed: failed delivery emails are logged (`DELIVERY_EMAIL_FAILED`), shown on `/admin`, and turn
   `/api/health/delivery` to 503. See docs/PAID_ORDER_FULFILLMENT_RUNBOOK.md.
-- NAMED STOP: `mail.weddingchecklistpdf.com` is not yet a verified domain in the owner's personal Resend
+- (Superseded 29 Nov 2026: the sending domain is now `mail.weddingplannerfree.com`, verified.) Old note: NAMED STOP: `mail.weddingchecklistpdf.com` was not yet a verified domain in the owner's personal Resend
   account. Adding it needs a logged-in Resend session (or a full-access key from that account in the
   vault); the vault's only labelled Resend key belongs to West Peek and must not be used. Until then
   `/api/health/delivery` reports 503 for the 2026-07-11 order, by design.
