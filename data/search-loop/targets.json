@@ -2306,6 +2306,24 @@
   ],
   "strengthen": [
     {
+      "query": "wedding coordinator checklist on the day",
+      "page": "/guides/day-of-coordinator-checklist",
+      "url": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "wedding coordinator checklist printable",
+      "page": "/guides/day-of-coordinator-checklist",
+      "url": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-29"
+    },
+    {
       "query": "wedding planner cost nj",
       "page": "/wedding-planner-cost",
       "url": "https://weddingchecklistpdf.com/wedding-planner-cost",

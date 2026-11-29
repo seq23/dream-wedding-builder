@@ -2,31 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W48",
   "site": "weddingchecklistpdf.com",
-  "generated_at": "2026-11-28T19:54:51.586Z",
+  "generated_at": "2026-11-29T20:24:47.831Z",
   "state": "slow",
-  "published": 1,
+  "published": 0,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 231,
+  "ai_bot_hits": 219,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding planning checklist by month",
-      "strengthen": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-22"
-    },
-    {
-      "query": "wedding list checklist pdf",
-      "strengthen": "https://weddingchecklistpdf.com/wedding-to-do-list",
-      "matched_by": "same wording",
-      "at": "2026-11-22"
-    },
     {
       "query": "backyard wedding checklist pdf",
       "strengthen": "https://weddingchecklistpdf.com/backyard-wedding-planning",
@@ -164,6 +152,18 @@
       "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-28"
+    },
+    {
+      "query": "wedding coordinator checklist printable",
+      "strengthen": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-29"
+    },
+    {
+      "query": "wedding coordinator checklist on the day",
+      "strengthen": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "matched_by": "same wording",
+      "at": "2026-11-29"
     }
   ],
   "cap": {
@@ -174,8 +174,8 @@
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 6 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 4 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-11-27"
   ],
   "lanes": {
@@ -261,5 +261,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46183606273"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46306342699"
 }
