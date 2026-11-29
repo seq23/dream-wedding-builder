@@ -137,7 +137,9 @@ account behind `RESEND_API_KEY`. The error sat in `delivery_attempts` for three 
 - `tests/unit/delivery-email.test.ts` pins all of the above.
 
 Sending account: the owner's personal Resend account (the one sending `codes@mail.aplayermode.com`),
-never West Peek's. Sender: `orders@mail.weddingchecklistpdf.com`, set via the `APP_FROM_EMAIL` secret.
+never West Peek's. Sender: `orders@mail.weddingplannerfree.com` (marketing: `hello@mail.weddingplannerfree.com`), set via the `APP_FROM_EMAIL` and
+`MARKETING_FROM_EMAIL` secrets, which match the code defaults. Moved from `mail.weddingchecklistpdf.com` on 29 Nov 2026
+(that Resend domain was deleted to free the plan slot; the old host still forwards `info@` mail).
 
 ## Undelivered orders recover on their own (2026-10-09)
 

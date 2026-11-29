@@ -10,7 +10,7 @@
 import { FULL_PLAN_PRODUCT_IDS } from './full-plan';
 import { productById } from './products';
 
-export const DEFAULT_FROM = 'Dream Wedding Builder <orders@mail.weddingchecklistpdf.com>';
+export const DEFAULT_FROM = 'Dream Wedding Builder <orders@mail.weddingplannerfree.com>';
 export const DEFAULT_REPLY_TO = 'info@weddingplannerfree.com';
 
 export type DeliveryEnv = {
