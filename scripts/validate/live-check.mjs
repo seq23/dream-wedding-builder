@@ -293,6 +293,11 @@ if (!process.env.LIVE_CHECK_HOSTS) {
     const landed = await fetchOnce(`https://${NEW}${p}`);
     assert(NEW, landed.status === 200, `NAMED STOP [OLD_MAIN_CHAIN] https://${NEW}${p} answered ${landed.status} (a second hop or a dead page)`);
   }
+  // The Kindle books print weddingpdfchecklist.com/amazon/<slug>: one 301 straight to the new host.
+  for (const p of ['/amazon/wedding-day-timeline', '/amazon/wedding-budget-line-by-line']) {
+    const res = await fetchOnce(`https://weddingpdfchecklist.com${p}`);
+    assert('weddingpdfchecklist.com', res.status === 301 && res.location === `https://${NEW}${p}`, `NAMED STOP [BOOK_DOMAIN_NOT_MOVED] ${p} answered ${res.status} → ${res.location}; expected one 301 to https://${NEW}${p}`);
+  }
   const ai = await fetchOnce('https://aiweddingplannerfree.com/');
   assert('aiweddingplannerfree.com', ai.status === 301 && ai.location === `https://${NEW}/free-wedding-planner#ai-draft`, `NAMED STOP [AI_DOMAIN_NOT_TO_TOOL] answered ${ai.status} → ${ai.location}`);
 }

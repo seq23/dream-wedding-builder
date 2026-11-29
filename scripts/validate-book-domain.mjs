@@ -53,6 +53,17 @@ const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 // these from repo data; they are an external contract with files already on sale.
 const BOOK_HOST = 'weddingpdfchecklist.com';
 const CANONICAL_HOST = 'weddingplannerfree.com';
+// The main-site move of 28 Nov 2026 (PR #287). Until that release is deployed,
+// production still sends the alias to the previous main host. Only that exact
+// state (one 301, path kept, ending 200 on the previous host) is PENDING DEPLOY,
+// and only until PENDING_UNTIL; after the deploy the post-deploy live check
+// (scripts/validate/live-check.mjs) requires the new host, and from PENDING_UNTIL
+// on this gate fails on it again.
+const PREVIOUS_HOST = 'weddingchecklistpdf.com';
+const PENDING_UNTIL = '2026-12-12';
+const today = process.env.BOOK_DOMAIN_TODAY || new Date().toISOString().slice(0, 10);
+const pendingAllowed = today < PENDING_UNTIL;
+let pending = 0;
 const BOOK_PATHS = [
   '/amazon/wedding-day-timeline',
   '/amazon/wedding-vendor-questions',
@@ -148,6 +159,13 @@ if (!networkAvailable) {
       continue;
     }
     const expectedFinal = `https://${CANONICAL_HOST}${bookPath}`;
+    const previousFinal = `https://${PREVIOUS_HOST}${bookPath}`;
+    if (pendingAllowed && result.status === 301 && result.location?.replace(/\/$/, '') === previousFinal && result.finalStatus === 200 && result.finalUrl.replace(/\/$/, '') === previousFinal) {
+      pending += 1;
+      notes.push(`${url}: PENDING DEPLOY, still 301 to ${previousFinal} (the release that moves it to ${CANONICAL_HOST} is not live yet)`);
+      rows.push({ url, status: result.status, location: result.location, final_status: result.finalStatus, final_url: result.finalUrl, bytes: result.bytes, pending_deploy: true });
+      continue;
+    }
     if (result.status !== 301) errors.push(`${url}: first response is ${result.status}, expected a 301. Anything else either publishes a duplicate copy of the page or loses the reader.`);
     if (result.location && result.location.replace(/\/$/, '') !== expectedFinal) errors.push(`${url}: redirects to ${result.location}, expected ${expectedFinal}. The per-slug path must survive the hop or the visit is attributed to the wrong page.`);
     if (result.finalStatus !== 200) errors.push(`${url}: ends at HTTP ${result.finalStatus} (${result.finalUrl}), not a working page`);
@@ -161,6 +179,7 @@ if (!networkAvailable) {
     const url = `https://${host}/`;
     const result = await probe(url);
     if (!result.ok) errors.push(`${url}: did not answer (${result.error})`);
+    else if (pendingAllowed && result.finalStatus === 200 && new URL(result.finalUrl).host === PREVIOUS_HOST) { pending += 1; notes.push(`${url}: PENDING DEPLOY, still ends on ${PREVIOUS_HOST}`); }
     else if (result.finalStatus !== 200 || !result.finalUrl.includes(CANONICAL_HOST)) errors.push(`${url}: ends at ${result.finalStatus} ${result.finalUrl}, expected a working page on ${CANONICAL_HOST}`);
     rows.push({ url, status: result.ok ? result.status : null, final_status: result.ok ? result.finalStatus : null, final_url: result.ok ? result.finalUrl : null, error: result.ok ? undefined : result.error });
   }
@@ -183,5 +202,9 @@ if (errors.length) {
   console.error(`BOOK DOMAIN FAIL: ${errors.length} problem(s) across ${examined} printed URL(s)`);
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
+}
+if (pending) {
+  console.log(`book domain: PENDING DEPLOY (${pending} URL(s) still on ${PREVIOUS_HOST}, allowed until ${PENDING_UNTIL}; the rest passed)`);
+  process.exit(0);
 }
 console.log(`book domain: PASS (${examined} printed URLs declared, ${probed} fetched live over HTTPS on ${BOOK_HOST}, alias never indexable)`);
