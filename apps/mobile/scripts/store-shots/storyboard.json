@@ -1,0 +1,52 @@
+{
+  "_why": "Shots 6-10 after the five already in App Store Connect (1 start with what you love, 2 your wedding on one page, 3 keep the parts you love, 4 the dated plan, 5 every vendor payment). An app-store marketer's order for the rest: the wedding week (the paid sheet couples most want), the date that moves every task (free, and the worry of a postponement), traditions, the copy to print or send, and the one payment last. Headlines in the set's voice, no invented couple, no human planner implied, no countdown (design-dream-wedding). Paid screens carry the plan label like shots 4 and 5. \\n breaks a headline line.",
+  "caption": {
+    "top": 258,
+    "size": 140,
+    "line": 142,
+    "spacing": -1.5
+  },
+  "appstore": [
+    {
+      "n": 6,
+      "screen": "wedding-week",
+      "head": "Your wedding week,\nwith who to call.",
+      "label": "FULL PLAN · ONE-TIME IN-APP PURCHASE"
+    },
+    {
+      "n": 7,
+      "screen": "date-moves",
+      "head": "Date changed? Every\ntask moves with it."
+    },
+    {
+      "n": 8,
+      "screen": "traditions",
+      "head": "Your traditions,\nat the right time."
+    },
+    {
+      "n": 9,
+      "screen": "print-copy",
+      "head": "Print your plan, or\nsend it to family."
+    },
+    {
+      "n": 10,
+      "screen": "full-plan",
+      "head": "One payment.\nNever a subscription.",
+      "label": "FULL PLAN · ONE-TIME IN-APP PURCHASE"
+    }
+  ],
+  "play": [
+    {
+      "n": 6,
+      "screen": "play-wedding-week"
+    },
+    {
+      "n": 7,
+      "screen": "play-date-moves"
+    },
+    {
+      "n": 8,
+      "screen": "play-full-plan"
+    }
+  ]
+}

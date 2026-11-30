@@ -1,4 +1,4 @@
-# App Store screenshots (iPhone 6.9", 1320 × 2868)
+# App Store screenshots (iPhone 6.9", 1320 × 2868), all ten slots
 
 `dream-wedding-01.png` to `dream-wedding-05.png`, retaken 27 Nov 2026 from the app's web preview of main
 (https://dream-wedding-app-preview.pages.dev, the same React Native screens as the store build) at 392 × 720
@@ -9,3 +9,12 @@ into the preview's own storage. Upload them to App Store Connect with the 1.0 re
 coordinator, never an agent). The capture and compose scripts are the 20 Nov 2026 ones (kept with the
 review files outside this public repo), with the viewport made a setting so the same run also makes the
 1080 × 1920 Play shots in `../google-play/`.
+
+## Shots 6-10 (29 Nov 2026) and Play phone-6..8
+
+Every slot is filled (her rule 29 Nov 2026: "fill it up to max"). `scripts/store-shots/capture.mjs` takes the five new
+App Store screens (392 × 720 CSS × 3) and three Play screens (360 × 640 × 3) from the same web preview of main, and
+`scripts/store-shots/compose.mjs` frames 6-10 under captions drawn in the set's own type (Instrument Serif, the blue
+rule at y=210, the DM Mono plan label on paid screens), as `storyboard.json` lists them: 6 the wedding week with who to
+call, 7 the date that moves every task, 8 traditions, 9 the copy to print or send, 10 one payment, never a
+subscription. Shots 1-5 and phone-1..5 are unchanged. `test/storeFiles.unit.ts` fails when a slot is empty.
