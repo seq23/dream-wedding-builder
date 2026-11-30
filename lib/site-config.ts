@@ -74,7 +74,8 @@ export function aliasKeepsServing(rawHost: string, pathname: string): boolean {
 export function aliasRedirectUrl(rawHost: string, pathname: string, search: string): string | null {
   const target = aliasRedirectTarget(rawHost);
   if (!target || aliasKeepsServing(rawHost, pathname)) return null;
-  const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/';
+  // A typed .html on a question page goes straight to its published URL (no second hop).
+  const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '').replace(/^(\/questions\/[^/.]+)\.html$/, '$1') || '/';
   const host = canonicalHostForPath(path) ?? target;
   return `https://${host}${path}${search}`;
 }

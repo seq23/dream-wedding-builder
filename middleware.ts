@@ -59,6 +59,29 @@ function withPathname(request: NextRequest) {
 }
 
 /**
+ * Question pages are static files, public/questions/<slug>.html, written by the search
+ * loop. wrangler.jsonc runs the Worker first for /questions/* with html_handling "none",
+ * so every host rule in this file applies to them (until 30 Nov 2026 the file was served
+ * before the Worker and the old main domain answered 200, not its 301). On a host that
+ * serves them, the published URL /questions/<slug> is rewritten to its file, which
+ * OpenNext's asset resolver then serves; a typed .html answers one 301 to the clean URL.
+ */
+const QUESTION_PAGE = /^\/questions\/[^/.]+$/;
+const QUESTION_FILE = /^(\/questions\/[^/.]+)\.html$/;
+export function questionPage(request: NextRequest, pathname: string) {
+  const typed = pathname.match(QUESTION_FILE);
+  if (typed) {
+    const url = new URL(request.url);
+    url.pathname = typed[1];
+    return NextResponse.redirect(url, 301);
+  }
+  if (!QUESTION_PAGE.test(pathname)) return null;
+  const url = new URL(request.url);
+  url.pathname = `${pathname}.html`;
+  return NextResponse.rewrite(url);
+}
+
+/**
  * Trailing slashes, handled here rather than by Next's own redirect.
  *
  * Next answers any path ending in `/` with a 308 to the same path without it,
@@ -121,7 +144,7 @@ function route(request: NextRequest) {
   // render the branch but are never indexed: they would be a second copy of the
   // site, and a preview can carry a feature that is not live yet.
   if (isPreviewHost(originalHost)) {
-    const res = withPathname(request);
+    const res = questionPage(request, pathname) ?? withPathname(request);
     if (originalHost && !/^(localhost|127\.)/.test(originalHost)) res.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return res;
   }
@@ -196,7 +219,7 @@ function route(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  return withPathname(request);
+  return questionPage(request, pathname) ?? withPathname(request);
 }
 
 export const config = {
