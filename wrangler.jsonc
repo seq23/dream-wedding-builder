@@ -16,7 +16,16 @@
 	],
 	"assets": {
 		"directory": ".open-next/assets",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// Question pages (public/questions/<slug>.html, written by the search loop) go
+		// through the Worker so middleware.ts's host rules apply to them: served before
+		// the Worker, the old main domain and every alias answered them 200 instead of one
+		// 301 (30 Nov 2026 live check). OpenNext's asset resolver serves the file after
+		// middleware, and it requires "none" handling so no file bypasses middleware;
+		// middleware maps /questions/<slug> to its .html file on the main site.
+		"run_worker_first": ["/questions/*"],
+		"html_handling": "none",
+		"not_found_handling": "none"
 	},
 	"services": [
 		{
