@@ -27,7 +27,7 @@ export const PLANNER_ROUTE = '/free-wedding-planner';
  *  in the component, so a plain Node or Playwright process can name it without
  *  importing React. */
 export const PLANNER_PILL_DISMISS_KEY = 'dwb-planner-pill-dismissed';
-export const PLANNER_ABSOLUTE = `https://weddingchecklistpdf.com${PLANNER_ROUTE}`;
+export const PLANNER_ABSOLUTE = `https://weddingplannerfree.com${PLANNER_ROUTE}`;
 
 /** The query keys the planner understands. Anything else in the URL is ignored. */
 export const SEED_KEYS = ['guests', 'budget', 'budgetmode', 'mode', 'months', 'location', 'season', 'venue', 'protect', 'focus', 'q'] as const;

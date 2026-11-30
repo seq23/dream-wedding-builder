@@ -37,8 +37,8 @@ const dayOffset = (days) => new Date(now + days * 86_400_000).toISOString().slic
 
 // ── Self-test: the gate must reject what it exists to reject. ───────────────────
 const good = {
-  updatedAt: new Date(now).toISOString(), headline_host: 'weddingchecklistpdf.com', posts_published_28d: 0, social_visits_28d: 2, unread: {},
-  by_host: { 'weddingchecklistpdf.com': { pageloads: 40, beacon: 'ok', social_visits: 2 } }
+  updatedAt: new Date(now).toISOString(), headline_host: 'weddingplannerfree.com', posts_published_28d: 0, social_visits_28d: 2, unread: {},
+  by_host: { 'weddingplannerfree.com': { pageloads: 40, beacon: 'ok', social_visits: 2 } }
 };
 const waiting = (() => {
   const m = { ...good, unread: { posts_published_28d: 'key not set' }, unread_kind: { posts_published_28d: 'missing_key' }, missing_keys: ['BUFFER_BRANDS_ACCESS_TOKEN'], missing_since: { BUFFER_BRANDS_ACCESS_TOKEN: dayOffset(-3) } };
@@ -46,7 +46,7 @@ const waiting = (() => {
   return m;
 })();
 const bad = {
-  'an unmeasured zero (no beacon, no page loads)': { ...good, social_visits_28d: 0, by_host: { 'weddingchecklistpdf.com': { pageloads: 0, beacon: 'the beacon posts cross-origin', social_visits: 0 } } },
+  'an unmeasured zero (no beacon, no page loads)': { ...good, social_visits_28d: 0, by_host: { 'weddingplannerfree.com': { pageloads: 0, beacon: 'the beacon posts cross-origin', social_visits: 0 } } },
   'a missing metric with no reason': (() => { const m = { ...good }; delete m.posts_published_28d; return m; })(),
   'a metric that is both a number and unread': { ...good, unread: { social_visits_28d: 'x' } },
   'a non-ISO updatedAt': { ...good, updatedAt: 'yesterday' },

@@ -21,7 +21,7 @@ import { LIMITS, takeSlot, type LimitDB } from './abuse-limits';
 
 export const FRESH_LINK_CHANNEL = 'email_fresh_link';
 /** Said for every well-formed ask, found or not. */
-export const FRESH_LINK_ANSWER = 'If that email has a purchase with us, a fresh link is on its way to it now. Give it a few minutes and look in spam. Nothing? Check the spelling, or write to info@weddingchecklistpdf.com.';
+export const FRESH_LINK_ANSWER = 'If that email has a purchase with us, a fresh link is on its way to it now. Give it a few minutes and look in spam. Nothing? Check the spelling, or write to info@weddingplannerfree.com.';
 
 export type FreshLinkEnv = DeliveryEnv & { DOWNLOAD_SIGNING_SECRET?: string; APP_BASE_URL?: string };
 

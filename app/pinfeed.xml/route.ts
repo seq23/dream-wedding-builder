@@ -1,7 +1,7 @@
 import { buildPinfeed, PINFEED_HOST } from '@/lib/pinfeed';
 import { apexHost, isCanonicalHost } from '@/lib/site-config';
 
-// Pinterest RSS feed (see lib/pinfeed.ts). Only weddingchecklistpdf.com publishes
+// Pinterest RSS feed (see lib/pinfeed.ts). Only weddingplannerfree.com publishes
 // one; the three sibling hosts answer 404 so there is never a second copy.
 export const dynamic = 'force-dynamic';
 export function GET(request: Request): Response {

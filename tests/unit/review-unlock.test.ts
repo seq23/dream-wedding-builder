@@ -78,7 +78,7 @@ function env(over: Partial<Env> = {}): Env {
     PRODUCT_RELEASES: { get: vi.fn(async () => ({ body: new Blob(['fictional']).stream(), size: 9 })) }, DB: d1(), ...over } as Env;
 }
 const req = (body: unknown, ip = '203.0.113.7', type = 'application/json') =>
-  new Request('https://weddingchecklistpdf.com/api/review/unlock', { method: 'POST', headers: { 'content-type': type, 'cf-connecting-ip': ip }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+  new Request('https://weddingplannerfree.com/api/review/unlock', { method: 'POST', headers: { 'content-type': type, 'cf-connecting-ip': ip }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 /** Redeems like the Worker: work handed to waitUntil is collected and, unless `settle` is false, finished before returning. */
 async function redeem(e: Env, rc: ReturnType<typeof revenuecat>, id: string, ip?: string, now = NOW, code = CODE, settle = true) {
   rc.resetCall();
@@ -88,7 +88,7 @@ async function redeem(e: Env, rc: ReturnType<typeof revenuecat>, id: string, ip?
   return { status: res.status, body: await res.json() as { error?: string; unlocked?: boolean }, headers: res.headers, waits };
 }
 const door = async (e: Env, rc: ReturnType<typeof revenuecat>, id: string, now = NOW) => {
-  const res = await appUnlock(new Request('https://weddingchecklistpdf.com/api/app-unlock', { method: 'POST', headers: { authorization: `Bearer ${id}`, 'cf-connecting-ip': '198.51.100.50' } }), e, rc.fetcher, now);
+  const res = await appUnlock(new Request('https://weddingplannerfree.com/api/app-unlock', { method: 'POST', headers: { authorization: `Bearer ${id}`, 'cf-connecting-ip': '198.51.100.50' } }), e, rc.fetcher, now);
   return { status: res.status, body: await res.json() as { active?: string[]; newEvents?: string[]; downloads?: { id: string }[]; error?: string } };
 };
 const tries = (e: Env) => Number(e.DB.raw.prepare("SELECT COUNT(*) AS n FROM rate_events WHERE bucket = 'review-all'").get()?.n ?? 0);

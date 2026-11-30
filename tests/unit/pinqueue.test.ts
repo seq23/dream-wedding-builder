@@ -20,7 +20,7 @@ import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
 import { auditQueue, copyIssue, isFrozen, layoutIssue, photoIssue, salesIssue } from '../../scripts/pinterest/quality.mjs';
 
-const HOST = 'weddingchecklistpdf.com';
+const HOST = 'weddingplannerfree.com';
 const queue = rawQueue as PinQueue;
 const clone = (): PinQueue => JSON.parse(JSON.stringify(rawQueue));
 const owned = new Set([...ownership.routes.filter(r => r.host === HOST).map(r => r.path), ...Object.keys(rescue.redirects).filter(path => ownership.routes.some(r => r.host === HOST && r.path === rescue.redirects[path as keyof typeof rescue.redirects]))]);

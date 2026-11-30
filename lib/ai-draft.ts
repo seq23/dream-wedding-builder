@@ -91,7 +91,7 @@ export const MESSAGES = {
   rulesNote: 'Filled from your sentence without AI. Check each field.'
 } as const;
 
-const LIVE_HOSTS = new Set(['weddingchecklistpdf.com', 'www.weddingchecklistpdf.com', 'weddingbudgetspreadsheet.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com', 'weddingpdfchecklist.com']);
+const LIVE_HOSTS = new Set(['weddingplannerfree.com', 'www.weddingplannerfree.com', 'weddingbudgetspreadsheet.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com', 'weddingpdfchecklist.com']);
 
 // The day the limits count in: Central, the clock every job here is defined in.
 export function centralDay(now = new Date()): string {

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { HOSTS, pngSize } from './helpers/site-homes';
 
-let currentHost = 'weddingchecklistpdf.com';
+let currentHost = 'weddingplannerfree.com';
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: currentHost }) }));
 
 const ROUTES = { 'favicon.ico': 'image/x-icon', 'apple-touch-icon.png': 'image/png', 'icon-192.png': 'image/png', 'icon-512.png': 'image/png' } as const;

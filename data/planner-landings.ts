@@ -87,7 +87,7 @@ export interface PlannerLanding {
 export const plannerLandings: PlannerLanding[] = [
   {
     slug: 'wedding-cost-per-guest',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'budget-spreadsheet',
     title: 'Wedding cost per guest: what 50, 100 and 150 guests actually cost',
     h1: 'What a wedding costs per guest — and why guest count is the only number that changes everything',
@@ -163,7 +163,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'what-to-do-6-months-before-the-wedding',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'timeline-template',
     title: 'What to do 6 months before the wedding (and at 12, 9, 3, and 1)',
     h1: 'What to do 6 months before the wedding',
@@ -227,7 +227,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'wedding-budget-tradeoffs',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'budget-spreadsheet',
     title: 'Wedding budget tradeoffs: what a better venue costs you elsewhere',
     h1: 'Can I afford a better venue if I cut the open bar?',
@@ -299,7 +299,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'backyard-wedding-planning',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
     title: 'Backyard wedding planning: the costs a blank space adds back',
     h1: 'Backyard wedding planning — what a free venue actually costs',
@@ -366,7 +366,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'micro-wedding-planning',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
     title: 'Micro and courthouse wedding planning below 50 guests',
     h1: 'Micro weddings and courthouse weddings — what actually changes below 50 guests',
@@ -439,7 +439,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'wedding-planning-reality-check',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
     title: 'We have no idea what a wedding costs: an honest starting point',
     h1: 'We have no idea what things cost. Where do we actually start?',
@@ -512,7 +512,7 @@ export const plannerLandings: PlannerLanding[] = [
   // source and the day it was read; nothing here is a quote or a promise.
   {
     slug: 'courthouse-wedding',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'courthouse-wedding-kit',
     title: 'Courthouse wedding cost and what to bring',
     h1: 'Courthouse wedding: what it costs, what to bring, and a plan dated to your day',
@@ -599,7 +599,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'maid-of-honor-duties',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'maid-of-honor-kit',
     title: 'Maid of honor duties, by month',
     h1: 'Maid of honor duties: what is expected, what is optional, and when each one happens',
@@ -663,7 +663,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'zola-vs-the-knot',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
     title: 'Zola vs The Knot, and the merger news',
     h1: 'Zola vs The Knot: the dated facts, and what the reported deal changes',
@@ -723,7 +723,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'wedding-without-a-coordinator',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'timeline-template',
     title: 'Wedding day without a coordinator',
     h1: 'Running your wedding day without a coordinator: the hand-over that makes it work',
@@ -791,7 +791,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'wedding-to-do-list',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
     title: 'Wedding to-do list, dated to your day',
     h1: 'The wedding to-do list, with a real date on every task',
@@ -834,7 +834,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'nigerian-traditional-and-white-wedding',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'timeline-template',
     title: 'Nigerian traditional and white wedding',
     h1: 'Nigerian traditional and white wedding: one plan for both days',
@@ -903,7 +903,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'who-pays-for-what-wedding',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'budget-spreadsheet',
     title: 'Who pays for what in a wedding',
     h1: 'Who pays for what in a wedding: the traditional split, and how couples split it now',
@@ -963,7 +963,7 @@ export const plannerLandings: PlannerLanding[] = [
   },
   {
     slug: 'wedding-planner-cost',
-    host: 'weddingchecklistpdf.com',
+    host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
     title: 'Wedding planner cost in 2026',
     h1: 'What a wedding planner costs in 2026, and what you get for the money',

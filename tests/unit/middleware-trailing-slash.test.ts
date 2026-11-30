@@ -2,7 +2,7 @@
 // made-up one is the app directory's own list.
 //
 // Origin (Search Readiness audit, 2026-10-25, item a9): Next's trailing-slash
-// redirect answers before middleware, so https://weddingchecklistpdf.com/<made up>/
+// redirect answers before middleware, so https://weddingplannerfree.com/<made up>/
 // answered 308 and only 404'd on the second hop. A made-up URL that answers a
 // redirect is the soft-404 shape that hides broken links pointed at this site.
 // next.config.ts now sets skipTrailingSlashRedirect and middleware.ts owns the
@@ -41,20 +41,20 @@ describe('middleware route segments', () => {
 // permanent redirect to itself, on every real route on the site. Caught against
 // `next start`; pinned here so it cannot come back silently.
 describe('a trailing slash on a real route', () => {
-  const ask = (path: string) => middleware(new NextRequest(`https://weddingchecklistpdf.com${path}`, { headers: { host: 'weddingchecklistpdf.com' } }));
+  const ask = (path: string) => middleware(new NextRequest(`https://weddingplannerfree.com${path}`, { headers: { host: 'weddingplannerfree.com' } }));
   for (const path of ['/about/', '/guides/', '/guides/elopement-planning-checklist/', '/products/checklist-pdf/']) {
     it(`${path} redirects once, to the same path without it`, () => {
       const response = ask(path);
       expect(response.status).toBe(308);
       const location = response.headers.get('location')!;
-      expect(new URL(location, 'https://weddingchecklistpdf.com').pathname).toBe(path.replace(/\/+$/, ''));
+      expect(new URL(location, 'https://weddingplannerfree.com').pathname).toBe(path.replace(/\/+$/, ''));
       expect(location).not.toMatch(/\/$/);
     });
   }
   it('keeps the query string', () => {
     const location = ask('/guides/?utm_source=x')!.headers.get('location')!;
     expect(location).toContain('utm_source=x');
-    expect(new URL(location, 'https://weddingchecklistpdf.com').pathname).toBe('/guides');
+    expect(new URL(location, 'https://weddingplannerfree.com').pathname).toBe('/guides');
   });
   it('answers a made-up path without redirecting, so Next renders its 404', () => {
     const response = ask('/sr-fake-nope/');
@@ -71,7 +71,7 @@ describe('a trailing slash on a real route', () => {
 // The 8 Nov 2026 Kindle books print their companion URL WITH a trailing slash; a reader who
 // types it must land on the page in one answer, with the utm query intact.
 describe('a Kindle companion URL printed with a slash', () => {
-  const ask = (path: string) => middleware(new NextRequest(`https://weddingchecklistpdf.com${path}`, { headers: { host: 'weddingchecklistpdf.com' } }));
+  const ask = (path: string) => middleware(new NextRequest(`https://weddingplannerfree.com${path}`, { headers: { host: 'weddingplannerfree.com' } }));
   for (const slug of ['courthouse-wedding-planner', 'wedding-vows', 'maid-of-honor-handbook']) {
     it(`/amazon/${slug}/ answers the page without a redirect, query kept`, () => {
       const response = ask(`/amazon/${slug}/?utm_source=kindle&utm_medium=book&utm_campaign=${slug}`);

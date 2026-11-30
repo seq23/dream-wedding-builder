@@ -2,7 +2,7 @@ name: Brand social metrics (daily)
 
 # Writes data/brand-social/metrics.json, the file the Boss OS Monday scorecard reads
 # for the `dw-brand-social` row: posts published through Buffer and site visits from
-# Instagram or TikTok to weddingchecklistpdf.com, each over 28 days
+# Instagram or TikTok to weddingplannerfree.com, each over 28 days
 # (scripts/brand_social/collect_metrics.mjs; docs/analytics/web-analytics-beacon.md).
 #
 # Daily, not weekly: the scorecard refuses a file older than 9 days, so one failed run

@@ -33,7 +33,7 @@ export function stripHeadMetadata(source) {
  * minus styling. Risk rule R-ADV-12 (no fake freshness): on 6 Nov 2026 the #93
  * redesign changed only className values (rounded-[2rem] -> rounded-[12px]) in
  * app/about, app/methodology, app/photos and others, and the ledger restamped
- * about 12 weddingchecklistpdf.com pages as changed that day. A class or inline
+ * about 12 weddingplannerfree.com pages as changed that day. A class or inline
  * style changes the look, never what the page says, so it never moves lastmod.
  * Whitespace is collapsed for the same reason (a reformat is not an edit).
  */

@@ -1,4 +1,4 @@
-// Guard: weddingchecklistpdf.com's Pinterest domain claim and its RSS pin feed
+// Guard: weddingplannerfree.com's Pinterest domain claim and its RSS pin feed
 // (owner-approved 16 Oct 2026). The built-site half (meta tag in the rendered <head>,
 // every feed URL answering 200) is scripts/validators/validate_pinterest.mjs.
 import { execFileSync } from 'node:child_process';
@@ -12,7 +12,7 @@ import pageRescue from '@/data/seo/page_rescue.json';
 import budgetRescue from '@/data/seo/budget_rescue.json';
 import { searchLoopHost, searchLoopPages } from '../../lib/search-loop-pages.mjs';
 
-const HOST = 'weddingchecklistpdf.com';
+const HOST = 'weddingplannerfree.com';
 const TOKEN = '0fcfdee391238788157a7120c048a945';
 
 type FeedItem = { title: string; link: string; description: string; pubDate: string; enclosure: Record<string, string> | null; media: Record<string, string> | null };
@@ -26,7 +26,7 @@ async function fetchFeed(path: string, host: string): Promise<Response> {
 }
 
 describe('Pinterest domain claim', () => {
-  it('the weddingchecklistpdf.com homepage declares p:domain_verify', async () => {
+  it('the weddingplannerfree.com homepage declares p:domain_verify', async () => {
     const { metadata } = await import('@/app/page');
     expect((metadata.other as Record<string, string>)['p:domain_verify']).toBe(TOKEN);
   });

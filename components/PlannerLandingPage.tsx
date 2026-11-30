@@ -42,7 +42,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     mainEntityOfPage: canonical,
     ...dateModifiedFor(`/${landing.slug}`),
     ...budgetArticleFields(landing.slug),
-    publisher: { '@type': 'Organization', name: 'Dream Wedding Builder', url: 'https://weddingchecklistpdf.com/' }
+    publisher: { '@type': 'Organization', name: 'Dream Wedding Builder', url: 'https://weddingplannerfree.com/' }
   };
   const faq = {
     '@context': 'https://schema.org',

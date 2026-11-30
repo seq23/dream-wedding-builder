@@ -22,7 +22,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ token:
   if (!verified && isExpiredDownloadToken(token, secret)) return NextResponse.json({ ok: false, expired: true, error: 'This link has timed out.' }, { status: 401, headers: PRIVATE });
   if (!verified) return NextResponse.json({ ok: false, error: 'This link does not work. Open the newest link in your order email.' }, { status: 401, headers: PRIVATE });
   const entitlement = await (env.DB.prepare('SELECT id, sku, status FROM entitlements WHERE id=?').bind(verified.entitlementId).first() as Promise<{ id: string; sku: string; status: string } | null>);
-  if (!entitlement || entitlement.status !== 'ACTIVE') return NextResponse.json({ ok: false, error: 'This purchase is no longer active. If that looks wrong, email info@weddingchecklistpdf.com.' }, { status: 403, headers: PRIVATE });
+  if (!entitlement || entitlement.status !== 'ACTIVE') return NextResponse.json({ ok: false, error: 'This purchase is no longer active. If that looks wrong, email info@weddingplannerfree.com.' }, { status: 403, headers: PRIVATE });
   const product = productBySku(entitlement.sku);
   if (!product || !FULL_PLAN_PRODUCT_IDS.includes(product.id)) return NextResponse.json({ ok: false, error: 'The dated plan comes with the Wedding Checklist PDF.' }, { status: 403, headers: PRIVATE });
   const list = await loadFullPlan(env.PRODUCT_RELEASES as never, 'api/full-plan');

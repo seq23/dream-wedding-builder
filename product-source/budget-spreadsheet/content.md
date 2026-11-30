@@ -13,4 +13,4 @@ Know the real cost before it surprises you.
 - Spreadsheet and printable PDF exports
 
 ## Page-one boundary
-Personal-use organizational tool. Not legal, financial, tax, insurance, safety, accessibility, venue, or professional planning advice. Verify all details with the appropriate professionals and providers. No resale, redistribution, or sublicensing. Support: info@weddingchecklistpdf.com.
+Personal-use organizational tool. Not legal, financial, tax, insurance, safety, accessibility, venue, or professional planning advice. Verify all details with the appropriate professionals and providers. No resale, redistribution, or sublicensing. Support: info@weddingplannerfree.com.

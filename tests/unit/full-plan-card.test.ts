@@ -29,7 +29,7 @@ const LIST = {
 const SECRET = 's3';
 const bucket = (body: string | null) => ({ get: async (key: string) => (key === FULL_PLAN_KEY && body !== null ? { text: async () => body } : null) });
 const db = (row: unknown) => ({ prepare: () => ({ bind: () => ({ first: async () => row }) }) });
-const call = (token: string) => getPlan(new NextRequest('https://weddingchecklistpdf.com/api/full-plan/x'), { params: Promise.resolve({ token }) });
+const call = (token: string) => getPlan(new NextRequest('https://weddingplannerfree.com/api/full-plan/x'), { params: Promise.resolve({ token }) });
 const token = () => createDownloadToken('e1', Date.now() + 60_000, SECRET);
 const sku = (id: string) => productById(id)!.sku;
 
@@ -114,9 +114,9 @@ describe('the full plan a buyer gets', () => {
   });
 
   it('the order email gives a checklist buyer the dated-plan link, and other buyers only their download', () => {
-    const url = 'https://weddingchecklistpdf.com/api/download/TOKEN';
+    const url = 'https://weddingplannerfree.com/api/download/TOKEN';
     const body = deliveryEmailBody(productById('checklist-pdf')!.name, url);
-    expect(body).toContain('https://weddingchecklistpdf.com/full-plan?t=TOKEN');
+    expect(body).toContain('https://weddingplannerfree.com/full-plan?t=TOKEN');
     expect(body).toContain(url);
     expect(deliveryEmailBody(productById('budget-spreadsheet')!.name, url)).not.toContain('/full-plan');
   });

@@ -124,7 +124,7 @@ It covers signature enforcement, the replay window, unpaid sessions, entitlement
 ## Delivery email is never silent (2026-10-08)
 
 Incident: the only real order (2026-07-11, order `ed5ddcdc-23ec-4dbf-83e5-a24bde689d04`) was paid but its
-email was rejected by Resend because `weddingchecklistpdf.com` was not a verified sending domain in the
+email was rejected by Resend because `weddingplannerfree.com` was not a verified sending domain in the
 account behind `RESEND_API_KEY`. The error sat in `delivery_attempts` for three months unseen.
 
 - `lib/delivery-email.ts` is the only code path that emails a buyer; the webhook imports it.

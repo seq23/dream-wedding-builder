@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const sites = [
-  ['weddingchecklistpdf.com', 'checklist-pdf', 'y7kxxtr48q'],
+  ['weddingplannerfree.com', 'checklist-pdf', 'y7kxxtr48q'],
   ['weddingbudgetspreadsheet.com', 'budget-spreadsheet', 'y7kzpu45jb'],
   ['weddingseatingchartmaker.com', 'seating-chart-maker', 'y7kyy3fwc0'],
   ['weddingtimelinetemplate.com', 'timeline-template', 'y7l01t5b04']
@@ -74,7 +74,7 @@ test('a delayed SDK response cannot keep recording after leaving the form', asyn
     await waiting;
     await route.fulfill({ contentType: 'application/javascript', body: sdk });
   });
-  await page.goto('https://weddingchecklistpdf.com/products/checklist-pdf', { waitUntil: 'domcontentloaded' });
+  await page.goto('https://weddingplannerfree.com/products/checklist-pdf', { waitUntil: 'domcontentloaded' });
   await expect.poll(() => requested).toBe(true);
   await page.locator('a[href="/guides"]').first().click();
   await expect(page.locator('form')).toHaveCount(0);

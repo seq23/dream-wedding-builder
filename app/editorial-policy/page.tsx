@@ -20,7 +20,7 @@ import { supportEmail } from '@/lib/products';
 const PATH = '/editorial-policy';
 
 // Since 2026-11-06 the policy is a main-site page: the satellites 301 it to
-// weddingchecklistpdf.com (owner ruling 2026-11-03, shared pages live on the main
+// weddingplannerfree.com (owner ruling 2026-11-03, shared pages live on the main
 // site only), so it always answers for the main host.
 async function resolvedHost(): Promise<SiteHost> {
   return PARENT_HOST;

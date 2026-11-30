@@ -31,7 +31,7 @@
 - Submit deployed sitemaps/indexing requests and collect Search Console, IndexNow, crawl, ranking, product-preview, checkout, and conversion evidence.
 - Execute manual blogger/community outreach only where paid-product preview links are appropriate and record observed live backlink outcomes.
 - DONE (verified 2026-10-08 against production D1): one live paid purchase completed on 2026-07-11, `DWB-CHECKLIST-001`, $9.00, `payment_status=paid`, Stripe `cs_live_` session and `checkout.session.completed` event recorded, entitlement issued. The provider receipt is the `orders`/`stripe_events` rows.
-- Open from that purchase: the delivery email failed (`delivery_attempts.status=FAILED`, Resend: "The weddingchecklistpdf.com domain is not verified"). On-screen access worked; email delivery needs the domain verified in the Resend account whose key is the Worker's `RESEND_API_KEY`.
+- Open from that purchase: the delivery email failed (`delivery_attempts.status=FAILED`, Resend: "The weddingplannerfree.com domain is not verified"). On-screen access worked; email delivery needs the domain verified in the Resend account whose key is the Worker's `RESEND_API_KEY`.
 
 ## Current readiness
 

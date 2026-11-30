@@ -38,28 +38,28 @@ beforeEach(() => {
 
 describe('pinterest page-view log', () => {
   it('a pinterest-tagged request increments the count for its variant', async () => {
-    const url = 'https://weddingchecklistpdf.com/guides/budget?utm_source=pinterest&utm_medium=pin&utm_content=budget-v3';
+    const url = 'https://weddingplannerfree.com/guides/budget?utm_source=pinterest&utm_medium=pin&utm_content=budget-v3';
     expect(await recordPinterestVisit(DB, req(url), NOW)).toBe(true);
     expect(rows(raw)).toEqual([['2026-10-16', 'budget-v3', '/guides/budget', 1]]);
     expect(await recordPinterestVisit(DB, req(url), NOW)).toBe(true);
     expect(rows(raw)).toEqual([['2026-10-16', 'budget-v3', '/guides/budget', 2]]);
-    await recordPinterestVisit(DB, req('https://weddingchecklistpdf.com/?utm_source=pinterest'), NOW);
+    await recordPinterestVisit(DB, req('https://weddingplannerfree.com/?utm_source=pinterest'), NOW);
     expect(rows(raw)).toEqual([['2026-10-16', LAUNCH_VARIANT, '/', 1], ['2026-10-16', 'budget-v3', '/guides/budget', 2]]);
   });
 
   it('an untagged request records nothing', async () => {
-    for (const url of ['https://weddingchecklistpdf.com/guides/budget', 'https://weddingchecklistpdf.com/?utm_source=google&utm_content=budget-v3', 'https://weddingchecklistpdf.com/?utm_content=budget-v3']) {
+    for (const url of ['https://weddingplannerfree.com/guides/budget', 'https://weddingplannerfree.com/?utm_source=google&utm_content=budget-v3', 'https://weddingplannerfree.com/?utm_content=budget-v3']) {
       expect(await recordPinterestVisit(DB, req(url), NOW)).toBe(false);
     }
-    expect(await recordPinterestVisit(DB, req('https://weddingchecklistpdf.com/?utm_source=pinterest&utm_content=x', 'Pinterestbot/1.0'), NOW)).toBe(false);
-    expect(await recordPinterestVisit(DB, req('https://weddingchecklistpdf.com/?utm_source=pinterest&utm_content=x', UA, 'POST'), NOW)).toBe(false);
+    expect(await recordPinterestVisit(DB, req('https://weddingplannerfree.com/?utm_source=pinterest&utm_content=x', 'Pinterestbot/1.0'), NOW)).toBe(false);
+    expect(await recordPinterestVisit(DB, req('https://weddingplannerfree.com/?utm_source=pinterest&utm_content=x', UA, 'POST'), NOW)).toBe(false);
     expect(rows(raw)).toEqual([]);
   });
 
   it('stores no visitor-identifying data', () => {
     const cols = raw.exec('PRAGMA table_info(pinterest_visits)')[0].values.map((c: any[]) => c[1]);
     expect(cols).toEqual(['day', 'utm_content', 'path', 'visits']);
-    const v = pinterestVisit(req('https://weddingchecklistpdf.com/a?utm_source=pinterest&utm_content=v1&email=a@b.co'), NOW);
+    const v = pinterestVisit(req('https://weddingplannerfree.com/a?utm_source=pinterest&utm_content=v1&email=a@b.co'), NOW);
     expect(JSON.stringify(v)).not.toMatch(/203\.0\.113|iPhone|a@b/);
   });
 

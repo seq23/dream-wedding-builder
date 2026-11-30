@@ -19,7 +19,7 @@ function syncRecording() {
 // else has to ask for. Every form and buy page on all four hosts was in that
 // state (Search Readiness e6/i8, 31 Oct 2026 - /products/budget-spreadsheet,
 // /products/seating-chart-maker, /products/timeline-template and eight
-// weddingchecklistpdf.com pages each served <link rel=preload> and no script -
+// weddingplannerfree.com pages each served <link rel=preload> and no script -
 // 11 conversion pages in all, which is what the build-time gate now counts),
 // which is also why the first seconds of a session were never recorded even
 // when hydration did eventually inject it - and "visitors leave in 14 seconds"

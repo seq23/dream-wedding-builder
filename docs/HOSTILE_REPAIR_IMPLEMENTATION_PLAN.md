@@ -2,7 +2,7 @@
 
 ## Architecture decision
 
-Option B is locked. `weddingchecklistpdf.com` is the parent application host. The root route is the free Dream Wedding Builder hub. `/products/checklist-pdf` is the paid Checklist flagship and commercial authority destination on the same host. The other three paid products retain their own canonical domains.
+Option B is locked. `weddingplannerfree.com` is the parent application host. The root route is the free Dream Wedding Builder hub. `/products/checklist-pdf` is the paid Checklist flagship and commercial authority destination on the same host. The other three paid products retain their own canonical domains.
 
 ## Phase 1 — Canonical and search repair
 

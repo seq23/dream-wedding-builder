@@ -1,4 +1,4 @@
-// Owner ruling 2026-11-03 (spry brain, Settled decisions): weddingchecklistpdf.com is
+// Owner ruling 2026-11-03 (spry brain, Settled decisions): weddingplannerfree.com is
 // the canonical main wedding site. Shared or general wedding guides live there only;
 // weddingbudgetspreadsheet.com, weddingtimelinetemplate.com and
 // weddingseatingchartmaker.com keep only pages about their own tool and send shared
@@ -28,7 +28,7 @@ const canonicalOf = (meta: { alternates?: { canonical?: unknown } | null }) => n
 
 describe('satellites keep only their own tool; shared guides live on the main site', () => {
   it('knows the three satellites and each one has a non-empty own-tool list', () => {
-    expect(MAIN).toBe('weddingchecklistpdf.com');
+    expect(MAIN).toBe('weddingplannerfree.com');
     expect(PARENT_HOST).toBe(MAIN);
     expect(SATELLITES.sort()).toEqual(['weddingbudgetspreadsheet.com', 'weddingseatingchartmaker.com', 'weddingtimelinetemplate.com']);
     for (const host of SATELLITES) expect(ownToolPaths(host).length).toBeGreaterThan(0);

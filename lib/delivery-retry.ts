@@ -24,7 +24,7 @@ export const MAX_RETRIES = 5;
 export const BACKOFF_MINUTES = [0, 60, 180, 720, 1440];
 // Leave a just-created order to the webhook that is still sending its first email.
 export const MIN_ORDER_AGE_MINUTES = 15;
-export const DEFAULT_BASE_URL = 'https://weddingchecklistpdf.com';
+export const DEFAULT_BASE_URL = 'https://weddingplannerfree.com';
 
 export type RetryEnv = DeliveryEnv & { DOWNLOAD_SIGNING_SECRET?: string; APP_BASE_URL?: string };
 

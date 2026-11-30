@@ -14,7 +14,7 @@ function db() {
   return { prepare(sql: string) { return { ...statement(sql), bind: (...args: unknown[]) => statement(sql, args) }; } };
 }
 function request(method = 'POST', id = '', body: unknown = { ciphertext: cipher }, ip = '203.0.113.1') {
-  return new Request('https://weddingchecklistpdf.com/api/plan-share' + (id ? '?id=' + id : ''), {
+  return new Request('https://weddingplannerfree.com/api/plan-share' + (id ? '?id=' + id : ''), {
     method, headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip },
     ...(method === 'GET' || method === 'DELETE' ? {} : { body: JSON.stringify(body) })
   });

@@ -9,7 +9,7 @@ import { sitemapPathsByHost } from '../../scripts/authority/sitemap-paths.mjs';
 // The shared search engine's pages reach crawlers through the sitemap and readers
 // through the /questions hub; both read the engine's ledger through this one module,
 // so a page the engine merges (90 days, no impressions) leaves both together.
-const config = { base_url: 'https://weddingchecklistpdf.com', output: { url_prefix: '/questions/' } };
+const config = { base_url: 'https://weddingplannerfree.com', output: { url_prefix: '/questions/' } };
 const ledger = { pages: [
   { slug: 'a', query: 'how early to book a venue', route: '/questions/a', status: 'live', published_at: '2026-11-01' },
   { slug: 'b', query: 'wedding budget split', route: '/questions/b', status: 'live', published_at: '2026-11-02', strengthen: { at: '2026-12-01', verdict: { at: '2026-12-15', undone: true } } },
@@ -33,7 +33,7 @@ describe('search-loop pages', () => {
   });
 
   it('owns its prefix and the hub, nothing else', () => {
-    expect(isSearchLoopPath(config, 'https://weddingchecklistpdf.com/questions/a')).toBe(true);
+    expect(isSearchLoopPath(config, 'https://weddingplannerfree.com/questions/a')).toBe(true);
     expect(isSearchLoopPath(config, '/questions')).toBe(true);
     expect(isSearchLoopPath(config, '/guides/a')).toBe(false);
   });
@@ -46,8 +46,8 @@ describe('search-loop pages', () => {
     fs.writeFileSync(path.join(dir, 'search-loop.config.json'), JSON.stringify(config));
     fs.writeFileSync(path.join(dir, 'data/search-loop/pages.json'), JSON.stringify(ledger));
     const byHost = sitemapPathsByHost(dir);
-    expect(byHost['weddingchecklistpdf.com']).toEqual(expect.arrayContaining(['/questions', '/questions/a', '/questions/b']));
-    expect(byHost['weddingchecklistpdf.com']).not.toContain('/questions/c');
+    expect(byHost['weddingplannerfree.com']).toEqual(expect.arrayContaining(['/questions', '/questions/a', '/questions/b']));
+    expect(byHost['weddingplannerfree.com']).not.toContain('/questions/c');
     for (const host of ['weddingbudgetspreadsheet.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com']) {
       expect(byHost[host].some((p: string) => p.startsWith('/questions'))).toBe(false);
     }
@@ -74,16 +74,16 @@ describe('search-loop config carries the entity frame', () => {
 describe('consolidated question inventory retains a nonzero guard', () => {
   const fixture = () => ({
     config: { mode: 'off' },
-    ledger: { pages: [{ route: '/questions/old', status: 'merged', merged_into: 'https://weddingchecklistpdf.com/guides/kept' }] },
-    rescue: { main_host: 'weddingchecklistpdf.com', redirects: { '/questions/old': '/guides/kept' } },
-    ownership: { routes: [{ path: '/guides/kept', host: 'weddingchecklistpdf.com', indexable: true }] },
-    entity: { brand: { name: 'Dream Wedding Builder', url: 'https://weddingchecklistpdf.com/', logo: '/logo.png', sameAs: ['https://example.com/profile'] } }
+    ledger: { pages: [{ route: '/questions/old', status: 'merged', merged_into: 'https://weddingplannerfree.com/guides/kept' }] },
+    rescue: { main_host: 'weddingplannerfree.com', redirects: { '/questions/old': '/guides/kept' } },
+    ownership: { routes: [{ path: '/guides/kept', host: 'weddingplannerfree.com', indexable: true }] },
+    entity: { brand: { name: 'Dream Wedding Builder', url: 'https://weddingplannerfree.com/', logo: '/logo.png', sameAs: ['https://example.com/profile'] } }
   });
   it('checks a direct destination for every retired question', () => {
     expect(questionRetirementInventory(fixture())).toEqual({ count: 1, targets: ['/guides/kept'] });
   });
   it('permits guarded new publishing while preserving every retired redirect', () => {
-    const active = { ...fixture(), config: { mode: 'slow', cap: { max_per_day: 1 }, distinct: { sitemap_files: ['artifacts/sitemaps/weddingchecklistpdf.com.xml'] } } };
+    const active = { ...fixture(), config: { mode: 'slow', cap: { max_per_day: 1 }, distinct: { sitemap_files: ['artifacts/sitemaps/weddingplannerfree.com.xml'] } } };
     expect(questionRetirementInventory(active).count).toBe(1);
     const unbounded = { ...active, config: { ...active.config, cap: { max_per_day: 30 } } };
     expect(() => questionRetirementInventory(unbounded)).toThrow(/bounded daily cap/);

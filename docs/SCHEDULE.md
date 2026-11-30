@@ -32,4 +32,4 @@ schedule); see the notes below for what moved.
 - Spry Labs weekly summary joined Wednesday 07:53 CT (after the other side businesses, 07:03–07:48): it hands
   Dream Wedding's week to the 08:15 "Spry Labs weekly" email from Boss OS. No email from this repo.
 - Search Loop joined every day 06:11 CT (1 Nov 2026): the shared engine seq23/search-loop finds, publishes and checks
-  /questions/ pages on weddingchecklistpdf.com, between Full Safe Autonomy (05:17) and Search Intelligence (06:41).
+  /questions/ pages on weddingplannerfree.com, between Full Safe Autonomy (05:17) and Search Intelligence (06:41).

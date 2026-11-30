@@ -3,7 +3,7 @@
   "why": "2026-10-11 Search Console (28 days to 2026-10-08): the niche checklist guides rank around position 7 (elopement 7.3, courthouse 6.8) while the money page /printable-wedding-checklist sits at ~63-71 for 'printable wedding checklist'. Guide records are hash-frozen (data/release/frozen_output_registry.json), so the strengthening lives here and app/guides/[slug]/page.tsx + lib/seo.ts read it. validate_demand_repoint.mjs checks every entry against gsc_truth.json and the rendered contract; selection_evidence is the id of a retained Search Console row (observations.json query row or gsc_page_history.json page row) that measured the guide, so a guide whose impressions roll out of the 28-day window stays provably measured-at-selection and is reported MEASUREMENT_LAPSED instead of turning main red.",
   "money_page": {
     "path": "/printable-wedding-checklist",
-    "host": "weddingchecklistpdf.com",
+    "host": "weddingplannerfree.com",
     "target_query": "printable wedding checklist",
     "link_label": "Printable wedding checklist"
   },

@@ -29,4 +29,4 @@ npm run proof:local-full
 ## Provider proof boundary
 The repo contains Stripe, entitlement, protected-download, email, multi-domain, authority, vault, and admin contracts. Live Stripe/Resend/Cloudflare/GSC/IndexNow proof is not claimed until credentials are installed and deployed journeys are executed.
 
-Customer support: `info@weddingchecklistpdf.com`.
+Customer support: `info@weddingplannerfree.com`.

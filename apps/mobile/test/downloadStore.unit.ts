@@ -30,7 +30,7 @@ test('verified JSON downloads survive restart offline; Restore rechecks the door
   assert.equal(s.calls.length, 1 + 1 + packs.length);
   assert.equal(s.calls[0].init?.headers && new Headers(s.calls[0].init.headers).get('authorization'), `Bearer ${id}`);
   for (const call of s.calls) {
-    assert.equal(new URL(call.url).origin, 'https://weddingchecklistpdf.com');
+    assert.equal(new URL(call.url).origin, 'https://weddingplannerfree.com');
     assert.equal(call.init?.redirect, 'error');
     assert.ok(!call.url.includes(id));
     if (call.init?.method === 'GET') assert.equal(call.init.headers, undefined);

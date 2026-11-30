@@ -42,7 +42,7 @@ export default function About() {
 
     <section className="rounded-[12px] bg-linen p-7 md:p-9">
       <h2 className="font-serif text-4xl">What we publish, and where</h2>
-      <p className="mt-4 leading-7 text-charcoal/70">The same publisher runs {CANONICAL_HOSTS.length} sites, one per planning problem, so a reader looking for a seating chart is not made to read about budgets. Each site carries the guides for its own subject and the paid tool that does the work those guides describe; weddingchecklistpdf.com also sells the printable kits and the four-tool suite.</p>
+      <p className="mt-4 leading-7 text-charcoal/70">The same publisher runs {CANONICAL_HOSTS.length} sites, one per planning problem, so a reader looking for a seating chart is not made to read about budgets. Each site carries the guides for its own subject and the paid tool that does the work those guides describe; weddingplannerfree.com also sells the printable kits and the four-tool suite.</p>
       <ul className="mt-5 grid gap-3">
         {CANONICAL_HOSTS.map((host) => {
           const product = productForHost(host);

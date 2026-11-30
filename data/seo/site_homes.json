@@ -2,7 +2,7 @@
   "_note": "One record per canonical host. Read by lib/site-home.ts (definition paragraph, homepage JSON-LD, speakable selector), scripts/seo/generate_site_icons.py (favicon, apple-touch-icon, manifest icons, og.png) and the seo-hygiene validators. Hosts must match data/seo/route_ownership.json.",
   "speakable_selector": "#site-definition",
   "hosts": {
-    "weddingchecklistpdf.com": {
+    "weddingplannerfree.com": {
       "name": "Wedding Checklist PDF",
       "short_name": "Checklist PDF",
       "initial": "C",
@@ -21,7 +21,7 @@
         },
         {
           "question": "How are the files delivered?",
-          "answer": "Stripe handles checkout and payment verification. A verified purchase opens the protected files on the success page and sends them by email, and order and access help goes to info@weddingchecklistpdf.com."
+          "answer": "Stripe handles checkout and payment verification. A verified purchase opens the protected files on the success page and sends them by email, and order and access help goes to info@weddingplannerfree.com."
         },
         {
           "question": "Do I need a wedding planner to use this?",

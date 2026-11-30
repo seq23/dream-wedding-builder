@@ -40,18 +40,18 @@ describe('pinterest conversions', () => {
   });
 
   it('only a pinterest-tagged URL names a pin', () => {
-    expect(pinRefFromUrl(new URL('https://weddingchecklistpdf.com/a?utm_source=pinterest&utm_content=v-01'))).toBe('v-01');
-    expect(pinRefFromUrl(new URL('https://weddingchecklistpdf.com/a?utm_source=pinterest'))).toBe('launch');
-    expect(pinRefFromUrl(new URL('https://weddingchecklistpdf.com/a?utm_source=google&utm_content=v-01'))).toBeNull();
+    expect(pinRefFromUrl(new URL('https://weddingplannerfree.com/a?utm_source=pinterest&utm_content=v-01'))).toBe('v-01');
+    expect(pinRefFromUrl(new URL('https://weddingplannerfree.com/a?utm_source=pinterest'))).toBe('launch');
+    expect(pinRefFromUrl(new URL('https://weddingplannerfree.com/a?utm_source=google&utm_content=v-01'))).toBeNull();
     expect(cleanPinRef('')).toBeNull();
   });
 
   it('the middleware sets the pin cookie on a pin visit and on nothing else', () => {
-    const at = (url: string) => middleware(new NextRequest(url, { headers: { host: 'weddingchecklistpdf.com', 'cf-visitor': '{"scheme":"https"}' } }));
-    const hit = at('https://weddingchecklistpdf.com/guides/wedding-week-checklist?utm_source=pinterest&utm_medium=organic&utm_campaign=pinfeed&utm_content=guides-wedding-week-checklist-01');
+    const at = (url: string) => middleware(new NextRequest(url, { headers: { host: 'weddingplannerfree.com', 'cf-visitor': '{"scheme":"https"}' } }));
+    const hit = at('https://weddingplannerfree.com/guides/wedding-week-checklist?utm_source=pinterest&utm_medium=organic&utm_campaign=pinfeed&utm_content=guides-wedding-week-checklist-01');
     const cookie = hit.cookies.get(PIN_COOKIE);
     expect(cookie?.value).toBe('guides-wedding-week-checklist-01');
     expect(cookie?.maxAge).toBe(30 * 86400);
-    expect(at('https://weddingchecklistpdf.com/guides/wedding-week-checklist').cookies.get(PIN_COOKIE)).toBeUndefined();
+    expect(at('https://weddingplannerfree.com/guides/wedding-week-checklist').cookies.get(PIN_COOKIE)).toBeUndefined();
   });
 });

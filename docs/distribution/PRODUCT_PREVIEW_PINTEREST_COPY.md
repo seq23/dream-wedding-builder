@@ -8,7 +8,7 @@ Use these only with the watermarked paid-product preview images. Do not call the
 
 **Description:** See actual watermarked previews from the paid Wedding Checklist PDF and editable workbook, including the editable spreadsheet (blank rows for your own tasks), wedding-week handoff, final-payment tracker, planning profile, and critical path.
 
-**Destination:** `https://weddingchecklistpdf.com/products/checklist-pdf#look-inside`
+**Destination:** `https://weddingplannerfree.com/products/checklist-pdf#look-inside`
 
 ## Wedding Budget Spreadsheet
 

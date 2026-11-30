@@ -19,7 +19,7 @@ test('foreground and reconnect retries run within a minute, never overlap, and s
 
 test('fragment keys are routed locally for native and HTTPS links; unrelated routes stay untouched',()=>{
   const id='a'.repeat(64),key='b'.repeat(64);
-  for (const url of [`https://weddingchecklistpdf.com/two-phones?id=${id}#${key}`,`dreamwedding://two-phones?id=${id}#${key}`]) {
+  for (const url of [`https://weddingplannerfree.com/two-phones?id=${id}#${key}`,`dreamwedding://two-phones?id=${id}#${key}`]) {
     const route=new URL(sharingRoute(url),'https://local.test');
     assert.equal(route.pathname,'/more/sharing');
     assert.equal(new URL(route.searchParams.get('invite')!).hash,`#${key}`);

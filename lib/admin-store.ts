@@ -22,7 +22,7 @@ async function githubWrite(pathInRepo:string, value:any, message:string){
  return result.json();
 }
 
-export async function readCatalog():Promise<Catalog>{ return readJson(catalogPath,{version:'0',currency:'USD',support_email:'info@weddingchecklistpdf.com',products:[]}); }
+export async function readCatalog():Promise<Catalog>{ return readJson(catalogPath,{version:'0',currency:'USD',support_email:'info@weddingplannerfree.com',products:[]}); }
 export async function saveCatalog(catalog:Catalog, action:string){
  if(process.env.ADMIN_STORAGE_MODE==='github') return githubWrite('data/products/product_catalog.json',catalog,`admin(products): ${action}`);
  if(process.env.NODE_ENV==='production') throw new Error('Set ADMIN_STORAGE_MODE=github for deployed product mutations');

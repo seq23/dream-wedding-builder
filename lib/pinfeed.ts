@@ -6,8 +6,8 @@ import { lastmodFor } from '@/lib/lastmod';
 import { pinBoards, pinDescription, pinTitle, type PinBoard } from '@/lib/pinboards.mjs';
 import { chicagoDate, dueVariants, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
 
-// Pinterest RSS feed for weddingchecklistpdf.com (owner-approved 16 Oct 2026).
-// Canonical URL: https://weddingchecklistpdf.com/pinfeed.xml (/pinfeed answers too).
+// Pinterest RSS feed for weddingplannerfree.com (owner-approved 16 Oct 2026).
+// Canonical URL: https://weddingplannerfree.com/pinfeed.xml (/pinfeed answers too).
 // Every link is a product or guide PAGE on this host, never a checkout URL, and
 // carries the pinfeed UTM params. Every image is a committed 1000x1500 pin from
 // scripts/pinterest/generate_pin_images.py. Guarded by tests/unit/pinfeed.test.ts
@@ -25,7 +25,7 @@ import { chicagoDate, dueVariants, type PinQueue, type PinVariant } from '@/lib/
 // first board's) and every pin is in exactly one of them (lib/pinboards.mjs inFeed).
 // Search-loop question pages (/questions/*) join as pins too: the drip job renders
 // their image and lists them in queue.json `questions`, dated the day they publish.
-export const PINFEED_HOST = 'weddingchecklistpdf.com';
+export const PINFEED_HOST = 'weddingplannerfree.com';
 export const PINFEED_PATH = '/pinfeed.xml';
 export const PINFEED_UTM = { utm_source: 'pinterest', utm_medium: 'organic', utm_campaign: 'pinfeed' } as const;
 const FALLBACK_DATE = '2026-10-16';
@@ -112,7 +112,7 @@ export function buildPinfeed(now: Date = new Date(), board: PinBoard = boards.MA
     `    <title>${esc(board.slug === boards.MAIN_BOARD.slug ? 'Wedding Checklist PDF' : `Wedding Checklist PDF: ${board.name}`)}</title>`,
     `    <link>https://${PINFEED_HOST}/</link>`,
     `    <atom:link href="https://${PINFEED_HOST}${board.feed}" rel="self" type="application/rss+xml"/>`,
-    '    <description>Printable wedding checklists and planning templates from weddingchecklistpdf.com.</description>',
+    '    <description>Printable wedding checklists and planning templates from weddingplannerfree.com.</description>',
     '    <language>en-us</language>',
     ...items,
     '  </channel>',

@@ -7,7 +7,7 @@
 // public/questions/<slug>.html was linked as /public/questions/<slug>. `public/`
 // is the Next.js web root, so the real route is /questions/<slug> and all 53 of
 // those anchors - the site's entire "Related questions" navigation, across 18 of
-// 21 pages - answered 404. A crawl of weddingchecklistpdf.com on 3 November 2026
+// 21 pages - answered 404. A crawl of weddingplannerfree.com on 3 November 2026
 // found the ten distinct dead URLs.
 //
 // validate:internal-links could not see it: that gate asks whether every SITEMAP

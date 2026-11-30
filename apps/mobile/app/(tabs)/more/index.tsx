@@ -24,7 +24,7 @@ import { color, space, type } from '../../../src/theme';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { plainDate } from '@core/dated-plan';
 
-const DISCLAIMER_URL = 'https://weddingchecklistpdf.com/disclaimer';
+const DISCLAIMER_URL = 'https://weddingplannerfree.com/disclaimer';
 
 export default function More() {
   const sharingRevision = useSharingRevision();

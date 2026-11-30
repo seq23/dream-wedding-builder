@@ -22,7 +22,7 @@ export const AI_DRAFT_USED_TEXT =
   'You have used your free AI draft for this email. Your plan is yours to edit by hand below, and that stays free.';
 
 export const UNSUBSCRIBE_NOTE =
-  'Every email includes an unsubscribe link, or write to info@weddingchecklistpdf.com and we remove your address.';
+  'Every email includes an unsubscribe link, or write to info@weddingplannerfree.com and we remove your address.';
 
 /** Stored as the consent text of an address given WITHOUT the marketing tick. */
 export const NO_MARKETING_TEXT = 'No marketing emails. Address given to print the plan or to use the free AI draft.';

@@ -41,7 +41,7 @@ import Admin from '@/app/admin/page';
 import { IDEAS_PAGE_SIZE, IDEA_BODY_MAX_BYTES, IDEA_NOT_SAVED } from '@/lib/trend-ideas';
 import { RECEIVED, sendIdea } from '@/components/TrendSubmitForm';
 
-const post = (body: unknown, headers: Record<string, string> = {}) => POST(new NextRequest('https://weddingchecklistpdf.com/api/submit-trend', {
+const post = (body: unknown, headers: Record<string, string> = {}) => POST(new NextRequest('https://weddingplannerfree.com/api/submit-trend', {
   method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.7', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body)
 }));
 const idea = (name: string, extra: Record<string, unknown> = {}) => ({ idea_name: name, description: 'Guests release paper lanterns over the lake', category: 'Reception', ...extra });

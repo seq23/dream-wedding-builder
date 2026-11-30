@@ -28,7 +28,7 @@ export function OrderStatus({ sessionId }: { sessionId: string }) {
     {state.plan_url && <div data-testid="order-plan" className="mt-6"><a className="inline-flex min-h-12 items-center rounded-2xl bg-blue px-6 py-4 font-bold text-white" href={state.plan_url}>Open my dated plan ›</a><p className="mt-2 text-sm text-charcoal/65">Every task dated from your wedding day, ready to print.</p></div>}
     {state.download_url && <a data-testid="order-download" className={state.plan_url ? 'mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4' : 'mt-6 inline-flex rounded-full bg-charcoal px-6 py-4 font-bold text-linen transition hover:-translate-y-0.5'} href={state.download_url}>Download {state.product_name}{state.plan_url ? ' files ↓' : ''}</a>}
     {state.download_url && <AfterPurchase bought={state.product_name} />}
-    {state.status === 'AWAITING_ASSET' && <p className="mt-5 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">Your payment went through and you will not be charged again. Your files are not ready to download yet. Email info@weddingchecklistpdf.com and we will send them to you.</p>}
+    {state.status === 'AWAITING_ASSET' && <p className="mt-5 rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">Your payment went through and you will not be charged again. Your files are not ready to download yet. Email info@weddingplannerfree.com and we will send them to you.</p>}
   </section>;
 }
 

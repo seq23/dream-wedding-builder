@@ -39,7 +39,7 @@ export function isPreviewHost(host: string): boolean {
 // indexable copy to split rankings or confuse a canonical tag, and because the
 // path survives the hop the canonical page records the visit under its own
 // per-slug URL exactly as a direct arrival would.
-export type AliasHostConfig = { redirects_to: SiteHost; status: number; indexable: boolean; reason: string; book_paths: string[] };
+export type AliasHostConfig = { redirects_to: SiteHost; status: number; indexable: boolean; reason: string; book_paths: string[]; keeps_serving?: string[] };
 export const aliasHosts = (ownership.alias_hosts ?? {}) as Record<string, AliasHostConfig>;
 export const ALIAS_HOSTS = Object.keys(aliasHosts);
 
@@ -56,6 +56,27 @@ export function aliasRedirectTarget(rawHost: string): SiteHost | null {
   const alias = aliasHosts[host];
   if (!alias) return null;
   return isCanonicalHost(alias.redirects_to) ? alias.redirects_to : PARENT_HOST;
+}
+
+/** True when an alias host still answers this path in place (route_ownership.json keeps_serving). */
+export function aliasKeepsServing(rawHost: string, pathname: string): boolean {
+  const alias = aliasHosts[apexHost(rawHost)];
+  return Boolean(alias?.keeps_serving?.some((prefix) => pathname.startsWith(prefix)));
+}
+
+/**
+ * The one 301 an alias host answers with, or null when the host is not an alias
+ * (or keeps serving the path). Page for page and straight to the FINAL URL: the
+ * path's trailing slash is dropped and the host is whichever one owns the path now
+ * (a satellite's own tool page goes to that satellite), so no request on an old
+ * domain ever takes a second hop.
+ */
+export function aliasRedirectUrl(rawHost: string, pathname: string, search: string): string | null {
+  const target = aliasRedirectTarget(rawHost);
+  if (!target || aliasKeepsServing(rawHost, pathname)) return null;
+  const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/';
+  const host = canonicalHostForPath(path) ?? target;
+  return `https://${host}${path}${search}`;
 }
 
 // Domains bought for the Builder (route_ownership.json builder_hosts). They never
@@ -89,7 +110,7 @@ const productHosts = new Map<string, SiteHost>(
 );
 // A guide lives on the main site unless route_ownership.json gives it to a
 // satellite (and then only if it is in that satellite's own_tool_paths): the
-// 2026-11-03 ruling keeps shared and general guides on weddingchecklistpdf.com.
+// 2026-11-03 ruling keeps shared and general guides on weddingplannerfree.com.
 // Until 2026-11-06 an unrouted guide fell back to its product's host, which is how
 // general guides kept answering 200 on the satellites with self-canonicals.
 const guideHosts = new Map<string, SiteHost>(
@@ -134,13 +155,13 @@ export function canonicalHostForPath(pathname: string): SiteHost | null {
 // that host; a path the current host serves stays relative. Until 2026-09-25 the
 // templates emitted every path relative, and the middleware 308'd each cross-host
 // one: 21-27 /free-wedding-planner?... links per product host and 22 /products/*,
-// /guides/* and hub links on weddingchecklistpdf.com, every one a redirect hop that
+// /guides/* and hub links on weddingplannerfree.com, every one a redirect hop that
 // Bing and the site audit reported. scripts/validators/validate_rendered_seo_contract.mjs
 // fetches every network link on the built site and fails on any 3XX.
 /**
  * The host a retired path's 301 lands on: the target's owner, or the main site when the
  * target has no single owner. Only `/` is like that (every host answers it), and a page
- * folded into `/` (Search Readiness f4: /trends, 25 Nov 2026) means weddingchecklistpdf.com's
+ * folded into `/` (Search Readiness f4: /trends, 25 Nov 2026) means weddingplannerfree.com's
  * homepage, never a satellite's hub.
  */
 export function retiredTargetHost(target: string): string {

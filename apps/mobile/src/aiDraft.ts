@@ -1,4 +1,4 @@
-const ORIGIN = 'https://weddingchecklistpdf.com';
+const ORIGIN = 'https://weddingplannerfree.com';
 export interface DraftInput { description: string; consent: boolean }
 export type DraftReply = { ok: boolean; message: string; draft?: Record<string, unknown> };
 type Transport = (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | 'json'>>;

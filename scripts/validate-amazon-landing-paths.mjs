@@ -47,7 +47,7 @@ const BOOK_PATHS = [
   '/amazon/wedding-vows',
   '/amazon/maid-of-honor-handbook',
 ];
-const BOOK_HOST = 'weddingchecklistpdf.com';
+const BOOK_HOST = 'weddingplannerfree.com';
 
 // ---------------------------------------------------------------------------
 // The two orphan pages, and what this gate now asserts about them.

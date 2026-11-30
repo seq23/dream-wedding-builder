@@ -16,7 +16,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-let currentHost = 'weddingchecklistpdf.com';
+let currentHost = 'weddingplannerfree.com';
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: currentHost }) }));
 
 import ownership from '@/data/seo/route_ownership.json';

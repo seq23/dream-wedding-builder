@@ -1,5 +1,5 @@
 // Guard pinned to Lighthouse audit id `meta-description`.
-// Origin (2026-10-11): Lighthouse mobile SEO scored 92 on weddingchecklistpdf.com,
+// Origin (2026-10-11): Lighthouse mobile SEO scored 92 on weddingplannerfree.com,
 // weddingseatingchartmaker.com and weddingtimelinetemplate.com, failing only
 // `meta-description`, though the tag existed. Next 15 streaming metadata put
 // <title>/<meta name="description"> in <head> only for user agents on its bot list

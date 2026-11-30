@@ -56,7 +56,7 @@ export function packetHtml(input: PacketInput, paper: Paper) {
     </style></head><body><h1>${escape(input.names.trim() || 'Our wedding plan')}</h1><p>${escape(input.date ? plainDate(input.date) : 'Wedding date not set')}</p><p class="meta">${model.total} tasks · ${model.paid ? 'Full plan' : 'Basic plan'}</p>
     ${model.sections.filter(s => s.tasks.length).map(s => `<section><h2>${escape(s.label)}</h2><ul>${s.tasks.map(task).join('')}</ul></section>`).join('')}
     ${model.paid ? `<section class="page"><h2>Payments schedule</h2>${payments ? `<table><thead><tr><th>Who / what</th><th>Due</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody>${payments}</tbody></table>` : '<p>No payments saved.</p>'}<h2>Wedding week</h2>${weekDays || '<p>No wedding-week tasks.</p>'}<h2>Envelopes</h2><ul>${envelopes}</ul><h2>Who to call</h2>${contacts ? `<table><thead><tr><th>Name</th><th>Phone</th><th>Arrival</th><th>Who calls if late</th></tr></thead><tbody>${contacts}</tbody></table>` : '<p>No contacts saved.</p>'}</section>` : ''}
-    <footer>Dream Wedding · weddingchecklistpdf.com</footer></body></html>`;
+    <footer>Dream Wedding · weddingplannerfree.com</footer></body></html>`;
 }
 
 /** The PDF's file name in the share sheet: "Wedding plan – Sam and Alex.pdf", else the date,

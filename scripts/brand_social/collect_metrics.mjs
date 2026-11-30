@@ -7,7 +7,7 @@
 //                        the brands Buffer (api.buffer.com/graphql), counted on sentAt.
 //                        Needs BUFFER_BRANDS_ACCESS_TOKEN; without it the field is absent
 //                        and unread.posts_published_28d says so.
-//   social_visits_28d    visits to weddingchecklistpdf.com (and www) whose referrer
+//   social_visits_28d    visits to weddingplannerfree.com (and www) whose referrer
 //                        hostname is Instagram's or TikTok's
 //                        (data/brand-social/social_referrers.json), from Cloudflare Web
 //                        Analytics through the account GraphQL API. The other three
@@ -41,7 +41,7 @@ import {
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'data/brand-social/metrics.json');
-const UA = 'Mozilla/5.0 (compatible; DreamWeddingBuilder-brand-social/1.0; +https://weddingchecklistpdf.com/)';
+const UA = 'Mozilla/5.0 (compatible; DreamWeddingBuilder-brand-social/1.0; +https://weddingplannerfree.com/)';
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 const referrers = readJson('data/brand-social/social_referrers.json');

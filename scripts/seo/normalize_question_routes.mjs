@@ -8,7 +8,7 @@
 // is linked as /public/questions/<slug>. In Next.js `public/` IS the web root, so
 // the served route is /questions/<slug> - exactly what search-loop.config.json
 // already declares as output.url_prefix - and every one of those links answers
-// 404. A crawl of weddingchecklistpdf.com on 3 November 2026 found ten of them,
+// 404. A crawl of weddingplannerfree.com on 3 November 2026 found ten of them,
 // which is the site's whole "Related questions" navigation: links that pass no
 // authority and strand the reader.
 //

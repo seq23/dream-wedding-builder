@@ -19,7 +19,7 @@ import { PARENT_HOST, isCanonicalHost } from '@/lib/site-config';
 //               landing on weddingtimelinetemplate.com - received nothing.
 //
 // Ahrefs crawled on 2026-09-03 and reported exactly that: five orphan pages on
-// weddingchecklistpdf.com and one on weddingtimelinetemplate.com. A page in the
+// weddingplannerfree.com and one on weddingtimelinetemplate.com. A page in the
 // sitemap with no inbound link can neither receive nor pass authority; it is a
 // published page that the site itself does not admit exists.
 //

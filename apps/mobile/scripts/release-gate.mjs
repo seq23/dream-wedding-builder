@@ -16,7 +16,7 @@ export function stops(config, env, scorecard) {
   for (const key of ['privacyUrl', 'termsUrl']) {
     try {
       const url = new URL(config[key]);
-      if (url.protocol !== 'https:' || url.hostname !== 'weddingchecklistpdf.com' || url.pathname !== (key === 'privacyUrl' ? '/privacy' : '/terms')) throw Error();
+      if (url.protocol !== 'https:' || url.hostname !== 'weddingplannerfree.com' || url.pathname !== (key === 'privacyUrl' ? '/privacy' : '/terms')) throw Error();
     } catch { out.push('LEGAL_LINKS_MISSING'); break; }
   }
   if (!scorecard?.bossOsRowId || !scorecard?.recordedAt) out.push('SCORECARD_NOT_REGISTERED');

@@ -1,6 +1,6 @@
 // The app's core is the live Builder's own planning logic, read from the site's lib/
 // through @core/* (tsconfig.json, metro.config.js): one source, so the app and
-// weddingchecklistpdf.com/free-wedding-planner can never disagree about a date.
+// weddingplannerfree.com/free-wedding-planner can never disagree about a date.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildDatedPlan, plainDate } from '@core/dated-plan';

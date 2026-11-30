@@ -38,7 +38,7 @@ function d1(db: any) {
 let raw: any; let DB: any; let sends: any[];
 const resendOk = (async (_u: string, init: any) => { sends.push(JSON.parse(init.body)); return new Response(JSON.stringify({ id: `msg_${sends.length}` }), { status: 200 }); }) as unknown as typeof fetch;
 const resendBad = (async (_u: string, init: any) => { sends.push(JSON.parse(init.body)); return new Response(JSON.stringify({ message: 'Invalid `to` field' }), { status: 422 }); }) as unknown as typeof fetch;
-const env = () => ({ DB, RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: SECRET, APP_BASE_URL: 'https://weddingchecklistpdf.com' });
+const env = () => ({ DB, RESEND_API_KEY: 'k', DOWNLOAD_SIGNING_SECRET: SECRET, APP_BASE_URL: 'https://weddingplannerfree.com' });
 
 function order(id: string, opts: { paid?: boolean; createdAgo?: number; attempts?: [string, string, number?][] } = {}) {
   raw.run(`INSERT INTO orders (id, stripe_session_id, sku, product_id, customer_email, payment_status, created_at) VALUES (?, ?, ?, 'p', ?, ?, ?)`,

@@ -16,9 +16,9 @@ export async function GET(req: NextRequest, context: { params: Promise<{ token: 
   if (!verified && isExpiredDownloadToken(token, secret)) return NextResponse.redirect(new URL('/order/link?expired=1', req.url), 303);
   if (!verified) return NextResponse.json({ error: 'This download link does not work. Open the newest link in your order email.' }, { status: 401 });
   const entitlement = await (env.DB.prepare('SELECT id, sku, release_key, status FROM entitlements WHERE id=?').bind(verified.entitlementId).first() as Promise<any>);
-  if (!entitlement || entitlement.status !== 'ACTIVE') return NextResponse.json({ error: 'This purchase is no longer active. If that looks wrong, email info@weddingchecklistpdf.com.' }, { status: 403 });
+  if (!entitlement || entitlement.status !== 'ACTIVE') return NextResponse.json({ error: 'This purchase is no longer active. If that looks wrong, email info@weddingplannerfree.com.' }, { status: 403 });
   const object = await env.PRODUCT_RELEASES.get(entitlement.release_key);
-  if (!object) return NextResponse.json({ error: 'Your files are not ready to download yet. Email info@weddingchecklistpdf.com and we will send them to you.' }, { status: 404 });
+  if (!object) return NextResponse.json({ error: 'Your files are not ready to download yet. Email info@weddingplannerfree.com and we will send them to you.' }, { status: 404 });
   await env.DB.prepare('UPDATE entitlements SET download_count=download_count+1, last_downloaded_at=CURRENT_TIMESTAMP WHERE id=?').bind(entitlement.id).run();
   const product = productBySku(entitlement.sku);
   const filename = `${product?.id || 'dream-wedding-product'}.zip`;

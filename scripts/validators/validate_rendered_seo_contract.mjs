@@ -12,7 +12,7 @@
  *   rule 118       weddingbudgetspreadsheet.com/ (a 308 to /wedding-budget-spreadsheet)
  *                  carried a 166-character description; six guides carried 81-96.
  *   audit          21-27 links per host to /free-wedding-planner?... that 308 to
- *                  weddingchecklistpdf.com, and 22 links on weddingchecklistpdf.com to
+ *                  weddingplannerfree.com, and 22 links on weddingplannerfree.com to
  *                  /products/*, /guides/* and hub routes that 308 to sibling hosts.
  *
  * What it asserts, per canonical host, by booting `next start` and fetching every
