@@ -96,7 +96,7 @@ export function organizationNode(): Record<string, unknown> {
     name: ORGANIZATION.name, url: ORGANIZATION.url, logo: ORGANIZATION.logo,
     description: ORGANIZATION.description,
     sameAs: [...ORGANIZATION.sameAs],
-    parentOrganization: { '@type': 'Organization', '@id': SPRY_LABS['@id'], name: SPRY_LABS.name, url: SPRY_LABS.url },
+    parentOrganization: { '@type': 'Organization', '@id': SPRY_LABS['@id'], name: SPRY_LABS.name, legalName: SPRY_LABS.legalName, url: SPRY_LABS.url },
     subOrganization: CANONICAL_HOSTS.map((host) => ({ '@id': siteOrganizationId(host) }))
   };
 }

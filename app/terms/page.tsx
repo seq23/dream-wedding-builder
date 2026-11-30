@@ -1,7 +1,7 @@
 import { seoMetadata } from '@/lib/seo';
 import { PARENT_HOST } from '@/lib/site-config';
 import Link from 'next/link';
-import { MAILING_ADDRESS } from '@/lib/nurture';
+import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
 
 // Prices and contents are never written here: each product page and the app's store
 // sheet show them before payment (data/products/product_catalog.json, the store price).
@@ -29,7 +29,7 @@ export default function Page() {
 
       <h2 className={H2}>Who these terms cover</h2>
       <p className={P}>
-        These terms govern the Dream Wedding product family (published as Dream Wedding Builder): weddingplannerfree.com,
+        The Dream Wedding products are made by {LEGAL_ENTITY_FIRST_MENTION} ("we"). These terms govern the Dream Wedding product family (published as Dream Wedding Builder): weddingplannerfree.com,
         weddingbudgetspreadsheet.com, weddingtimelinetemplate.com, weddingseatingchartmaker.com, the Dream Wedding app,
         and every paid file and kit sold on them. The sites and the app are for adults, 18 or older.
       </p>
@@ -88,7 +88,7 @@ export default function Page() {
         We may update these terms as the products change; the version on this page is the one that applies to new use and
         new purchases.
       </p>
-      <p className="mt-6 text-sm">Support: <a className="underline" href="mailto:info@weddingplannerfree.com">info@weddingplannerfree.com</a> · Mail: {MAILING_ADDRESS}</p>
+      <p className="mt-6 text-sm">Support: <a className="underline" href="mailto:info@weddingplannerfree.com">info@weddingplannerfree.com</a> · Mail: {LEGAL_CONTACT}</p>
     </article>
   );
 }

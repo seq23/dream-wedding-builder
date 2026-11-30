@@ -6,6 +6,7 @@ import { homePathFor, ORGANIZATION, ORGANIZATION_ID } from '@/lib/site-home';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { products, suite, supportEmail } from '@/lib/products';
+import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
 import { bookKits, kitOnSale } from '@/lib/book-kits';
 
 // Why this page exists: the Search Readiness audit (item c6, 2026-10-25) found no
@@ -36,7 +37,7 @@ export default function About() {
     <header className="rounded-[12px] bg-white p-7 shadow-soft md:p-12">
       <p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">The publisher</p>
       <h1 className="mt-4 font-serif text-5xl leading-tight md:text-7xl">About Dream Wedding</h1>
-      <p className="mt-6 max-w-3xl text-xl leading-9 text-charcoal/70">Dream Wedding publishes wedding planning guides and sells {products.length} editable planning files. It is an independent digital publisher: it takes no vendor commissions for placement, it does not broker introductions to venues or suppliers, and nothing on these sites is a paid listing.</p>
+      <p className="mt-6 max-w-3xl text-xl leading-9 text-charcoal/70">Dream Wedding publishes wedding planning guides and sells {products.length} editable planning files. It is an independent digital publisher: it takes no vendor commissions for placement, it does not broker introductions to venues or suppliers, and nothing on these sites is a paid listing. It is made by {LEGAL_ENTITY_FIRST_MENTION}.</p>
     </header>
 
     <section className="rounded-[12px] bg-linen p-7 md:p-9">
@@ -79,6 +80,7 @@ export default function About() {
     <section className="rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">Corrections and contact</h2>
       <p className="mt-4 leading-7 text-charcoal/70">If a figure on any of these sites is wrong, or a file does not contain what its page says it contains, write to <a href={`mailto:${supportEmail}`} className="font-bold underline underline-offset-4">{supportEmail}</a> and it gets corrected at the source rather than patched on one page. Purchase support uses the same address.</p>
+      <p className="mt-3 leading-7 text-charcoal/70">Mail: {LEGAL_CONTACT}</p>
     </section>
 
     <footer className="rounded-[12px] border border-charcoal/10 bg-white p-6 text-sm leading-6 text-midnight-muted">Educational planning guidance only. Verify venue rules, contracts, prices, timing, capacities, accessibility and dietary information, legal requirements, and vendor instructions with the appropriate source.</footer>

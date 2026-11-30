@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { seoMetadata } from '@/lib/seo';
 import { PARENT_HOST } from '@/lib/site-config';
 import { supportEmail } from '@/lib/products';
+import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
 
 // Every statement below is checked against this repository rather than written
 // from a template. The previous version of this page was two sentences long and
@@ -42,7 +43,7 @@ export default function Privacy() {
       <p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Dream Wedding product family</p>
       <h1 className="mt-4 font-serif text-6xl">Privacy</h1>
       <p className="mt-6 text-lg leading-8 text-charcoal/70">
-        This page describes what the four Dream Wedding sites and the Dream Wedding app actually store and send. In
+        The Dream Wedding sites and app are run by {LEGAL_ENTITY_FIRST_MENTION} ("we"). This page describes what the four Dream Wedding sites and the Dream Wedding app actually store and send. In
         short: your plan stays on your device; what you ask the free AI is sent to a free AI provider that may use it to
         improve its products; we keep your email only if you give it; and we never sell your email or your plan. There
         are no accounts and no login for the planning tools. The planner opens without an email, and its AI answers need none; it asks for an email only to print your plan. Where something leaves your browser, it is named below along with the service that
@@ -194,6 +195,7 @@ export default function Privacy() {
         write to <a className="underline underline-offset-4" href={`mailto:${supportEmail}`}>{supportEmail}</a> from the
         address used at checkout.
       </p>
+      <p className="mt-4 leading-7 text-charcoal/70">Mail: {LEGAL_CONTACT}</p>
       <p className="mt-6 text-sm leading-6 text-midnight-muted">
         This page describes the behaviour of the software in this product family. It is a factual description, not legal
         advice, and it does not describe the separate practices of Stripe, Microsoft, Resend, Google, OpenRouter, Cloudflare, RevenueCat, Apple or Google Play, which publish their own

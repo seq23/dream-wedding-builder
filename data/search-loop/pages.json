@@ -2385,6 +2385,32 @@
       "reason": [
         "the answer was not the JSON object asked for, with every key filled"
       ]
+    },
+    {
+      "query": "wedding coordinator checklist free",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 25 words (aim 40-60): \"Can I print these checklists and timelines for fre\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.nyc.gov/site/cityclerk/marriage/marriage-license-obtaining.page (HTTP 403: this site refuses automated checks, so cite a different publisher); https://www.cdph.ca.gov/Programs/CHSI/Pages/Vital-Records-Obtaining-Marriage-Licenses.aspx (no answer)",
+        "invented: unsourced price \"The Wedding Checklist PDF costs $29, paid once, and arrives dated from your wedding date with 100 wr\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "wedding coordinator checklist template",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "product claim: \"Open the free wedding planner (free with your email).\" is not in the site's product facts (Contradicts Fact 2, which states you start the free planner with no account and no email.); say only what product.facts says about Dream Wedding Builder"
+      ]
+    },
+    {
+      "query": "planning a wedding at home checklist",
+      "at": "2026-11-29",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.fema.gov/sites/default/files/2020-07/fema_p-348_appendix_d.pdf (HTTP 404); https://www.osha.gov/laws-regs/regulationsstandardnumber/1926/1926.403 (HTTP 404)"
+      ]
     }
   ],
   "redirected": [
@@ -3126,6 +3152,26 @@
       "kind": "sitemap",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "wedding planner cost",
+      "stage": "search"
+    },
+    {
+      "query": "wedding coordinator checklist printable",
+      "at": "2026-11-29",
+      "url": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "route": "/guides/day-of-coordinator-checklist",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "day of coordinator checklist",
+      "stage": "draft"
+    },
+    {
+      "query": "wedding coordinator checklist on the day",
+      "at": "2026-11-29",
+      "url": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "route": "/guides/day-of-coordinator-checklist",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "day of coordinator checklist",
       "stage": "search"
     }
   ]
