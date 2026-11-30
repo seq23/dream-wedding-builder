@@ -84,4 +84,5 @@ catalog in `test/playProducts.unit.ts`, the tool in seq-bin `tests/store/`.
 - `icon-512.png` — 512 × 512 app icon (same mark as the app icon).
 - `feature-graphic.png` — 1024 × 500.
 - `phone-1.png` to `phone-5.png` — 1080 × 1920 phone screenshots retaken 27 Nov 2026 from the app's web preview of main (the same React Native screens as the store build): start, your wedding on one page (a live AI answer), keep what you love, the dated plan, traditions.
+- `phone-6.png` to `phone-8.png` — added 29 Nov 2026 to fill all eight slots (`scripts/store-shots/capture.mjs`): the wedding week with who to call, the date that moves every task, what the full plan adds (one payment, no subscription).
 - `feature-graphic.html` — the source of the feature graphic (rendered at 1024 × 500).

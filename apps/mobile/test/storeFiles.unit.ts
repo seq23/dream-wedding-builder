@@ -127,3 +127,24 @@ test('both stores declare the tradition pick the app sends to the AI model', () 
   assert.match(playAnswers, /^\| Personal info → Religious beliefs, and Race and ethnicity \(the tradition/m, 'Play: the same choice');
   assert.doesNotMatch(playAnswers, /Apple has no such type/, 'the Play answers say where Apple carries it');
 });
+
+// Every screenshot slot each store takes is filled (her rule 29 Nov 2026: "fill it up to max"): the App Store's ten
+// 6.9-inch iPhone shots (the app is iPhone only) and Google Play's eight phone shots, each RGB with no alpha channel.
+const slotProblems = (dir: string, re: RegExp, size: { w: number; h: number }, max: number) => {
+  const files = readdirSync(join(root, 'store', dir)).filter(f => re.test(f)).sort(), out: string[] = [];
+  if (files.length !== max) out.push(`${dir}: ${files.length} of ${max}`);
+  for (const f of files) {
+    const b = readFileSync(join(root, 'store', dir, f)), got = { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    if (got.w !== size.w || got.h !== size.h) out.push(`${f}: ${got.w}x${got.h}`);
+    if (b[25] !== 2) out.push(`${f}: colour type ${b[25]}, not RGB`);
+  }
+  return out;
+};
+test('every App Store and Google Play screenshot slot is filled, at the store size, with no alpha', () => {
+  assert.deepEqual(slotProblems('app-store', /^dream-wedding-\d\d\.png$/, { w: 1320, h: 2868 }, 10), []);
+  assert.deepEqual(slotProblems('google-play', /^phone-\d+\.png$/, { w: 1080, h: 1920 }, 8), []);
+});
+test('the slot check fails on a short set and a wrong size (negative proof)', () => {
+  assert.ok(slotProblems('google-play', /^phone-\d+\.png$/, { w: 1080, h: 1920 }, 9)[0] === 'google-play: 8 of 9');
+  assert.ok(slotProblems('app-store', /^dream-wedding-01\.png$/, { w: 1080, h: 1920 }, 1).some(p => p.includes('1320x2868')));
+});
