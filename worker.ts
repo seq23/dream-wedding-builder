@@ -12,12 +12,26 @@ import { purgeExpiredShares } from './lib/plan-share';
 import { serveWithEdgeCache } from './lib/edge-cache';
 import { purgeReviewRows } from './lib/review-unlock';
 import { purgeExpiredReadCache } from './lib/wedding-read';
+import { cfVisitorScheme, STATIC_PAGE_PREFIX, staticPageRedirect } from './lib/static-page-host';
 
 export default {
   // Pinterest-referred page views (utm_source=pinterest) are counted per pin variant
   // in D1 off the response path (lib/pinterest-visits.ts).
-  fetch(request: Request, env: RetryEnv, ctx: { waitUntil(p: Promise<unknown>): void }) {
+  async fetch(request: Request, env: RetryEnv, ctx: { waitUntil(p: Promise<unknown>): void }) {
     if (request.url.includes('utm_source=')) ctx.waitUntil(recordPinterestVisit(env.DB as never, request));
+    // Question pages are static files; wrangler.jsonc runs this Worker first for them so
+    // every redirect-only host answers ONE 301 to the main site (lib/static-page-host.ts).
+    // The main site gets the file; no file (the index, a retired page) goes to the app.
+    const url = new URL(request.url);
+    if (url.pathname.startsWith(STATIC_PAGE_PREFIX)) {
+      const target = staticPageRedirect(request.headers.get('host') ?? url.host, url.pathname, url.search, cfVisitorScheme(request));
+      if (target) return Response.redirect(target, 301);
+      const assets = (env as { ASSETS?: { fetch(r: Request): Promise<Response> } }).ASSETS;
+      if (assets) {
+        const file = await assets.fetch(request);
+        if (file.status !== 404) return file;
+      }
+    }
     // Public pages are answered from Cloudflare's cache when a copy exists (lib/edge-cache.ts).
     // The deploy's version id is part of the key, so a new deploy starts with fresh pages.
     const version = (env as { CF_VERSION_METADATA?: { id?: string } }).CF_VERSION_METADATA?.id ?? '';

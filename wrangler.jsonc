@@ -16,7 +16,11 @@
 	],
 	"assets": {
 		"directory": ".open-next/assets",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// Question pages (public/questions/*.html) would otherwise be served before the
+		// Worker, skipping the host rules: the old main domain answered them 200 instead of
+		// one 301 (30 Nov 2026 live check). worker.ts + lib/static-page-host.ts decide them.
+		"run_worker_first": ["/questions/*"]
 	},
 	"services": [
 		{
