@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { seoMetadata } from '@/lib/seo';
 import { PARENT_HOST } from '@/lib/site-config';
 import { disclaimers } from '@/data/disclaimers';
+import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
 
 // One section per legal trip wire for the website, the three tool sites and the app
 // (the defense record, 13 Nov 2026). Each line says what the software does today; the
@@ -105,6 +106,7 @@ export default function Disclaimer() {
         <a className="underline underline-offset-4" href="https://weddingchecklistpdf.com/privacy">privacy policy</a> and the{' '}
         <a className="underline underline-offset-4" href="https://weddingchecklistpdf.com/refund-policy">refund policy</a>.
       </p>
+      <p className="mt-4 text-sm leading-6 text-midnight-muted">Dream Wedding is made by {LEGAL_ENTITY_FIRST_MENTION}. Mail: {LEGAL_CONTACT}</p>
     </article>
   );
 }
