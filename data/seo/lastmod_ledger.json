@@ -2,47 +2,47 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "3be86bcc489384646ad41249577a4027ba794ec1",
+  "generated_from_commit": "504832d8aed07e755c9e2cc817c1a3ec58eb9ad6",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/page.tsx"
     },
     "/about": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/about/page.tsx"
     },
     "/amazon/courthouse-wedding-planner": {
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/courthouse-wedding-planner"
     },
     "/amazon/maid-of-honor-handbook": {
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/maid-of-honor-handbook"
     },
     "/amazon/wedding-budget-line-by-line": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-budget-line-by-line"
     },
     "/amazon/wedding-day-timeline": {
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-day-timeline"
     },
     "/amazon/wedding-guest-list-problem": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-guest-list-problem"
     },
     "/amazon/wedding-seating-chart": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-seating-chart"
     },
     "/amazon/wedding-vendor-questions": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-vendor-questions"
     },
     "/amazon/wedding-vows": {
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-vows"
     },
     "/backyard-wedding-planning": {
@@ -54,15 +54,15 @@
       "source": "app/courthouse-wedding/page.tsx"
     },
     "/disclaimer": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/disclaimer/page.tsx"
     },
     "/editorial-policy": {
-      "lastmod": "2026-11-06",
+      "lastmod": "2026-11-29",
       "source": "app/editorial-policy/page.tsx"
     },
     "/free-wedding-planner": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/free-wedding-planner/page.tsx"
     },
     "/guides": {
@@ -154,11 +154,11 @@
       "source": "app/photos/page.tsx"
     },
     "/printable-wedding-checklist": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#printable-wedding-checklist"
     },
     "/privacy": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/privacy/page.tsx"
     },
     "/products/budget-spreadsheet": {
@@ -166,19 +166,19 @@
       "source": "data/seo/budget_page_shape.json#wedding-budget-spreadsheet + product record"
     },
     "/products/checklist-pdf": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "data/products/product_catalog.json#products[id=checklist-pdf]"
     },
     "/products/courthouse-wedding-kit": {
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-11-29",
       "source": "data/products/product_catalog.json#products[id=courthouse-wedding-kit]"
     },
     "/products/maid-of-honor-kit": {
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-11-29",
       "source": "data/products/product_catalog.json#products[id=maid-of-honor-kit]"
     },
     "/products/operations-suite": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/products/operations-suite/page.tsx"
     },
     "/products/seating-chart-maker": {
@@ -190,11 +190,11 @@
       "source": "data/products/product_catalog.json#products[id=timeline-template]"
     },
     "/products/wedding-vows-workbook": {
-      "lastmod": "2026-11-08",
+      "lastmod": "2026-11-29",
       "source": "data/products/product_catalog.json#products[id=wedding-vows-workbook]"
     },
     "/questions": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-30",
       "source": "app/questions/page.tsx + newest live search-loop page"
     },
     "/readiness-score": {
@@ -202,7 +202,7 @@
       "source": "app/readiness-score/page.tsx"
     },
     "/refund-policy": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/refund-policy/page.tsx"
     },
     "/shop": {
@@ -214,7 +214,7 @@
       "source": "app/shop/compare/page.tsx"
     },
     "/terms": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-11-29",
       "source": "app/terms/page.tsx"
     },
     "/wedding-budget-spreadsheet": {
@@ -226,11 +226,11 @@
       "source": "data/seo/budget_page_shape.json#wedding-budget-tradeoffs"
     },
     "/wedding-checklist": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#wedding-checklist"
     },
     "/wedding-checklist-pdf": {
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#wedding-checklist-pdf"
     },
     "/wedding-cost-per-guest": {
@@ -238,7 +238,7 @@
       "source": "data/seo/budget_page_shape.json#wedding-cost-per-guest"
     },
     "/wedding-guest-list-template": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/consolidated_decisions.json#/wedding-guest-list-template"
     },
     "/wedding-planner-cost": {
@@ -246,7 +246,7 @@
       "source": "app/wedding-planner-cost/page.tsx"
     },
     "/wedding-planning-checklist": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-11-29",
       "source": "data/seo/consolidated_decisions.json#/wedding-planning-checklist"
     },
     "/wedding-planning-reality-check": {

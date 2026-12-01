@@ -1938,6 +1938,56 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"What should I do if it rains on my backyard weddin\""
       ],
       "indexnow_at": "2026-11-23"
+    },
+    {
+      "slug": "wedding-venue-checklist",
+      "query": "wedding venue checklist",
+      "lane": "striking",
+      "priority": "wedding planning checklist",
+      "score": 35.6,
+      "scores": {
+        "striking": 35.6,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "already ranks 26 in Search Console (9 impressions)"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "gsc_position": 26,
+        "gsc_impressions": 9,
+        "gsc_page": "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf",
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/wedding-venue-checklist.html",
+      "route": "/questions/wedding-venue-checklist",
+      "url": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+      "published_at": "2026-11-30",
+      "status": "live",
+      "hash": "8ca2952bad0e2592e9bd3073ff84add39e0fb3ad840b4d2f7d27ab95e0bfe851",
+      "model": "free-route",
+      "facts": [
+        "https://www.nfpa.org/",
+        "https://www.fda.gov/food"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/wedding-venue-questions-checklist-pdf.html",
+          "route": "/questions/wedding-venue-questions-checklist-pdf",
+          "before_hash": "39e3a475c953e52eaa529ec1c8ae4cac961d6b3752647e09b36a2f99e6056414",
+          "after_hash": "adf35baa2e2e5d95dfc7705928e31b7779aa02bac3e527d93ebfd26ce0b8963d"
+        },
+        {
+          "rel": "public/questions/backyard-wedding-checklist-printable.html",
+          "route": "/questions/backyard-wedding-checklist-printable",
+          "before_hash": "de3a4d31f3b26fb69e18b9a19d744711d2726753677b90f1f0ada8899d6baf0c",
+          "after_hash": "c9d16e0640fa07ca20d5464095dcdae4f7ae5875f0a4d9d223752af625da7532"
+        }
+      ],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -2410,6 +2460,23 @@
       "gate": 2,
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.fema.gov/sites/default/files/2020-07/fema_p-348_appendix_d.pdf (HTTP 404); https://www.osha.gov/laws-regs/regulationsstandardnumber/1926/1926.403 (HTTP 404)"
+      ]
+    },
+    {
+      "query": "wedding checklist with a month by month timeline",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-licenses (HTTP 404); https://www.fda.gov/food/retail-food-protection (HTTP 404)",
+        "invented: unsourced price \"For couples who want a physical document they can print and hold, the Wedding Checklist PDF costs $9\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "where can i find a free step by step wedding planning checklist",
+      "at": "2026-11-30",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/how-to-get-a-marriage-license (HTTP 404)"
       ]
     }
   ],
@@ -3172,6 +3239,16 @@
       "kind": "sitemap",
       "matched_by": "same wording",
       "matched_text": "day of coordinator checklist",
+      "stage": "search"
+    },
+    {
+      "query": "free wedding planning app with a checklist",
+      "at": "2026-11-30",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "route": "/free-wedding-planner",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "free wedding planner",
       "stage": "search"
     }
   ]

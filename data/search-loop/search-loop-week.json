@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W48",
-  "site": "weddingchecklistpdf.com",
-  "generated_at": "2026-11-29T20:24:47.831Z",
+  "week": "2026-W49",
+  "site": "weddingplannerfree.com",
+  "generated_at": "2026-12-01T01:49:14.557Z",
   "state": "slow",
-  "published": 0,
+  "published": 1,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 219,
+  "ai_bot_hits": 585,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -16,140 +16,86 @@
   "held_by_cap": 0,
   "redirected": [
     {
-      "query": "backyard wedding checklist pdf",
-      "strengthen": "https://weddingchecklistpdf.com/backyard-wedding-planning",
-      "matched_by": "same wording",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "is a wedding coordinator worth it",
-      "strengthen": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "is a wedding planner worth the money",
-      "strengthen": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "is hiring a wedding planner worth it",
-      "strengthen": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "is getting a wedding planner worth it",
-      "strengthen": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "is a partial wedding planner worth it",
-      "strengthen": "https://weddingchecklistpdf.com/questions/is-a-wedding-planner-worth-it",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "do i need a wedding planner",
-      "strengthen": "https://weddingchecklistpdf.com/questions/what-do-you-need-to-consider-when-planning-a-wedding",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "do i need a wedding planner or coordinator",
-      "strengthen": "https://weddingchecklistpdf.com/questions/wedding-coordinator-checklist-pdf",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-23"
-    },
-    {
-      "query": "do i need a wedding coordinator",
-      "strengthen": "https://weddingchecklistpdf.com/questions/wedding-coordinator-checklist-pdf",
-      "matched_by": "same wording",
-      "at": "2026-11-23"
-    },
-    {
       "query": "how to plan a wedding without a planner",
-      "strengthen": "https://weddingchecklistpdf.com/questions/can-you-plan-a-wedding-without-a-wedding-planner",
+      "strengthen": "https://weddingplannerfree.com/questions/can-you-plan-a-wedding-without-a-wedding-planner",
       "matched_by": "same wording",
       "at": "2026-11-24"
     },
     {
       "query": "how to plan your own wedding checklist",
-      "strengthen": "https://weddingchecklistpdf.com/questions/free-wedding-checklist-pdf",
+      "strengthen": "https://weddingplannerfree.com/questions/free-wedding-checklist-pdf",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-24"
     },
     {
       "query": "how to diy wedding seating chart",
-      "strengthen": "https://weddingchecklistpdf.com/amazon/wedding-seating-chart",
+      "strengthen": "https://weddingplannerfree.com/amazon/wedding-seating-chart",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-24"
     },
     {
       "query": "what is the wedding planning timeline",
-      "strengthen": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
+      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
       "matched_by": "same wording",
       "at": "2026-11-24"
     },
     {
       "query": "what is a typical wedding planning timeline",
-      "strengthen": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
+      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-24"
     },
     {
       "query": "what is a day of wedding coordinator",
-      "strengthen": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "strengthen": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
       "matched_by": "same wording",
       "at": "2026-11-24"
     },
     {
       "query": "diy wedding planning timeline",
-      "strengthen": "https://weddingchecklistpdf.com/questions/diy-wedding-planning-checklist-printable",
+      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-24"
     },
     {
       "query": "wedding planning checklist and timeline",
-      "strengthen": "https://weddingchecklistpdf.com/guides/wedding-planning-timeline",
+      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
       "matched_by": "same wording",
       "at": "2026-11-24"
     },
     {
       "query": "wedding planner cost average",
-      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-28"
     },
     {
       "query": "wedding planner cost chicago",
-      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-28"
     },
     {
       "query": "what does wedding planner cost include",
-      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-28"
     },
     {
       "query": "wedding planner cost per hour",
-      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-28"
     },
     {
       "query": "wedding planner cost nyc",
-      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-28"
     },
     {
       "query": "wedding planner cost nj",
-      "strengthen": "https://weddingchecklistpdf.com/wedding-planner-cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-28"
     },
@@ -164,19 +110,28 @@
       "strengthen": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
       "matched_by": "same wording",
       "at": "2026-11-29"
+    },
+    {
+      "query": "free wedding planning app with a checklist",
+      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-11-30"
     }
   ],
   "cap": {
-    "max_live_pages": 31,
-    "live": 16,
-    "room": 15,
-    "why": "up from 28 to 31: Google impressions 205 in the last 28 days beat 89 in the 28 before"
+    "max_live_pages": 35,
+    "live": 17,
+    "room": 18,
+    "why": "up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-11-27"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W48 (status not_read)); could not tell this run",
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "cap: up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before",
+    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "CHECK runs weekly in mode=slow; last ran 2026-11-27",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -190,7 +145,7 @@
       "hit_rate": 0
     },
     "striking": {
-      "pages": 26,
+      "pages": 27,
       "measured": 3,
       "top3": 0,
       "hit_rate": 0
@@ -202,64 +157,55 @@
       "demand": 10
     },
     "weight_changes": [],
-    "competition": "ok: 15 top-10 read(s) via brave"
+    "competition": "ok: 5 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W48 (status not_read)",
     "week": "2026-W48",
-    "misses": 4,
+    "misses": 0,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [
-      {
-        "id": "18eddbc3f1af2a9d6f67f32c852f8e71f1fca275",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "5fd59b2decc4c915e44e9a5eb30c84f0d2b4e81a",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "96a6c8f47e3b12de69547190376cd50ac7a24058",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "db2425a94ee80d7c11338a9ec3bc0234ed923549",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      }
-    ],
+    "skipped": [],
     "rejected": [],
     "could_not_tell": 4
   },
-  "comparison": "not read: FIND has not run since v1.16.0",
+  "comparison": {
+    "pulled": "ok: 0 row(s)",
+    "candidates": 0,
+    "confirmed": 0,
+    "queued": []
+  },
   "seeds": {
     "configured": 5,
     "built": [],
     "strengthened": [],
-    "answered_by": [],
-    "refused": [],
-    "queued": [
+    "answered_by": [
       {
         "query": "free wedding planning app with a checklist",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "wedding checklist with a month by month timeline",
-        "reason": "FIND has not read this seed yet"
-      },
+        "url": "https://weddingplannerfree.com/free-wedding-planner",
+        "reason": "same intent as https://weddingplannerfree.com/free-wedding-planner (high token overlap (0.67 >= 0.6)), a page the engine does not edit"
+      }
+    ],
+    "refused": [
       {
         "query": "free ai wedding planner that makes a full plan",
-        "reason": "FIND has not read this seed yet"
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       },
       {
         "query": "wedding planning app with no account and no vendor spam",
-        "reason": "FIND has not read this seed yet"
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       },
       {
         "query": "how to plan a wedding in 3 months",
-        "reason": "FIND has not read this seed yet"
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      }
+    ],
+    "queued": [
+      {
+        "query": "wedding checklist with a month by month timeline",
+        "reason": "dropped by the page gate, tried again later: facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-licenses (HTTP 404); https://www."
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46306342699"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46556292594"
 }

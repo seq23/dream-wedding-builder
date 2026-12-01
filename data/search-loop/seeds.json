@@ -1,4 +1,37 @@
 {
   "schema": "search-loop-seeds-v1",
-  "seeds": {}
+  "seeds": {
+    "3 month plan wedd": {
+      "query": "how to plan a wedding in 3 months",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-11-30"
+    },
+    "ai free full mak plan plann wedd": {
+      "query": "free ai wedding planner that makes a full plan",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-11-30"
+    },
+    "account app no no plann spam vendor wedd": {
+      "query": "wedding planning app with no account and no vendor spam",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-11-30"
+    },
+    "app checklist free plann wedd": {
+      "query": "free wedding planning app with a checklist",
+      "status": "answered_by",
+      "reason": "same intent as https://weddingplannerfree.com/free-wedding-planner (high token overlap (0.67 >= 0.6)), a page the engine does not edit",
+      "at": "2026-11-30",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "route": "/free-wedding-planner"
+    },
+    "checklist month month timeline wedd": {
+      "query": "wedding checklist with a month by month timeline",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-licenses (HTTP 404); https://www.",
+      "at": "2026-11-30"
+    }
+  }
 }

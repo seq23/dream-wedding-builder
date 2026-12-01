@@ -1,0 +1,85 @@
+{
+  "h1": "Wedding Venue Checklist",
+  "title_lead": "Wedding Venue Checklist",
+  "meta_description": "Use this practical wedding venue checklist to tour locations, check capacities, and ask the right questions before you sign any contract.",
+  "direct_answer": "A wedding venue checklist is a structured list of questions, space measurements, and policy checks used by engaged couples to compare different locations, spot hidden fees, and confirm that a site fits their guest count and timeline before they book.",
+  "sections": [
+    {
+      "heading": "What to look for on your venue tour",
+      "paragraphs": [
+        "When you visit a wedding venue in person, look beyond the pretty decor and check the practical details that make a celebration run smoothly. Start by checking the parking lot size and walking distance to the entrance for guests with limited mobility. Ask where the restrooms are located and whether they are on the same floor as your main dining space. Look at the lighting in the getting-ready rooms to see if makeup artists and photographers will have enough natural light to work well.",
+        "Pay attention to the acoustics in the room where you plan to hold your speeches and dancing. High ceilings and hard floors can create an echo that makes it hard for guests to hear toasts. Check the wall outlets to make sure your band or DJ will have enough power sources without running long extension cords across main walkways. Take photos of every corner so you can review the layout later when you start planning your seating chart."
+      ],
+      "bullets": [
+        "Count the available electrical outlets near the band space",
+        "Test the cell phone signal inside the reception hall",
+        "Check the distance between the ceremony spot and the meal area",
+        "Look at the condition of the backup indoor rain plan space"
+      ]
+    },
+    {
+      "heading": "Questions to ask before you sign a contract",
+      "paragraphs": [
+        "Venue contracts contain strict rules about setup times, sound limits, and vendor restrictions that can change your budget or your schedule. Ask the venue coordinator exactly what time you and your helpers can enter the property on the morning of your event. Find out if the site requires you to hire security guards or park attendants for the evening, as these services often come with extra fees that are not listed in the base rental quote.",
+        "Clarify the noise ordinance rules for the local town or neighborhood. Many venues must turn off amplified music by a certain hour, which dictates when your last dance must end. Ask if there are restrictions on open flames, confetti, sparklers, or real flower petals thrown on the ground. Read our Wedding Venue Questions Checklist: What to Ask Before Booking for a complete set of questions to bring to your site visits."
+      ],
+      "bullets": [
+        "Get the exact end time for loud music in writing",
+        "Ask if you must use their preferred vendor list for catering",
+        "Confirm who is responsible for cleaning up trash after the event",
+        "Check if insurance is required for your rental day"
+      ]
+    },
+    {
+      "heading": "Comparing indoor spaces to outdoor grounds",
+      "paragraphs": [
+        "Choosing between a ballroom, a barn, or an outdoor garden changes every part of your planning checklist. Outdoor spaces require you to think about weather backups, tent rentals, portable restrooms, and ground heating for cool evenings. If you plan an outdoor lawn ceremony, check how the grass handles after a heavy rainstorm so your guests do not sink into mud.",
+        "Indoor spaces offer climate control and built-in lighting, but they often come with strict rules about where you can hang decor and how late you can stay. If you are planning a rustic or unique setting, you can also review our Backyard Wedding Checklist Printable or our Beach Wedding Checklist PDF: Your Step-by-Step Guide for site-specific tasks that keep your guests comfortable from start to finish."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Organize your venue tasks with a timeline",
+      "paragraphs": [
+        "Once you tour your favorite venues, you need to turn your notes into dated actions so nothing gets forgotten. Dream Wedding Builder is a free wedding planner that runs in your web browser at weddingplannerfree.com/free-wedding-planner. You start the free planner with no account and no email; it asks for your email when you keep your plan, and marketing email goes only to people who tick an optional box. The planner turns what you tell it about your wedding, including the date, into dated planning tasks. Your plan stays in your browser. The planner's ideas never name a business, a price, availability or contract advice. Dream Wedding has no app in the App Store or Google Play today. Dream Wedding is not a vendor marketplace: it does not book vendors, show vendor prices or availability, or send vendor ads. Dream Wedding is not a wedding website builder or a gift registry. Dream Wedding has no monthly subscription. Dream Wedding never sells your email or your plan.",
+        "If you want extra printed help, the Wedding Checklist PDF arrives dated from your wedding date with written tasks and payments. The Dream Wedding Operations Suite is also available. Open the free wedding planner (free with your email) to start building your venue timeline right now."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "When should I book my wedding venue?",
+      "a": "Most couples book their wedding venue twelve to eighteen months before their wedding date, especially if they want a popular weekend in peak spring or autumn seasons. Booking early gives you the widest choice of dates and ensures your local vendors have time to secure their schedules around your location."
+    },
+    {
+      "q": "What hidden fees should I look for in venue contracts?",
+      "a": "Look out for mandatory service charges, administrative fees, setup and teardown labor costs, cake-cutting fees, and required gratuities that are added to your final bill. Always ask for a full breakdown of all estimated taxes and service charges before you sign the rental agreement."
+    },
+    {
+      "q": "Can I bring my own caterer to any venue?",
+      "a": "Many venues require you to use their in-house catering team or choose from a restricted list of preferred partner companies. Venues with exclusive catering rules often do this to protect their kitchen equipment and ensure food quality, so always verify their food policy before you fall in love with an outside chef."
+    },
+    {
+      "q": "What is a venue weather backup plan?",
+      "a": "A weather backup plan is an agreed-upon alternative space on the property where your ceremony or reception can move if it rains, snows, or gets too windy outside. Ensure your venue has a room big enough to hold all your guests comfortably indoors with zero extra setup stress."
+    }
+  ],
+  "facts_heading": "Before you sign your venue contract",
+  "facts": [
+    {
+      "claim": "Public assembly buildings must maintain clear exit paths and unlockable emergency doors throughout any private event.",
+      "source_url": "https://www.nfpa.org/",
+      "source_name": "National Fire Protection Association",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "Food service establishments must keep hot food at safe holding temperatures to prevent bacterial growth during catered meals.",
+      "source_url": "https://www.fda.gov/food",
+      "source_name": "U.S. Food and Drug Administration",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}
