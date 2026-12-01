@@ -76,6 +76,48 @@
         "due_at": "2026-11-25T12:54:00.000Z",
         "week": 46,
         "queued_at": "2026-11-24T01:11:07.946Z"
+      },
+      "instagram": {
+        "buffer_id": "6b0e49140da1630b29c04e85",
+        "due_at": "2026-12-03T00:07:00.000Z",
+        "week": 47,
+        "queued_at": "2026-12-01T04:08:57.766Z"
+      }
+    },
+    "dw-planner-video-w47": {
+      "instagram": {
+        "buffer_id": "6b0e4913ea667602cb8698d1",
+        "due_at": "2026-12-02T01:27:00.000Z",
+        "week": 47,
+        "queued_at": "2026-12-01T04:08:57.766Z"
+      },
+      "tiktok": {
+        "buffer_id": "6b0e49150da1630b29c04ef5",
+        "due_at": "2026-12-01T12:29:00.000Z",
+        "week": 47,
+        "queued_at": "2026-12-01T04:08:57.766Z"
+      }
+    },
+    "dw-courthouse-wedding-checklist-c1": {
+      "instagram": {
+        "buffer_id": "6b0e49140da1630b29c04eb1",
+        "due_at": "2026-12-03T16:07:00.000Z",
+        "week": 47,
+        "queued_at": "2026-12-01T04:08:57.766Z"
+      },
+      "tiktok": {
+        "buffer_id": "6b0e491548bc0a8b6edb7e8e",
+        "due_at": "2026-12-01T13:13:00.000Z",
+        "week": 47,
+        "queued_at": "2026-12-01T04:08:57.766Z"
+      }
+    },
+    "dw-destination-wedding-checklist-c1": {
+      "tiktok": {
+        "buffer_id": "6b0e4916d9c179bf355002c4",
+        "due_at": "2026-12-02T12:54:00.000Z",
+        "week": 47,
+        "queued_at": "2026-12-01T04:08:57.766Z"
       }
     }
   }
