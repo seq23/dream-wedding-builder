@@ -9052,6 +9052,71 @@
         }
       },
       "release_date": "2026-11-22"
+    },
+    {
+      "id": "q-wedding-venue-checklist",
+      "seq": 0,
+      "path": "/questions/wedding-venue-checklist",
+      "eyebrow": "WEDDING PLANNING Q&A",
+      "headline": "Wedding venue\nchecklist",
+      "subline": "The short answer + next steps",
+      "title": "Wedding venue checklist",
+      "description": "Use this practical wedding venue checklist to tour locations, check capacities, and ask the right questions before you sign any contract.",
+      "layout": "band-top",
+      "palette": "champagne",
+      "topic": "checklist",
+      "search": [
+        "wedding venue checklist"
+      ],
+      "art": "/pinterest/topic-art/checklist-v4-3.jpg",
+      "generation": "dw-v3",
+      "image": {
+        "path": "/pinterest/drip/q-wedding-venue-checklist.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 181365,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "venue checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F2EADD"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The short answer + next steps"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EADD"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Wedding Checklist PDF"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EADD"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Wedding Checklist PDF"
+        }
+      },
+      "release_date": "2026-11-30"
     }
   ],
   "pending": [],
