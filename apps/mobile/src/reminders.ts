@@ -12,6 +12,10 @@ export function canRemind(fullPlan: boolean, needsFullPlan = remindersNeedFullPl
 export function shouldOffer(choice: ReminderChoice, fullPlan: boolean, needsFullPlan = remindersNeedFullPlan) {
   return choice === 'unasked' && canRemind(fullPlan, needsFullPlan);
 }
+/** Before reminders have ever been asked about, nothing was scheduled — skip waking the OS driver. */
+export function shouldSyncReminders(choice: ReminderChoice) {
+  return choice !== 'unasked';
+}
 export function reminderSchedule(date: string, progress: PlanProgress, now: Date, fullPlan: boolean, needsFullPlan = remindersNeedFullPlan, list?: FullPlanList): Reminder[] {
   if (!canRemind(fullPlan, needsFullPlan)) return [];
   const plan = buildDatedPlan(date, localToday(now));
