@@ -4,7 +4,7 @@ import { dateStore } from './weddingDate';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { parseProgress } from '@core/plan-progress';
-import { canRemind, reminderSchedule, replaceReminders, type ReminderChoice, type ReminderDriver } from './reminders';
+import { canRemind, reminderSchedule, replaceReminders, shouldSyncReminders, type ReminderChoice, type ReminderDriver } from './reminders';
 
 const CHOICE = 'dw.reminders.choice.v1';
 const ERROR = 'dw.reminders.error.v1';
@@ -28,7 +28,12 @@ let queue: Promise<void> = Promise.resolve();
 export function syncReminders(): Promise<void> {
   const job = queue.then(async () => {
     if (Platform.OS === 'web') return;
-    const [date, raw, choice, shared] = await Promise.all([dateStore(AsyncStorage).read(), AsyncStorage.getItem('dw-plan-progress'), reminderChoice(), activePlan()]);
+    const choice = await reminderChoice();
+    if (!shouldSyncReminders(choice)) {
+      await AsyncStorage.removeItem(ERROR);
+      return;
+    }
+    const [date, raw, shared] = await Promise.all([dateStore(AsyncStorage).read(), AsyncStorage.getItem('dw-plan-progress'), activePlan()]);
     await replaceReminders(await nativeDriver(), reminderSchedule(shared?.event.date ?? date ?? '', shared ? sharedProgress(shared) : parseProgress(raw), new Date(), !!shared, undefined, shared?.list), choice === 'enabled');
     await AsyncStorage.removeItem(ERROR);
   }).catch(async () => { await AsyncStorage.setItem(ERROR, 'Your plan is saved, but reminders could not be updated. Open Reminders to try again.'); });

@@ -71,8 +71,9 @@ export function answersToSend(a: JourneyAnswers, date: string): JourneyAnswers {
   return season ? { ...a, season, dateSet: true } : { ...a, dateSet: false };
 }
 
-/** Asks the website for her wedding page. The preview marks its calls as tests so they never count. */
-export function weddingReadClient(preview: boolean, send: Transport = fetch) {
+/** Asks the website for her wedding page. The preview marks its calls as tests so they never count.
+ *  Retries once on a transient network/TLS transport error (cold iOS TLS handshake drops). */
+export function weddingReadClient(preview: boolean, send: Transport = fetch, retryDelayMs = 300) {
   let pending = false;
   return {
     /** consent: her tick on step 1. Without it the website answers from fixed lists and calls no AI model (Apple 5.1.2(i)). */
@@ -80,22 +81,34 @@ export function weddingReadClient(preview: boolean, send: Transport = fetch) {
       if (pending) return { ok: false, message: 'Your wedding is still being written.' };
       if (a.path === 'idea' && a.wish.trim().length < 3 && !photos.length) return { ok: false, message: 'Say it in a few words, add a photo, or tap “I don’t know yet”.' };
       pending = true;
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 45000);
+      const headers = { 'Content-Type': 'application/json', ...(preview ? { 'x-dw-test': '1' } : {}) };
+      const payload = JSON.stringify({
+        consent: consent === true, path: a.path, wish: a.path === 'idea' ? a.wish : '', colours: a.colours, season: a.season, setting: a.setting, moods: a.moods,
+        photos: photos.slice(0, 3).map(p => ({ loves: p.loves, colours: p.colours })),
+        facts: { where: a.where, guests: a.guests, budget: a.budget, tradition: a.tradition, venueBooked: a.venueBooked, dateSet: a.dateSet },
+      });
+      const attempt = async () => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 45000);
+        try {
+          return await send(ORIGIN + '/api/wedding-read', { method: 'POST', signal: controller.signal, headers, body: payload });
+        } finally { clearTimeout(timer); }
+      };
       try {
-        const res = await send(ORIGIN + '/api/wedding-read', {
-          method: 'POST', signal: controller.signal,
-          headers: { 'Content-Type': 'application/json', ...(preview ? { 'x-dw-test': '1' } : {}) },
-          body: JSON.stringify({ consent: consent === true, path: a.path, wish: a.path === 'idea' ? a.wish : '', colours: a.colours, season: a.season, setting: a.setting, moods: a.moods, photos: photos.slice(0, 3).map(p => ({ loves: p.loves, colours: p.colours })),
-            facts: { where: a.where, guests: a.guests, budget: a.budget, tradition: a.tradition, venueBooked: a.venueBooked, dateSet: a.dateSet } }),
-        });
+        let res: Pick<Response, 'ok' | 'json'>;
+        try {
+          res = await attempt();
+        } catch {
+          if (retryDelayMs > 0) await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+          res = await attempt();
+        }
         const body = await res.json() as Record<string, unknown>;
         if (!res.ok || body?.ok !== true || !isRead(body.read)) throw new Error('bad reply');
         return { ok: true, read: body.read, reason: (body.reason as ReadReason) ?? 'no_model',
           remaining: typeof body.remaining === 'number' ? body.remaining : null, limit: typeof body.limit === 'number' ? body.limit : 3 };
       } catch {
         return { ok: false, message: READ_FAILED };
-      } finally { clearTimeout(timer); pending = false; }
+      } finally { pending = false; }
     },
   };
 }

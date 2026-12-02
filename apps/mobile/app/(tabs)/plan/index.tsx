@@ -43,7 +43,6 @@ export default function Plan() {
   const [keptAfter, setKeptAfter] = useState<string | null>(null);
   useFocusEffect(useCallback(() => {
     let active = true;
-    setReady(false);
     Promise.all([savedDate.read(), savedProgress.read(), activePlan(), detailStore(AsyncStorage).read().catch(() => ({}))]).then(async ([d, p, shared, details]) => {
       const began = await planStartStore(AsyncStorage).read(d ?? '', localToday()).catch(() => localToday());
       journeyStore(AsyncStorage).read().then(j => { if (active) setJourney(j); }).catch(() => {});

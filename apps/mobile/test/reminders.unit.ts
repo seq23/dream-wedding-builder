@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyProgress, taskKey, toggleDone, addCustomTask } from '@core/plan-progress';
 import { PLAN_WINDOWS } from '@core/dated-plan';
-import { reminderSchedule, replaceReminders, shouldOffer, type Reminder } from '../src/reminders';
+import { reminderSchedule, replaceReminders, shouldOffer, shouldSyncReminders, type Reminder } from '../src/reminders';
 const now = new Date(2026, 10, 6, 12);
 const schedule = (p = emptyProgress(), paid = true, needs = true) => reminderSchedule('2027-06-12', p, now, paid, needs);
 test('future windows and wedding day at local 9am; no catch-up notification', () => {
@@ -31,6 +31,9 @@ test('paid gate and version B; Not now prevents automatic re-ask', () => {
   assert.equal(shouldOffer('off', true), false);
   assert.equal(shouldOffer('enabled', true), false);
   assert.equal(shouldOffer('unasked', false, false), true);
+  assert.equal(shouldSyncReminders('unasked'), false);
+  assert.equal(shouldSyncReminders('off'), true);
+  assert.equal(shouldSyncReminders('enabled'), true);
 });
 test('rescheduling cancels stale reminders, respects permission and cleans partial failures', async () => {
   let pending: Reminder[] = schedule(); let permitted = false; let calls = 0;
