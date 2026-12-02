@@ -63,8 +63,13 @@ export const GSC_HOST_ENV={
   'weddingseatingchartmaker.com':'GSC_SITE_URL_SEATING',
   'weddingbudgetspreadsheet.com':'GSC_SITE_URL_BUDGET',
   'weddingtimelinetemplate.com':'GSC_SITE_URL_TIMELINE',
-  'weddingchecklistpdf.com':'GSC_SITE_URL_CHECKLIST'
+  'weddingplannerfree.com':null
 };
+// The planner's former property is still used for historical data elsewhere.
+// Live collection and sitemap registration always address the new domain.
+export const gscPropertyFor=host=>host==='weddingplannerfree.com'
+  ? 'sc-domain:weddingplannerfree.com'
+  : process.env[GSC_HOST_ENV[host]]||'';
 export async function gscToken(sa,scope='https://www.googleapis.com/auth/webmasters.readonly'){
   const b64=v=>Buffer.from(typeof v==='string'?v:JSON.stringify(v)).toString('base64url');
   const issued=Math.floor(Date.now()/1000);

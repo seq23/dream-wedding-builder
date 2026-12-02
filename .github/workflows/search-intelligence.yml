@@ -15,8 +15,10 @@ on:
         required: false
         default: ''
   schedule:
-    # Weekly since 23 Nov 2026 (owner rule: daily only when something changes daily AND someone acts on it daily).
+    # Keep the rolling evidence fresh daily and run the repair cycle weekly.
     - cron: "41 6 * * 2"
+      timezone: America/Chicago
+    - cron: "41 6 * * 0,1,3-6"
       timezone: America/Chicago
 permissions:
   contents: write
@@ -40,19 +42,24 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci
-      - name: Run bounded search intelligence loop
+      - name: Collect Search Console evidence or run the weekly repair cycle
         env:
+          COLLECTION_ONLY: ${{ github.event.schedule == '41 6 * * 0,1,3-6' }}
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_SITE_URL_SEATING: ${{ secrets.GSC_SITE_URL_SEATING }}
           GSC_SITE_URL_BUDGET: ${{ secrets.GSC_SITE_URL_BUDGET }}
           GSC_SITE_URL_TIMELINE: ${{ secrets.GSC_SITE_URL_TIMELINE }}
-          GSC_SITE_URL_CHECKLIST: ${{ secrets.GSC_SITE_URL_CHECKLIST }}
         # The citation probe (search:citations) used to run inside this cycle
         # every day on a paid model plus the OpenRouter web plugin. Owner
         # policy, 11 Oct 2026: "nothing should be paid" - it is out of
         # search:cycle and lives in citation-probe.yml, dispatch only, behind
         # confirm_paid. No provider key reaches this step any more.
-        run: npm run search:cycle
+        run: |
+          if [ "$COLLECTION_ONLY" = "true" ]; then
+            npm run search:gsc
+          else
+            npm run search:cycle
+          fi
       # Dispatch-only: sitemap registration (list, submit if missing, delete
       # http/www variants) and an optional week-over-week diff for one host, so a
       # RED week can be diagnosed and repaired without waiting for the daily job.
@@ -63,7 +70,6 @@ jobs:
           GSC_SITE_URL_SEATING: ${{ secrets.GSC_SITE_URL_SEATING }}
           GSC_SITE_URL_BUDGET: ${{ secrets.GSC_SITE_URL_BUDGET }}
           GSC_SITE_URL_TIMELINE: ${{ secrets.GSC_SITE_URL_TIMELINE }}
-          GSC_SITE_URL_CHECKLIST: ${{ secrets.GSC_SITE_URL_CHECKLIST }}
           WD_HOST: ${{ inputs.week_diff_host }}
           WD_START: ${{ inputs.week_diff_current_start }}
           WD_LABEL: ${{ inputs.week_diff_label }}
@@ -76,6 +82,7 @@ jobs:
       # still $0 and one free model answers (log line LLM_ROUTER_RECEIPT). A
       # dead key is the named stop CREDENTIAL_REFUSED and the cycle stays green.
       - name: Free model router check ($0 only)
+        if: github.event.schedule != '41 6 * * 0,1,3-6'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: npm run llm:check

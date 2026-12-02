@@ -1,7 +1,7 @@
 // The weekly entity watch's decisions, driven with fixed fetch results: no network.
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain .mjs module with no type declarations
-import { classify, heal } from '../../scripts/entity/entity_watch_lib.mjs';
+import { classify, heal, redirectedLinkback } from '../../scripts/entity/entity_watch_lib.mjs';
 
 const PIN = 'https://www.pinterest.com/example/';
 const IG = 'https://www.instagram.com/example/';
@@ -40,5 +40,25 @@ describe('heal', () => {
     expect(out.entity.brand.profiles_pending).toEqual([IG]);
     expect(out.unreachable).toHaveLength(1);
     expect(out.changed).toBe(false);
+  });
+});
+
+describe('redirected profile links', () => {
+  const aliases = { 'old.example': { redirects_to: 'a.com', status: 301 } };
+  const from = 'http://old.example/';
+  const to = 'https://a.com/';
+  const body = `<a href="${from}">Website</a>`;
+
+  it('verifies the linked alias and the live canonical home', async () => {
+    const request = async (url: string) => url === from ? Response.redirect(to, 301) : new Response('Home');
+    expect(await redirectedLinkback(body, ['a.com'], aliases, request)).toEqual({ from, to });
+  });
+
+  it('rejects mere mentions, temporary redirects, unexpected hosts and broken destinations', async () => {
+    const request = async (url: string) => url === from ? Response.redirect(to, 301) : new Response(null, { status: 404 });
+    expect(await redirectedLinkback(from, ['a.com'], aliases, request)).toBeNull();
+    expect(await redirectedLinkback(body, ['a.com'], aliases, request)).toBeNull();
+    expect(await redirectedLinkback(body, ['a.com'], aliases, async () => Response.redirect(to, 302))).toBeNull();
+    expect(await redirectedLinkback(body, ['a.com'], aliases, async () => Response.redirect('https://elsewhere.example/', 301))).toBeNull();
   });
 });

@@ -26,30 +26,14 @@
 //   MISCONFIGURED  a credential exists but no property could be
 //                  addressed, so nothing was asked                      exit 1
 //   UNCONFIGURED   no credential; nothing attempted, nothing claimed    exit 0
-import crypto from 'node:crypto';
-import {read,write,now,idFor,hostOf,writeProviderStatus,pageKey} from './lib.mjs';
+import {read,write,now,idFor,hostOf,writeProviderStatus,pageKey,gscToken,GSC_HOST_ENV,gscPropertyFor} from './lib.mjs';
 import {PAGE_HISTORY,appendPageHistory} from './measured_demand.mjs';
 const cfg=read('data/search_intelligence/config.json');
 const targets=read('data/search_intelligence/targets.json',{targets:[]}).targets||[];
 const existing=read('data/search_intelligence/observations.json',{schema_version:'1.0.0',observations:[]});
 const status=read('data/search_intelligence/provider_status.json',{schema_version:'1.0.0',providers:{}});
 const raw=process.env.GSC_SERVICE_ACCOUNT_JSON||'';
-const SITE_ENV={
-  'weddingseatingchartmaker.com':'GSC_SITE_URL_SEATING',
-  'weddingbudgetspreadsheet.com':'GSC_SITE_URL_BUDGET',
-  'weddingtimelinetemplate.com':'GSC_SITE_URL_TIMELINE',
-  'weddingchecklistpdf.com':'GSC_SITE_URL_CHECKLIST'
-};
-const siteEnv=Object.fromEntries(Object.entries(SITE_ENV).map(([host,name])=>[host,process.env[name]]));
-const b64url=v=>Buffer.from(typeof v==='string'?v:JSON.stringify(v)).toString('base64url');
-async function token(sa){
-  const issued=Math.floor(Date.now()/1000), header={alg:'RS256',typ:'JWT'}, claim={iss:sa.client_email,scope:'https://www.googleapis.com/auth/webmasters.readonly',aud:'https://oauth2.googleapis.com/token',iat:issued,exp:issued+3600};
-  const unsigned=`${b64url(header)}.${b64url(claim)}`;
-  const sig=crypto.sign('RSA-SHA256',Buffer.from(unsigned),sa.private_key).toString('base64url');
-  const body=new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:`${unsigned}.${sig}`});
-  const r=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body});
-  if(!r.ok) throw new Error(`GSC OAuth ${r.status}: ${await r.text()}`); return (await r.json()).access_token;
-}
+const siteEnv=Object.fromEntries(Object.keys(GSC_HOST_ENV).map(host=>[host,gscPropertyFor(host)]));
 const days=Number(cfg.providers?.gsc?.lookback_days||28); const end=new Date(); end.setUTCDate(end.getUTCDate()-2); const start=new Date(end); start.setUTCDate(start.getUTCDate()-days+1); const d=x=>x.toISOString().slice(0,10);
 const period={start:d(start),end:d(end)};
 const finish=(entry,code)=>{writeProviderStatus('gsc',{...entry,checked_at:now()},status);console.log(`GSC: ${entry.state}${entry.reason?` - ${entry.reason}`:''} requests=${entry.requests??0} rows_added=${entry.rows_added??0}`);process.exit(code);};
@@ -59,13 +43,13 @@ let sa; try{sa=JSON.parse(raw)}catch{finish({state:'MISCONFIGURED',requests:0,ro
 
 // Addressability is settled before any request is made, so "no property could be
 // addressed" is reported as its own state rather than as an empty successful loop.
-const missingSiteUrls=Object.entries(SITE_ENV).filter(([host])=>!siteEnv[host]).map(([,name])=>name);
+const missingSiteUrls=Object.entries(GSC_HOST_ENV).filter(([host])=>!siteEnv[host]).map(([,name])=>name);
 const addressable=Object.entries(siteEnv).filter(([,siteUrl])=>Boolean(siteUrl));
 const max=Number(cfg.budgets?.gsc_requests_per_run||8);
 if(!addressable.length) finish({state:'MISCONFIGURED',requests:0,rows_added:0,reason:`a service account is configured but no property could be addressed: ${missingSiteUrls.join(', ')} are unset, so no Search Console request was made`,missing_site_url_env:missingSiteUrls},1);
 if(max<1) finish({state:'MISCONFIGURED',requests:0,rows_added:0,reason:`budgets.gsc_requests_per_run is ${max}, so no request was permitted`},1);
 
-const access=await token(sa); let requests=0, added=0; const failures=[]; const queried=[];
+const access=await gscToken(sa); let requests=0, added=0; const failures=[]; const queried=[];
 const truth=read('data/search_intelligence/gsc_truth.json',{schema_version:'1.0.0',hosts:{}}); truth.hosts=truth.hosts||{};
 for(const [host,siteUrl] of addressable){
   if(requests>=max) continue; requests++;

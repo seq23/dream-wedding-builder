@@ -32,7 +32,7 @@
 //   401/403 on a host        that host NAMED_STOP with the owner step; others go on
 //   429 on a host            that host HELD_QUOTA; inspected rows are kept
 //   nothing inspected at all exit 1
-import {read,write,now,gscToken,GSC_HOST_ENV,sitemapUrlsFor} from './lib.mjs';
+import {read,write,now,gscToken,GSC_HOST_ENV,gscPropertyFor,sitemapUrlsFor} from './lib.mjs';
 
 const OUT='data/search_intelligence/index_coverage.json';
 const SITEMAPS_OUT='data/search_intelligence/gsc_sitemaps.json';
@@ -73,7 +73,7 @@ async function main(){
   const sitemaps={schema_version:'1.0.0',collected_at:now(),hosts:{}};
   let inspectedTotal=0;
   for(const host of hosts){
-    const site=process.env[GSC_HOST_ENV[host]]||'';
+    const site=gscPropertyFor(host);
     const urls=sitemapUrlsFor(host);
     const sitemapUrl=`https://${host}/sitemap.xml`;
     if(!urls.length){console.error(`index-coverage: artifacts/sitemaps/${host}.xml lists 0 URLs; an empty sitemap is a failure, not an empty success`);return 1}

@@ -12,7 +12,7 @@
 // Run: node scripts/search_intelligence/week_diff.mjs --host <h> --current-start YYYY-MM-DD --label <n>
 // Dispatch-only step in search-intelligence.yml (input week_diff_host).
 // No credential -> NAMED STOP, exit 0, nothing written. An empty 90-day pull exits 1.
-import {write,now,gscToken,GSC_HOST_ENV,pageKey} from './lib.mjs';
+import {write,now,gscToken,GSC_HOST_ENV,gscPropertyFor,pageKey} from './lib.mjs';
 
 const arg=k=>{const i=process.argv.indexOf(`--${k}`);return i>0?process.argv[i+1]:''};
 const day=(s,n)=>{const d=new Date(`${s}T00:00:00Z`);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
@@ -28,8 +28,8 @@ export function diffBy(rows,currentStart,key){
 }
 async function main(){
   const host=arg('host'),label=arg('label')||'adhoc';
-  if(!GSC_HOST_ENV[host]){console.error(`week-diff: unknown host "${host}"`);return 1}
-  const raw=process.env.GSC_SERVICE_ACCOUNT_JSON||'',site=process.env[GSC_HOST_ENV[host]]||'';
+  if(!Object.hasOwn(GSC_HOST_ENV,host)){console.error(`week-diff: unknown host "${host}"`);return 1}
+  const raw=process.env.GSC_SERVICE_ACCOUNT_JSON||'',site=gscPropertyFor(host);
   if(!raw||!site){console.log(`NAMED STOP week-diff ${host}: GSC_SERVICE_ACCOUNT_JSON or ${GSC_HOST_ENV[host]} is not set here; nothing was asked and nothing written.`);return 0}
   const access=await gscToken(JSON.parse(raw));
   const end=day(new Date().toISOString().slice(0,10),-1),start=day(end,-89);

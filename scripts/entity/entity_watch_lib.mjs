@@ -31,6 +31,23 @@ export function classify(url, fetchResult, linkHosts) {
   return linkHosts.some((host) => body.includes(host.toLowerCase())) ? 'ok' : 'missing_linkback';
 }
 
+/** A profile's linked former domain counts when its live permanent redirect reaches the canonical home. */
+export async function redirectedLinkback(body, linkHosts, aliases, request) {
+  for (const [, href] of body.matchAll(/<a\b[^>]*\shref\s*=\s*["'](https?:\/\/[^"']+)["']/gi)) {
+    if (!URL.canParse(href)) continue;
+    const source = new URL(href);
+    if (source.pathname !== '/' || source.username || source.password || source.port) continue;
+    const alias = aliases[source.hostname];
+    if (!alias || !linkHosts.includes(alias.redirects_to)) continue;
+    const target = `https://${alias.redirects_to}/`;
+    const redirect = await request(source.href);
+    const location = redirect?.headers.get('location');
+    if (redirect?.status !== alias.status || !location || !URL.canParse(location, source) || new URL(location, source).href !== target) continue;
+    if ((await request(target))?.ok) return { from: source.href, to: target };
+  }
+  return null;
+}
+
 /** Every record in entity.json that carries sameAs: the brand and each site. */
 export function entityRecords(entity) {
   return [
