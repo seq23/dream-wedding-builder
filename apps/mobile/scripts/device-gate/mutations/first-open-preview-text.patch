@@ -1,0 +1,13 @@
+# check: first-open
+# breaks: Store build shows a "Preview only" banner on the first screen
+diff --git a/apps/mobile/app/feel.tsx b/apps/mobile/app/feel.tsx
+--- a/apps/mobile/app/feel.tsx
++++ b/apps/mobile/app/feel.tsx
+@@ -158,6 +158,7 @@
+       <View style={{ gap: space[2] }}>
+         <Text accessibilityRole="header" style={h1}>What should your wedding feel like?</Text>
+         <Text style={type.body}>{NO_ACCOUNT_LINE}</Text>
++        <Text style={type.sub}>Preview only: sample mode</Text>
+       </View>
+       <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 10 }}>
+         {([['idea', 'I have an idea', 'Say it in your own words'], ['dk', 'I don’t know yet', 'Tap a few things you like']] as const).map(([id, title, sub]) => {

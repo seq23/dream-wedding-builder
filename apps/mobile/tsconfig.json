@@ -21,6 +21,7 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "test/**/*.ts",
+    "scripts/device-gate/**/*.ts",
     "app.config.ts"
   ]
 }

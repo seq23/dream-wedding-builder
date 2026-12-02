@@ -1,0 +1,13 @@
+# check: ai-draft-report
+# breaks: AI draft review screen omits the Report this answer link
+diff --git a/apps/mobile/app/(tabs)/plan/ai-draft.tsx b/apps/mobile/app/(tabs)/plan/ai-draft.tsx
+--- a/apps/mobile/app/(tabs)/plan/ai-draft.tsx
++++ b/apps/mobile/app/(tabs)/plan/ai-draft.tsx
+@@ -54,7 +54,6 @@
+       {(Object.keys(review) as (keyof Details)[]).map(key => <Pressable key={key} accessibilityRole="checkbox" aria-checked={!excluded.includes(key)} disabled={busy} onPress={() => setExcluded(old => old.includes(key) ? old.filter(k => k !== key) : [...old, key])} style={{ minHeight: 48 }}><Text style={type.body}>{excluded.includes(key) ? '☐' : '☑'} {detailLabels[key]}: {review[key]}</Text></Pressable>)}
+       {button('Save the ticked details ›', () => save(Object.fromEntries(Object.entries(review).filter(([key]) => !excluded.includes(key)))), Object.keys(review).every(key => excluded.includes(key)))}
+       {button('Discard draft', () => { setReview(null); setMessage(''); })}
+-      <ReportAnswer where="Check your draft" answer={(Object.keys(review) as (keyof Details)[]).map(key => `${detailLabels[key]}: ${review[key]}`).join('\n')} />
+     </> : <>
+       <Text style={type.body}>What you add here shows on the tasks it affects: your guest count on the venue and caterer tasks, your place on the venue and license tasks, and your budget shared out across what you book. Everything is optional and stays on this phone.</Text>
+       <Text style={type.label}>Wedding date (optional)</Text>

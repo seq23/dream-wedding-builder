@@ -1,0 +1,14 @@
+# check: main-task
+# breaks: AI consent checkbox defaults to checked on step 1 instead of off
+diff --git a/apps/mobile/app/feel.tsx b/apps/mobile/app/feel.tsx
+--- a/apps/mobile/app/feel.tsx
++++ b/apps/mobile/app/feel.tsx
+@@ -81,7 +81,7 @@
+   const [step, setStep] = useState<Step>(1);
+   const [a, setA, answersNow] = useTypedState<JourneyAnswers>(EMPTY_ANSWERS);
+   const [chosen, setChosen] = useState(false);
+-  const [aiOk, setAiOk] = useState(false);
++  const [aiOk, setAiOk] = useState(true);
+   const [photos, setPhotos] = useState<JourneyPhoto[]>([]);
+   const [factsOpen, setFactsOpen] = useState(false);
+   const [page, setPage] = useState<Page | null>(null);
