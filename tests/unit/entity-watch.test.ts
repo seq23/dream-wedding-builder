@@ -1,7 +1,7 @@
 // The weekly entity watch's decisions, driven with fixed fetch results: no network.
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain .mjs module with no type declarations
-import { classify, heal, redirectedLinkback } from '../../scripts/entity/entity_watch_lib.mjs';
+import { classify, heal, redirectedLinkback, watchExitCode } from '../../scripts/entity/entity_watch_lib.mjs';
 
 const PIN = 'https://www.pinterest.com/example/';
 const IG = 'https://www.instagram.com/example/';
@@ -9,6 +9,19 @@ const FB = 'https://www.facebook.com/example';
 const fixture = () => ({
   brand: { '@id': 'https://a.com/#organization', sameAs: [PIN, FB], profiles_pending: [IG] },
   sites: { 'a.com': { '@id': 'https://a.com/#site', sameAs: [], profiles_pending: [] }, 'b.com': { '@id': 'https://b.com/#site', sameAs: [], profiles_pending: [] } }
+});
+
+it('reports the Instagram rate limit without promoting the profile or masking loss of verification', () => {
+  const blocked = classify(IG, { status: 429, body: '' }, ['a.com']);
+  expect(blocked).toBe('access_blocked');
+  const results = new Map([[PIN, 'ok'], [FB, 'ok'], [IG, blocked]]);
+  const outcome = heal(fixture(), results);
+  expect(outcome.entity.brand.profiles_pending).toEqual([IG]);
+  expect(watchExitCode(outcome, results)).toBe(0);
+  results.set(PIN, 'unverifiable');
+  results.set(FB, 'unverifiable');
+  expect(watchExitCode(outcome, results)).toBe(2);
+  expect(classify(IG, { status: 500, body: '' }, ['a.com'])).toBe('unreachable');
 });
 
 describe('classify', () => {

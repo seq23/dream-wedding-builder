@@ -7,7 +7,8 @@
 //   unverifiable    resolves, but the platform renders client-side (Instagram, Gumroad,
 //                   Google Maps...), so the absence of our host proves nothing. Named, not a pass.
 //   dead            404 or 410: the profile is gone. Removed from sameAs by the self-heal.
-//   unreachable     any other failure (5xx, 403/429 bot walls, network). Not proof the
+//   access_blocked  a known client-rendered platform refused automated access (403/429).
+//   unreachable     any other failure (5xx, unexpected 403/429, network). Not proof the
 //                   profile is gone, so it is never removed on one bad fetch; it is reported.
 
 export const JS_RENDERED_HOSTS = ['instagram.com', 'gumroad.com', 'maps.google.com', 'google.com', 'goo.gl', 'tiktok.com', 'threads.net', 'x.com', 'twitter.com', 'linkedin.com'];
@@ -25,10 +26,17 @@ export function isJsRendered(url) {
 export function classify(url, fetchResult, linkHosts) {
   const status = fetchResult?.status ?? null;
   if (status === 404 || status === 410) return 'dead';
+  if ((status === 403 || status === 429) && isJsRendered(url)) return 'access_blocked';
   if (!(status >= 200 && status < 300)) return 'unreachable';
   if (isJsRendered(url)) return 'unverifiable';
   const body = String(fetchResult.body || '').toLowerCase();
   return linkHosts.some((host) => body.includes(host.toLowerCase())) ? 'ok' : 'missing_linkback';
+}
+
+export function watchExitCode(outcome, results) {
+  const states = [...results.values()];
+  const blockedWithoutVerification = states.includes('access_blocked') && !states.includes('ok');
+  return outcome.stops.length || outcome.unreachable.length || blockedWithoutVerification ? 2 : 0;
 }
 
 /** A profile's linked former domain counts when its live permanent redirect reaches the canonical home. */

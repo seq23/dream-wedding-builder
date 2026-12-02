@@ -9,11 +9,12 @@
 //
 // Exit codes: 0 = every profile checked and either fine or healed; 2 = a NAMED STOP
 // (a profile that resolves but does not link back: only the owner can edit it) or a
-// profile that could not be reached; 1 = the watch itself could not run, including
+// profile that could not be reached, or an access block with no verified link-back;
+// 1 = the watch itself could not run, including
 // an entity.json with zero profiles to check - a watch that checked nothing has not passed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { classify, entityRecords, heal, redirectedLinkback } from './entity_watch_lib.mjs';
+import { classify, entityRecords, heal, redirectedLinkback, watchExitCode } from './entity_watch_lib.mjs';
 
 const ROOT = process.cwd();
 const ENTITY = path.join(ROOT, 'data/seo/entity.json');
@@ -91,4 +92,4 @@ for (const stop of report.named_stops) lines.push(`- NAMED STOP (${stop.key}): $
 for (const item of outcome.unreachable) lines.push(`- UNREACHABLE (${item.key}): ${item.url} - kept; it is removed only when it answers 404/410.`);
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
-process.exit(outcome.stops.length || outcome.unreachable.length ? 2 : 0);
+process.exit(watchExitCode(outcome, results));
