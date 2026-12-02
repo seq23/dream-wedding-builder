@@ -24165,6 +24165,566 @@
       },
       "clicks": 0,
       "impressions": 1
+    },
+    {
+      "observation_id": "582e617a8663bd5b4590",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingseatingchartmaker.com",
+      "page": "https://weddingseatingchartmaker.com/guides/children-high-chairs-seating-chart",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "57cca6ce3e3ed1f54182",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingseatingchartmaker.com",
+      "page": "https://weddingseatingchartmaker.com/guides/round-table-seating-plan",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "a1b14788c53a26ecec5c",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 141
+    },
+    {
+      "observation_id": "17a703537e6d8ab48cc0",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/editorial-policy",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "7cc3533c310c4f592b59",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "e314f681c6d4b3875a86",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/backyard-wedding-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "ebba927dafb90bc3c7db",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/brunch-wedding-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "1d848bcabe1c449d20dd",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/evening-wedding-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "43351891f36cb2334e7a",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/wedding-day-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "af09d2e9307aa7f4a29b",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/wedding-party-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "05295f2b149ef603c9e4",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/wedding-photography-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "265f657d6f84fe3cf207",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/products/timeline-template",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "e58cdad9f273589e5276",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 95
+    },
+    {
+      "observation_id": "0e510cd18874a64c348e",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/wedding-cost-per-guest",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 75
+    },
+    {
+      "observation_id": "27fca928d2af57ba8e3b",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/guides/destination-wedding-checklist",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 56
+    },
+    {
+      "observation_id": "d8173328f950fe838930",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 52
+    },
+    {
+      "observation_id": "e5b452d3efddecaf6b25",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/guides",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 38
+    },
+    {
+      "observation_id": "f95b3728b43d82c04eae",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/printable-wedding-checklist",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 30
+    },
+    {
+      "observation_id": "e7b3fcf7a7827daa09d8",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 1,
+      "impressions": 26
+    },
+    {
+      "observation_id": "c6e40cdbaebf6a1213a3",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/free-wedding-planner",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 26
+    },
+    {
+      "observation_id": "c52f91f945e6001fced7",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/backyard-wedding-planning",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 14
+    },
+    {
+      "observation_id": "3af3769d1424dd6817ea",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/readiness-score",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 12
+    },
+    {
+      "observation_id": "beef72ea0c583f59a619",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/wedding-planning-checklist",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 10
+    },
+    {
+      "observation_id": "783b22e1c996d97d1960",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/guides/elopement-planning-checklist",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 8
+    },
+    {
+      "observation_id": "829f851840c2fa91b0dc",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/methodology",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "observation_id": "e6ab6ae43fbf4d7c9bcc",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/wedding-guest-list-template",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "observation_id": "f65d8f2b80b347b37bc1",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/amazon/wedding-day-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "observation_id": "6c3386266437f0fd04d6",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/wedding-checklist",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "observation_id": "78b486c655a5a7e942f8",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/what-to-do-6-months-before-the-wedding",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "observation_id": "efe1e387c4eaec21930d",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "6d5b8a50294847a3e3f2",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/guides/wedding-seating-chart-accessibility",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "38a42c365580217d4418",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/privacy",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "ae60113f2ded74a34617",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/disclaimer",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "339bf7c9af5ae32ea5be",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/editorial-policy",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "dde6da30bad79dd22481",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/photos",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "b89a74da1bc8f5f6f461",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/refund-policy",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "27e857c7e7cb80302df2",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/terms",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "aaa8c9c0722a1723531b",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/amazon/wedding-seating-chart",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "542e81586e2d7c505883",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/guides/wedding-rehearsal-timeline",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "7b6f7700f5b085f9c2dc",
+      "observed_at": "2026-12-02T11:18:35.444Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingchecklistpdf.com",
+      "page": "https://weddingchecklistpdf.com/wedding-checklist-pdf",
+      "period": {
+        "start": "2026-11-03",
+        "end": "2026-11-30"
+      },
+      "clicks": 0,
+      "impressions": 1
     }
   ]
 }
