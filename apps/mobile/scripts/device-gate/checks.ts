@@ -2,11 +2,11 @@
 // walked by AXe through every journey in tap-through.json and apps/mobile/store/review-notes.md.
 // Each check starts from a clean install and expects what the app's own modules define, never copied strings.
 // Throws AppFail when the app does the wrong thing, TestError when the harness or Simulator could not do its part.
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   type Check, type Ctx, type Layout,
-  TestError, absent, center, fail, find, miss, see, waitScreen, want, words,
+  SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words,
 } from '@seq23/device-gate';
 import { PLAN_WINDOWS } from '@core/dated-plan';
 import { TABS } from '../../src/screens';
@@ -411,41 +411,24 @@ export const CHECKS: Record<string, Check> = {
       c.ui.type('Names on the packet (optional)', packetNames);
       c.ui.tap('Print or send ›');
 
-      const sheet = c.ui.waitFor(
-        els => els.find(e => /^(Close|Cancel|Save to Files|Copy|Print|Markup|AirDrop)$/i.test(e.text) || /PDF Document/i.test(e.text)),
-        60_000,
-        'iOS Share Sheet after tapping Print or send',
-        false,
-      );
-      if (!sheet) fail(`Print or send did not open the iOS Share Sheet (screen says: ${words(c.ui.tree())})`);
-      c.ui.steps++;
+      const sheetLines = waitLines(c, 'share', lines => distinct(lines, SHARE_ACTIONS) >= 2, 60_000)
+        ?? fail('Print or send did not open the iOS Share Sheet (OCR saw no share actions)');
+      const matchedActions = [...new Set(sheetLines.filter(l => SHARE_ACTIONS.test(l.text)).map(l => l.text))];
 
       if (!existsSync(pdfPath)) fail(`Expected generated PDF at ${pdfName}, but file was not found in Library/Caches`);
       const pdfSize = statSync(pdfPath).size;
-      const pdfMagic = readFileSync(pdfPath).subarray(0, 5).toString('ascii');
-      if (pdfSize < 1000 || pdfMagic !== '%PDF-') fail(`Generated PDF ${pdfName} is invalid (size=${pdfSize}, header=${JSON.stringify(pdfMagic)})`);
+      const extracted = pdfText(c, pdfPath) ?? fail(`Generated PDF ${pdfName} is not a valid PDF (size=${pdfSize})`);
+      if (pdfSize < 1000) fail(`Generated PDF ${pdfName} is too small (size=${pdfSize})`);
+      for (const expected of [packetNames, 'Full plan', 'TEST Florist', '$1,250.00', 'TEST Coordinator', '555-0199']) {
+        if (!extracted.includes(expected)) miss(c, `Generated PDF ${pdfName} missing "${expected}"`);
+      }
 
       // Dismiss the iOS Share Sheet cleanly and confirm we return to the Packet screen without error.
-      for (let k = 0; k < 4; k++) {
-        const els = c.ui.tree();
-        const close = els.find(e => /^(Close|Cancel)$/i.test(e.text) && e.enabled);
-        if (close) {
-          const p = center(close.box);
-          c.ui.touchPoint(p.x, p.y, 'share-close');
-        } else {
-          c.ui.touchPoint(20, 120, 'share-outside');
-        }
-        if (c.ui.waitFor(
-          els2 => find(els2, 'Print or send ›') && !els2.some(e => /^(Save to Files|PDF Document)$/i.test(e.text)),
-          8_000,
-          'share sheet to close',
-          false,
-        )) break;
-      }
+      closeSheet(c, 'share', SHARE_ACTIONS);
       waitScreen(c, 'Print or send ›', 'Packet screen after dismissing Share Sheet');
       absent(c, /Could not prepare|Sharing is unavailable|Could not create the PDF/i, 'Packet: no export error');
 
-      return `Owner added payment (TEST Florist $1,250.00), added contact (TEST Coordinator 555-0199), and exported "${pdfName}" (${pdfSize} bytes, ${pdfMagic}); iOS Share Sheet opened ("${sheet?.text ?? ''}") and dismissed cleanly`;
+      return `Owner added payment (TEST Florist $1,250.00), added contact (TEST Coordinator 555-0199), and exported "${pdfName}" (${pdfSize} bytes, Full plan PDF verified with payment & contact); iOS Share Sheet opened (${matchedActions.join(', ')}) and dismissed cleanly`;
     },
   },
 };
