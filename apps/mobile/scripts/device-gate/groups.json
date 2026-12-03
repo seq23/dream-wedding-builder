@@ -1,6 +1,6 @@
 {
   "_why": "checks per Simulator (3 parallel macOS jobs)",
   "A": ["first-open", "main-task"],
-  "B": ["paid-screens-locked", "paywall"],
+  "B": ["paid-screens-locked", "paywall", "owner-planner-and-export"],
   "C": ["ai-draft-report", "settings-and-delete", "owner-extras"]
 }
