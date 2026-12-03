@@ -11,6 +11,7 @@ import { plannerHref } from '@/lib/planner-seed';
 import { PlannerCta } from '@/components/PlannerCta';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { questionHeading } from '@/lib/question-heading.mjs';
 
 // One renderer, six hand-written records. The records carry genuinely different
 // content - different questions, different answers, different tables - so this is
@@ -65,14 +66,14 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
         its answer to drive a click cannot be cited, and being citable is the
         entire reason this page exists. */}
     <section className="rounded-[12px] bg-linen p-7 md:p-9" data-testid="landing-direct-answer">
-      <h2 className="font-serif text-4xl">{shape ? "Quick answer" : "The short answer"}</h2>
+      <h2 className="font-serif text-4xl">{questionHeading(shape ? "Quick answer" : "The short answer")}</h2>
       {landing.directAnswer.map((paragraph) => <p key={paragraph} className="mt-4 text-lg leading-8 text-charcoal/75">{paragraph}</p>)}
     </section>
 
     {children}
 
     {landing.table && <section className="rounded-[12px] bg-white p-7 md:p-9">
-      <h2 className="font-serif text-4xl">{landing.table.caption}</h2>
+      <h2 className="font-serif text-4xl">{questionHeading(landing.table.caption)}</h2>
       <div className="mt-5 overflow-x-auto">
         <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
           <thead><tr>{landing.table.columns.map((column) => <th key={column} scope="col" className="border-b border-charcoal/15 p-3 font-bold">{column}</th>)}</tr></thead>
@@ -83,13 +84,13 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     </section>}
 
     {landing.sections.map((section) => <section key={section.heading} className="rounded-[12px] bg-white p-7 md:p-9">
-      <h2 className="font-serif text-4xl md:text-5xl">{shape ? (landing.slug === 'wedding-cost-per-guest' ? ['Which costs change with the guest count?', 'What does cost per guest tell me?', 'What can I change if the budget does not fit?'] : ['How do I compare wedding budget tradeoffs?', 'Which tradeoffs can reduce the total?', 'Which cuts can create extra costs?'])[landing.sections.indexOf(section)] ?? section.heading : section.heading}</h2>
+      <h2 className="font-serif text-4xl md:text-5xl">{shape ? (landing.slug === 'wedding-cost-per-guest' ? ['Which costs change with the guest count?', 'What does cost per guest tell me?', 'What can I change if the budget does not fit?'] : ['How do I compare wedding budget tradeoffs?', 'Which tradeoffs can reduce the total?', 'Which cuts can create extra costs?'])[landing.sections.indexOf(section)] ?? questionHeading(section.heading) : questionHeading(section.heading)}</h2>
       {section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-base leading-7 text-charcoal/70">{paragraph}</p>)}
       {section.bullets && <ul className="mt-5 grid gap-3">{section.bullets.map((item) => <li key={item} className="rounded-2xl bg-ivory p-4 leading-7">{item}</li>)}</ul>}
     </section>)}
 
     {landing.sources?.length ? <section className="rounded-[12px] border border-charcoal/10 bg-white p-7" data-testid="landing-sources">
-      <h2 className="font-serif text-3xl">Sources</h2>
+      <h2 className="font-serif text-3xl">{questionHeading('Sources')}</h2>
       <ul className="mt-4 grid gap-2 text-sm leading-6">{landing.sources.map((source) => <li key={source.url}><a href={source.url} rel="noopener" className="underline underline-offset-4 [overflow-wrap:anywhere]">{source.label}</a> <span className="text-charcoal/55">· {source.note ?? `read ${source.read}`}</span></li>)}</ul>
     </section> : null}
 
@@ -97,7 +98,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
         stated as three specific things rather than a promise. */}
     <section className="no-print rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-10" data-testid="landing-planner-cta">
       <p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">No account, no app · your plan stays in your browser</p>
-      <h2 className="mt-3 font-serif text-4xl md:text-5xl">Now answer it for your wedding</h2>
+      <h2 className="mt-3 font-serif text-4xl md:text-5xl">{questionHeading('Now answer it for your wedding')}</h2>
       <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">Everything above is true in general. These three things are only answerable for you:</p>
       <ul className="mt-5 grid gap-3">{landing.plannerAdds.map((item) => <li key={item} className="rounded-2xl bg-linen p-4 leading-7">{item}</li>)}</ul>
       {landing.categoryContrast && <p className="mt-5 border-l-4 border-charcoal/25 pl-4 leading-7 text-charcoal/70" data-testid="landing-category-contrast">{landing.categoryContrast} <Link href={hrefFrom(landing.host, '/methodology')} className="font-bold underline underline-offset-4">How constraint-first planning differs</Link></p>}
@@ -106,21 +107,21 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     </section>
     {!shape && <PlannerCta label={landing.ctaLabel} seed={landing.seed} />}
 
-    <section id={shape ? "budget-faq" : undefined}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">Frequently asked questions</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
+    <section id={shape ? "budget-faq" : undefined}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">{questionHeading('Frequently asked questions')}</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
 
     {landing.seeAlso?.length ? <section className="no-print rounded-[12px] border border-charcoal/10 bg-white p-7" data-testid="landing-see-also">
-      <h2 className="font-serif text-4xl">Also on this site</h2>
+      <h2 className="font-serif text-4xl">{questionHeading('Also on this site')}</h2>
       <div className="mt-5 grid gap-3 md:grid-cols-2">{landing.seeAlso.map((item) => <Link key={item.path} href={hrefFrom(landing.host, item.path)} className="rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{item.label} →</Link>)}</div>
     </section> : null}
 
     {related.length > 0 && <section className="no-print rounded-[12px] border border-charcoal/10 bg-white p-7">
-      <h2 className="font-serif text-4xl">Related planning questions</h2>
+      <h2 className="font-serif text-4xl">{questionHeading('Related planning questions')}</h2>
       <div className="mt-5 grid gap-3 md:grid-cols-2">{related.map((item) => <a key={item.slug} href={canonicalUrl(item.host, `/${item.slug}`)} className="rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{item.question} →</a>)}</div>
     </section>}
 
     {product && !shape && <section className="no-print rounded-[12px] bg-charcoal p-7 text-linen md:p-10">
       <p className="text-xs font-bold uppercase tracking-[.22em] text-linen/55">If you want the working file</p>
-      <h2 className="mt-3 font-serif text-5xl">{product.name}</h2>
+      <h2 className="mt-3 font-serif text-5xl">What does {product.name} add?</h2>
       <p className="mt-4 max-w-3xl text-linen/75">The planner is free and always will be. {product.name} is the working file for the plan it produces — the version you fill in, print, and hand to a vendor.</p>
       <Link className="mt-6 inline-flex rounded-2xl bg-linen px-6 py-4 font-bold text-charcoal" href={hrefFrom(landing.host, product.route)}>Review {product.name} — ${product.price}</Link>
     </section>}

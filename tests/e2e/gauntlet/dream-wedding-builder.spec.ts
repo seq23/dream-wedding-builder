@@ -204,6 +204,6 @@ test('authority pages render substantive content and route to owned product', as
   expect(res.headers()['location']).toMatch(/\/wedding-cost-per-guest$/);
   await page.goto('/wedding-cost-per-guest');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('What a wedding costs per guest');
-  await expect(page.getByRole('heading', { name: 'Quick answer' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What is the quick answer?' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Review Wedding Budget Spreadsheet/ }).first()).toBeVisible();
 });

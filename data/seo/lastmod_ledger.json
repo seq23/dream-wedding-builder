@@ -2,19 +2,19 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "4668ac480816843eaea27f38a39417008376f2da",
+  "generated_from_commit": "28d14729eadd32ff32f71d564f5f240ec5f4ec37",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
-      "lastmod": "2026-11-29",
-      "source": "app/page.tsx"
+      "lastmod": "2026-12-03",
+      "source": "app/page.tsx (uncommitted at generation; pinned to run date)"
     },
     "/about": {
       "lastmod": "2026-11-29",
       "source": "app/about/page.tsx"
     },
     "/amazon/courthouse-wedding-planner": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-03",
       "source": "data/seo/editorial_page_shape.json#amazon/courthouse-wedding-planner"
     },
     "/amazon/maid-of-honor-handbook": {
@@ -44,10 +44,6 @@
     "/amazon/wedding-vows": {
       "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-vows"
-    },
-    "/backyard-wedding-planning": {
-      "lastmod": "2026-09-02",
-      "source": "app/backyard-wedding-planning/page.tsx"
     },
     "/courthouse-wedding": {
       "lastmod": "2026-11-21",
@@ -140,10 +136,6 @@
     "/methodology": {
       "lastmod": "2026-11-27",
       "source": "app/methodology/page.tsx"
-    },
-    "/micro-wedding-planning": {
-      "lastmod": "2026-09-02",
-      "source": "app/micro-wedding-planning/page.tsx"
     },
     "/nigerian-traditional-and-white-wedding": {
       "lastmod": "2026-11-21",
@@ -249,10 +241,6 @@
       "lastmod": "2026-11-29",
       "source": "data/seo/consolidated_decisions.json#/wedding-planning-checklist"
     },
-    "/wedding-planning-reality-check": {
-      "lastmod": "2026-09-02",
-      "source": "app/wedding-planning-reality-check/page.tsx"
-    },
     "/wedding-seating-chart": {
       "lastmod": "2026-11-04",
       "source": "data/seo/editorial_page_shape.json#wedding-seating-chart"
@@ -268,10 +256,6 @@
     "/wedding-without-a-coordinator": {
       "lastmod": "2026-11-21",
       "source": "app/wedding-without-a-coordinator/page.tsx"
-    },
-    "/what-to-do-6-months-before-the-wedding": {
-      "lastmod": "2026-09-02",
-      "source": "app/what-to-do-6-months-before-the-wedding/page.tsx"
     },
     "/who-pays-for-what-wedding": {
       "lastmod": "2026-11-21",

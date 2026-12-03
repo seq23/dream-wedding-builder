@@ -9,6 +9,7 @@ import { SampleSignup } from '@/components/SampleSignup';
 import searchLoopConfig from '@/search-loop.config.json';
 import searchLoopLedger from '@/data/search-loop/pages.json';
 import { searchLoopPages } from '@/lib/search-loop-pages.mjs';
+import { questionHeading } from '@/lib/question-heading.mjs';
 
 // The hub for the pages the shared search engine (seq23/search-loop) publishes
 // under /questions/ (owner ruling 1 Nov 2026: new pages publish straight away).
@@ -42,7 +43,7 @@ export default function Questions() {
       : <p className="rounded-[12px] border border-charcoal/10 bg-white p-5 text-charcoal/70">The first answers are being written. Until then, the <Link href="/guides" className="underline underline-offset-4">planning guides</Link> cover the same ground in depth.</p>}
     <SampleSignup/>
     <section className="rounded-[12px] bg-charcoal p-7 text-linen md:p-10">
-      <h2 className="font-serif text-4xl">Plan it from one checklist</h2>
+      <h2 className="font-serif text-4xl">{questionHeading('Plan it from one checklist')}</h2>
       <p className="mt-4 max-w-3xl text-linen/75">The Wedding Checklist PDF dates about 100 tasks from your wedding day, from a year or more out to the weeks after, with printable pages to track them.</p>
       <a className="mt-6 inline-flex rounded-2xl bg-linen px-6 py-4 font-bold text-charcoal" href={searchLoopConfig.action.url}>{searchLoopConfig.action.label}</a>
     </section>

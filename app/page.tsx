@@ -159,6 +159,40 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
     </details>
   </section>
 
+  {/* Four planner landings folded in on 3 Dec 2026 (Search Readiness f4: no Google impressions in
+      90 days): /wedding-planning-reality-check, /what-to-do-6-months-before-the-wedding,
+      /backyard-wedding-planning and /micro-wedding-planning now 301 here (data/seo/page_rescue.json,
+      data/search-loop/consolidation-ledger.json). Their answers moved with them. */}
+  <section id="planning-starting-points" aria-labelledby="starting-points-heading" className="scroll-mt-24 rounded-[12px] border border-charcoal/10 bg-white p-7 md:p-10" data-testid="home-starting-points">
+    <p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Starting points</p>
+    <h2 id="starting-points-heading" className="mt-3 font-serif text-4xl md:text-5xl">Where do we start if we have no idea what a wedding costs?</h2>
+    <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">Do not pick a budget number first. Settle five things, in this order; they decide the cost, and the cost does not decide them. A published national average is the worst starting point: it mixes a 200-guest city hotel with a 40-guest restaurant lunch, rarely says what it includes, and becomes the number you judge every quote against.</p>
+    <ul className="mt-4 grid gap-2 leading-7 text-charcoal/75 md:grid-cols-2">
+      <li className="rounded-2xl bg-ivory p-4"><strong>Guest count, roughly.</strong> The largest cost driver: 30, 80, 150 or 250.</li>
+      <li className="rounded-2xl bg-ivory p-4"><strong>Region.</strong> Cost varies more between markets than between most vendor choices within one.</li>
+      <li className="rounded-2xl bg-ivory p-4"><strong>Season and day.</strong> Off-peak and non-Saturday move pricing more than any negotiation.</li>
+      <li className="rounded-2xl bg-ivory p-4"><strong>Format.</strong> A seated dinner, a lunch, a cocktail reception and a restaurant buyout are four different cost structures.</li>
+      <li className="rounded-2xl bg-ivory p-4 md:col-span-2"><strong>What is protected.</strong> The two or three things you would keep if the budget halved; it makes every later tradeoff decidable.</li>
+    </ul>
+    <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">A first venue quote is not a total. Tax and service charge together often add 25% or more, and ceremony fee, cake cutting, corkage, security, valet, overtime, vendor meals and setup and strike labour are commonly separate lines. Ask for the all-in figure in writing, with every add-on named.</p>
+
+    <h3 className="mt-9 font-serif text-3xl">What should we do six months before the wedding?</h3>
+    <p className="mt-3 max-w-3xl leading-7 text-charcoal/70">Six months out the work is turning shortlists into signed contracts, and it is the last comfortable moment to change anything structural. Work the list by dependency, not by ease: if you are behind, start from the earliest unfinished item.</p>
+    <ul className="mt-4 grid gap-2 leading-7 text-charcoal/75">
+      <li><strong>12 months:</strong> budget position, guest list draft, venue and date, and the vendors that book out furthest: photographer and band or DJ.</li>
+      <li><strong>9 months:</strong> save-the-dates, attire ordered, catering tasting scheduled, hotel block opened, officiant confirmed.</li>
+      <li><strong>6 months:</strong> invitations designed, catering and bar contracted, hair and makeup booked, florist contracted, a written timeline sent to every booked vendor.</li>
+      <li><strong>3 months:</strong> invitations mailed, menu and bar final, alterations begun, rain plan confirmed in writing, transport booked.</li>
+      <li><strong>1 month:</strong> RSVPs closed, final headcount to the caterer, seating chart, final payments scheduled, day-of timeline distributed, marriage licence.</li>
+    </ul>
+    <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">Genuinely late at six months: anything with a lead time you do not control, such as attire (ordering plus alterations often runs four to six months), printed stationery and vendors whose calendars fill a year ahead. Not late: favours, signage, playlists and welcome bags.</p>
+
+    <h3 className="mt-9 font-serif text-3xl">Is a backyard or a micro wedding actually cheaper?</h3>
+    <p className="mt-3 max-w-3xl leading-7 text-charcoal/70">A backyard removes the site fee and adds everything it was paying for: power (usually a generator), a tent as the rain plan, restroom trailers, caterer prep space, level ground, parking and a delivery route, permits and noise rules, event insurance, and waste removal and lawn repair. Under about 50 guests on a property with parking, a level lawn and an indoor fallback, it is usually cheaper. From 50 to 75 it turns on whether you need a tent. Above about 75, the infrastructure usually costs more than a venue that already owns it.</p>
+    <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">Below about 50 guests a wedding is a different event, not a smaller one. Shuttles, escort-card displays, multiple bars and a full planning team stop mattering. Food quality, the proportions and light of the room, timeline pacing and the guest list start mattering more. Per guest it costs more, because photography, officiant and licence cost the same at 20 as at 200; the best small venues are often restaurants, private dining rooms and homes. For a courthouse wedding the ceremony is fixed and brief, so plan the hours either side of it: a short photography booking and somewhere booked straight afterwards, even one restaurant table.</p>
+    <p className="mt-6 text-sm leading-6 text-midnight-muted">Figures here are published planning benchmarks, not quotes. Permits, licence rules and venue terms vary by place; confirm each in writing. <Link href="/free-wedding-planner" className="font-bold underline underline-offset-4">Put your own five numbers into the free planner →</Link></p>
+  </section>
+
   <section aria-labelledby="home-faq"><p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Questions couples ask</p><h2 id="home-faq" className="mt-3 font-serif text-4xl md:text-5xl">Wedding Checklist PDF questions</h2><div className="mt-6 grid gap-4">{(home.faqs ?? []).map((item) => <details key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-4 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
   <JsonLd data={homeSchemaNodes({ host: HOST, path: '/', headline: TITLE, description: DESCRIPTION, faqs: home.faqs ?? [], steps: home.steps ?? [], breadcrumbs: [{ name: 'Dream Wedding Builder', canonical: 'https://weddingplannerfree.com/' }], ...dateModifiedFor('/') })} />
 </div>}

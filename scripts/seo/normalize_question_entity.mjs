@@ -26,7 +26,18 @@
 // name, so nothing tied the visible byline "Published <date> · Dream Wedding
 // Builder" to the author. The node stays untyped, so it is still a reference and
 // never a second, thin Organization for c1 to read first.
+//
+// Two visible fixes ride the same pass (Search Readiness q1, 3 Dec 2026:
+// /questions/diy-wedding-planning-checklist-printable failed b3 and c6):
+//  - b3: every H2 goes through lib/question-heading.mjs, the helper the app templates
+//    use, so "What the sources say", "Related questions" and "How to organize ..."
+//    read as the questions they answer.
+//  - c6: the date line "Published <date> · Dream Wedding Builder" named the brand but
+//    never as the author. It now reads "By Dream Wedding Builder · Published <date>",
+//    the name linked to the About page with rel="author", as components/seo/PageByline
+//    prints it on the app's own pages.
 import { readQuestionRetirements } from '../../lib/question-retirements.mjs';
+import { questionH2s, authorByline } from '../../lib/question-heading.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -88,7 +99,7 @@ for (const file of pages) {
   const before = fs.readFileSync(p, 'utf8');
   const changed = [];
   let blocks = 0;
-  const after = before.replace(BLOCK, (whole, json) => {
+  const after = authorByline(questionH2s(before), brandName).replace(BLOCK, (whole, json) => {
     blocks += 1;
     let data;
     try { data = JSON.parse(json); } catch {
@@ -112,4 +123,4 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log(`[normalize:question-entity] OK: ${seen} page(s) read, ${rewritten} rewritten to point author/publisher at ${brandId}`);
+console.log(`[normalize:question-entity] OK: ${seen} page(s) read, ${rewritten} rewritten (author/publisher at ${brandId}, question H2s, author byline)`);

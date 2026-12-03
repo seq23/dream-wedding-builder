@@ -29,7 +29,8 @@ export const SAMPLE_CONSENT = 'Also send me 3 short planning emails, a few days 
 // Checklist PDF for a typed-in address. The page also shows the PDF link once the
 // address is in, so nobody is left waiting on an email.
 // privacyHref comes from hrefFrom() on pages served on a product host, so the link never hops hosts.
-export function SampleSignup({ heading = 'Try 3 pages of the checklist free', privacyHref = '/privacy' }: { heading?: string; privacyHref?: string }) {
+// The heading is an H2, so it is the question the block answers (Search Readiness b3).
+export function SampleSignup({ heading = 'Can I try 3 pages of the checklist free?', privacyHref = '/privacy' }: { heading?: string; privacyHref?: string }) {
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState('');

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { questionHeading } from '@/lib/question-heading.mjs';
 
 // recommendation_summary - the block the external review agent asked for on 913
 // of 913 accepted recommendations, the single most requested block in the
@@ -33,7 +34,7 @@ export function RecommendationSummary({
     data-content-block="recommendation_summary"
     className="scroll-mt-28 rounded-[12px] border border-charcoal/10 bg-linen p-7 md:p-9 recommendation-summary"
   >
-    <h2 className="font-serif text-4xl">What this page recommends</h2>
+    <h2 className="font-serif text-4xl">{questionHeading('What this page recommends')}</h2>
     <p className="mt-4 max-w-4xl text-lg leading-8 text-charcoal/75">{text}</p>
     {product && <p className="mt-5 text-base leading-7 text-charcoal/70">Recommended tool: {productHref
       ? <Link href={productHref} className="font-bold underline underline-offset-4">{product.name} — ${product.price}</Link>

@@ -112,7 +112,7 @@ describe('wedding editorial consolidation and domain isolation', () => {
   });
   it('serves shared planning only on the main site while leaving operational routes available', () => {
     for (const host of CANONICAL_HOSTS.filter(h => h !== pageRescue.main_host)) {
-      for (const path of ['/questions/example-question', '/wedding-guest-list-template', '/what-to-do-6-months-before-the-wedding']) {
+      for (const path of ['/questions/example-question', '/wedding-guest-list-template', '/wedding-to-do-list']) {
         const response = middleware(new NextRequest(`https://${host}${path}`, { headers: { host } }));
         expect(response.status).toBe(301);
         expect(response.headers.get('location')).toBe(`https://${pageRescue.main_host}${path}`);

@@ -98,7 +98,11 @@
     "/questions/wedding-planning-checklist-advice": "/guides/wedding-planning-timeline",
     "/questions/basic-wedding-planning-checklist": "/guides/wedding-planning-timeline",
     "/questions/wedding-planning-detailed-checklist": "/guides/wedding-planning-timeline",
-    "/trends": "/"
+    "/trends": "/",
+    "/wedding-planning-reality-check": "/",
+    "/what-to-do-6-months-before-the-wedding": "/",
+    "/backyard-wedding-planning": "/",
+    "/micro-wedding-planning": "/"
   },
   "reason": "One substantive guide per intent; numeric, venue and handoff variants fold into their owning working guide. General planning belongs to the main checklist site. New generated variants require distinct authored content and an explicit kept-ledger decision.",
   "kept_paths_by_host": {
@@ -113,7 +117,6 @@
       "/amazon/wedding-seating-chart",
       "/amazon/wedding-vendor-questions",
       "/amazon/wedding-vows",
-      "/backyard-wedding-planning",
       "/disclaimer",
       "/editorial-policy",
       "/free-wedding-planner",
@@ -130,7 +133,6 @@
       "/guides/wedding-rehearsal-timeline",
       "/guides/wedding-seating-chart-accessibility",
       "/methodology",
-      "/micro-wedding-planning",
       "/photos",
       "/printable-wedding-checklist",
       "/privacy",
@@ -147,8 +149,6 @@
       "/wedding-cost-per-guest",
       "/wedding-guest-list-template",
       "/wedding-planning-checklist",
-      "/wedding-planning-reality-check",
-      "/what-to-do-6-months-before-the-wedding",
       "/courthouse-wedding",
       "/maid-of-honor-duties",
       "/zola-vs-the-knot",

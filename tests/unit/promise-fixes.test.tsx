@@ -48,7 +48,7 @@ describe('every published guide carries the five things the About page promises'
     it(`/guides/${page.slug} shows its worked example, its mistakes and its boundary`, async () => {
       const html = renderToStaticMarkup(await Guide({ params: Promise.resolve({ slug: page.slug }) }));
       const visible = text(html);
-      expect(visible).toContain('Quick answer');
+      expect(visible).toMatch(/quick answer/i);
       expect(html).toContain('data-testid="guide-example"');
       const example = page.examples.find((e) => e.title !== 'Control check')!;
       expect(visible).toContain(esc(example.body));

@@ -9,6 +9,42 @@
       "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingchecklistpdf.com-fold-root)",
       "redirect": "/trends -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
       "moved": "The standout ideas catalogue (every idea in data/trends.ts with its filters and Add-to-plan), its intro, the line on turning an idea into a booked line item, and the idea submission form now sit in the homepage's #standout-ideas section; the free planner's 'See every standout idea' link points there."
+    },
+    {
+      "at": "2026-12-03",
+      "from": "/wedding-planning-reality-check",
+      "into": "/",
+      "query": null,
+      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root)",
+      "redirect": "/wedding-planning-reality-check -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "moved": "The five numbers that decide the cost (guest count, region, season and day, format, what is protected), why a national average misleads, and why a first venue quote is not a total now sit in the homepage #planning-starting-points section."
+    },
+    {
+      "at": "2026-12-03",
+      "from": "/what-to-do-6-months-before-the-wedding",
+      "into": "/",
+      "query": null,
+      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root)",
+      "redirect": "/what-to-do-6-months-before-the-wedding -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "moved": "The 12, 9, 6, 3 and 1 month sequence, the work-by-dependency rule, and what is and is not genuinely late at six months now sit in the homepage #planning-starting-points section."
+    },
+    {
+      "at": "2026-12-03",
+      "from": "/backyard-wedding-planning",
+      "into": "/",
+      "query": null,
+      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root)",
+      "redirect": "/backyard-wedding-planning -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "moved": "What a house has to supply (power, tent, restrooms, kitchen, ground, parking, permits, insurance, waste) and the under-50 / 50-75 / over-75 guest break points now sit in the homepage #planning-starting-points section."
+    },
+    {
+      "at": "2026-12-03",
+      "from": "/micro-wedding-planning",
+      "into": "/",
+      "query": null,
+      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root)",
+      "redirect": "/micro-wedding-planning -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "moved": "What stops and starts mattering below about 50 guests, why per-guest cost rises, where small weddings are held, and the courthouse plan-the-hours-around-it note now sit in the homepage #planning-starting-points section; the courthouse detail is also on /courthouse-wedding."
     }
   ]
 }
