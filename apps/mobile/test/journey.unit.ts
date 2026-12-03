@@ -73,6 +73,33 @@ test('the client turns a bad reply or no connection into a plain message, and an
   assert.equal(sent, 1);
 });
 
+test('the client retries once on a transient network error, never on a bad server reply', async () => {
+  let tries = 0;
+  const recovered = await weddingReadClient(false, async () => {
+    tries++;
+    if (tries === 1) throw new Error('TLS handshake closed');
+    return { ok: true, json: async () => ({ ok: true, read, reason: 'ai', remaining: 2, limit: 3 }) };
+  }, 0).request(answers);
+  assert.equal(recovered.ok, true);
+  assert.equal(tries, 2);
+
+  let badTries = 0;
+  const bad = await weddingReadClient(false, async () => {
+    badTries++;
+    return { ok: false, json: async () => ({ ok: false }) };
+  }, 0).request(answers);
+  assert.equal(bad.ok, false);
+  assert.equal(badTries, 1, 'server error is not retried');
+
+  let downTries = 0;
+  const down = await weddingReadClient(false, async () => {
+    downTries++;
+    throw new Error('offline');
+  }, 0).request(answers);
+  assert.ok(!down.ok && down.message === READ_FAILED);
+  assert.equal(downTries, 2, 'network error retries once then returns READ_FAILED');
+});
+
 test('the label says honestly who wrote it', () => {
   assert.match(readLabel('ai', 'ai'), /AI planner, not a person/);
   assert.match(readLabel('fixed', 'visitor_limit'), /three AI answers/);

@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-24T22:45:21.141Z",
+  "generated_at": "2026-12-02T11:18:35.592Z",
   "rule": "A target is kept only with a measured number: Search Console impressions in the rolling 28-day window (gsc_truth.json) or a keyword-volume figure held in data/authority_scale/query_atlas.json / data/queries/evidence/evidence_queries.json. Everything else is dropped with its reason. Numbers are never estimated.",
   "hosts": {
     "weddingseatingchartmaker.com": {
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-10-26",
-          "end": "2026-11-22"
+          "start": "2026-11-03",
+          "end": "2026-11-30"
         },
         "totals": {
           "clicks": 0,
-          "impressions": 3,
+          "impressions": 2,
           "ctr": 0,
-          "position": 22
+          "position": 30.5
         }
       },
       "target_count": 3,
@@ -111,14 +111,14 @@
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-10-26",
-          "end": "2026-11-22"
+          "start": "2026-11-03",
+          "end": "2026-11-30"
         },
         "totals": {
           "clicks": 0,
-          "impressions": 3,
+          "impressions": 0,
           "ctr": 0,
-          "position": 3
+          "position": 0
         }
       },
       "target_count": 3,
@@ -208,20 +208,20 @@
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-10-26",
-          "end": "2026-11-22"
+          "start": "2026-11-03",
+          "end": "2026-11-30"
         },
         "totals": {
           "clicks": 0,
-          "impressions": 74,
+          "impressions": 141,
           "ctr": 0,
-          "position": 58.5
+          "position": 59.255319148936174
         }
       },
-      "target_count": 15,
+      "target_count": 21,
       "dropped_count": 5,
       "by_source": {
-        "google_search_console": 13,
+        "google_search_console": 19,
         "semrush_keyword_magic": 2
       },
       "targets": [
@@ -229,8 +229,8 @@
           "query": "wedding timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 20,
-          "position": 56.7,
+          "number": 35,
+          "position": 52.6,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -239,12 +239,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 20,
+              "number": 35,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 56.7,
+              "position": 52.6,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -261,8 +261,8 @@
           "query": "wedding day timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 12,
-          "position": 68.8,
+          "number": 30,
+          "position": 68.3,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -271,12 +271,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 12,
+              "number": 30,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 68.8,
+              "position": 68.3,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -293,8 +293,8 @@
           "query": "wedding schedule template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 7,
-          "position": 62.4,
+          "number": 17,
+          "position": 62.6,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -303,12 +303,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 7,
+              "number": 17,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 62.4,
+              "position": 62.6,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -319,8 +319,8 @@
           "query": "wedding ceremony timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 6,
-          "position": 69,
+          "number": 8,
+          "position": 69.6,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -329,12 +329,38 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 6,
+              "number": 8,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 69,
+              "position": 69.6,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding day schedule template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 8,
+          "position": 62.6,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 8,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 62.6,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -345,8 +371,8 @@
           "query": "bridal party timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 3,
-          "position": 51.7,
+          "number": 5,
+          "position": 52.4,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -355,12 +381,38 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 3,
+              "number": 5,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 51.7,
+              "position": 52.4,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding day of timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 66.5,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 66.5,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -383,62 +435,10 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 68.7,
-              "pages": [
-                "https://weddingtimelinetemplate.com/wedding-timeline-template"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding day of timeline template",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 3,
-          "position": 66.7,
-          "pages": [
-            "https://weddingtimelinetemplate.com/wedding-timeline-template"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 3,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 66.7,
-              "pages": [
-                "https://weddingtimelinetemplate.com/wedding-timeline-template"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding day schedule template",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 2,
-          "position": 64,
-          "pages": [
-            "https://weddingtimelinetemplate.com/wedding-timeline-template"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 2,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 64,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -449,8 +449,34 @@
           "query": "wedding planning timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
+          "number": 3,
+          "position": 64.7,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 64.7,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
           "number": 2,
-          "position": 64.5,
+          "position": 87,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -461,10 +487,36 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 64.5,
+              "position": 87,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding event timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 46,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 46,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -487,10 +539,36 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 66,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "destination wedding timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 65,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 65,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -513,10 +591,36 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 78,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding party timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 55,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 55,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -539,10 +643,62 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 57,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding timeline planner",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 74,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 74,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding timeline templates",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 46,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 46,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -565,8 +721,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 65,
               "pages": [
@@ -648,45 +804,44 @@
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-10-26",
-          "end": "2026-11-22"
+          "start": "2026-11-03",
+          "end": "2026-11-30"
         },
         "totals": {
-          "clicks": 0,
-          "impressions": 250,
-          "ctr": 0,
-          "position": 59.06
+          "clicks": 1,
+          "impressions": 457,
+          "ctr": 0.002188183807439825,
+          "position": 59.80962800875273
         }
       },
-      "target_count": 70,
-      "dropped_count": 20,
+      "target_count": 84,
+      "dropped_count": 0,
       "by_source": {
-        "google_search_console": 69,
-        "semrush_keyword_magic": 1
+        "google_search_console": 84
       },
       "targets": [
         {
-          "query": "free wedding planner",
+          "query": "destination wedding checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 23,
-          "position": 68.7,
+          "number": 36,
+          "position": 91,
           "pages": [
-            "https://weddingchecklistpdf.com/free-wedding-planner"
+            "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
           ],
           "route": null,
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 23,
+              "number": 36,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 68.7,
+              "position": 91,
               "pages": [
-                "https://weddingchecklistpdf.com/free-wedding-planner"
+                "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
               ]
             }
           ]
@@ -695,8 +850,60 @@
           "query": "wedding coordinator checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
+          "number": 30,
+          "position": 55.4,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 30,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 55.4,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding planner",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 20,
+          "position": 67.4,
+          "pages": [
+            "https://weddingchecklistpdf.com/free-wedding-planner"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 20,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 67.4,
+              "pages": [
+                "https://weddingchecklistpdf.com/free-wedding-planner"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "day of wedding coordinator checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
           "number": 15,
-          "position": 55.3,
+          "position": 71.5,
           "pages": [
             "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
           ],
@@ -707,38 +914,12 @@
               "metric": "impressions_28d",
               "number": 15,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 55.3,
+              "position": 71.5,
               "pages": [
                 "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "destination wedding checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 14,
-          "position": 83.9,
-          "pages": [
-            "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
-          ],
-          "route": "/guides/destination-wedding-checklist",
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 14,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 83.9,
-              "pages": [
-                "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
               ]
             }
           ]
@@ -747,8 +928,8 @@
           "query": "destination wedding checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 11,
-          "position": 57.8,
+          "number": 14,
+          "position": 50.9,
           "pages": [
             "https://weddingchecklistpdf.com/guides",
             "https://weddingchecklistpdf.com/guides/destination-wedding-checklist",
@@ -759,12 +940,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 11,
+              "number": 14,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 57.8,
+              "position": 50.9,
               "pages": [
                 "https://weddingchecklistpdf.com/guides",
                 "https://weddingchecklistpdf.com/guides/destination-wedding-checklist",
@@ -777,35 +958,29 @@
           "query": "wedding checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 10,
-          "position": 76.4,
+          "number": 13,
+          "position": 77.1,
           "pages": [
+            "https://weddingchecklistpdf.com/printable-wedding-checklist",
             "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-            "https://weddingchecklistpdf.com/guides",
-            "https://weddingchecklistpdf.com/printable-wedding-checklist"
+            "https://weddingchecklistpdf.com/guides"
           ],
-          "route": "/products/checklist-pdf",
+          "route": null,
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 10,
+              "number": 13,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 76.4,
+              "position": 77.1,
               "pages": [
+                "https://weddingchecklistpdf.com/printable-wedding-checklist",
                 "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-                "https://weddingchecklistpdf.com/guides",
-                "https://weddingchecklistpdf.com/printable-wedding-checklist"
+                "https://weddingchecklistpdf.com/guides"
               ]
-            },
-            {
-              "source": "semrush_keyword_magic",
-              "metric": "monthly_search_volume",
-              "number": 1300,
-              "file": "data/authority_scale/query_atlas.json"
             }
           ]
         },
@@ -813,8 +988,8 @@
           "query": "how much is a 100 person wedding",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 5,
-          "position": 91,
+          "number": 12,
+          "position": 92.3,
           "pages": [
             "https://weddingchecklistpdf.com/wedding-cost-per-guest"
           ],
@@ -823,12 +998,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 5,
+              "number": 12,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 91,
+              "position": 92.3,
               "pages": [
                 "https://weddingchecklistpdf.com/wedding-cost-per-guest"
               ]
@@ -836,45 +1011,11 @@
           ]
         },
         {
-          "query": "printable wedding checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 5,
-          "position": 84.4,
-          "pages": [
-            "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-            "https://weddingchecklistpdf.com/printable-wedding-checklist"
-          ],
-          "route": "/products/checklist-pdf",
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 5,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 84.4,
-              "pages": [
-                "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-                "https://weddingchecklistpdf.com/printable-wedding-checklist"
-              ]
-            },
-            {
-              "source": "semrush_keyword_magic",
-              "metric": "monthly_search_volume",
-              "number": 480,
-              "file": "data/authority_scale/query_atlas.json"
-            }
-          ]
-        },
-        {
           "query": "wedding venue checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 5,
-          "position": 32.2,
+          "number": 12,
+          "position": 22.6,
           "pages": [
             "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf"
           ],
@@ -883,12 +1024,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 5,
+              "number": 12,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 32.2,
+              "position": 22.6,
               "pages": [
                 "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf"
               ]
@@ -896,49 +1037,23 @@
           ]
         },
         {
-          "query": "backyard wedding checklist pdf",
+          "query": "wedding coordinators checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 4,
-          "position": 9.3,
+          "number": 9,
+          "position": 72.3,
           "pages": [
-            "https://weddingchecklistpdf.com/backyard-wedding-planning"
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
           ],
           "route": null,
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 4,
+              "number": 9,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 9.3,
-              "pages": [
-                "https://weddingchecklistpdf.com/backyard-wedding-planning"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "day of wedding coordinator checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 4,
-          "position": 72.3,
-          "pages": [
-            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
-          ],
-          "route": "/guides/day-of-coordinator-checklist",
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 4,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 72.3,
               "pages": [
@@ -951,8 +1066,8 @@
           "query": "elopement checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 4,
-          "position": 92.5,
+          "number": 7,
+          "position": 94.9,
           "pages": [
             "https://weddingchecklistpdf.com/guides/elopement-planning-checklist"
           ],
@@ -961,14 +1076,224 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 4,
+              "number": 7,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 92.5,
+              "position": 94.9,
               "pages": [
                 "https://weddingchecklistpdf.com/guides/elopement-planning-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding venue questions checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 7,
+          "position": 8.9,
+          "pages": [
+            "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 7,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 8.9,
+              "pages": [
+                "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "backyard wedding checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 7.8,
+          "pages": [
+            "https://weddingchecklistpdf.com/backyard-wedding-planning"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 7.8,
+              "pages": [
+                "https://weddingchecklistpdf.com/backyard-wedding-planning"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "checklist for wedding coordinator",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 53.8,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 53.8,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much does a 100 person wedding cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 98.8,
+          "pages": [
+            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 98.8,
+              "pages": [
+                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinator guide",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 66.2,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 66.2,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 91.5,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides",
+            "https://weddingchecklistpdf.com/printable-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 91.5,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides",
+                "https://weddingchecklistpdf.com/printable-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "checklist for a wedding coordinator",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 65.3,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 65.3,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much does a wedding for 100 people cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 81,
+          "pages": [
+            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 81,
+              "pages": [
+                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
               ]
             }
           ]
@@ -990,8 +1315,8 @@
               "metric": "impressions_28d",
               "number": 4,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 89,
               "pages": [
@@ -1002,13 +1327,13 @@
           ]
         },
         {
-          "query": "wedding coordinator guide",
+          "query": "printable wedding checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 4,
-          "position": 61.5,
+          "position": 84.8,
           "pages": [
-            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+            "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
           ],
           "route": null,
           "measurements": [
@@ -1017,12 +1342,12 @@
               "metric": "impressions_28d",
               "number": 4,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 61.5,
+              "position": 84.8,
               "pages": [
-                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+                "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
               ]
             }
           ]
@@ -1043,8 +1368,8 @@
               "metric": "impressions_28d",
               "number": 4,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 66.5,
               "pages": [
@@ -1054,13 +1379,39 @@
           ]
         },
         {
-          "query": "checklist for wedding coordinator",
+          "query": "wedding vendor checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 90,
+          "pages": [
+            "https://weddingchecklistpdf.com/wedding-planning-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 90,
+              "pages": [
+                "https://weddingchecklistpdf.com/wedding-planning-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "destination wedding planning checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 3,
-          "position": 48.3,
+          "position": 72.3,
           "pages": [
-            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+            "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
           ],
           "route": null,
           "measurements": [
@@ -1069,12 +1420,12 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 48.3,
+              "position": 72.3,
               "pages": [
-                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+                "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
               ]
             }
           ]
@@ -1095,8 +1446,8 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 61.7,
               "pages": [
@@ -1106,15 +1457,13 @@
           ]
         },
         {
-          "query": "wedding planner checklist pdf",
+          "query": "how much is a wedding for 100 people",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 3,
-          "position": 74.3,
+          "position": 100,
           "pages": [
-            "https://weddingchecklistpdf.com/guides",
-            "https://weddingchecklistpdf.com/printable-wedding-checklist",
-            "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
           ],
           "route": null,
           "measurements": [
@@ -1123,24 +1472,22 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 74.3,
+              "position": 100,
               "pages": [
-                "https://weddingchecklistpdf.com/guides",
-                "https://weddingchecklistpdf.com/printable-wedding-checklist",
-                "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
               ]
             }
           ]
         },
         {
-          "query": "wedding planning checklist pdf",
+          "query": "wedding ceremony checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 3,
-          "position": 92,
+          "position": 86.3,
           "pages": [
             "https://weddingchecklistpdf.com/guides",
             "https://weddingchecklistpdf.com/printable-wedding-checklist"
@@ -1152,13 +1499,39 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 92,
+              "position": 86.3,
               "pages": [
                 "https://weddingchecklistpdf.com/guides",
                 "https://weddingchecklistpdf.com/printable-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinator wedding day checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 67.7,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 67.7,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
               ]
             }
           ]
@@ -1181,8 +1554,8 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 79.7,
               "pages": [
@@ -1194,13 +1567,13 @@
           ]
         },
         {
-          "query": "checklist for a wedding coordinator",
+          "query": "average cost per wedding guest",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 64.5,
+          "position": 98.5,
           "pages": [
-            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
           ],
           "route": null,
           "measurements": [
@@ -1209,12 +1582,116 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 64.5,
+              "position": 98.5,
               "pages": [
-                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "average wedding budget for 150 guests",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 46,
+          "pages": [
+            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 46,
+              "pages": [
+                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "backyard wedding planning checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 64,
+          "pages": [
+            "https://weddingchecklistpdf.com/backyard-wedding-planning"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 64,
+              "pages": [
+                "https://weddingchecklistpdf.com/backyard-wedding-planning"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "budget for 100 person wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 83.5,
+          "pages": [
+            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 83.5,
+              "pages": [
+                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "destination weddings checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 70.5,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 70.5,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
               ]
             }
           ]
@@ -1235,8 +1712,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 86.5,
               "pages": [
@@ -1261,8 +1738,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 77.5,
               "pages": [
@@ -1287,8 +1764,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 72,
               "pages": [
@@ -1313,8 +1790,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 86,
               "pages": [
@@ -1339,38 +1816,12 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 83,
               "pages": [
                 "https://weddingchecklistpdf.com/free-wedding-planner"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "how much does a wedding for 100 people cost",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 2,
-          "position": 65,
-          "pages": [
-            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 2,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 65,
-              "pages": [
-                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
               ]
             }
           ]
@@ -1392,41 +1843,13 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 78.5,
               "pages": [
                 "https://weddingchecklistpdf.com/printable-wedding-checklist",
                 "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding ceremony checklist pdf",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 2,
-          "position": 87.5,
-          "pages": [
-            "https://weddingchecklistpdf.com/guides",
-            "https://weddingchecklistpdf.com/printable-wedding-checklist"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 2,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 87.5,
-              "pages": [
-                "https://weddingchecklistpdf.com/guides",
-                "https://weddingchecklistpdf.com/printable-wedding-checklist"
               ]
             }
           ]
@@ -1447,8 +1870,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 86.5,
               "pages": [
@@ -1473,8 +1896,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 57,
               "pages": [
@@ -1484,11 +1907,11 @@
           ]
         },
         {
-          "query": "wedding coordinators checklist",
+          "query": "wedding coordinator worksheet",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 74,
+          "position": 44.5,
           "pages": [
             "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
           ],
@@ -1499,10 +1922,36 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 74,
+              "position": 44.5,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding day checklist for wedding coordinator",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 76,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 76,
               "pages": [
                 "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
               ]
@@ -1526,13 +1975,39 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 89.5,
               "pages": [
                 "https://weddingchecklistpdf.com/printable-wedding-checklist",
                 "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding guest checklist template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 27,
+          "pages": [
+            "https://weddingchecklistpdf.com/wedding-guest-list-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 27,
+              "pages": [
+                "https://weddingchecklistpdf.com/wedding-guest-list-template"
               ]
             }
           ]
@@ -1554,8 +2029,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 88.5,
               "pages": [
@@ -1566,11 +2041,91 @@
           ]
         },
         {
-          "query": "wedding vendor checklist",
+          "query": "wedding planner checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 92.5,
+          "position": 74.5,
+          "pages": [
+            "https://weddingchecklistpdf.com/printable-wedding-checklist",
+            "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 74.5,
+              "pages": [
+                "https://weddingchecklistpdf.com/printable-wedding-checklist",
+                "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 76.5,
+          "pages": [
+            "https://weddingchecklistpdf.com/free-wedding-planner"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 76.5,
+              "pages": [
+                "https://weddingchecklistpdf.com/free-wedding-planner"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning 6 months",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 79,
+          "pages": [
+            "https://weddingchecklistpdf.com/what-to-do-6-months-before-the-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 79,
+              "pages": [
+                "https://weddingchecklistpdf.com/what-to-do-6-months-before-the-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding vendor contract checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 61.5,
           "pages": [
             "https://weddingchecklistpdf.com/wedding-planning-checklist"
           ],
@@ -1581,38 +2136,12 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 92.5,
+              "position": 61.5,
               "pages": [
                 "https://weddingchecklistpdf.com/wedding-planning-checklist"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding venue questions checklist pdf",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 2,
-          "position": 9,
-          "pages": [
-            "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 2,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 9,
-              "pages": [
-                "https://weddingchecklistpdf.com/questions/wedding-venue-questions-checklist-pdf"
               ]
             }
           ]
@@ -1633,38 +2162,12 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 95,
               "pages": [
                 "https://weddingchecklistpdf.com/wedding-cost-per-guest"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "backyard wedding planning checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 62,
-          "pages": [
-            "https://weddingchecklistpdf.com/backyard-wedding-planning"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 62,
-              "pages": [
-                "https://weddingchecklistpdf.com/backyard-wedding-planning"
               ]
             }
           ]
@@ -1685,12 +2188,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 54,
               "pages": [
                 "https://weddingchecklistpdf.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "checklist for backyard wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 71,
+          "pages": [
+            "https://weddingchecklistpdf.com/backyard-wedding-planning"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 71,
+              "pages": [
+                "https://weddingchecklistpdf.com/backyard-wedding-planning"
               ]
             }
           ]
@@ -1711,12 +2240,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 56,
               "pages": [
                 "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "cost of wedding for 100 people",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 80,
+          "pages": [
+            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 80,
+              "pages": [
+                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
               ]
             }
           ]
@@ -1737,12 +2292,64 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 75,
               "pages": [
                 "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "day of wedding checklist for coordinator",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 76,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 76,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "destination wedding check list",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 94,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 94,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
               ]
             }
           ]
@@ -1763,62 +2370,10 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 64,
-              "pages": [
-                "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "destination wedding planning checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 65,
-          "pages": [
-            "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 65,
-              "pages": [
-                "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "destination weddings checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 57,
-          "pages": [
-            "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 57,
               "pages": [
                 "https://weddingchecklistpdf.com/guides/destination-wedding-checklist"
               ]
@@ -1841,38 +2396,12 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 76,
               "pages": [
                 "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "elopement checklist printable",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 62,
-          "pages": [
-            "https://weddingchecklistpdf.com/guides/elopement-planning-checklist"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 62,
-              "pages": [
-                "https://weddingchecklistpdf.com/guides/elopement-planning-checklist"
               ]
             }
           ]
@@ -1893,8 +2422,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 65,
               "pages": [
@@ -1919,8 +2448,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 90,
               "pages": [
@@ -1945,8 +2474,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 73,
               "pages": [
@@ -1971,64 +2500,12 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 96,
               "pages": [
                 "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "how much does a 100 person wedding cost",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 99,
-          "pages": [
-            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 99,
-              "pages": [
-                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "how much is a wedding for 100 people",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 100,
-          "pages": [
-            "https://weddingchecklistpdf.com/wedding-cost-per-guest"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 100,
-              "pages": [
-                "https://weddingchecklistpdf.com/wedding-cost-per-guest"
               ]
             }
           ]
@@ -2049,8 +2526,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 67,
               "pages": [
@@ -2075,12 +2552,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 94,
               "pages": [
                 "https://weddingchecklistpdf.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "printable checklist for wedding planning",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 81,
+          "pages": [
+            "https://weddingchecklistpdf.com/printable-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 81,
+              "pages": [
+                "https://weddingchecklistpdf.com/printable-wedding-checklist"
               ]
             }
           ]
@@ -2101,8 +2604,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 81,
               "pages": [
@@ -2127,8 +2630,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 68,
               "pages": [
@@ -2153,8 +2656,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 70,
               "pages": [
@@ -2179,8 +2682,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 89,
               "pages": [
@@ -2205,8 +2708,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 28,
               "pages": [
@@ -2231,36 +2734,10 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 37,
-              "pages": [
-                "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding coordinator wedding day checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 83,
-          "pages": [
-            "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
-              },
-              "position": 83,
               "pages": [
                 "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist"
               ]
@@ -2283,8 +2760,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 82,
               "pages": [
@@ -2309,8 +2786,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 69,
               "pages": [
@@ -2320,13 +2797,13 @@
           ]
         },
         {
-          "query": "wedding planner free",
+          "query": "wedding planner guide pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 55,
+          "position": 89,
           "pages": [
-            "https://weddingchecklistpdf.com/free-wedding-planner"
+            "https://weddingchecklistpdf.com/guides"
           ],
           "route": null,
           "measurements": [
@@ -2335,12 +2812,12 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 55,
+              "position": 89,
               "pages": [
-                "https://weddingchecklistpdf.com/free-wedding-planner"
+                "https://weddingchecklistpdf.com/guides"
               ]
             }
           ]
@@ -2361,8 +2838,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 96,
               "pages": [
@@ -2387,12 +2864,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 83,
               "pages": [
                 "https://weddingchecklistpdf.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning in 6 months",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 87,
+          "pages": [
+            "https://weddingchecklistpdf.com/what-to-do-6-months-before-the-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 87,
+              "pages": [
+                "https://weddingchecklistpdf.com/what-to-do-6-months-before-the-wedding"
               ]
             }
           ]
@@ -2413,10 +2916,36 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 94,
+              "pages": [
+                "https://weddingchecklistpdf.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 90,
+          "pages": [
+            "https://weddingchecklistpdf.com/guides"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-03",
+                "end": "2026-11-30"
+              },
+              "position": 90,
               "pages": [
                 "https://weddingchecklistpdf.com/guides"
               ]
@@ -2439,8 +2968,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 61,
               "pages": [
@@ -2450,13 +2979,13 @@
           ]
         },
         {
-          "query": "wedding vendor contract checklist",
+          "query": "wedding to do list pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 57,
+          "position": 74,
           "pages": [
-            "https://weddingchecklistpdf.com/wedding-planning-checklist"
+            "https://weddingchecklistpdf.com/printable-wedding-checklist"
           ],
           "route": null,
           "measurements": [
@@ -2465,12 +2994,12 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
-              "position": 57,
+              "position": 74,
               "pages": [
-                "https://weddingchecklistpdf.com/wedding-planning-checklist"
+                "https://weddingchecklistpdf.com/printable-wedding-checklist"
               ]
             }
           ]
@@ -2491,8 +3020,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-10-26",
-                "end": "2026-11-22"
+                "start": "2026-11-03",
+                "end": "2026-11-30"
               },
               "position": 8,
               "pages": [
@@ -2500,165 +3029,9 @@
               ]
             }
           ]
-        },
-        {
-          "query": "wedding planning timeline",
-          "source": "semrush_keyword_magic",
-          "metric": "monthly_search_volume",
-          "number": 5400,
-          "route": "/products/checklist-pdf",
-          "measurements": [
-            {
-              "source": "semrush_keyword_magic",
-              "metric": "monthly_search_volume",
-              "number": 5400,
-              "file": "data/authority_scale/query_atlas.json"
-            }
-          ]
         }
       ],
-      "dropped": [
-        {
-          "query": "bridal shower checklist",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "courthouse wedding checklist",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "courthouse wedding planner book: free next steps",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "elopement planning checklist",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "maid of honor handbook: free checklist and planner",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "printable wedding checklist: every task, owner and deadline",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "questions to ask every wedding vendor: where the answers go",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "rehearsal dinner timeline",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "the wedding budget, line by line: companion files for readers",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "the wedding guest list problem: companion files for readers",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "the wedding seating chart: companion files for book readers",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "wedding checklist pdf: what is inside the paid download",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "wedding checklist: the complete planning roadmap",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "wedding day timeline book: companion files for readers",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "wedding emergency kit list",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "wedding guest list template: required fields + preview",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "wedding planning checklist",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:query_universe"
-          ]
-        },
-        {
-          "query": "wedding planning checklist: step-by-step process",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "wedding tick list",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:query_universe"
-          ]
-        },
-        {
-          "query": "writing your wedding vows book: your free next step",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        }
-      ]
+      "dropped": []
     }
   }
 }

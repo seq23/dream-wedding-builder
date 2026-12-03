@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-24T22:45:17.239Z",
+  "generated_at": "2026-12-02T11:18:32.428Z",
   "count": 49,
   "targets": [
     {
-      "target_id": "041f5ce832a91de82705",
+      "target_id": "1a6f1482509ec90b672f",
       "query": "printable wedding checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/products/checklist-pdf",
       "product_id": "checklist-pdf",
       "intent": "commercial_tool",
@@ -64,9 +64,9 @@
       "source": "query_universe"
     },
     {
-      "target_id": "801c54d08625a5000ae0",
+      "target_id": "263161234e7c7cbe8b2e",
       "query": "wedding checklist pdf",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/products/checklist-pdf",
       "product_id": "checklist-pdf",
       "intent": "commercial_tool",
@@ -114,9 +114,9 @@
       "source": "query_universe"
     },
     {
-      "target_id": "c468d466f82e4e2d4903",
+      "target_id": "21a4c84c9e5f51dd0832",
       "query": "wedding planning checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/products/checklist-pdf",
       "product_id": "checklist-pdf",
       "intent": "commercial_tool",
@@ -124,9 +124,9 @@
       "source": "query_universe"
     },
     {
-      "target_id": "cb3ff367dbdf03ecf4f4",
+      "target_id": "79589c0dd408c95d2c0c",
       "query": "wedding planning timeline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/products/checklist-pdf",
       "product_id": "checklist-pdf",
       "intent": "commercial_tool",
@@ -174,9 +174,9 @@
       "source": "query_universe"
     },
     {
-      "target_id": "5317f3b289a6515cc5aa",
+      "target_id": "bfed88823a3e4c571a83",
       "query": "wedding tick list",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/products/checklist-pdf",
       "product_id": "checklist-pdf",
       "intent": "commercial_tool",
@@ -204,9 +204,9 @@
       "source": "query_universe"
     },
     {
-      "target_id": "c1aae3e2be2902e07c26",
+      "target_id": "d5deb655f765cfb81193",
       "query": "bridal shower checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/guides/bridal-shower-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -214,9 +214,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "74c0e04530614929875d",
+      "target_id": "fcad8f8589ffeeae8217",
       "query": "courthouse wedding checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/guides/courthouse-wedding-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -224,9 +224,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "a1f194381faa74c3c47a",
+      "target_id": "a6199777268652461ee4",
       "query": "courthouse wedding planner book: free next steps",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/courthouse-wedding-planner",
       "product_id": "courthouse-wedding-kit",
       "intent": "authority",
@@ -234,9 +234,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "7773494cc474e9a484f7",
+      "target_id": "9c0c7102e16296d0206c",
       "query": "day-of wedding coordinator checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/guides/day-of-coordinator-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -244,9 +244,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "f4e2a0e709dcca2a5172",
+      "target_id": "f3b44a8dc40c87af4364",
       "query": "destination wedding checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/guides/destination-wedding-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -254,9 +254,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "07ad747a3481c733f84f",
+      "target_id": "eb2ae0deffbc286289af",
       "query": "elopement planning checklist",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/guides/elopement-planning-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -264,9 +264,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "3594847d195490cea434",
+      "target_id": "523ddca0a068721bd52f",
       "query": "maid of honor handbook: free checklist and planner",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/maid-of-honor-handbook",
       "product_id": "maid-of-honor-kit",
       "intent": "authority",
@@ -274,9 +274,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "ce8d89807c8e90e5671d",
+      "target_id": "420e0546ebf1a77e6bf6",
       "query": "printable wedding checklist: every task, owner and deadline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/printable-wedding-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -284,9 +284,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "a4d35b0dafbc7c7edd46",
+      "target_id": "c71f0cd7eb3121a7f19c",
       "query": "questions to ask every wedding vendor: where the answers go",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/wedding-vendor-questions",
       "product_id": "budget-spreadsheet",
       "intent": "authority",
@@ -294,9 +294,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "faf288d5fb03bfb6cfc6",
+      "target_id": "768bafbbec76260a6121",
       "query": "rehearsal dinner timeline",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/guides/rehearsal-dinner-timeline",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -304,9 +304,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "a57781ae35738ac60c30",
+      "target_id": "a70247d537fe63b6a075",
       "query": "the wedding budget, line by line: companion files for readers",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/wedding-budget-line-by-line",
       "product_id": "budget-spreadsheet",
       "intent": "authority",
@@ -314,9 +314,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "a36f345ce903049f3240",
+      "target_id": "f70d4dba642e8513aca4",
       "query": "the wedding guest list problem: companion files for readers",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/wedding-guest-list-problem",
       "product_id": "seating-chart-maker",
       "intent": "authority",
@@ -324,9 +324,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "bdeac05d987bc435eefd",
+      "target_id": "8cfbf03f77657e60b277",
       "query": "the wedding seating chart: companion files for book readers",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/wedding-seating-chart",
       "product_id": "seating-chart-maker",
       "intent": "authority",
@@ -354,9 +354,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "0d4b71351294423a38f9",
+      "target_id": "7362c8a4497a912f73a9",
       "query": "wedding checklist pdf: what is inside the paid download",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/wedding-checklist-pdf",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -364,9 +364,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "28191108996f82ac1eb6",
+      "target_id": "a9d84ade26f33edf0a9c",
       "query": "wedding checklist: the complete planning roadmap",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/wedding-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -374,9 +374,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "7e6bad7b76bdc9eb5fc6",
+      "target_id": "8ad58d036cb49f2a3d45",
       "query": "wedding day timeline book: companion files for readers",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/wedding-day-timeline",
       "product_id": "timeline-template",
       "intent": "authority",
@@ -404,9 +404,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "2c578f2665ebbd9a9deb",
+      "target_id": "c0db22e5d8341ac1bc93",
       "query": "wedding emergency kit list",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/guides/wedding-emergency-kit",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -414,9 +414,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "bb98207dabb1248c2eb2",
+      "target_id": "5288f54e801c015d96d6",
       "query": "wedding guest list template: required fields + preview",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/wedding-guest-list-template",
       "product_id": "seating-chart-maker",
       "intent": "authority",
@@ -424,9 +424,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "1d2f9ec92472be34efc0",
+      "target_id": "9db3261589e6f8465b70",
       "query": "wedding planning checklist: step-by-step process",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/wedding-planning-checklist",
       "product_id": "checklist-pdf",
       "intent": "authority",
@@ -484,9 +484,9 @@
       "source": "authority_atlas"
     },
     {
-      "target_id": "ba4f9daf4ec2a5f73a14",
+      "target_id": "09d61d092a66d20fd9b3",
       "query": "writing your wedding vows book: your free next step",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "route": "/amazon/wedding-vows",
       "product_id": "wedding-vows-workbook",
       "intent": "authority",
