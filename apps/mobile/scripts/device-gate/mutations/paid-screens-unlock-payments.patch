@@ -1,0 +1,14 @@
+# check: paid-screens-locked
+# breaks: Payments tab opens unlocked with Add a payment for an unpaid couple
+diff --git a/apps/mobile/app/(tabs)/payments/index.tsx b/apps/mobile/app/(tabs)/payments/index.tsx
+--- a/apps/mobile/app/(tabs)/payments/index.tsx
++++ b/apps/mobile/app/(tabs)/payments/index.tsx
+@@ -82,7 +82,7 @@
+   const locked = datedFullPlan({ windows:[{id:'locked',label:'Payments'}], tasks:[FULL_PLAN_TEASER['12-plus'][1],FULL_PLAN_TEASER['3-months'][1]].map((t,i)=>({...t,id:String(i),window:'locked',owner:'',kind:'payment' as const})) },date ?? '',today).flatMap(s=>s.tasks);
+   return <PlannedScreen route="/payments">
+     {error ? <Text accessibilityRole="alert" style={[type.body,{color:color.redPen}]}>{error}</Text> : null}
+-    {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : !preview && !shared ? <>
++    {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : false ? <>
+       <Text style={type.title}>Your payment schedule</Text><Text style={type.body}>{partOfFullPlan(price)}. It adds every payment with its date, your own payments, and a running total still owed.</Text>
+       {locked.map(r=><Text key={r.id} style={type.body}>🔒 {r.text} · {plainDate(r.date)}</Text>)}
+       <GoButton href="/more/full-plan" label="See the full plan ›" />

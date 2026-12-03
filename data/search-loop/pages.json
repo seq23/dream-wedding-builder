@@ -1987,7 +1987,8 @@
           "after_hash": "c9d16e0640fa07ca20d5464095dcdae4f7ae5875f0a4d9d223752af625da7532"
         }
       ],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-02"
     }
   ],
   "dropped": [
@@ -2477,6 +2478,44 @@
       "gate": 2,
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/how-to-get-a-marriage-license (HTTP 404)"
+      ]
+    },
+    {
+      "query": "how much does wedding planner cost uk",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 25 words (aim 40-60): \"What is included in full wedding planning?\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"Is on-the-day coordination cheaper than full plann\"",
+        "b5 FAQ answer is 26 words (aim 40-60): \"How can I plan my wedding without spending money o\"",
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.gov.uk/government/news/cma-secures-formal-undertakings-from-wedding-venues-to-clean-up-practices (HTTP 404)"
+      ]
+    },
+    {
+      "query": "how to plan a wedding checklist template",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 24 words (aim 40-60): \"What should I include in a wedding venue checklist\"",
+        "b5 FAQ answer is 26 words (aim 40-60): \"Can I plan a wedding without spending money on a p\"",
+        "b5 FAQ answer is 28 words (aim 40-60): \"What is the hardest part of a DIY wedding checklis\""
+      ]
+    },
+    {
+      "query": "how to plan a wedding reception checklist",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
+    },
+    {
+      "query": "why do wedding planners cost so much",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.ftc.gov/ (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 wri\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     }
   ],
@@ -3249,6 +3288,16 @@
       "kind": "sitemap",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "free wedding planner",
+      "stage": "search"
+    },
+    {
+      "query": "how much to wedding planners cost",
+      "at": "2026-12-02",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner cost",
       "stage": "search"
     }
   ]

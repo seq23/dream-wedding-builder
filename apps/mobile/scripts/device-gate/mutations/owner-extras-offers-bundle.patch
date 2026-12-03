@@ -1,0 +1,12 @@
+# check: owner-extras
+# breaks: Full plan owner is offered the full bundle again instead of Printables and Day-of kit
+diff --git a/apps/mobile/src/billing/offers.ts b/apps/mobile/src/billing/offers.ts
+--- a/apps/mobile/src/billing/offers.ts
++++ b/apps/mobile/src/billing/offers.ts
+@@ -77,6 +77,5 @@
+   // The printables already hold the timeline pages the Day-of kit sells.
+   if (has.has('printables')) return [];
+   // Owners of the full plan get the top-up (same total as the bundle), never the bundle.
+-  if (has.has('full_plan')) return has.has('day_of_kit') ? ['dw_printables_topup'] : ['dw_printables_topup', 'dw_day_of_kit'];
+   return ['dw_full_plan', 'dw_planner_printables'];
+ }

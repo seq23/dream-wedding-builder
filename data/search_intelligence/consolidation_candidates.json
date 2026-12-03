@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-24T22:45:21.291Z",
+  "generated_at": "2026-12-02T11:18:35.735Z",
   "rule": "candidate = sitemap page with 0 Search Console impressions in the rolling window (gsc_truth.json pages) AND rendered word count below the library lower quartile for its page type. No redirects are made from this file.",
   "thin_thresholds_words": {
     "guide": 503,
@@ -10,8 +10,8 @@
     "weddingseatingchartmaker.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-10-26",
-        "end": "2026-11-22"
+        "start": "2026-11-03",
+        "end": "2026-11-30"
       },
       "content_pages_examined": 2,
       "candidate_count": 0,
@@ -23,12 +23,21 @@
     "weddingbudgetspreadsheet.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-10-26",
-        "end": "2026-11-22"
+        "start": "2026-11-03",
+        "end": "2026-11-30"
       },
       "content_pages_examined": 4,
-      "candidate_count": 0,
-      "candidates": [],
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "url": "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
+          "type": "hub",
+          "impressions_28d": 0,
+          "words": 373,
+          "thin_threshold": 383,
+          "action": "REVIEW_FOR_CONSOLIDATION"
+        }
+      ],
       "excluded_utility_paths": [
         "/products/budget-spreadsheet"
       ]
@@ -36,8 +45,8 @@
     "weddingtimelinetemplate.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-10-26",
-        "end": "2026-11-22"
+        "start": "2026-11-03",
+        "end": "2026-11-30"
       },
       "content_pages_examined": 2,
       "candidate_count": 0,
@@ -49,53 +58,13 @@
     "weddingchecklistpdf.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-10-26",
-        "end": "2026-11-22"
+        "start": "2026-11-03",
+        "end": "2026-11-30"
       },
-      "content_pages_examined": 24,
-      "candidate_count": 1,
-      "candidates": [
-        {
-          "url": "https://weddingchecklistpdf.com/guides/wedding-day-timeline",
-          "type": "guide",
-          "impressions_28d": 0,
-          "words": 468,
-          "thin_threshold": 503,
-          "action": "REVIEW_FOR_CONSOLIDATION"
-        }
-      ],
-      "excluded_utility_paths": [
-        "/",
-        "/about",
-        "/backyard-wedding-planning",
-        "/courthouse-wedding",
-        "/disclaimer",
-        "/editorial-policy",
-        "/free-wedding-planner",
-        "/guides",
-        "/maid-of-honor-duties",
-        "/methodology",
-        "/micro-wedding-planning",
-        "/nigerian-traditional-and-white-wedding",
-        "/photos",
-        "/privacy",
-        "/products/checklist-pdf",
-        "/products/operations-suite",
-        "/readiness-score",
-        "/refund-policy",
-        "/shop",
-        "/terms",
-        "/trends",
-        "/wedding-budget-tradeoffs",
-        "/wedding-cost-per-guest",
-        "/wedding-planner-cost",
-        "/wedding-planning-reality-check",
-        "/wedding-to-do-list",
-        "/wedding-without-a-coordinator",
-        "/what-to-do-6-months-before-the-wedding",
-        "/who-pays-for-what-wedding",
-        "/zola-vs-the-knot"
-      ]
+      "content_pages_examined": 0,
+      "candidate_count": 0,
+      "candidates": [],
+      "excluded_utility_paths": []
     }
   }
 }

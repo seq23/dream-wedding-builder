@@ -2455,6 +2455,15 @@
   ],
   "strengthen": [
     {
+      "query": "how much to wedding planners cost",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
+      "score": 55.2,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-02"
+    },
+    {
       "query": "free wedding planning app with a checklist",
       "page": "/free-wedding-planner",
       "url": "https://weddingplannerfree.com/free-wedding-planner",

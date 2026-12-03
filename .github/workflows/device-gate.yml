@@ -1,0 +1,25 @@
+name: Device gate (Simulator)
+on:
+  schedule:
+    - cron: '0 8 * * *'   # nightly on main, 02:00 CST
+  workflow_dispatch:
+    inputs:
+      mutate: { description: 'none, all, or patch names', default: none, type: string }
+      group: { description: 'all, or group names', default: all, type: string }
+  push:
+    branches: ['device-gate/mutate**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: device-gate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    uses: seq23/device-gate/.github/workflows/gate.yml@e0f26f5be623dbf6427a42e56e3cb972a469b5e9   # v1.0.0
+    with:
+      app-name: DreamWedding
+      app-dir: apps/mobile
+      build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/app.config.ts apps/mobile/package.json apps/mobile/package-lock.json apps/mobile/metro.config.js apps/mobile/tsconfig.json lib
+      mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
+      group: ${{ github.event.inputs.group || 'all' }}

@@ -2,67 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-01T01:49:14.557Z",
+  "generated_at": "2026-12-02T10:43:26.972Z",
   "state": "slow",
   "published": 1,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 585,
+  "ai_bot_hits": 622,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "how to plan a wedding without a planner",
-      "strengthen": "https://weddingplannerfree.com/questions/can-you-plan-a-wedding-without-a-wedding-planner",
-      "matched_by": "same wording",
-      "at": "2026-11-24"
-    },
-    {
-      "query": "how to plan your own wedding checklist",
-      "strengthen": "https://weddingplannerfree.com/questions/free-wedding-checklist-pdf",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-24"
-    },
-    {
-      "query": "how to diy wedding seating chart",
-      "strengthen": "https://weddingplannerfree.com/amazon/wedding-seating-chart",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-24"
-    },
-    {
-      "query": "what is the wedding planning timeline",
-      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
-      "matched_by": "same wording",
-      "at": "2026-11-24"
-    },
-    {
-      "query": "what is a typical wedding planning timeline",
-      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-24"
-    },
-    {
-      "query": "what is a day of wedding coordinator",
-      "strengthen": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
-      "matched_by": "same wording",
-      "at": "2026-11-24"
-    },
-    {
-      "query": "diy wedding planning timeline",
-      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-24"
-    },
-    {
-      "query": "wedding planning checklist and timeline",
-      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
-      "matched_by": "same wording",
-      "at": "2026-11-24"
-    },
     {
       "query": "wedding planner cost average",
       "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
@@ -116,6 +68,12 @@
       "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-11-30"
+    },
+    {
+      "query": "how much to wedding planners cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-02"
     }
   ],
   "cap": {
@@ -126,12 +84,10 @@
   },
   "notes": [
     "site config lowers the mode to slow",
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W48 (status not_read)); could not tell this run",
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "cap: up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before",
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
     "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "CHECK runs weekly in mode=slow; last ran 2026-11-27",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+    "BUILD published 0 of quota 1: 4 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-11-27"
   ],
   "lanes": {
     "ratio": {
@@ -160,14 +116,14 @@
     "competition": "ok: 5 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W48 (status not_read)",
-    "week": "2026-W48",
+    "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
+    "week": "2026-W49",
     "misses": 0,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 4
+    "could_not_tell": 3
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -207,5 +163,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46556292594"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46864006698"
 }
