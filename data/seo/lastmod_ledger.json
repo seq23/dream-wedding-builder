@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "28d14729eadd32ff32f71d564f5f240ec5f4ec37",
+  "generated_from_commit": "7c975f28f6353ddc72bed824130cf18f3bf912ca",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
       "lastmod": "2026-12-03",
-      "source": "app/page.tsx (uncommitted at generation; pinned to run date)"
+      "source": "app/page.tsx"
     },
     "/about": {
       "lastmod": "2026-11-29",
@@ -186,7 +186,7 @@
       "source": "data/products/product_catalog.json#products[id=wedding-vows-workbook]"
     },
     "/questions": {
-      "lastmod": "2026-11-30",
+      "lastmod": "2026-12-03",
       "source": "app/questions/page.tsx + newest live search-loop page"
     },
     "/readiness-score": {
