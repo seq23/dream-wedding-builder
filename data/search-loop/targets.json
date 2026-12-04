@@ -2455,6 +2455,69 @@
   ],
   "strengthen": [
     {
+      "query": "wedding day timeline template free",
+      "page": "/amazon/wedding-day-timeline",
+      "url": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "wedding planning checklist free printable",
+      "page": "/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "url": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "wedding planning checklist free",
+      "page": "/free-wedding-planner",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "wedding planning checklist printable",
+      "page": "/questions/diy-wedding-planning-checklist-printable",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "diy wedding planning template",
+      "page": "/questions/diy-wedding-planning-checklist-printable",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "diy wedding planning spreadsheet",
+      "page": "/questions/diy-wedding-planning-checklist-printable",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "score": 25,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "what is the best free wedding planning website",
+      "page": "/free-wedding-planner",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
       "query": "is a wedding planner worth it uk",
       "page": "/questions/is-a-wedding-planner-worth-it",
       "url": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",

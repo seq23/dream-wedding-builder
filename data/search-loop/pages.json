@@ -1267,7 +1267,10 @@
       "indexnow_at": "2026-11-13",
       "inspected_at": "2026-11-27",
       "indexed": true,
-      "indexed_at": "2026-11-27"
+      "indexed_at": "2026-11-27",
+      "extra_queries": [
+        "wedding planning checklist free printable"
+      ]
     },
     {
       "slug": "wedding-coordinator-checklist-pdf",
@@ -1593,7 +1596,10 @@
       ],
       "indexnow_at": "2026-11-17",
       "extra_queries": [
-        "diy wedding planning timeline"
+        "diy wedding planning timeline",
+        "diy wedding planning spreadsheet",
+        "diy wedding planning template",
+        "wedding planning checklist printable"
       ]
     },
     {
@@ -2632,6 +2638,35 @@
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-license (HTTP 404)",
         "invented: unsourced price \"If you want extra offline formats, the Wedding Checklist PDF costs $9, paid once, and arrives dated \" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
+    },
+    {
+      "query": "what you need for a wedding checklist",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-license (HTTP 404)",
+        "invented: unsourced price \"The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 wri\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "what is a wedding planner fee",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 27 words (aim 40-60): \"What services are included in a flat rate package?\"",
+        "b5 FAQ answer is 25 words (aim 40-60): \"Do coordinators charge extra for travel expenses?\"",
+        "b5 FAQ answer is 23 words (aim 40-60): \"Can I negotiate pricing terms with a wedding plann\"",
+        "b5 FAQ answer is 22 words (aim 40-60): \"What happens if a wedding planner cancels on my da\"",
+        "invented: unsourced price \"The Wedding Checklist PDF costs $1, paid once, and arrives dated from your wedding date with 100 wri\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "wedding checklist for bride",
+      "at": "2026-12-04",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-license (HTTP 404)"
+      ]
     }
   ],
   "redirected": [
@@ -3504,6 +3539,76 @@
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "is a wedding planner worth it",
       "stage": "search"
+    },
+    {
+      "query": "what is the best free wedding planning website",
+      "at": "2026-12-04",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "route": "/free-wedding-planner",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "free wedding planner",
+      "stage": "search"
+    },
+    {
+      "query": "diy wedding planning spreadsheet",
+      "at": "2026-12-04",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "route": "/questions/diy-wedding-planning-checklist-printable",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "stage": "search"
+    },
+    {
+      "query": "diy wedding planning template",
+      "at": "2026-12-04",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "route": "/questions/diy-wedding-planning-checklist-printable",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planning checklist printable",
+      "at": "2026-12-04",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "route": "/questions/diy-wedding-planning-checklist-printable",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "diy wedding planning checklist printable",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planning checklist free",
+      "at": "2026-12-04",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "route": "/free-wedding-planner",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "free wedding planner",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planning checklist free printable",
+      "at": "2026-12-04",
+      "url": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "route": "/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "kind": "page",
+      "matched_by": "same wording",
+      "matched_text": "Free Printable Wedding Planning Checklist — Wedding Checklist PDF",
+      "stage": "search"
+    },
+    {
+      "query": "wedding day timeline template free",
+      "at": "2026-12-04",
+      "url": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
+      "route": "/amazon/wedding-day-timeline",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding day timeline",
+      "stage": "draft"
     }
   ]
 }

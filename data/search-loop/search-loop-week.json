@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-03T14:58:56.868Z",
+  "generated_at": "2026-12-04T20:41:53.079Z",
   "state": "slow",
   "published": 1,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 929,
+  "ai_bot_hits": 918,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -128,6 +128,48 @@
       "strengthen": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-03"
+    },
+    {
+      "query": "what is the best free wedding planning website",
+      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "diy wedding planning spreadsheet",
+      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "diy wedding planning template",
+      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "wedding planning checklist printable",
+      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "wedding planning checklist free",
+      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
+      "matched_by": "same wording",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "wedding planning checklist free printable",
+      "strengthen": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "matched_by": "same wording",
+      "at": "2026-12-04"
+    },
+    {
+      "query": "wedding day timeline template free",
+      "strengthen": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-04"
     }
   ],
   "cap": {
@@ -139,10 +181,9 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 9 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 4 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "not read: index status for the pages 14-42 days old (URL Inspection: HTTP 403 You do not own this site, or the inspected URL is not part of this property.)",
-    "CHECK learning: can-be-#1 weight \"weak_top10\" 40 -> 36 (0% of 6 can-be-#1 pages picked on it reached the top 3)"
+    "BUILD distinct gate: 7 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-03"
   ],
   "lanes": {
     "ratio": {
@@ -186,7 +227,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 4
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -226,5 +267,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47132965199"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47421180129"
 }
