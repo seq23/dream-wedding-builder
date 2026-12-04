@@ -6,7 +6,7 @@ one short serif line on a soft band, never a framed template or a product screen
 Every pin is a full-bleed topic photo (data/pinterest/topic_art.json: free Unsplash,
 Pexels or Pixabay licence, >= 1000px wide, no watermark) with ONE soft translucent band
 holding the search-phrase headline (Instrument Serif), the instruction (Instrument Sans)
-and the small brand line "Wedding Checklist PDF" (the account's and the site's name).
+and the small brand line "Dream Wedding" (the Pinterest account's name since 4 Dec 2026).
 Three layouts (band at the top, band low, a thin ivory frame with the band inside) x
 four soft palettes (ivory, blush, sage, champagne). The binder-page and tab-panel frames
 are retired; pins drawn in them before 7 Nov 2026 keep their published images.
@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PUB = os.path.join(ROOT, 'public')
 FONT_DIR = os.environ.get('DW_FONT_DIR') or os.path.join(ROOT, 'scripts', 'pinterest', 'fonts')
 W, H = 1000, 1500
-BRAND = 'Wedding Checklist PDF'
+BRAND = 'Dream Wedding'
 # Band colour, headline ink, subline ink. Daylight wedding colours: ivory, blush, sage,
 # soft gold (champagne). Inks are warm darks that keep >= 4.5:1 on the band.
 PALETTES = {
