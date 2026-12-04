@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_at": "2026-11-29T19:20:45.303Z",
+  "run_at": "2026-12-04T14:13:06.354Z",
   "note": "Backlog topics that now have a home but not yet an author. Each needs three sentences; the other twelve fields are composed. This file is the replacement for a generator that refused and failed the build.",
   "topics_awaiting_authoring": 29,
   "seeds_ready_not_yet_released": 0,

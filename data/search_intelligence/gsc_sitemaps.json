@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "collected_at": "2026-11-29T19:20:47.666Z",
+  "collected_at": "2026-12-04T14:13:08.365Z",
   "hosts": {
     "weddingseatingchartmaker.com": {
       "state": "LISTED",
@@ -9,8 +9,8 @@
       "listed_before": true,
       "submitted_now": false,
       "listed_after": true,
-      "last_submitted": "2026-11-28T19:01:56.602Z",
-      "last_downloaded": "2026-11-28T19:01:57.796Z",
+      "last_submitted": "2026-11-29T19:23:23.649Z",
+      "last_downloaded": "2026-11-29T19:23:49.247Z",
       "is_pending": false,
       "errors": 0,
       "warnings": 0,
@@ -28,8 +28,8 @@
       "listed_before": true,
       "submitted_now": false,
       "listed_after": true,
-      "last_submitted": "2026-11-28T19:01:56.688Z",
-      "last_downloaded": "2026-11-28T19:01:57.796Z",
+      "last_submitted": "2026-11-29T19:23:23.813Z",
+      "last_downloaded": "2026-11-29T19:23:26.099Z",
       "is_pending": false,
       "errors": 0,
       "warnings": 0,
@@ -47,8 +47,8 @@
       "listed_before": true,
       "submitted_now": false,
       "listed_after": true,
-      "last_submitted": "2026-11-28T19:01:56.761Z",
-      "last_downloaded": "2026-11-28T19:01:57.633Z",
+      "last_submitted": "2026-11-29T19:23:23.929Z",
+      "last_downloaded": "2026-11-29T19:23:24.959Z",
       "is_pending": false,
       "errors": 0,
       "warnings": 0,
@@ -59,23 +59,23 @@
         "https://weddingtimelinetemplate.com/sitemap.xml"
       ]
     },
-    "weddingchecklistpdf.com": {
+    "weddingplannerfree.com": {
       "state": "LISTED",
-      "site_property": "sc-domain:weddingchecklistpdf.com",
-      "sitemap_url": "https://weddingchecklistpdf.com/sitemap.xml",
+      "site_property": "sc-domain:weddingplannerfree.com",
+      "sitemap_url": "https://weddingplannerfree.com/sitemap.xml",
       "listed_before": true,
       "submitted_now": false,
       "listed_after": true,
-      "last_submitted": "2026-11-28T19:01:56.820Z",
-      "last_downloaded": "2026-11-28T19:01:59.571Z",
+      "last_submitted": "2026-12-02T05:04:07.721Z",
+      "last_downloaded": "2026-12-04T01:17:44.852Z",
       "is_pending": false,
       "errors": 0,
       "warnings": 0,
-      "submitted_urls": 70,
+      "submitted_urls": 71,
       "pruned_now": [],
       "stale_after": [],
       "all_listed": [
-        "https://weddingchecklistpdf.com/sitemap.xml"
+        "https://weddingplannerfree.com/sitemap.xml"
       ]
     }
   }
