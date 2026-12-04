@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error - plain ESM helper, no types
 import { assertHonestProviderState, PROVIDER_STATES } from '../../scripts/search_intelligence/lib.mjs';
 
 // The regression these lock: on 2026-08-28T15:40 the scheduled search lane

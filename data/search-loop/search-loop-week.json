@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-02T10:43:26.972Z",
+  "generated_at": "2026-12-03T14:58:56.868Z",
   "state": "slow",
   "published": 1,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 622,
+  "ai_bot_hits": 929,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -74,6 +74,60 @@
       "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-02"
+    },
+    {
+      "query": "wedding guest checklist template",
+      "strengthen": "https://weddingplannerfree.com/wedding-guest-list-template",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "micro wedding planning template",
+      "strengthen": "https://weddingplannerfree.com/micro-wedding-planning",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "micro wedding planning list",
+      "strengthen": "https://weddingplannerfree.com/micro-wedding-planning",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "micro wedding planning spreadsheet",
+      "strengthen": "https://weddingplannerfree.com/micro-wedding-planning",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "day of wedding coordinator checklist pdf",
+      "strengthen": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "matched_by": "same wording",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "day of wedding coordinator checklist template",
+      "strengthen": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "day of wedding coordinator checklist printable",
+      "strengthen": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "free day of wedding coordinator checklist",
+      "strengthen": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "is a wedding planner worth it uk",
+      "strengthen": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
     }
   ],
   "cap": {
@@ -85,9 +139,10 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD distinct gate: 9 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
     "BUILD published 0 of quota 1: 4 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-11-27"
+    "not read: index status for the pages 14-42 days old (URL Inspection: HTTP 403 You do not own this site, or the inspected URL is not part of this property.)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 40 -> 36 (0% of 6 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -96,23 +151,31 @@
     },
     "can_be_one": {
       "pages": 11,
-      "measured": 4,
+      "measured": 8,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
       "pages": 27,
-      "measured": 3,
+      "measured": 5,
       "top3": 0,
       "hit_rate": 0
     },
     "weights": {
       "neighbour": 35,
       "unanswered": 30,
-      "weak_top10": 40,
+      "weak_top10": 36,
       "demand": 10
     },
-    "weight_changes": [],
+    "weight_changes": [
+      {
+        "week": "2026-W49",
+        "signal": "weak_top10",
+        "from": 40,
+        "to": 36,
+        "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
+      }
+    ],
     "competition": "ok: 5 top-10 read(s) via brave"
   },
   "ai_misses": {
@@ -163,5 +226,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/46864006698"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47132965199"
 }

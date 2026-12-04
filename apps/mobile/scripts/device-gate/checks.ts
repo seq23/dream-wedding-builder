@@ -2,11 +2,11 @@
 // walked by AXe through every journey in tap-through.json and apps/mobile/store/review-notes.md.
 // Each check starts from a clean install and expects what the app's own modules define, never copied strings.
 // Throws AppFail when the app does the wrong thing, TestError when the harness or Simulator could not do its part.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   type Check, type Ctx, type Layout,
-  TestError, absent, center, fail, find, miss, see, waitScreen, want, words,
+  SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words,
 } from '@seq23/device-gate';
 import { PLAN_WINDOWS } from '@core/dated-plan';
 import { TABS } from '../../src/screens';
@@ -17,11 +17,13 @@ import {
   type ProductId,
 } from '../../src/billing/offers';
 import { ACTIVE_EVENT_KEY, EVENT_LEDGER_KEY } from '../../src/billing/eventStore';
+import { DOWNLOAD_CACHE_KEY } from '../../src/billing/downloadStore';
 import { defaultEventName } from '../../src/billing/eventName';
 import { fullPlanLines } from '../../src/sharingSwitch';
 import { MOODS, SEASONS, SETTINGS, readLabel } from '../../src/journey';
 import { REPORT_ADDRESS } from '../../src/reportAnswer';
 import { TRADITION_PREVIEWS } from '../../src/traditionPacks';
+import { packetFileName } from '../../src/packet';
 
 /** Every tab label as iOS reads it (React Navigation appends ", tab, N of M" by default). */
 export const LAYOUT: Layout = {
@@ -32,7 +34,9 @@ const TOTAL_FREE_TASKS = PLAN_WINDOWS.reduce((n, w) => n + w.tasks.length, 0);
 const FREE_PLAN_HEADER = `Free plan · 0 of ${TOTAL_FREE_TASKS} tasks done`;
 const SEED_DATE = '2027-09-18';
 const SEED_EVENT_ID = '0123456789abcdef0123456789abcdef';
+const SEED_USER_ID = `$RCAnonymousID:${'a'.repeat(32)}`;
 const WEDDING_DATE_KEY = 'dw.wedding-date.v1';
+const REMINDER_CHOICE_KEY = 'dw.reminders.choice.v1';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const TAB_PLAN = TABS.find(t => t.tab === 'plan')!.label;
@@ -49,14 +53,14 @@ function openFresh(c: Ctx) {
 
 /** Clean install with @react-native-async-storage legacy manifest seeded before launch
  *  (same storage format used by .github/workflows/ios-iap-shots.yml). */
-function openSeeded(c: Ctx, entries: Record<string, string>) {
+function openSeeded(c: Ctx, entries: Record<string, string>, readyText: string | RegExp = FREE_PLAN_HEADER) {
   c.sim.freshInstall(c.app);
   const dir = join(c.sim.container(), 'Library', 'Application Support', c.sim.ids.bundleId, 'RCTAsyncLocalStorage_V1');
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'manifest.json'), JSON.stringify(entries));
   c.sim.launch();
-  waitScreen(c, FREE_PLAN_HEADER, 'Plan screen (seeded date)', 90_000);
+  waitScreen(c, readyText, 'Plan screen (seeded)', 90_000);
 }
 
 /** Taps the stack header's "Back" button (sits above the scroll region, so tapped directly). */
@@ -87,9 +91,9 @@ export const CHECKS: Record<string, Check> = {
     },
   },
 
-  /** tap-through main-task; review notes 2 & 4: AI consent off by default, fixed lists used when off, reaches "Your wedding, described". */
+  /** tap-through main-task; review notes 2 & 4: AI consent off by default, fixed lists used when off, reaches Plan and ticks a real task. */
   'main-task': {
-    min: 11,
+    min: 13,
     run(c) {
       openFresh(c);
       c.ui.tap(/I don.t know yet/);
@@ -108,7 +112,11 @@ export const CHECKS: Record<string, Check> = {
       waitScreen(c, 'When is it?', 'Feel step 4 (date)');
       c.ui.tap(/I don.t have a date yet ›/);
       waitScreen(c, FREE_PLAN_HEADER, 'Plan screen after completing journey');
-      return 'AI box off by default; step 2 showed "Your wedding, described" from fixed lists; reached Plan';
+      const firstTask = PLAN_WINDOWS[0].tasks[0];
+      c.ui.tap(new RegExp(`○\\s*${escapeRe(firstTask)}`));
+      waitScreen(c, `Free plan · 1 of ${TOTAL_FREE_TASKS} tasks done`, 'Plan screen after ticking first task');
+      want(c, new RegExp(`✓\\s*${escapeRe(firstTask)}`), 'Plan screen: ticked task shows checkmark');
+      return `AI box off by default; step 2 showed "Your wedding, described" from fixed lists; reached Plan and ticked "${firstTask}" (0 → 1 of ${TOTAL_FREE_TASKS})`;
     },
   },
 
@@ -202,9 +210,9 @@ export const CHECKS: Record<string, Check> = {
     },
   },
 
-  /** review notes 2 (Guideline 1.2): "Fill it in from a sentence (free AI)", marked as AI/rules, "Report this answer" shows mail/address. */
+  /** review notes 2 (Guideline 1.2): "Fill it in from a sentence (free AI)", marked as AI/rules, "Report this answer" shows mail/address, and saving the draft applies details to the Plan. */
   'ai-draft-report': {
-    min: 10,
+    min: 14,
     run(c) {
       openSeeded(c, { [WEDDING_DATE_KEY]: SEED_DATE });
       c.ui.tap('Add my guests, place and budget ›');
@@ -226,8 +234,23 @@ export const CHECKS: Record<string, Check> = {
         false,
       );
       if (!reported) miss(c, `Report this answer: neither ${REPORT_ADDRESS} fallback nor Mail sheet showed (screen says: ${words(c.ui.tree())})`);
-      else c.ui.steps++;
-      return `AI draft returned and marked; Report this answer showed "${reported?.text.slice(0, 80) ?? ''}"`;
+      else {
+        c.ui.steps++;
+        // If a real Mail composer opened instead of the inline fallback, dismiss it before saving the draft.
+        if (!reported.text.includes(REPORT_ADDRESS)) {
+          const cancel = c.ui.tree().find(e => /^Cancel$/i.test(e.text) && e.enabled);
+          if (cancel) {
+            const p = center(cancel.box);
+            c.ui.touchPoint(p.x, p.y, 'mail-cancel');
+          }
+        }
+      }
+      c.ui.tap('Save the ticked details ›');
+      waitScreen(c, 'Saved. Go back to your plan to see them on your tasks.', 'AI draft saved confirmation');
+      tapHeaderBack(c);
+      waitScreen(c, 'Change my guests, place and budget ›', 'Plan screen with saved draft details');
+      want(c, /120 guests|Austin|\$25,000/i, 'Plan screen shows applied draft note on tasks');
+      return `AI draft returned and marked; Report this answer showed "${reported?.text.slice(0, 80) ?? ''}"; draft saved and applied to Plan`;
     },
   },
 
@@ -298,6 +321,114 @@ export const CHECKS: Record<string, Check> = {
         want(c, new RegExp(escapeRe(OFFER_NAME[id])), `New event: offer "${OFFER_NAME[id]}"`);
       }
       return `Seeded owner sees ${offersFor(['full_plan']).map(id => OFFER_NAME[id]).join(', ')} and ${OFFER_NAME.dw_new_event} (no double-charge bundle)`;
+    },
+  },
+
+  /** Seeded Full plan + Printables + Day-of kit owner with downloaded plan fixture:
+   *  adds a real payment on Payments, adds a real contact on Wedding week, and exports the Printable Packet PDF
+   *  (verifying both the generated %PDF- file on disk and the real iOS Share Sheet opening and dismissing cleanly). */
+  'owner-planner-and-export': {
+    min: 20,
+    run(c) {
+      const ledger = JSON.stringify({
+        firstEventId: SEED_EVENT_ID,
+        events: [{
+          id: SEED_EVENT_ID,
+          name: defaultEventName(SEED_DATE),
+          date: SEED_DATE,
+          dateChanges: 0,
+          fullPlan: true,
+        }],
+        extras: ['printables', 'day_of_kit'],
+      });
+      // Fictional downloaded-plan fixture (same schema as downloadStore.unit.ts; never private product text).
+      const downloadCache = JSON.stringify({
+        version: 1,
+        userId: SEED_USER_ID,
+        list: {
+          windows: [
+            { id: '12-plus', label: '12+ months out' },
+            { id: 'wedding-week', label: 'Wedding week' },
+          ],
+          tasks: [
+            { id: 'gate-t1', window: '12-plus', text: 'TEST confirm venue contract', daysBefore: 365, owner: 'Couple', kind: 'task' },
+            { id: 'gate-p1', window: '12-plus', text: 'TEST venue deposit', daysBefore: 300, owner: 'Couple', kind: 'payment' },
+            { id: 'gate-w1', window: 'wedding-week', text: 'TEST confirm florist delivery', daysBefore: 2, owner: 'Coordinator', kind: 'task' },
+          ],
+        },
+        packs: TRADITION_PREVIEWS.map(p => ({
+          id: p.id,
+          tasks: [{ id: 'fixture', windowId: '9-months', text: 'TEST tradition task', source: 'https://example.com/source' }],
+        })),
+        purchasedExtras: ['printables', 'day_of_kit'],
+      });
+
+      openSeeded(c, {
+        [EVENT_LEDGER_KEY]: ledger,
+        [ACTIVE_EVENT_KEY]: SEED_EVENT_ID,
+        [WEDDING_DATE_KEY]: SEED_DATE,
+        [DOWNLOAD_CACHE_KEY]: downloadCache,
+        [REMINDER_CHOICE_KEY]: 'off',
+      }, 'Full plan · 0 of 3 tasks done');
+
+      // 1. Payments tab: add a real payment and verify it appears in the list & summary.
+      c.ui.tab(TAB_PAYMENTS);
+      waitScreen(c, 'Payment amounts saved on this phone', 'Payments tab (unlocked owner)');
+      c.ui.tap('+ Add a payment');
+      waitScreen(c, 'Payment details', 'Add payment form');
+      c.ui.type('Who is paid', 'TEST Florist');
+      c.ui.type('What the payment is for', 'TEST Centerpieces');
+      c.ui.type('Amount in USD', '1250');
+      c.ui.tap('Save payment');
+      waitScreen(c, /TEST Florist · \$1,250\.00/, 'Saved payment in Payments list');
+      want(c, /Total agreed \$1,250\.00/, 'Payments summary reflects saved payment');
+
+      // 2. Wedding week: add a real vendor contact and verify it appears alongside the payment envelope.
+      c.ui.tab(TAB_PLAN);
+      waitScreen(c, 'Your wedding week ›', 'Plan tab (unlocked owner)');
+      c.ui.tap('Your wedding week ›');
+      waitScreen(c, 'Who to call', 'Wedding week screen (unlocked owner)');
+      c.ui.tap('+ Add a contact');
+      c.ui.type('Vendor name', 'TEST Coordinator');
+      c.ui.type('Phone', '555-0199');
+      c.ui.type('Arrival time', '10:00 AM');
+      c.ui.type('Who calls if late', 'TEST Maid of Honor');
+      c.ui.tap('Save contact');
+      waitScreen(c, 'TEST Coordinator · 555-0199', 'Saved contact in Wedding week');
+      want(c, 'Arrival: 10:00 AM · If late: TEST Maid of Honor', 'Saved contact details in Wedding week');
+      want(c, /TEST Florist · \$1,250\.00/, 'Wedding week Envelopes includes saved payment');
+      tapHeaderBack(c);
+
+      // 3. Printable Packet PDF: export via "Print or send ›", verify %PDF- on disk & iOS Share Sheet opens and closes.
+      c.ui.tab(TAB_MORE);
+      waitScreen(c, 'Your full plan', 'More tab (owner)');
+      c.ui.tap('Print or send my plan ›');
+      waitScreen(c, 'A copy to print or send', 'Printable copy screen');
+      const packetNames = 'TEST Sam and Alex';
+      const pdfName = packetFileName({ names: packetNames, date: SEED_DATE });
+      const pdfPath = join(c.sim.container(), 'Library', 'Caches', pdfName);
+      rmSync(pdfPath, { force: true });
+      c.ui.type('Names on the packet (optional)', packetNames);
+      c.ui.tap('Print or send ›');
+
+      const sheetLines = waitLines(c, 'share', lines => distinct(lines, SHARE_ACTIONS) >= 2, 60_000)
+        ?? fail('Print or send did not open the iOS Share Sheet (OCR saw no share actions)');
+      const matchedActions = [...new Set(sheetLines.filter(l => SHARE_ACTIONS.test(l.text)).map(l => l.text))];
+
+      if (!existsSync(pdfPath)) fail(`Expected generated PDF at ${pdfName}, but file was not found in Library/Caches`);
+      const pdfSize = statSync(pdfPath).size;
+      const extracted = pdfText(c, pdfPath) ?? fail(`Generated PDF ${pdfName} is not a valid PDF (size=${pdfSize})`);
+      if (pdfSize < 1000) fail(`Generated PDF ${pdfName} is too small (size=${pdfSize})`);
+      for (const expected of [packetNames, 'Full plan', 'TEST Florist', '$1,250.00', 'TEST Coordinator', '555-0199']) {
+        if (!extracted.includes(expected)) miss(c, `Generated PDF ${pdfName} missing "${expected}"`);
+      }
+
+      // Dismiss the iOS Share Sheet cleanly and confirm we return to the Packet screen without error.
+      closeSheet(c, 'share', SHARE_ACTIONS);
+      waitScreen(c, 'Print or send ›', 'Packet screen after dismissing Share Sheet');
+      absent(c, /Could not prepare|Sharing is unavailable|Could not create the PDF/i, 'Packet: no export error');
+
+      return `Owner added payment (TEST Florist $1,250.00), added contact (TEST Coordinator 555-0199), and exported "${pdfName}" (${pdfSize} bytes, Full plan PDF verified with payment & contact); iOS Share Sheet opened (${matchedActions.join(', ')}) and dismissed cleanly`;
     },
   },
 };

@@ -23,7 +23,7 @@ import { BUILDER_SIGNUPS_DDL, MARKETING_OK_SQL, ensureSignupTable } from './buil
 
 export const MAILING_ADDRESS = '2055 Lombard St #471024, San Francisco, CA 94147';
 export const SITE = 'https://weddingplannerfree.com';
-export const MARKETING_FROM = 'Dream Wedding Builder <hello@mail.weddingchecklistpdf.com>';
+export const MARKETING_FROM = 'Dream Wedding Builder <hello@mail.weddingplannerfree.com>';
 export const REPLY_TO = 'info@weddingplannerfree.com';
 export const SAMPLE_URL = `${SITE}/samples/wedding-checklist-sample.pdf`;
 export const SAMPLE_SOURCE = 'sample:checklist';

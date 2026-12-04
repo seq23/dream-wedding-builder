@@ -2455,6 +2455,87 @@
   ],
   "strengthen": [
     {
+      "query": "is a wedding planner worth it uk",
+      "page": "/questions/is-a-wedding-planner-worth-it",
+      "url": "https://weddingplannerfree.com/questions/is-a-wedding-planner-worth-it",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "free day of wedding coordinator checklist",
+      "page": "/guides/day-of-coordinator-checklist",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "day of wedding coordinator checklist printable",
+      "page": "/guides/day-of-coordinator-checklist",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "day of wedding coordinator checklist template",
+      "page": "/guides/day-of-coordinator-checklist",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "day of wedding coordinator checklist pdf",
+      "page": "/guides/day-of-coordinator-checklist",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "micro wedding planning spreadsheet",
+      "page": "/micro-wedding-planning",
+      "url": "https://weddingplannerfree.com/micro-wedding-planning",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "micro wedding planning list",
+      "page": "/micro-wedding-planning",
+      "url": "https://weddingplannerfree.com/micro-wedding-planning",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "micro wedding planning template",
+      "page": "/micro-wedding-planning",
+      "url": "https://weddingplannerfree.com/micro-wedding-planning",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
+      "query": "wedding guest checklist template",
+      "page": "/wedding-guest-list-template",
+      "url": "https://weddingplannerfree.com/wedding-guest-list-template",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-03"
+    },
+    {
       "query": "how much to wedding planners cost",
       "page": "/wedding-planner-cost",
       "url": "https://weddingplannerfree.com/wedding-planner-cost",

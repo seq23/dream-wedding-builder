@@ -6,7 +6,8 @@
 //
 // Art is the page's topic art (data/pinterest/topic_art.json): free Unsplash, Pexels or
 // Pixabay photos, >= 1000px wide, no watermark, never a product screenshot. Three band
-// layouts x four soft palettes; the brand line on every pin is "Wedding Checklist PDF".
+// layouts x four soft palettes; the brand line on every pin is "Dream Wedding" (the account's name
+// since 4 Dec 2026; "Wedding Checklist PDF" is the $9 product, never the brand).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +17,7 @@ import { focusFor } from './pin_sources.mjs';
 export const W = 1000;
 export const H = 1500;
 export const LAYOUTS = ['band-top', 'band-low', 'band-frame'];
-export const BRAND = 'Wedding Checklist PDF';
+export const BRAND = 'Dream Wedding';
 // Band colour + text inks (render_pin.py PALETTES is the drawing copy of the same values).
 export const PALETTES = {
   ivory: { bg: '#FBF8F3', ink: '#2B2622', sub: '#564C43' },

@@ -1,0 +1,13 @@
+# check: owner-planner-and-export
+# breaks: Printable packet screen skips PDF generation and share sheet when Print or send is tapped
+diff --git a/apps/mobile/app/(tabs)/more/packet.tsx b/apps/mobile/app/(tabs)/more/packet.tsx
+--- a/apps/mobile/app/(tabs)/more/packet.tsx
++++ b/apps/mobile/app/(tabs)/more/packet.tsx
+@@ -40,7 +40,6 @@
+       if (shared) week = await sharingDetails(AsyncStorage,SHARED_WEEK_KEY,shared.event.id,()=>({who:{},contacts:[]} as PacketWeek)).read();
+       // The verified purchase door is closed. Only the isolated preview gets fictional data.
+       const input: PacketInput = { shared: !!shared, names: namesNow(), date: date ?? '', progress, payments: localPayments, week, unlocked: !!shared || preview, list: shared?.list ?? (preview ? SAMPLE_PAYMENTS : null) };
+-      await output.write(input, paper);
+       // Success moment: her plan PDF was made and the share sheet opened. Only reached when the write did not throw.
+       void rating.moment({ kind: 'packet' });
+     } catch (e) { output?.cancel(); setError(e instanceof Error ? e.message : 'Could not prepare your plan. Try again.'); }

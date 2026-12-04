@@ -92,6 +92,26 @@
       "change_note": "Summary answers query directly; recommendation sharpens action order; example uses hedged illustration.",
       "links_repaired": [],
       "at": "2026-11-02"
+    },
+    "/backyard-wedding-planning": {
+      "status": "NOT_A_REGISTRY_GUIDE",
+      "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+      "at": "2026-12-04"
+    },
+    "/micro-wedding-planning": {
+      "status": "NOT_A_REGISTRY_GUIDE",
+      "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+      "at": "2026-12-04"
+    },
+    "/wedding-planning-reality-check": {
+      "status": "NOT_A_REGISTRY_GUIDE",
+      "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+      "at": "2026-12-04"
+    },
+    "/what-to-do-6-months-before-the-wedding": {
+      "status": "NOT_A_REGISTRY_GUIDE",
+      "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+      "at": "2026-12-04"
     }
   },
   "runs": [
@@ -244,7 +264,19 @@
       "outcome": "QUEUE_EMPTY",
       "refreshed": 0,
       "queued": 0
+    },
+    {
+      "at": "2026-12-04",
+      "outcome": "NONE_PASSED_GUARDS",
+      "refreshed": 0,
+      "queued": 4
+    },
+    {
+      "at": "2026-12-04",
+      "outcome": "NONE_PASSED_GUARDS",
+      "refreshed": 0,
+      "queued": 4
     }
   ],
-  "updated_at": "2026-11-29"
+  "updated_at": "2026-12-04"
 }

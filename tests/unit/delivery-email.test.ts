@@ -60,7 +60,7 @@ describe('delivery email', () => {
     expect(db.writes[0].slice(1)).toEqual(['ord-4', 'email', 'SENT', 'msg_1', null]);
     expect(log).not.toHaveBeenCalled();
     expect(body.from).toBe(DEFAULT_FROM);
-    expect(DEFAULT_FROM).toMatch(/@mail\.weddingchecklistpdf\.com>$/);
+    expect(DEFAULT_FROM).toMatch(/@mail\.weddingplannerfree\.com>$/);
     expect(body.to).toEqual(['a@b.co']);
     expect(body.html).toContain('https://x/d');
   });
@@ -75,5 +75,18 @@ describe('delivery email', () => {
     const webhook = readFileSync('app/api/stripe-webhook/route.ts', 'utf8');
     expect(webhook).toMatch(/from '@\/lib\/delivery-email'/);
     expect(webhook).not.toContain('api.resend.com');
+  });
+});
+
+// The old Resend domain was deleted on 29 Nov 2026: any sender still naming it would fail at Resend (403).
+describe('no sender names the deleted mail.weddingchecklistpdf.com domain', () => {
+  it('lib/, app/, worker.ts and the env examples carry no address on it', async () => {
+    const { readdirSync, statSync } = await import('node:fs');
+    const files: string[] = ['worker.ts', '.env.example', '.dev.vars.example', '.ops/vault.example.env'];
+    const walk = (d: string) => { for (const n of readdirSync(d)) { const p = `${d}/${n}`; if (statSync(p).isDirectory()) walk(p); else if (/\.(ts|tsx|mjs|js)$/.test(n)) files.push(p); } };
+    walk('lib'); walk('app');
+    expect(files.length).toBeGreaterThan(50);
+    const hits = files.filter((f) => /@mail\.weddingchecklistpdf\.com/.test(readFileSync(f, 'utf8')));
+    expect(hits).toEqual([]);
   });
 });

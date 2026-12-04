@@ -14,10 +14,11 @@ import ownership from '@/data/seo/route_ownership.json';
 import rawQueue from '@/data/pinterest/queue.json';
 import retiredFixture from '../fixtures/pinterest/retired_pins.json';
 import { boards, buildPinfeed, pinItems } from '@/lib/pinfeed';
-import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dueVariants, needsRefill, pageSlug, planRefill, scheduleVariants, spreadViolations, SPREAD, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
+import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, dueVariants, needsRefill, pageSlug, planRefill, scheduleVariants, spreadViolations, SPREAD, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
 import { anglesFor, derivedAngles, eligiblePaths, guideFacts, metaDescription, pageSource, questionPin } from '../../scripts/pinterest/pin_sources.mjs';
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
-import { LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
+import { BRAND, LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
+import angles from '@/data/pinterest/angles.json';
 import { auditQueue, copyIssue, isFrozen, layoutIssue, photoIssue, salesIssue } from '../../scripts/pinterest/quality.mjs';
 
 const HOST = 'weddingplannerfree.com';
@@ -139,8 +140,8 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
   // Every pin not yet released, and every pin awaiting her approval, must look different
   // from the account's recent pins (dHash), show a licensed topic photo (never a product
   // screenshot), carry no sales words, lead with the page's search phrase in at most 7
-  // words, fill >= 60% of the pin with the photo under one band branded "Wedding Checklist
-  // PDF", read at a 236px thumbnail, and keep the spread rule. Pins she approved as drawn
+  // words, fill >= 60% of the pin with the photo under one band branded "Dream Wedding"
+  // (the account's name since 4 Dec 2026), read at a 236px thumbnail, and keep the spread rule. Pins she approved as drawn
   // (dw-v2) post as they are.
   // The pins the gate must judge: every unposted pin (scheduled, undated or awaiting her
   // approval) of a generation that is not frozen. Before her yes they sit in pending;
@@ -193,6 +194,7 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
     expect(layoutIssue({ ...v, layout: 'tab-panel' })).toMatch(/retired/);
     expect(layoutIssue(v, { ...v.image!.shape!, photo_fraction: 0.5 })).toMatch(/60%/);
     expect(layoutIssue(v, { ...v.image!.shape!, brand: 'Dream Wedding Builder' })).toMatch(/brand/);
+    expect(layoutIssue(v, { ...v.image!.shape!, brand: 'Wedding Checklist PDF' })).toMatch(/brand/); // the old brand line
   });
 
   it('pins awaiting her approval never reach a feed, even dated, while the same pin scheduled does', () => {
@@ -375,8 +377,52 @@ describe('auto-refill', () => {
     q.variants.push(...planned);
     scheduleVariants(q.variants, { pinsPerDay: q.config.pins_per_day, firstDay: addDays(lastDay, -12) });
     // The last dated day of the queue may be part-filled; the refill tops it up first.
-    expect(planned.every((v) => v.release_date && v.release_date >= lastDay)).toBe(true);
+    // A day the pool cannot fill is left undated (scheduleVariants: a short day reads as a
+    // stalled drip), so at most pins_per_day - 1 pins, planned or older, wait undated for
+    // the next refill; every other planned pin is dated, never before the queue's last day.
+    // (4 Dec 2026: a refill whose tail was one page left guides-wedding-week-checklist-02
+    // undated, and the old "every planned pin dated" check failed on that valid schedule.)
+    expect(planned.filter((v) => v.release_date).every((v) => v.release_date! >= lastDay)).toBe(true);
+    expect(planned.filter((v) => v.release_date).length).toBeGreaterThanOrEqual(planned.length - (q.config.pins_per_day - 1));
+    expect(q.variants.filter((v) => !v.release_date).length).toBeLessThan(q.config.pins_per_day);
     expect(scheduleViolations(q.variants, q.config.pins_per_day).filter((p) => !p.startsWith(`${boards.SPLIT_FROM}: ${boards.BOARDS.length} pins`))).toEqual([]);
+  });
+
+  it('a new pin never repeats a photo its page already shows, and a waiting repeat is moved to an unused photo (wedding-budget-tradeoffs-04, drip red 2-3 Dec 2026)', () => {
+    // The 3 Dec 2026 shape: a --redraw moved the page's photos out of rotation order, so the
+    // rotation's pick for the next pin was a photo pin 02 already showed.
+    const art = ['a.jpg', 'b.jpg', 'c.jpg', 'd.jpg'];
+    const page = { path: '/wedding-budget-tradeoffs', art, angles: anglesFor('/wedding-budget-tradeoffs') };
+    const base = clone().variants.find((v) => v.path === page.path) as PinVariant;
+    const pin = (n: number, a: string, release_date: string | null) => ({ ...base, id: `wedding-budget-tradeoffs-0${n}`, seq: 9000 + n, art: a, release_date });
+    const q = clone();
+    q.variants = [pin(1, 'b.jpg', '2026-11-21'), pin(2, 'a.jpg', '2026-11-29'), pin(3, 'd.jpg', '2026-12-06')];
+    q.pending = [];
+    for (let start = 0; start < 4; start += 1) {
+      const [next] = planRefill(q, [page], 1);
+      expect(next, 'a pin is planned').toBeDefined();
+      expect(next.art, `rotation start ${start}`).toBe('c.jpg');
+    }
+    // Every photo taken: a repeat is allowed rather than no pin at all.
+    q.variants.push(pin(4, 'c.jpg', null));
+    expect(art).toContain(planRefill(q, [page], 1)[0]?.art);
+    // A waiting pin that repeats a released pin's photo moves to the unused one; the
+    // released pin keeps its photo, and a pin with nothing free left keeps its own.
+    const live = [pin(1, 'b.jpg', '2026-11-21'), pin(2, 'a.jpg', '2026-11-29'), pin(3, 'd.jpg', '2026-12-06'), pin(4, 'a.jpg', null)];
+    const changed = dedupePageArt(live, [page], '2026-12-04');
+    expect(changed.map((v) => v.id)).toEqual(['wedding-budget-tradeoffs-04']);
+    expect(live.map((v) => v.art)).toEqual(['b.jpg', 'a.jpg', 'd.jpg', 'c.jpg']);
+    expect(new Set(live.map((v) => v.art)).size).toBe(4);
+    const full = [...live, pin(5, 'b.jpg', null)];
+    expect(dedupePageArt(full, [page], '2026-12-04')).toEqual([]);
+    // A waiting pin dated later than a released one never takes the released pin's photo.
+    const order = [pin(1, 'a.jpg', null), pin(2, 'a.jpg', '2026-11-29')];
+    expect(dedupePageArt(order, [page], '2026-12-04').map((v) => v.id)).toEqual(['wedding-budget-tradeoffs-01']);
+    expect(order[1].art).toBe('a.jpg');
+    // A pin she approved as drawn (a frozen generation) is never moved, even while waiting.
+    const frozen = [pin(1, 'a.jpg', null), pin(2, 'a.jpg', null)];
+    expect(dedupePageArt(frozen, [page], '2026-12-04', (v) => v.id.endsWith('-02')).map((v) => v.id)).toEqual(['wedding-budget-tradeoffs-01']);
+    expect(frozen[1].art).toBe('a.jpg');
   });
 
   it('a page that joins later gets its pins before the old pages get more', () => {
@@ -443,8 +489,11 @@ describe('topic boards: one feed per board, every pin in exactly one', () => {
     expect(unfed(queue)).toEqual([]);
     // Each budget pin has its own photo within its page.
     const budget = queue.variants.filter((v) => boards.boardFor(v.path).slug === 'vendors-budget' && v.release_date && v.release_date >= boards.SPLIT_FROM);
-    for (const path of new Set(budget.map((v) => v.path))) {
-      const arts = budget.filter((v) => v.path === path).map((v) => v.art);
+    // Waiting (undated) pins count too: an undated repeat goes red here, not on the day the
+    // drip dates it (wedding-budget-tradeoffs-04 sat undated with pin 02's photo until 2 Dec 2026).
+    const budgetAll = queue.variants.filter((v) => boards.boardFor(v.path).slug === 'vendors-budget' && (!v.release_date || v.release_date >= boards.SPLIT_FROM));
+    for (const path of new Set(budgetAll.map((v) => v.path))) {
+      const arts = budgetAll.filter((v) => v.path === path).map((v) => v.art);
       expect(new Set(arts).size, path).toBe(arts.length);
     }
     // Negative proof: without the budget landings the board is unfed again.
@@ -519,5 +568,31 @@ describe('every live search-loop question page becomes a pin (spry brain, 1 Nov 
     const diy = pages.find((page) => /\bdiy\b/.test(page.query) && /\bpdf\b|printable/.test(page.query));
     expect(diy, 'a live diy question page').toBeDefined();
     expect(questionPin({ ...diy!, query: 'diy wedding checklist pdf' }, config, 'q-test')!.title).toBe('DIY wedding checklist PDF');
+  });
+});
+
+describe('the account is "Dream Wedding" (her catch 4 Dec 2026: the profile still said Wedding Checklist PDF)', () => {
+  // "Wedding Checklist PDF" is the $9 product's real name and stays wherever a pin names
+  // that product; it is never the brand line or a board feed's name.
+  it('every pin not yet posted is drawn with the brand line Dream Wedding, by both renderers', () => {
+    expect(BRAND).toBe('Dream Wedding');
+    // render_pin.py draws the line; its BRAND is what each image's stored shape reports.
+    expect(readFileSync('scripts/pinterest/render_pin.py', 'utf8')).toMatch(/^BRAND = 'Dream Wedding'$/m);
+    const waiting = [...queue.variants, ...(queue.questions ?? [])].filter((v) => !(v.release_date && v.release_date <= chicagoDate()) && !isFrozen(v, queue.config));
+    expect(waiting.length).toBeGreaterThan(0);
+    for (const v of waiting) {
+      expect(v.image?.shape?.brand, v.id).toBe('Dream Wedding');
+      expect(v.image?.text?.find((t) => t.role === 'brand')?.lines, v.id).toEqual(['Dream Wedding']);
+    }
+  });
+
+  it('each board feed is named Dream Wedding, and the product pins keep the product name', () => {
+    for (const board of boards.BOARDS) {
+      const channel = buildPinfeed(new Date('2026-12-05T18:00:00Z'), board).match(/<channel>\s*<title>([^<]*)<\/title>/)?.[1]?.replace(/&amp;/g, "&");
+      expect(channel, board.slug).toBe(board.slug === boards.MAIN_BOARD.slug ? 'Dream Wedding' : `Dream Wedding: ${board.name}`);
+    }
+    // The $9 product's own pins still say what it is.
+    expect(pinItems.find((p) => p.path === '/products/checklist-pdf')?.title).toMatch(/^Wedding Checklist PDF: /);
+    expect(angles['/products/checklist-pdf'][0]).toMatchObject({ eyebrow: 'WEDDING CHECKLIST PDF', title: expect.stringMatching(/^Wedding Checklist PDF: /) });
   });
 });

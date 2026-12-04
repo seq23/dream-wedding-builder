@@ -1,9 +1,54 @@
 {
-  "generated_at": "2026-11-29",
+  "generated_at": "2026-12-04",
   "refresh_window_days": 91,
-  "stale": 0,
+  "stale": 4,
   "refreshes_needed": 0,
   "note": "A refresh is a substantive content change (the summary, recommendation or working_example sentences in data/authority/content_registry.json), never a date bump: lastmod comes from git history via scripts/seo/build_lastmod_ledger.mjs.",
   "refreshed_by": "scripts/cadence/refresh_lane.mjs (npm run cadence:refresh), daily in .github/workflows/full-safe-autonomy.yml",
-  "queue": []
+  "queue": [
+    {
+      "loc": "https://weddingplannerfree.com/backyard-wedding-planning",
+      "lastmod": "2026-09-02",
+      "age_days": 93,
+      "registry_slug": null,
+      "refresh_lane": {
+        "status": "NOT_A_REGISTRY_GUIDE",
+        "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+        "at": "2026-12-04"
+      }
+    },
+    {
+      "loc": "https://weddingplannerfree.com/micro-wedding-planning",
+      "lastmod": "2026-09-02",
+      "age_days": 93,
+      "registry_slug": null,
+      "refresh_lane": {
+        "status": "NOT_A_REGISTRY_GUIDE",
+        "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+        "at": "2026-12-04"
+      }
+    },
+    {
+      "loc": "https://weddingplannerfree.com/wedding-planning-reality-check",
+      "lastmod": "2026-09-02",
+      "age_days": 93,
+      "registry_slug": null,
+      "refresh_lane": {
+        "status": "NOT_A_REGISTRY_GUIDE",
+        "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+        "at": "2026-12-04"
+      }
+    },
+    {
+      "loc": "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding",
+      "lastmod": "2026-09-02",
+      "age_days": 93,
+      "registry_slug": null,
+      "refresh_lane": {
+        "status": "NOT_A_REGISTRY_GUIDE",
+        "reason": "hub or product page; its content is not three authored sentences in the registry, so this lane cannot refresh it honestly. It ages with its hub source file.",
+        "at": "2026-12-04"
+      }
+    }
+  ]
 }

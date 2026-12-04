@@ -109,7 +109,7 @@ export function buildPinfeed(now: Date = new Date(), board: PinBoard = boards.MA
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    `    <title>${esc(board.slug === boards.MAIN_BOARD.slug ? 'Wedding Checklist PDF' : `Wedding Checklist PDF: ${board.name}`)}</title>`,
+    `    <title>${esc(board.slug === boards.MAIN_BOARD.slug ? 'Dream Wedding' : `Dream Wedding: ${board.name}`)}</title>`,
     `    <link>https://${PINFEED_HOST}/</link>`,
     `    <atom:link href="https://${PINFEED_HOST}${board.feed}" rel="self" type="application/rss+xml"/>`,
     '    <description>Printable wedding checklists and planning templates from weddingplannerfree.com.</description>',
