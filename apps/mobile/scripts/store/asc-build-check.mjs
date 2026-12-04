@@ -65,4 +65,6 @@ async function main() {
   process.exit(1);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  main().catch((e) => { console.log(`NAMED STOP [ASC_CHECK_CRASHED] ${e?.message ?? e}`); process.exit(1); });
+}
