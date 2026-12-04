@@ -17,9 +17,9 @@ function fakeD1(): NurtureDB & { raw: DatabaseSync } {
 
 const DAY = 86_400_000;
 function resend() {
-  const sent: Array<{ to: string; subject: string; text: string; headers: Record<string, string> }> = [];
+  const sent: Array<{ to: string; from: string; subject: string; text: string; headers: Record<string, string> }> = [];
   const fetchImpl = (async (_url: string, init: { body: string }) => {
-    const b = JSON.parse(init.body); sent.push({ to: b.to[0], subject: b.subject, text: b.text, headers: b.headers });
+    const b = JSON.parse(init.body); sent.push({ to: b.to[0], from: b.from, subject: b.subject, text: b.text, headers: b.headers });
     return new Response(JSON.stringify({ id: `m${sent.length}` }), { status: 200 });
   }) as unknown as typeof fetch;
   return { sent, fetchImpl };
@@ -29,6 +29,14 @@ const signup = (db: ReturnType<typeof fakeD1>, email: string, created: string) =
   db.raw.prepare(`INSERT INTO builder_signups (email, consent_text, source, created_at) VALUES (?, 'c', 'sample:checklist', ?)`).run(email, created);
 
 describe('free sample -> email -> paid', () => {
+  it('sends marketing mail from the verified mail.weddingplannerfree.com sender; MARKETING_FROM_EMAIL overrides it', async () => {
+    const db = fakeD1(); const { sent, fetchImpl } = resend();
+    await sendSample(envFor(db), 'a@example.com', fetchImpl);
+    expect(sent[0].from).toBe('Dream Wedding Builder <hello@mail.weddingplannerfree.com>');
+    await sendSample({ ...envFor(db), MARKETING_FROM_EMAIL: 'X <x@mail.weddingplannerfree.com>' }, 'b@example.com', fetchImpl);
+    expect(sent[1].from).toBe('X <x@mail.weddingplannerfree.com>');
+  });
+
   it('sends the sample once, then (ticked and confirmed) one email per 3 days: help, help, one sale, then stops', async () => {
     const db = fakeD1(); const { sent, fetchImpl } = resend(); const env = envFor(db);
     const t0 = Date.parse('2026-11-02T12:00:00Z');
