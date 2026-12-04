@@ -83,8 +83,10 @@ The complete audit-to-PR mapping is in `docs/APP_BUILD_STATUS.md`.
 Cloud route: `eas build --platform ios --profile production` (Expo free plan). When the
 free plan's iOS builds for the month are used up, run the manual `iOS store build`
 workflow (free GitHub macOS runner, `eas build --local`, same profile and remote build
-number). It submits the `.ipa` to App Store Connect (TestFlight) in the same job with
-`eas submit --path`, using the App Store Connect API key from the repo secrets
+number). It uploads the `.ipa` to App Store Connect (TestFlight) in the same job with
+Xcode's `altool` (not Expo's submission queue, which held build 15 for hours on 4 Dec 2026)
+and goes green only when App Store Connect lists that build VALID
+(`scripts/store/asc-build-check.mjs`), using the App Store Connect API key from the repo secrets
 (`ASC_API_KEY_P8`, `ASC_API_KEY_ID`, `ASC_API_ISSUER_ID`; NAMED STOP [ASC_KEY_MISSING]
 without them). The `.ipa` is never uploaded as an artifact: the repo is public. Only the
 simulator build (`app-simulator`, for the App Review recording) is kept as an artifact.
