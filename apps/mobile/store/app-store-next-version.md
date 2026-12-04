@@ -1,8 +1,9 @@
 # App Store listing: the text for the 1.0 resubmission
 
-**Status: READY, NOT SUBMITTED (27 Nov 2026).** 1.0 is in App Review with an older text (read from App Store
-Connect 27 Nov 2026: version 1.0 `WAITING_FOR_REVIEW`, build 12). When the coordinator pulls 1.0 and
-resubmits it with the new build, paste the promotional text and description below into App Store Connect
+**Status: READY, NOT SUBMITTED (4 Dec 2026).** 1.0 is in App Review with build 14 (read from App Store
+Connect 4 Dec 2026: version 1.0 `WAITING_FOR_REVIEW`). The replacement is build 16 (VALID in TestFlight,
+built from main `5a3dca9`; Android versionCode 8 is a draft on the Play internal track). When the
+coordinator pulls 1.0 and resubmits it with build 16, paste the promotional text and description below into App Store Connect
 (Dream Wedding, app 6834891267, en-US), and the App Review notes from `store/review-notes.md`. Nothing here
 is sent by an agent. English only: the app ships no other language, so there is no other listing to write.
 The Play listing (`store/google-play.json`) uses this same description word for word.
