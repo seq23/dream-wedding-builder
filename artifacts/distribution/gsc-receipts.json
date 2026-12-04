@@ -9,7 +9,7 @@
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-11-29T19:23:23.707Z",
+      "submitted_at": "2026-12-04T14:15:56.979Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -22,7 +22,7 @@
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-11-29T19:23:23.866Z",
+      "submitted_at": "2026-12-04T14:15:57.078Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -35,20 +35,20 @@
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-11-29T19:23:23.982Z",
+      "submitted_at": "2026-12-04T14:15:57.320Z",
       "claims_indexed": false,
       "citation_proof": false
     },
     {
       "provider": "Google Search Console",
-      "host": "weddingchecklistpdf.com",
-      "site_property": "sc-domain:weddingchecklistpdf.com",
-      "sitemap": "https://weddingchecklistpdf.com/sitemap.xml",
+      "host": "weddingplannerfree.com",
+      "site_property": "sc-domain:weddingplannerfree.com",
+      "sitemap": "https://weddingplannerfree.com/sitemap.xml",
       "mode": "live",
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-11-29T19:23:24.079Z",
+      "submitted_at": "2026-12-04T14:15:57.558Z",
       "claims_indexed": false,
       "citation_proof": false
     }

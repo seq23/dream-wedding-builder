@@ -10,7 +10,7 @@
       "key_source": "public/indexnow-key.txt",
       "prepared_url_count": 4,
       "submitted_url_count": 4,
-      "submitted_at": "2026-11-29T19:23:20.322Z",
+      "submitted_at": "2026-12-04T14:15:54.815Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -24,7 +24,7 @@
       "key_source": "public/indexnow-key.txt",
       "prepared_url_count": 6,
       "submitted_url_count": 6,
-      "submitted_at": "2026-11-29T19:23:21.520Z",
+      "submitted_at": "2026-12-04T14:15:55.284Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -38,13 +38,13 @@
       "key_source": "public/indexnow-key.txt",
       "prepared_url_count": 4,
       "submitted_url_count": 4,
-      "submitted_at": "2026-11-29T19:23:22.667Z",
+      "submitted_at": "2026-12-04T14:15:55.954Z",
       "claims_indexed": false,
       "citation_proof": false
     },
     {
       "provider": "IndexNow",
-      "host": "weddingchecklistpdf.com",
+      "host": "weddingplannerfree.com",
       "mode": "live",
       "status": "SUBMITTED",
       "http_status": 200,
@@ -52,7 +52,7 @@
       "key_source": "public/indexnow-key.txt",
       "prepared_url_count": 54,
       "submitted_url_count": 54,
-      "submitted_at": "2026-11-29T19:23:23.264Z",
+      "submitted_at": "2026-12-04T14:15:56.489Z",
       "claims_indexed": false,
       "citation_proof": false
     }
