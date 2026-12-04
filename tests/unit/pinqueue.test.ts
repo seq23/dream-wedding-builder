@@ -17,7 +17,8 @@ import { boards, buildPinfeed, pinItems } from '@/lib/pinfeed';
 import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, dueVariants, needsRefill, pageSlug, planRefill, scheduleVariants, spreadViolations, SPREAD, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
 import { anglesFor, derivedAngles, eligiblePaths, guideFacts, metaDescription, pageSource, questionPin } from '../../scripts/pinterest/pin_sources.mjs';
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
-import { LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
+import { BRAND, LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
+import angles from '@/data/pinterest/angles.json';
 import { auditQueue, copyIssue, isFrozen, layoutIssue, photoIssue, salesIssue } from '../../scripts/pinterest/quality.mjs';
 
 const HOST = 'weddingplannerfree.com';
@@ -139,8 +140,8 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
   // Every pin not yet released, and every pin awaiting her approval, must look different
   // from the account's recent pins (dHash), show a licensed topic photo (never a product
   // screenshot), carry no sales words, lead with the page's search phrase in at most 7
-  // words, fill >= 60% of the pin with the photo under one band branded "Wedding Checklist
-  // PDF", read at a 236px thumbnail, and keep the spread rule. Pins she approved as drawn
+  // words, fill >= 60% of the pin with the photo under one band branded "Dream Wedding"
+  // (the account's name since 4 Dec 2026), read at a 236px thumbnail, and keep the spread rule. Pins she approved as drawn
   // (dw-v2) post as they are.
   // The pins the gate must judge: every unposted pin (scheduled, undated or awaiting her
   // approval) of a generation that is not frozen. Before her yes they sit in pending;
@@ -193,6 +194,7 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
     expect(layoutIssue({ ...v, layout: 'tab-panel' })).toMatch(/retired/);
     expect(layoutIssue(v, { ...v.image!.shape!, photo_fraction: 0.5 })).toMatch(/60%/);
     expect(layoutIssue(v, { ...v.image!.shape!, brand: 'Dream Wedding Builder' })).toMatch(/brand/);
+    expect(layoutIssue(v, { ...v.image!.shape!, brand: 'Wedding Checklist PDF' })).toMatch(/brand/); // the old brand line
   });
 
   it('pins awaiting her approval never reach a feed, even dated, while the same pin scheduled does', () => {
@@ -566,5 +568,31 @@ describe('every live search-loop question page becomes a pin (spry brain, 1 Nov 
     const diy = pages.find((page) => /\bdiy\b/.test(page.query) && /\bpdf\b|printable/.test(page.query));
     expect(diy, 'a live diy question page').toBeDefined();
     expect(questionPin({ ...diy!, query: 'diy wedding checklist pdf' }, config, 'q-test')!.title).toBe('DIY wedding checklist PDF');
+  });
+});
+
+describe('the account is "Dream Wedding" (her catch 4 Dec 2026: the profile still said Wedding Checklist PDF)', () => {
+  // "Wedding Checklist PDF" is the $9 product's real name and stays wherever a pin names
+  // that product; it is never the brand line or a board feed's name.
+  it('every pin not yet posted is drawn with the brand line Dream Wedding, by both renderers', () => {
+    expect(BRAND).toBe('Dream Wedding');
+    // render_pin.py draws the line; its BRAND is what each image's stored shape reports.
+    expect(readFileSync('scripts/pinterest/render_pin.py', 'utf8')).toMatch(/^BRAND = 'Dream Wedding'$/m);
+    const waiting = [...queue.variants, ...(queue.questions ?? [])].filter((v) => !(v.release_date && v.release_date <= chicagoDate()) && !isFrozen(v, queue.config));
+    expect(waiting.length).toBeGreaterThan(0);
+    for (const v of waiting) {
+      expect(v.image?.shape?.brand, v.id).toBe('Dream Wedding');
+      expect(v.image?.text?.find((t) => t.role === 'brand')?.lines, v.id).toEqual(['Dream Wedding']);
+    }
+  });
+
+  it('each board feed is named Dream Wedding, and the product pins keep the product name', () => {
+    for (const board of boards.BOARDS) {
+      const channel = buildPinfeed(new Date('2026-12-05T18:00:00Z'), board).match(/<channel>\s*<title>([^<]*)<\/title>/)?.[1]?.replace(/&amp;/g, "&");
+      expect(channel, board.slug).toBe(board.slug === boards.MAIN_BOARD.slug ? 'Dream Wedding' : `Dream Wedding: ${board.name}`);
+    }
+    // The $9 product's own pins still say what it is.
+    expect(pinItems.find((p) => p.path === '/products/checklist-pdf')?.title).toMatch(/^Wedding Checklist PDF: /);
+    expect(angles['/products/checklist-pdf'][0]).toMatchObject({ eyebrow: 'WEDDING CHECKLIST PDF', title: expect.stringMatching(/^Wedding Checklist PDF: /) });
   });
 });

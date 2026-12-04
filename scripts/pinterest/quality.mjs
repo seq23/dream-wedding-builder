@@ -18,7 +18,7 @@
 //      A numbered headline ("12 ...") needs the page to hold that many items
 //      (pages.<path>.items).
 //   5. LAYOUT: drawn by the band renderer: the photo fills at least MIN_PHOTO_FRACTION of
-//      the pin under ONE soft band, and the brand line is BRAND ("Wedding Checklist PDF").
+//      the pin under ONE soft band, and the brand line is BRAND ("Dream Wedding").
 //   6. THUMBNAIL: every text role was drawn uncut and stays readable on a 236px-wide phone
 //      thumbnail: headline >= 14px, subline >= 10px there, contrast >= 4.5:1.
 // A failing pin is redrawn with the page's other unused copy, other layouts and palettes
