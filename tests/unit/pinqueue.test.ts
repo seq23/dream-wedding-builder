@@ -375,7 +375,14 @@ describe('auto-refill', () => {
     q.variants.push(...planned);
     scheduleVariants(q.variants, { pinsPerDay: q.config.pins_per_day, firstDay: addDays(lastDay, -12) });
     // The last dated day of the queue may be part-filled; the refill tops it up first.
-    expect(planned.every((v) => v.release_date && v.release_date >= lastDay)).toBe(true);
+    // A day the pool cannot fill is left undated (scheduleVariants: a short day reads as a
+    // stalled drip), so at most pins_per_day - 1 pins, planned or older, wait undated for
+    // the next refill; every other planned pin is dated, never before the queue's last day.
+    // (4 Dec 2026: a refill whose tail was one page left guides-wedding-week-checklist-02
+    // undated, and the old "every planned pin dated" check failed on that valid schedule.)
+    expect(planned.filter((v) => v.release_date).every((v) => v.release_date! >= lastDay)).toBe(true);
+    expect(planned.filter((v) => v.release_date).length).toBeGreaterThanOrEqual(planned.length - (q.config.pins_per_day - 1));
+    expect(q.variants.filter((v) => !v.release_date).length).toBeLessThan(q.config.pins_per_day);
     expect(scheduleViolations(q.variants, q.config.pins_per_day).filter((p) => !p.startsWith(`${boards.SPLIT_FROM}: ${boards.BOARDS.length} pins`))).toEqual([]);
   });
 

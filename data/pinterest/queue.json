@@ -4838,7 +4838,7 @@
           "brand": "Wedding Checklist PDF"
         }
       },
-      "release_date": "2026-12-11"
+      "release_date": "2026-12-12"
     },
     {
       "id": "products-checklist-pdf-13",
@@ -6349,7 +6349,6 @@
       "art": "/pinterest/topic-art/bundle-v4-3.jpg",
       "topic": "bundle",
       "generation": "dw-v3",
-      "release_date": "2026-12-16",
       "image": {
         "path": "/pinterest/drip/wedding-budget-tradeoffs-04.jpg",
         "type": "image/jpeg",
@@ -6397,7 +6396,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-17"
     },
     {
       "id": "wedding-cost-per-guest-01",
@@ -6540,7 +6540,7 @@
       "art": "/pinterest/topic-art/seating-v4-2.jpg",
       "topic": "seating",
       "generation": "dw-v3",
-      "release_date": null,
+      "release_date": "2026-12-17",
       "image": {
         "path": "/pinterest/drip/wedding-cost-per-guest-03.jpg",
         "type": "image/jpeg",
@@ -7404,7 +7404,7 @@
       "subline": "Ending with the readings and handoffs",
       "title": "Wedding Rehearsal Timeline: Ending with the readings and handoffs",
       "description": "Run a wedding rehearsal in under an hour: processional in reverse, positions before movement, the full sequence twice, then readings and handoffs.",
-      "layout": "band-frame",
+      "layout": "band-low",
       "palette": "ivory",
       "art": "/pinterest/topic-art/rehearsal-v4-2.jpg",
       "topic": "rehearsal",
@@ -7414,7 +7414,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 264023,
+        "length": 180872,
         "text": [
           {
             "role": "headline",
@@ -7425,7 +7425,7 @@
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#F5F4F1"
+            "ground": "#E9E7E0"
           },
           {
             "role": "subline",
@@ -7436,7 +7436,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F5F4F1"
+            "ground": "#E9E7E0"
           },
           {
             "role": "brand",
@@ -7446,17 +7446,17 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F5F4F1"
+            "ground": "#E9E7E0"
           }
         ],
         "shape": {
-          "layout": "band-frame",
-          "photo_fraction": 0.61,
+          "layout": "band-low",
+          "photo_fraction": 0.69,
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
       },
-      "release_date": "2026-12-14"
+      "release_date": "2026-12-15"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-14",
@@ -7472,7 +7472,6 @@
       "art": "/pinterest/topic-art/seating-v4-2.jpg",
       "topic": "seating",
       "generation": "dw-v3",
-      "release_date": "2026-12-10",
       "image": {
         "path": "/pinterest/drip/guides-wedding-seating-chart-accessibility-14.jpg",
         "type": "image/jpeg",
@@ -7518,7 +7517,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-10"
     },
     {
       "id": "guides-wedding-planning-timeline-14",
@@ -7534,7 +7534,6 @@
       "art": "/pinterest/topic-art/planning-timeline-v4-3.jpg",
       "topic": "planning-timeline",
       "generation": "dw-v3",
-      "release_date": "2026-12-15",
       "image": {
         "path": "/pinterest/drip/guides-wedding-planning-timeline-14.jpg",
         "type": "image/jpeg",
@@ -7580,7 +7579,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-15"
     },
     {
       "id": "guides-wedding-day-timeline-16",
@@ -7596,7 +7596,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2026-12-14",
       "image": {
         "path": "/pinterest/drip/guides-wedding-day-timeline-16.jpg",
         "type": "image/jpeg",
@@ -7642,7 +7641,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-14"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-15",
@@ -7658,7 +7658,7 @@
       "art": "/pinterest/topic-art/seating-v4-2.jpg",
       "topic": "seating",
       "generation": "dw-v3",
-      "release_date": null,
+      "release_date": "2026-12-17",
       "image": {
         "path": "/pinterest/drip/guides-wedding-seating-chart-accessibility-15.jpg",
         "type": "image/jpeg",
@@ -7776,8 +7776,8 @@
       "subline": "Ask what accommodation is helpful",
       "title": "Wedding Seating Chart Accessibility Planning: Ask what accommodation is helpful",
       "description": "Accessibility planning should begin before table placement and should be confirmed directly with the guest and venue.",
-      "layout": "band-frame",
-      "palette": "champagne",
+      "layout": "band-top",
+      "palette": "ivory",
       "art": "/pinterest/topic-art/seating-v4-5.jpg",
       "topic": "seating",
       "generation": "dw-v3",
@@ -7786,7 +7786,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 206686,
+        "length": 216196,
         "text": [
           {
             "role": "headline",
@@ -7796,8 +7796,8 @@
               "Chart Accessibility"
             ],
             "fit": true,
-            "ink": "#2E2A22",
-            "ground": "#EEE6D9"
+            "ink": "#2B2622",
+            "ground": "#F3EEE8"
           },
           {
             "role": "subline",
@@ -7806,8 +7806,8 @@
               "Ask what accommodation is helpful"
             ],
             "fit": true,
-            "ink": "#564C3C",
-            "ground": "#EEE6D9"
+            "ink": "#564C43",
+            "ground": "#F3EEE8"
           },
           {
             "role": "brand",
@@ -7816,13 +7816,13 @@
               "Wedding Checklist PDF"
             ],
             "fit": true,
-            "ink": "#564C3C",
-            "ground": "#EEE6D9"
+            "ink": "#564C43",
+            "ground": "#F3EEE8"
           }
         ],
         "shape": {
-          "layout": "band-frame",
-          "photo_fraction": 0.643,
+          "layout": "band-top",
+          "photo_fraction": 0.725,
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
@@ -7838,7 +7838,7 @@
       "subline": "A suggested owner on every dated task",
       "title": "Wedding Checklist PDF: A suggested owner on every dated task",
       "description": "Every task dated from your wedding date: about 100 tasks with final payments and a suggested owner, plus an editable spreadsheet and a 13-page printable packet.",
-      "layout": "band-frame",
+      "layout": "band-top",
       "palette": "ivory",
       "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "topic": "checklist",
@@ -7848,7 +7848,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 192492,
+        "length": 198112,
         "text": [
           {
             "role": "headline",
@@ -7884,13 +7884,13 @@
           }
         ],
         "shape": {
-          "layout": "band-frame",
-          "photo_fraction": 0.61,
+          "layout": "band-top",
+          "photo_fraction": 0.69,
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
       },
-      "release_date": "2026-12-15"
+      "release_date": "2026-12-16"
     },
     {
       "id": "printable-wedding-checklist-18",
@@ -8151,17 +8151,16 @@
       "title": "Wedding Emergency Kit: Name Who Carries It and Where It Lives",
       "description": "Name one carrier for each emergency kit bag and one fixed place where it lives; a complete kit nobody can find is the same as no kit at all.",
       "layout": "band-low",
-      "palette": "ivory",
+      "palette": "sage",
       "art": "/pinterest/topic-art/emergency-kit-v4-5.jpg",
       "topic": "emergency-kit",
       "generation": "dw-v3",
-      "release_date": "2026-12-13",
       "image": {
         "path": "/pinterest/drip/guides-wedding-emergency-kit-15.jpg",
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 253320,
+        "length": 252721,
         "text": [
           {
             "role": "headline",
@@ -8172,8 +8171,8 @@
               "Emergency Kit"
             ],
             "fit": true,
-            "ink": "#2B2622",
-            "ground": "#F0EFE9"
+            "ink": "#24302A",
+            "ground": "#E5E8E1"
           },
           {
             "role": "subline",
@@ -8182,8 +8181,8 @@
               "One carrier and one place per bag"
             ],
             "fit": true,
-            "ink": "#564C43",
-            "ground": "#F0EFE9"
+            "ink": "#46524A",
+            "ground": "#E5E8E1"
           },
           {
             "role": "brand",
@@ -8192,8 +8191,8 @@
               "Wedding Checklist PDF"
             ],
             "fit": true,
-            "ink": "#564C43",
-            "ground": "#F0EFE9"
+            "ink": "#46524A",
+            "ground": "#E5E8E1"
           }
         ],
         "shape": {
@@ -8202,7 +8201,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-14"
     },
     {
       "id": "printable-wedding-checklist-19",
@@ -8218,7 +8218,6 @@
       "art": "/pinterest/topic-art/checklist-v4-2.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-12",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-19.jpg",
         "type": "image/jpeg",
@@ -8264,7 +8263,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-12"
     },
     {
       "id": "guides-elopement-planning-checklist-18",
@@ -8280,7 +8280,6 @@
       "art": "/pinterest/topic-art/elopement-v4-2.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2026-12-11",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-18.jpg",
         "type": "image/jpeg",
@@ -8327,7 +8326,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-11"
     },
     {
       "id": "guides-courthouse-wedding-checklist-19",
@@ -8343,7 +8343,6 @@
       "art": "/pinterest/topic-art/courthouse-v4-2.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-09",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-19.jpg",
         "type": "image/jpeg",
@@ -8389,7 +8388,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-09"
     },
     {
       "id": "guides-destination-wedding-checklist-19",
@@ -8405,7 +8405,6 @@
       "art": "/pinterest/topic-art/destination-v4-2.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": "2026-12-12",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-19.jpg",
         "type": "image/jpeg",
@@ -8452,7 +8451,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-11"
     },
     {
       "id": "guides-wedding-day-timeline-19",
@@ -8468,7 +8468,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-1.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2026-12-16",
       "image": {
         "path": "/pinterest/drip/guides-wedding-day-timeline-19.jpg",
         "type": "image/jpeg",
@@ -8515,7 +8514,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-16"
     },
     {
       "id": "printable-wedding-checklist-20",
@@ -8531,7 +8531,6 @@
       "art": "/pinterest/topic-art/checklist-v4-5.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-14",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-20.jpg",
         "type": "image/jpeg",
@@ -8577,7 +8576,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-14"
     },
     {
       "id": "guides-elopement-planning-checklist-19",
@@ -8593,7 +8593,6 @@
       "art": "/pinterest/topic-art/elopement-v4-3.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2026-12-13",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-19.jpg",
         "type": "image/jpeg",
@@ -8639,7 +8638,8 @@
           "bands": 1,
           "brand": "Wedding Checklist PDF"
         }
-      }
+      },
+      "release_date": "2026-12-13"
     },
     {
       "id": "guides-courthouse-wedding-checklist-20",
@@ -8655,7 +8655,6 @@
       "art": "/pinterest/topic-art/courthouse-v4-3.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-12",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-20.jpg",
         "type": "image/jpeg",
@@ -8697,6 +8696,132 @@
         ],
         "shape": {
           "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Wedding Checklist PDF"
+        }
+      },
+      "release_date": "2026-12-12"
+    },
+    {
+      "id": "guides-destination-wedding-checklist-20",
+      "seq": 270,
+      "path": "/guides/destination-wedding-checklist",
+      "eyebrow": "FREE GUIDE",
+      "headline": "Destination\nWedding Checklist",
+      "subline": "Confirm legal or symbolic ceremony plans",
+      "title": "Destination Wedding Checklist: Confirm legal or symbolic ceremony plans",
+      "description": "Destination planning adds travel, lodging, local vendor, documentation, shipping, and guest-communication dependencies to the normal wedding plan.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/destination-v4-3.jpg",
+      "topic": "destination",
+      "generation": "dw-v3",
+      "release_date": "2026-12-13",
+      "image": {
+        "path": "/pinterest/drip/guides-destination-wedding-checklist-20.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 172238,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Destination",
+              "Wedding Checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#EAE5DB"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Confirm legal or symbolic",
+              "ceremony plans"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#EAE5DB"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Wedding Checklist PDF"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#EAE5DB"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Wedding Checklist PDF"
+        }
+      }
+    },
+    {
+      "id": "printable-wedding-checklist-21",
+      "seq": 276,
+      "path": "/printable-wedding-checklist",
+      "eyebrow": "PRINTABLE CHECKLIST",
+      "headline": "Printable wedding\nchecklist",
+      "subline": "Venue and ceremony access",
+      "title": "Printable wedding checklist: Venue and ceremony access",
+      "description": "Learn how to choose and use a printable wedding checklist, then see real previews of the paid 13-page PDF and editable planning workbook.",
+      "layout": "band-top",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/checklist-v4-1.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": null,
+      "image": {
+        "path": "/pinterest/drip/printable-wedding-checklist-21.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 133394,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Printable",
+              "wedding checklist"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#ECEFE8"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Venue and ceremony access"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE8"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Wedding Checklist PDF"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE8"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
           "photo_fraction": 0.725,
           "bands": 1,
           "brand": "Wedding Checklist PDF"
@@ -10045,6 +10170,286 @@
       "path": "/products/operations-suite",
       "headline": "Stop Juggling Four Templates: One Planning Bundle",
       "reason": "headline \"Stop Juggling Four Templates: One Planning Bundle\" carries the sales word \"Bundle\": pins must not read as ads",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-operations-suite-24",
+      "path": "/products/operations-suite",
+      "headline": "Keep Every Vendor Payment in One Budget Spreadsheet",
+      "reason": "headline \"Keep Every Vendor Payment in One Budget Spreadsheet\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-22",
+      "path": "/guides/day-of-coordinator-checklist",
+      "headline": "Tell Your Day-of Coordinator What They Can Decide Alone",
+      "reason": "headline \"Tell Your Day-of Coordinator What They Can Decide Alone\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-18",
+      "path": "/guides/rehearsal-dinner-timeline",
+      "headline": "Set the Rehearsal Dinner Start From the Real Rehearsal End",
+      "reason": "headline \"Set the Rehearsal Dinner Start From the Real Rehearsal End\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-23",
+      "path": "/guides/day-of-coordinator-checklist",
+      "headline": "Book the Day-of Coordinator Handover Before the Final Week",
+      "reason": "headline \"Book the Day-of Coordinator Handover Before the Final Week\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-operations-suite-23",
+      "path": "/products/operations-suite",
+      "headline": "One Bundle Runs Your Budget, Timeline and Seating Together",
+      "reason": "headline \"One Bundle Runs Your Budget, Timeline and Seating Together\" carries the sales word \"Bundle\": pins must not read as ads",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-19",
+      "path": "/guides/rehearsal-dinner-timeline",
+      "headline": "Place Rehearsal Dinner Toasts Between Courses, Not at the End",
+      "reason": "headline \"Place Rehearsal Dinner Toasts Between Courses, Not at the End\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-emergency-kit-20",
+      "path": "/guides/wedding-emergency-kit",
+      "headline": "Split Your Wedding Emergency Kit Into Two Bags",
+      "reason": "headline \"Split Your Wedding Emergency Kit Into Two Bags\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-operations-suite-25",
+      "path": "/products/operations-suite",
+      "headline": "Compare Venues Side by Side in One Planning Bundle",
+      "reason": "headline \"Compare Venues Side by Side in One Planning Bundle\" carries the sales word \"Bundle\": pins must not read as ads",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-19",
+      "path": "/guides/wedding-rehearsal-timeline",
+      "headline": "Run Your Wedding Rehearsal in Under an Hour",
+      "reason": "headline \"Run Your Wedding Rehearsal in Under an Hour\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-24",
+      "path": "/guides/day-of-coordinator-checklist",
+      "headline": "Give the Coordinator Contracts, Not Summaries, for Day-of Disputes",
+      "reason": "headline \"Give the Coordinator Contracts, Not Summaries, for Day-of Disputes\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-20",
+      "path": "/guides/wedding-rehearsal-timeline",
+      "headline": "Set Rehearsal Positions Before Anyone Walks the Aisle",
+      "reason": "headline \"Set Rehearsal Positions Before Anyone Walks the Aisle\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-planning-timeline-20",
+      "path": "/guides/wedding-planning-timeline",
+      "headline": "Lock Date, Venue, Guests and Budget First on Your Timeline",
+      "reason": "headline \"Lock Date, Venue, Guests and Budget First on Your Timeline\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-20",
+      "path": "/guides/rehearsal-dinner-timeline",
+      "headline": "End the Rehearsal Dinner on Time for the Wedding Morning",
+      "reason": "headline \"End the Rehearsal Dinner on Time for the Wedding Morning\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-emergency-kit-19",
+      "path": "/guides/wedding-emergency-kit",
+      "headline": "Pack a Wedding Emergency Kit by What Can Go Wrong",
+      "reason": "headline \"Pack a Wedding Emergency Kit by What Can Go Wrong\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-25",
+      "path": "/guides/day-of-coordinator-checklist",
+      "headline": "Give the Day-of Coordinator a Vendor Sheet With Arrival Times",
+      "reason": "headline \"Give the Day-of Coordinator a Vendor Sheet With Arrival Times\" has 11 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-operations-suite-26",
+      "path": "/products/operations-suite",
+      "headline": "Stop Juggling Four Templates: One Planning Bundle",
+      "reason": "headline \"Stop Juggling Four Templates: One Planning Bundle\" carries the sales word \"Bundle\": pins must not read as ads",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-21",
+      "path": "/guides/rehearsal-dinner-timeline",
+      "headline": "Give the Rehearsal Dinner Kitchen a Time It Can Hold",
+      "reason": "headline \"Give the Rehearsal Dinner Kitchen a Time It Can Hold\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-emergency-kit-21",
+      "path": "/guides/wedding-emergency-kit",
+      "headline": "Keep the License and Contracts in the Emergency Kit Venue Bag",
+      "reason": "headline \"Keep the License and Contracts in the Emergency Kit Venue Bag\" has 11 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-planning-timeline-19",
+      "path": "/guides/wedding-planning-timeline",
+      "headline": "Plan Your Wedding Timeline in Dependency Order",
+      "reason": "headline \"Plan Your Wedding Timeline in Dependency Order\" is not a search phrase of its page (wedding planning timeline / wedding checklist timeline)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-21",
+      "path": "/guides/wedding-rehearsal-timeline",
+      "headline": "Build the Rehearsal Processional in Reverse",
+      "reason": "headline \"Build the Rehearsal Processional in Reverse\" is not a search phrase of its page (wedding rehearsal timeline / wedding rehearsal)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-seating-chart-accessibility-19",
+      "path": "/guides/wedding-seating-chart-accessibility",
+      "headline": "Map Routes and Restrooms on Your Wedding Seating Chart",
+      "reason": "headline \"Map Routes and Restrooms on Your Wedding Seating Chart\" has 9 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-26",
+      "path": "/guides/day-of-coordinator-checklist",
+      "headline": "Day-of Wedding Coordinator Checklist",
+      "reason": "headline \"Day-of Wedding Coordinator Checklist\" is not a search phrase of its page (day of coordinator checklist / wedding day of coordinator / wedding timeline day of)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-checklist-pdf-20",
+      "path": "/products/checklist-pdf",
+      "headline": "Track Final Payments in Your Printable Checklist",
+      "reason": "headline \"Track Final Payments in Your Printable Checklist\" is not a search phrase of its page (wedding checklist pdf / wedding checklist printable / wedding planning checklist)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-planning-timeline-21",
+      "path": "/guides/wedding-planning-timeline",
+      "headline": "Book Vendors on Your Timeline by Scarcity, Not Importance",
+      "reason": "headline \"Book Vendors on Your Timeline by Scarcity, Not Importance\" has 9 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-22",
+      "path": "/guides/wedding-rehearsal-timeline",
+      "headline": "Rehearse Every Ring and Reading Handoff",
+      "reason": "headline \"Rehearse Every Ring and Reading Handoff\" is not a search phrase of its page (wedding rehearsal timeline / wedding rehearsal)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-seating-chart-accessibility-20",
+      "path": "/guides/wedding-seating-chart-accessibility",
+      "headline": "Ask Guests What Seating Accommodation Helps",
+      "reason": "headline \"Ask Guests What Seating Accommodation Helps\" is not a search phrase of its page (wedding seating chart / wedding seating chart accessibility / accessible wedding seating)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-operations-suite-27",
+      "path": "/products/operations-suite",
+      "headline": "Hand Off Wedding Week With the Planning Bundle",
+      "reason": "headline \"Hand Off Wedding Week With the Planning Bundle\" carries the sales word \"Bundle\": pins must not read as ads",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-bridal-shower-checklist-12",
+      "path": "/guides/bridal-shower-checklist",
+      "headline": "Agree What the Shower Host Decides and What You Decide",
+      "reason": "headline \"Agree What the Shower Host Decides and What You Decide\" has 10 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-emergency-kit-22",
+      "path": "/guides/wedding-emergency-kit",
+      "headline": "Match Emergency Kit Chargers to the Devices You Use",
+      "reason": "headline \"Match Emergency Kit Chargers to the Devices You Use\" has 9 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-27",
+      "path": "/guides/day-of-coordinator-checklist",
+      "headline": "Day-of Wedding Coordinator Checklist",
+      "reason": "headline \"Day-of Wedding Coordinator Checklist\" is not a search phrase of its page (day of coordinator checklist / wedding day of coordinator / wedding timeline day of)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-elopement-planning-checklist-20",
+      "path": "/guides/elopement-planning-checklist",
+      "headline": "Plan Your Elopement Around the Marriage License First",
+      "reason": "headline \"Plan Your Elopement Around the Marriage License First\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-22",
+      "path": "/guides/rehearsal-dinner-timeline",
+      "headline": "Set Rehearsal Dinner Invitation Times From Real Travel",
+      "reason": "headline \"Set Rehearsal Dinner Invitation Times From Real Travel\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-emergency-kit-23",
+      "path": "/guides/wedding-emergency-kit",
+      "headline": "Tell the Wedding Party Where the Emergency Kit Is",
+      "reason": "headline \"Tell the Wedding Party Where the Emergency Kit Is\" has 9 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-day-timeline-20",
+      "path": "/guides/wedding-day-timeline",
+      "headline": "Review Your Wedding Day Timeline With Everyone Who Acts on It",
+      "reason": "headline \"Review Your Wedding Day Timeline With Everyone Who Acts on It\" has 11 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-planning-timeline-22",
+      "path": "/guides/wedding-planning-timeline",
+      "headline": "Put Imposed Deadlines on Your Wedding Planning Timeline",
+      "reason": "headline \"Put Imposed Deadlines on Your Wedding Planning Timeline\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-23",
+      "path": "/guides/wedding-rehearsal-timeline",
+      "headline": "Confirm the Rehearsal Venue Slot in Writing",
+      "reason": "headline \"Confirm the Rehearsal Venue Slot in Writing\" is not a search phrase of its page (wedding rehearsal timeline / wedding rehearsal)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-seating-chart-accessibility-21",
+      "path": "/guides/wedding-seating-chart-accessibility",
+      "headline": "Brief the Venue Contact on Your Accessible Seating Chart",
+      "reason": "headline \"Brief the Venue Contact on Your Accessible Seating Chart\" has 9 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-checklist-pdf-21",
+      "path": "/products/checklist-pdf",
+      "headline": "Wedding Checklist PDF",
+      "reason": "subline \"About 100 tasks dated from your wedding date\" has 8 words, at most 7 read at grid size",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-28",
+      "path": "/guides/day-of-coordinator-checklist",
+      "headline": "Day-of Wedding Coordinator Checklist",
+      "reason": "headline \"Day-of Wedding Coordinator Checklist\" is not a search phrase of its page (day of coordinator checklist / wedding day of coordinator / wedding timeline day of)",
+      "at": "2026-12-04"
+    },
+    {
+      "id": "products-operations-suite-28",
+      "path": "/products/operations-suite",
+      "headline": "Get the Budget Spreadsheet and Seating Chart Maker Together",
+      "reason": "headline \"Get the Budget Spreadsheet and Seating Chart Maker Together\" has 9 words, at most 7 read at grid size",
       "at": "2026-12-04"
     }
   ]
