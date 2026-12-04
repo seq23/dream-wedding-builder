@@ -27,19 +27,14 @@
 //                  addressed, so nothing was asked                      exit 1
 //   UNCONFIGURED   no credential; nothing attempted, nothing claimed    exit 0
 import crypto from 'node:crypto';
-import {read,write,now,idFor,hostOf,writeProviderStatus,pageKey} from './lib.mjs';
+import {read,write,now,idFor,hostOf,writeProviderStatus,pageKey,GSC_HOST_ENV} from './lib.mjs';
 import {PAGE_HISTORY,appendPageHistory} from './measured_demand.mjs';
 const cfg=read('data/search_intelligence/config.json');
 const targets=read('data/search_intelligence/targets.json',{targets:[]}).targets||[];
 const existing=read('data/search_intelligence/observations.json',{schema_version:'1.0.0',observations:[]});
 const status=read('data/search_intelligence/provider_status.json',{schema_version:'1.0.0',providers:{}});
 const raw=process.env.GSC_SERVICE_ACCOUNT_JSON||'';
-const SITE_ENV={
-  'weddingseatingchartmaker.com':'GSC_SITE_URL_SEATING',
-  'weddingbudgetspreadsheet.com':'GSC_SITE_URL_BUDGET',
-  'weddingtimelinetemplate.com':'GSC_SITE_URL_TIMELINE',
-  'weddingchecklistpdf.com':'GSC_SITE_URL_CHECKLIST'
-};
+const SITE_ENV=GSC_HOST_ENV;
 const siteEnv=Object.fromEntries(Object.entries(SITE_ENV).map(([host,name])=>[host,process.env[name]]));
 const b64url=v=>Buffer.from(typeof v==='string'?v:JSON.stringify(v)).toString('base64url');
 async function token(sa){

@@ -14,7 +14,7 @@ import ownership from '@/data/seo/route_ownership.json';
 import rawQueue from '@/data/pinterest/queue.json';
 import retiredFixture from '../fixtures/pinterest/retired_pins.json';
 import { boards, buildPinfeed, pinItems } from '@/lib/pinfeed';
-import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dueVariants, needsRefill, pageSlug, planRefill, scheduleVariants, spreadViolations, SPREAD, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
+import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, dueVariants, needsRefill, pageSlug, planRefill, scheduleVariants, spreadViolations, SPREAD, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
 import { anglesFor, derivedAngles, eligiblePaths, guideFacts, metaDescription, pageSource, questionPin } from '../../scripts/pinterest/pin_sources.mjs';
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
@@ -379,6 +379,43 @@ describe('auto-refill', () => {
     expect(scheduleViolations(q.variants, q.config.pins_per_day).filter((p) => !p.startsWith(`${boards.SPLIT_FROM}: ${boards.BOARDS.length} pins`))).toEqual([]);
   });
 
+  it('a new pin never repeats a photo its page already shows, and a waiting repeat is moved to an unused photo (wedding-budget-tradeoffs-04, drip red 2-3 Dec 2026)', () => {
+    // The 3 Dec 2026 shape: a --redraw moved the page's photos out of rotation order, so the
+    // rotation's pick for the next pin was a photo pin 02 already showed.
+    const art = ['a.jpg', 'b.jpg', 'c.jpg', 'd.jpg'];
+    const page = { path: '/wedding-budget-tradeoffs', art, angles: anglesFor('/wedding-budget-tradeoffs') };
+    const base = clone().variants.find((v) => v.path === page.path) as PinVariant;
+    const pin = (n: number, a: string, release_date: string | null) => ({ ...base, id: `wedding-budget-tradeoffs-0${n}`, seq: 9000 + n, art: a, release_date });
+    const q = clone();
+    q.variants = [pin(1, 'b.jpg', '2026-11-21'), pin(2, 'a.jpg', '2026-11-29'), pin(3, 'd.jpg', '2026-12-06')];
+    q.pending = [];
+    for (let start = 0; start < 4; start += 1) {
+      const [next] = planRefill(q, [page], 1);
+      expect(next, 'a pin is planned').toBeDefined();
+      expect(next.art, `rotation start ${start}`).toBe('c.jpg');
+    }
+    // Every photo taken: a repeat is allowed rather than no pin at all.
+    q.variants.push(pin(4, 'c.jpg', null));
+    expect(art).toContain(planRefill(q, [page], 1)[0]?.art);
+    // A waiting pin that repeats a released pin's photo moves to the unused one; the
+    // released pin keeps its photo, and a pin with nothing free left keeps its own.
+    const live = [pin(1, 'b.jpg', '2026-11-21'), pin(2, 'a.jpg', '2026-11-29'), pin(3, 'd.jpg', '2026-12-06'), pin(4, 'a.jpg', null)];
+    const changed = dedupePageArt(live, [page], '2026-12-04');
+    expect(changed.map((v) => v.id)).toEqual(['wedding-budget-tradeoffs-04']);
+    expect(live.map((v) => v.art)).toEqual(['b.jpg', 'a.jpg', 'd.jpg', 'c.jpg']);
+    expect(new Set(live.map((v) => v.art)).size).toBe(4);
+    const full = [...live, pin(5, 'b.jpg', null)];
+    expect(dedupePageArt(full, [page], '2026-12-04')).toEqual([]);
+    // A waiting pin dated later than a released one never takes the released pin's photo.
+    const order = [pin(1, 'a.jpg', null), pin(2, 'a.jpg', '2026-11-29')];
+    expect(dedupePageArt(order, [page], '2026-12-04').map((v) => v.id)).toEqual(['wedding-budget-tradeoffs-01']);
+    expect(order[1].art).toBe('a.jpg');
+    // A pin she approved as drawn (a frozen generation) is never moved, even while waiting.
+    const frozen = [pin(1, 'a.jpg', null), pin(2, 'a.jpg', null)];
+    expect(dedupePageArt(frozen, [page], '2026-12-04', (v) => v.id.endsWith('-02')).map((v) => v.id)).toEqual(['wedding-budget-tradeoffs-01']);
+    expect(frozen[1].art).toBe('a.jpg');
+  });
+
   it('a page that joins later gets its pins before the old pages get more', () => {
     const q = clone();
     const joining = '/guides/elopement-planning-checklist';
@@ -443,8 +480,11 @@ describe('topic boards: one feed per board, every pin in exactly one', () => {
     expect(unfed(queue)).toEqual([]);
     // Each budget pin has its own photo within its page.
     const budget = queue.variants.filter((v) => boards.boardFor(v.path).slug === 'vendors-budget' && v.release_date && v.release_date >= boards.SPLIT_FROM);
-    for (const path of new Set(budget.map((v) => v.path))) {
-      const arts = budget.filter((v) => v.path === path).map((v) => v.art);
+    // Waiting (undated) pins count too: an undated repeat goes red here, not on the day the
+    // drip dates it (wedding-budget-tradeoffs-04 sat undated with pin 02's photo until 2 Dec 2026).
+    const budgetAll = queue.variants.filter((v) => boards.boardFor(v.path).slug === 'vendors-budget' && (!v.release_date || v.release_date >= boards.SPLIT_FROM));
+    for (const path of new Set(budgetAll.map((v) => v.path))) {
+      const arts = budgetAll.filter((v) => v.path === path).map((v) => v.art);
       expect(new Set(arts).size, path).toBe(arts.length);
     }
     // Negative proof: without the budget landings the board is unfed again.
