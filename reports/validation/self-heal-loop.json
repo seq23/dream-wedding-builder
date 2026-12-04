@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-29T19:23:12.396Z",
+  "generated_at": "2026-12-04T14:08:32.370Z",
   "max_attempts": 3,
   "dry_run": false,
   "gate_command": "npm run validate:all",
