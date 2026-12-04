@@ -44,11 +44,11 @@ import pageRescue from '../../data/seo/page_rescue.json' with { type: 'json' };
 // truthful angle is left to use: a refill that adds nothing is not a pass.
 import fs from 'node:fs';
 import path from 'node:path';
-import { addDays, applyFallback, applyPause, chicagoDate, decidePace, needsRefill, pageSlug, planRefill, scheduleVariants, unreleasedCount } from '../../lib/pinqueue.mjs';
+import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, needsRefill, pageSlug, planRefill, scheduleVariants, unreleasedCount } from '../../lib/pinqueue.mjs';
 import { pinBoards } from '../../lib/pinboards.mjs';
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { anglesFor, artFor, eligiblePaths, HOST, pageSource, questionPin, topicFor, topicImages } from './pin_sources.mjs';
-import { gateAndReschedule, gateNewPin, gateQueue } from './quality.mjs';
+import { gateAndReschedule, gateNewPin, gateQueue, isFrozen } from './quality.mjs';
 import { closeRenderer, renderToFile } from './render_pin.mjs';
 
 const ROOT = process.cwd();
@@ -219,6 +219,14 @@ if (due && !planned.length) {
   process.exit(1);
 }
 queue.variants.push(...planned);
+
+// A waiting pin never shows the same photo as another pin of its page: it takes a photo of
+// the page no pin shows and is redrawn below. Pins she approved as drawn keep theirs.
+for (const v of dedupePageArt(queue.variants, queue.pages, today, (x) => isFrozen(x, queue.config))) {
+  if (v.image?.path && fs.existsSync(path.join(ROOT, 'public', v.image.path))) fs.unlinkSync(path.join(ROOT, 'public', v.image.path));
+  delete v.image;
+  log.push(`PHOTO REPEAT ${v.id}: now ${v.art}, redrawn`);
+}
 
 // Images for every variant that has none yet.
 fs.mkdirSync(path.join(ROOT, 'public', IMAGE_DIR), { recursive: true });

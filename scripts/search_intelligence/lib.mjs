@@ -59,11 +59,14 @@ export function writeProviderStatus(name,entry,statusDoc){
 // ---------------------------------------------------------------------------
 // Search Console service-account token, shared by every collector in this lane
 // (performance, URL Inspection, sitemaps) so the credential rules live once.
+// One Search Console property per host the site serves (data/seo/route_ownership.json
+// hosts). The main site moved to weddingplannerfree.com on 29 Nov 2026 (#287); the old
+// key left index coverage reading a sitemap that no longer exists (0 URLs, red 1-3 Dec).
 export const GSC_HOST_ENV={
   'weddingseatingchartmaker.com':'GSC_SITE_URL_SEATING',
   'weddingbudgetspreadsheet.com':'GSC_SITE_URL_BUDGET',
   'weddingtimelinetemplate.com':'GSC_SITE_URL_TIMELINE',
-  'weddingchecklistpdf.com':'GSC_SITE_URL_CHECKLIST'
+  'weddingplannerfree.com':'GSC_SITE_URL_CHECKLIST'
 };
 export async function gscToken(sa,scope='https://www.googleapis.com/auth/webmasters.readonly'){
   const b64=v=>Buffer.from(typeof v==='string'?v:JSON.stringify(v)).toString('base64url');

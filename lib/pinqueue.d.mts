@@ -53,5 +53,7 @@ export declare const SPREAD: { days: number; max: number };
 export declare function spreadViolations(variants: Array<{ path: string; art?: string; release_date: string | null }>, fromDay: string): string[];
 export declare function countWindow(history: Array<{ generated_at?: string; status?: string; window_to?: string | null }> | null, today: string): { from: string; to: string; days: number } | null;
 export declare function scheduleVariants<T extends { path: string; seq: number; id: string; art?: string; release_date: string | null }>(variants: T[], options: { pinsPerDay: number; firstDay: string }): T[];
+export declare function pickArt(art: string[], used: Set<string | undefined>, preferred?: number): string | undefined;
+export declare function dedupePageArt(variants: PinVariant[], pages: Array<{ path: string; art: string[] }>, today: string, fixed?: (v: PinVariant) => boolean): PinVariant[];
 export declare function planRefill(queue: PinQueue, pages: Array<{ path: string; art: string[]; angles: PinAngle[] }>, count: number): PinVariant[];
 export declare function applyPause<T extends PinQueueConfig & { pace?: PinPace }>(config: T, variants: Array<{ release_date: string | null }>, today: string, reason: string): T;

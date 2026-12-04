@@ -103,3 +103,18 @@ describe('sitemap publishes only URLs that render', () => {
     expect(broken).toEqual([]);
   });
 });
+
+describe('Search Console hosts match the hosts the site serves (index coverage red 1-3 Dec 2026)', () => {
+  it('every GSC host is a served host with a sitemap artifact that lists real URLs, and every served host has a property', async () => {
+    const { GSC_HOST_ENV, sitemapUrlsFor } = await import('../../scripts/search_intelligence/lib.mjs');
+    const ownership = JSON.parse(fs.readFileSync(path.join(repoRoot, 'data/seo/route_ownership.json'), 'utf8'));
+    const served = Object.keys(ownership.hosts).sort();
+    expect(served.length).toBeGreaterThanOrEqual(4);
+    expect(Object.keys(GSC_HOST_ENV).sort()).toEqual(served);
+    for (const host of served) {
+      const urls: string[] = sitemapUrlsFor(host);
+      expect(urls.length, `artifacts/sitemaps/${host}.xml`).toBeGreaterThan(0);
+      for (const u of urls) expect(new URL(u).host, u).toBe(host);
+    }
+  });
+});
