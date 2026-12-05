@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   beaconProblem, brandChannels, BUFFER_KEY, carryMissingSince, cloudflareBeacons, keyWaits, MISSING_KEY_GRACE_DAYS, overdueKeys, countSentPosts, isStale, METRIC_FIELDS, metricsProblems,
-  noChannelReason, platformForReferrer, resolveSiteTags, socialHandles, tallyVisits, unreadSummary, visitsDecision, windowFor
+  noChannelReason, platformForReferrer, resolveSiteTags, resolveSiteTokens, socialHandles, tallyVisits, unreadSummary, visitsDecision, windowFor
 } from '../../scripts/brand_social/lib.mjs';
 import referrers from '../../data/brand-social/social_referrers.json';
 import entity from '../../data/seo/entity.json';
@@ -64,6 +64,20 @@ describe('the beacon on the page', () => {
     expect(beaconProblem('<html></html>', TOKEN)).toMatch(/0 Cloudflare/);
     expect(beaconProblem(good + good, TOKEN)).toMatch(/2 Cloudflare/);
     expect(cloudflareBeacons(`<!-- ${good} -->`)).toHaveLength(0);
+  });
+  it("another zone's token is a broken beacon: the expected token is Cloudflare's for THIS host (29 Nov to 4 Dec 2026)", () => {
+    const sites = [
+      { site_tag: 'tagOld', site_token: TOKEN, ruleset: { zone_name: 'weddingchecklistpdf.com' } },
+      { site_tag: 'tagNew', site_token: '0c362a6ce8ff4bc48ceb6825976cdca9', ruleset: { zone_name: 'weddingplannerfree.com' } }
+    ];
+    const expected = resolveSiteTokens(sites, ['weddingplannerfree.com'])['weddingplannerfree.com'];
+    expect(expected).toBe('0c362a6ce8ff4bc48ceb6825976cdca9');
+    const movedOver = page(`{&quot;token&quot;:&quot;${TOKEN}&quot;,&quot;send&quot;:{&quot;to&quot;:&quot;/cdn-cgi/rum&quot;}}`);
+    expect(beaconProblem(movedOver, expected)).toMatch(/token is d63c875f/);
+  });
+  it('a host Cloudflare has no site for cannot record, whatever the page carries', () => {
+    const good = page(`{&quot;token&quot;:&quot;${TOKEN}&quot;,&quot;send&quot;:{&quot;to&quot;:&quot;/cdn-cgi/rum&quot;}}`);
+    expect(beaconProblem(good, resolveSiteTokens([], ['weddingplannerfree.com'])['weddingplannerfree.com'])).toMatch(/no site token/);
   });
 });
 

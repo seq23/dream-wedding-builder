@@ -36,7 +36,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  BUFFER_KEY, MISSING_KEY_GRACE_DAYS, beaconProblem, brandChannels, carryMissingSince, countSentPosts, daysSince, noChannelReason, resolveSiteTags, socialHandles, tallyVisits, visitsDecision, windowFor
+  BUFFER_KEY, MISSING_KEY_GRACE_DAYS, beaconProblem, brandChannels, carryMissingSince, countSentPosts, daysSince, noChannelReason, resolveSiteTags, resolveSiteTokens, socialHandles, tallyVisits, visitsDecision, windowFor
 } from './lib.mjs';
 
 const ROOT = process.cwd();
@@ -45,7 +45,6 @@ const UA = 'Mozilla/5.0 (compatible; DreamWeddingBuilder-brand-social/1.0; +http
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 const referrers = readJson('data/brand-social/social_referrers.json');
-const tokens = readJson('data/cf_web_analytics.json');
 const hosts = Object.keys(readJson('data/seo/route_ownership.json').hosts ?? {});
 const entity = readJson('data/seo/entity.json');
 const handles = [...new Set(socialHandles(entity.brand?.sameAs).map((h) => h.handle))];
@@ -76,6 +75,7 @@ async function cf(url, init = {}) {
 const siteList = await cf(`https://api.cloudflare.com/client/v4/accounts/${account}/rum/site_info/list?per_page=100`);
 if (!siteList.res.ok || !siteList.body.success) namedStop('CLOUDFLARE_REFUSED', `the Web Analytics site list answered ${siteList.res.status} (${(siteList.body.errors ?? []).map((e) => e.code).join(',') || 'no error code'}).`);
 const siteTags = resolveSiteTags(siteList.body.result, hosts);
+const siteTokens = resolveSiteTokens(siteList.body.result, hosts); // the token each host's edge accepts
 if (Object.keys(siteTags).length === 0) namedStop('CLOUDFLARE_NO_SITE_TAGS', `none of ${hosts.join(', ')} has a Web Analytics site in this account.`);
 
 const QUERY = `query($account: String!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject) {
@@ -96,7 +96,7 @@ for (const host of hosts) {
   let beaconIssue;
   try {
     const res = await fetch(`https://${host}/`, { headers: { 'User-Agent': UA, 'Cache-Control': 'no-cache' } });
-    beaconIssue = res.ok ? beaconProblem(await res.text(), tokens[host]) : `the home page answered ${res.status}`;
+    beaconIssue = res.ok ? beaconProblem(await res.text(), siteTokens[host]) : `the home page answered ${res.status}`;
   } catch (error) {
     beaconIssue = `the home page did not answer (${error?.message ?? error})`;
   }
