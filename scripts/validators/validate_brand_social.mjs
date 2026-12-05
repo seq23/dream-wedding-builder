@@ -100,6 +100,12 @@ for (const platform of PLATFORMS) {
   }
 }
 
+// The headline host must be a host this app serves. On 29 Nov 2026 the main site moved
+// to weddingplannerfree.com (#287) and the collector stopped on BRAND_SOCIAL_NO_HOSTS
+// at its next scheduled run; this makes the same mismatch red on the PR instead.
+const canonicalHosts = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo/route_ownership.json'), 'utf8')).hosts ?? {});
+if (!canonicalHosts.includes(referrers.headline_host)) failures.push(`social_referrers.json headline_host ${JSON.stringify(referrers.headline_host)} is not a host in data/seo/route_ownership.json (${canonicalHosts.join(', ')}), so the collector would stop on BRAND_SOCIAL_NO_HOSTS`);
+
 // ── The daily writer is wired ───────────────────────────────────────────────────
 const wfPath = path.join(ROOT, '.github/workflows/brand-social-metrics.yml');
 if (!fs.existsSync(wfPath)) failures.push('.github/workflows/brand-social-metrics.yml does not exist, so nothing refreshes the file');
