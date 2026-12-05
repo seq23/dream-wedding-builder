@@ -210,7 +210,7 @@
       "command": "node scripts/llm/validate_zero_paid_llm.mjs",
       "severity": "HARD_FAIL",
       "blocksRelease": true,
-      "reason": "owner policy 2026-10-11 'nothing should be paid': config/llm_routing.json is $0-only with a snapshot date; no provider call outside scripts/llm/free_router.mjs or a declared paid lane; no scheduled workflow reaches the citation probe; the probe is dispatch-only behind confirm_paid and refuses without it; the router never falls back to paid and fails on a reported cost.",
+      "reason": "owner policy 2026-10-11 'nothing should be paid': config/llm_routing.json is $0-only with a snapshot date; no provider call outside scripts/llm/free_router.mjs (the app runtime in lib/ only) or a declared paid lane; scripts ask the model plan (boss-os chains.json, kind 4) through scripts/llm/plan_reader.mjs and the shared reader, run for real in the guard against a stub plan; no scheduled workflow reaches the citation probe; the probe is dispatch-only behind confirm_paid and refuses without it; the router never falls back to paid and fails on a reported cost.",
       "composite": false
     },
     {
