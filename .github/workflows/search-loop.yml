@@ -1,6 +1,6 @@
 name: Search Loop
 
-# The shared search growth engine (seq23/search-loop @v1), owner ruling 1 Nov 2026:
+# The shared search growth engine (seq23/search-loop, pinned exactly @v1.18.0: the shared model plan picks the free model), owner ruling 1 Nov 2026:
 # find easy wedding-planning searches weekly, publish one gated page per search
 # daily as public/questions/<slug>.html (served at weddingplannerfree.com/questions/<slug>),
 # check every page at 2/4/8 weeks and 90 days, strengthen / undo / merge, and
@@ -38,9 +38,9 @@ concurrency:
 
 jobs:
   search-loop:
-    uses: seq23/search-loop/.github/workflows/search-loop.yml@56a1b11eb0262dd00dd4c379db7ff45dfebde4b6
+    uses: seq23/search-loop/.github/workflows/search-loop.yml@v1.18.0
     with:
-      engine_ref: v1
+      engine_ref: v1.18.0
       stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'auto' }}
       commit_command: bash .github/scripts/search_loop_commit.sh
       gsc_site_secret: GSC_SITE_URL_CHECKLIST
