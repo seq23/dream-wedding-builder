@@ -7,7 +7,9 @@
 // in), and writes reports/entity/backlink_watch.json plus a human summary. The
 // workflow turns a changed entity.json into a PR.
 //
-// Exit codes: 0 = every profile checked and either fine or healed; 2 = a NAMED STOP
+// Exit codes: 0 = every profile checked and either fine or healed (a platform that walls
+// out robots, such as Instagram's 429 to every GitHub runner, is listed NOT CHECKED
+// with the owner's hand check, not red: no fetch from here can ever read it); 2 = a NAMED STOP
 // (a profile that resolves but does not link back: only the owner can edit it) or a
 // profile that could not be reached; 1 = the watch itself could not run, including
 // an entity.json with zero profiles to check - a watch that checked nothing has not passed.
@@ -51,6 +53,7 @@ for (const [url, linkHosts] of urls) {
   detail.push({ url, status: fetched.status, error: fetched.error ?? null, state });
 }
 const outcome = heal(entity, results);
+const handCheck = (url) => `Hand check: open ${url} signed in and confirm the profile's link is https://${urls.get(url)[0]}/.`;
 
 const report = {
   checked_at: new Date().toISOString(),
@@ -59,6 +62,7 @@ const report = {
   removed: outcome.removed, promoted: outcome.promoted,
   named_stops: outcome.stops.map((stop) => ({ ...stop, action: `Owner login: open ${stop.url} and add https://${stop.hosts[0]}/ in ${stop.field}.` })),
   unverifiable: outcome.unverifiable, unreachable: outcome.unreachable,
+  walled: outcome.walled.map((item) => ({ ...item, action: handCheck(item.url) })),
   entity_changed: outcome.changed
 };
 fs.mkdirSync(path.dirname(REPORT), { recursive: true });
@@ -70,6 +74,7 @@ for (const item of detail) lines.push(`- ${item.state.toUpperCase()} ${item.url}
 for (const item of outcome.removed) lines.push(`- HEALED: removed dead ${item.url} from ${item.key}.sameAs`);
 for (const item of outcome.promoted) lines.push(`- HEALED: promoted ${item.url} from ${item.key}.profiles_pending into sameAs`);
 for (const stop of report.named_stops) lines.push(`- NAMED STOP (${stop.key}): ${stop.action}`);
+for (const item of report.walled) lines.push(`- NOT CHECKED (${item.key}): ${item.url} shows profiles only to signed-in visitors and refuses this robot; kept as is. ${item.action}`);
 for (const item of outcome.unreachable) lines.push(`- UNREACHABLE (${item.key}): ${item.url} - kept; it is removed only when it answers 404/410.`);
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');

@@ -7,10 +7,19 @@
 //   unverifiable    resolves, but the platform renders client-side (Instagram, Gumroad,
 //                   Google Maps...), so the absence of our host proves nothing. Named, not a pass.
 //   dead            404 or 410: the profile is gone. Removed from sameAs by the self-heal.
-//   unreachable     any other failure (5xx, 403/429 bot walls, network). Not proof the
-//                   profile is gone, so it is never removed on one bad fetch; it is reported.
+//   walled          a JS-rendered platform that refuses the robot outright (401, 403 or 429:
+//                   Instagram answers every GitHub runner 429). Even a 200 there would prove
+//                   nothing (unverifiable), and Instagram answers 200 for a handle that does
+//                   not exist, so the wall hides no signal. Named NOT CHECKED with the hand
+//                   check for the owner; never removed, never promoted, never red.
+//   unreachable     any other failure (5xx, a bot wall on a server-rendered platform,
+//                   network). Not proof the profile is gone, so it is never removed on one
+//                   bad fetch; it is reported and the job goes red.
 
 export const JS_RENDERED_HOSTS = ['instagram.com', 'gumroad.com', 'maps.google.com', 'google.com', 'goo.gl', 'tiktok.com', 'threads.net', 'x.com', 'twitter.com', 'linkedin.com'];
+
+/** Statuses a platform uses to refuse a robot it will not serve without a sign-in. */
+export const WALL_STATUSES = [401, 403, 429];
 
 export function hostOf(url) {
   try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
@@ -25,6 +34,7 @@ export function isJsRendered(url) {
 export function classify(url, fetchResult, linkHosts) {
   const status = fetchResult?.status ?? null;
   if (status === 404 || status === 410) return 'dead';
+  if (WALL_STATUSES.includes(status) && isJsRendered(url)) return 'walled';
   if (!(status >= 200 && status < 300)) return 'unreachable';
   if (isJsRendered(url)) return 'unverifiable';
   const body = String(fetchResult.body || '').toLowerCase();
@@ -53,11 +63,11 @@ export function linkbackField(url) {
  * Applies the self-heal to a copy of entity.json and returns what changed.
  * results: Map<url, state>. Dead profiles leave sameAs; pending profiles that now
  * resolve (ok, missing_linkback or unverifiable) are promoted into sameAs. Nothing
- * else moves: an unreachable profile stays where it is.
+ * else moves: an unreachable or walled profile stays where it is.
  */
 export function heal(entity, results) {
   const next = structuredClone(entity);
-  const removed = [], promoted = [], stops = [], unverifiable = [], unreachable = [];
+  const removed = [], promoted = [], stops = [], unverifiable = [], unreachable = [], walled = [];
   for (const { key, linkHosts } of entityRecords(entity)) {
     const record = key === 'brand' ? next.brand : next.sites[key.slice('sites.'.length)];
     const keep = [];
@@ -68,6 +78,7 @@ export function heal(entity, results) {
       if (state === 'missing_linkback') stops.push({ key, url, field: linkbackField(url), hosts: linkHosts });
       if (state === 'unverifiable') unverifiable.push({ key, url });
       if (state === 'unreachable') unreachable.push({ key, url });
+      if (state === 'walled') walled.push({ key, url });
     }
     const stillPending = [];
     for (const url of record.profiles_pending ?? []) {
@@ -81,5 +92,5 @@ export function heal(entity, results) {
     record.sameAs = keep;
     record.profiles_pending = stillPending;
   }
-  return { entity: next, removed, promoted, stops, unverifiable, unreachable, changed: removed.length + promoted.length > 0 };
+  return { entity: next, removed, promoted, stops, unverifiable, unreachable, walled, changed: removed.length + promoted.length > 0 };
 }
