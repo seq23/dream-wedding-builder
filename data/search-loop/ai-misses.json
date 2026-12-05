@@ -75,6 +75,12 @@
       "status": "could_not_tell",
       "week": "2026-W49",
       "reason": "Boss OS did not read AI answers in 2026-W49 (status not_read)"
+    },
+    {
+      "at": "2026-12-05T20:20:24.207Z",
+      "status": "could_not_tell",
+      "week": "2026-W49",
+      "reason": "Boss OS did not read AI answers in 2026-W49 (status not_read)"
     }
   ]
 }

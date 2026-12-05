@@ -2074,6 +2074,61 @@
       ],
       "checks": {},
       "indexnow_at": "2026-12-02"
+    },
+    {
+      "slug": "how-to-plan-a-wedding-checklist-template",
+      "query": "how to plan a wedding checklist template",
+      "lane": "can_be_one",
+      "priority": "wedding planning checklist",
+      "score": 40,
+      "scores": {
+        "striking": 30,
+        "can_be_one": 40
+      },
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 8,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/how-to-plan-a-wedding-checklist-template.html",
+      "route": "/questions/how-to-plan-a-wedding-checklist-template",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-checklist-template",
+      "published_at": "2026-12-05",
+      "status": "live",
+      "hash": "2ca498faa9624af27d1821547a1c2e696cdfa629b35beb84f134cab343a3e33a",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite",
+        "https://weddingplannerfree.com/about"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/free-wedding-checklist-pdf.html",
+          "route": "/questions/free-wedding-checklist-pdf",
+          "before_hash": "72ef3d1eb3b0d431b206f85b21c9afac90d025bd8590a33bd7c8e8632491b73d",
+          "after_hash": "2d51cfe4eb229c781192eac26e4a1ed08233288846d640560af41c7eba5a6114"
+        },
+        {
+          "rel": "public/questions/can-you-plan-a-wedding-without-a-wedding-planner.html",
+          "route": "/questions/can-you-plan-a-wedding-without-a-wedding-planner",
+          "before_hash": "cd47d7a8b8d3c13754e688968ad29283b3de8b8180e82d2e871d2cc09152df02",
+          "after_hash": "d8e8bfdf4c39331196e9c8e5c6840627875bd1a55aa2ecc3e7ece0e0df2177dd"
+        }
+      ],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -2666,6 +2721,14 @@
       "gate": 2,
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-license (HTTP 404)"
+      ]
+    },
+    {
+      "query": "how much does wedding planner cost uk",
+      "at": "2026-12-05",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hitched.co.uk/wedding-planning/organising-and-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher)"
       ]
     }
   ],

@@ -2,55 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-04T20:41:53.079Z",
+  "generated_at": "2026-12-05T20:20:24.207Z",
   "state": "slow",
-  "published": 1,
+  "published": 2,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 918,
+  "ai_bot_hits": 935,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding planner cost average",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "wedding planner cost chicago",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "what does wedding planner cost include",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "wedding planner cost per hour",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "wedding planner cost nyc",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "wedding planner cost nj",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-28"
-    },
     {
       "query": "wedding coordinator checklist printable",
       "strengthen": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
@@ -174,16 +138,15 @@
   ],
   "cap": {
     "max_live_pages": 35,
-    "live": 17,
-    "room": 18,
+    "live": 18,
+    "room": 17,
     "why": "up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 7 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-03"
+    "CHECK runs weekly in mode=slow; last ran 2026-12-03",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -191,7 +154,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 11,
+      "pages": 12,
       "measured": 8,
       "top3": 0,
       "hit_rate": 0
@@ -227,7 +190,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 4
+    "could_not_tell": 5
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -267,5 +230,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47421180129"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47564791080"
 }
