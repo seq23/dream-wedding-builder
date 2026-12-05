@@ -152,7 +152,10 @@ describe('free sample -> email -> paid', () => {
     }
     // Hourly re-runs and a month of later runs: no second welcome, and no seq step, ever.
     await runNurture(env, now + 3_600_000, fetchImpl);
-    for (let d = 1; d <= 30; d++) await runNurture(env, now + d * DAY, fetchImpl);
+    // sendSample stamps its send with the real clock (CURRENT_TIMESTAMP), so the runs must reach 30 days past today, not
+    // past the test's fixed date (5 Dec 2026: offer1 stopped arriving once the real date passed 10 Nov + 30 days - 3).
+    const span = Math.max(30, Math.ceil((Date.now() - now) / DAY) + 30);
+    for (let d = 1; d <= span; d++) await runNurture(env, now + d * DAY, fetchImpl);
     const kinds = async (email: string) => (db.raw.prepare('SELECT kind FROM email_sends WHERE email_hash = ? ORDER BY kind').all(await emailHash(email)) as Array<{ kind: string }>).map((r) => r.kind);
     expect(await kinds('new@example.com')).toEqual(['welcome']);
     expect(await kinds('tool@example.com')).toEqual(['welcome']);
