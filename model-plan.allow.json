@@ -1,0 +1,13 @@
+{
+  "allow": [
+    { "glob": "config/llm_routing.json", "group": "B", "reason": "model list for the app runtime (lib/ai-draft.ts, lib/wedding-read.ts): customer product runtime pending her ruling" },
+    { "glob": "scripts/llm/free_router.mjs", "group": "B", "reason": "the app runtime router for customer wedding drafts: customer product runtime pending her ruling" },
+    { "glob": "scripts/llm/validate_zero_paid_llm.mjs", "group": "D", "reason": "the zero-paid guard: its patterns and fixtures name models" },
+    { "glob": "scripts/search_intelligence/llm_citation_probe.mjs", "group": "C", "reason": "citation probe: the answer engine model is what is measured" },
+    { "glob": "data/search_intelligence/config.json", "group": "C", "reason": "the citation probe's settings: names the answer engine it measures" },
+    { "glob": "data/search_intelligence/citation_occupancy.json", "group": "D", "reason": "recorded probe results: data naming the engine asked, not a caller" },
+    { "glob": "data/cadence/refresh_lane_ledger.json", "group": "D", "reason": "recorded refresh runs: data naming the lane used, not a caller" },
+    { "glob": "scripts/load/ai-draft-day.mjs", "group": "D", "reason": "load test of the app's draft lanes with fake quotas, not a caller" },
+    { "glob": "tests/**", "group": "D", "reason": "tests and fakes: stub lanes and fake model ids" }
+  ]
+}
