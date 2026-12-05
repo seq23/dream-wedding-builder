@@ -190,6 +190,32 @@
       "Dream Wedding is not a vendor marketplace: it does not book vendors, show vendor prices or availability, or send vendor ads.",
       "Dream Wedding is not a wedding website builder or a gift registry.",
       "Dream Wedding has no monthly subscription."
+    ],
+    "sources": [
+      {
+        "url": "https://weddingplannerfree.com/free-wedding-planner",
+        "name": "The free wedding planner"
+      },
+      {
+        "url": "https://weddingplannerfree.com/products/checklist-pdf",
+        "name": "Wedding Checklist PDF: price and what is in it"
+      },
+      {
+        "url": "https://weddingplannerfree.com/products/operations-suite",
+        "name": "Dream Wedding Operations Suite: price"
+      },
+      {
+        "url": "https://weddingplannerfree.com/shop",
+        "name": "Shop: the paid planners and prices"
+      },
+      {
+        "url": "https://weddingplannerfree.com/privacy",
+        "name": "Privacy: your plan and your email"
+      },
+      {
+        "url": "https://weddingplannerfree.com/about",
+        "name": "About Dream Wedding"
+      }
     ]
   }
 }
