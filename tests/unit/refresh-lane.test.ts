@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,6 +11,8 @@ import path from 'node:path';
 const ROOT = process.cwd();
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const lane: any = await import(path.join(ROOT, 'scripts/cadence/refresh_lane.mjs'));
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const { resetFreeReader, PaidCostError }: any = await import(path.join(ROOT, 'scripts/llm/plan_reader.mjs'));
 
 const OLD = {
   title: 'How to Plan a $20,000 Wedding Budget',
@@ -86,13 +88,24 @@ describe('refresh lane run', () => {
       working_example: invent ? 'Example: a couple who kept one written record of every quote and contract saved 37 percent against their first estimate.' : `${cur.working_example.replace(/\.$/, '')}, which the written record makes visible at once.`,
       change_note: 'tightened',
     };
-    return { ok: true, status: 200, json: async () => ({ model: req.model, choices: [{ message: { content: JSON.stringify(reply) } }], usage: { cost: 0 } }) };
+    const body = JSON.stringify({ model: req.model, choices: [{ message: { content: JSON.stringify(reply) } }], usage: { cost: 0 } });
+    return { ok: true, status: 200, headers: new Headers(), json: async () => JSON.parse(body), text: async () => body };
   };
+  // The model plan (boss-os chains.json) as the shared reader reads it, stubbed so
+  // the run never depends on the network: kind 4 walks its one $0 OpenRouter lane.
+  const PLAN = {
+    version: 1, cooldownMinutes: 1, geminiKeyPool: ['RL_TEST_GEMINI_KEY'],
+    models: { gemini_free: ['gemini-test'], openrouter_free: ['test/free-model:free'], workers_ai: '@cf/test' },
+    lanes: { gemini_free: { pay: 'free' }, openrouter_free: { pay: 'free' }, claude_api: { pay: 'capped' } },
+    kinds: { 4: { name: 'public_bulk', order: [{ lane: 'gemini_free' }, { lane: 'openrouter_free' }, { lane: 'claude_api' }] } },
+  };
+  const KEY = { OPENROUTER_API_KEY: 'test' };
+  beforeEach(() => resetFreeReader());
 
   it('refreshes the oldest guides, changes their content, authorises them through the freeze and records the run', async () => {
     const dir = fixture();
     const before = JSON.parse(fs.readFileSync(path.join(dir, 'data/authority/content_registry.json'), 'utf8'));
-    const receipt = await lane.runLane({ root: dir, apiKey: 'test', fetchImpl: model(false), today: new Date('2026-10-31'), log: () => {} });
+    const receipt = await lane.runLane({ root: dir, env: KEY, plan: PLAN, fetchImpl: model(false), today: new Date('2026-10-31'), log: () => {} });
     expect(receipt.outcome).toBe('REFRESHED');
     expect(receipt.refreshed.length).toBe(receipt.per_run);
     expect(receipt.per_run).toBeGreaterThan(0);
@@ -115,7 +128,7 @@ describe('refresh lane run', () => {
   it('refuses an invented figure, records why, and leaves the registry untouched', async () => {
     const dir = fixture();
     const before = fs.readFileSync(path.join(dir, 'data/authority/content_registry.json'), 'utf8');
-    const receipt = await lane.runLane({ root: dir, apiKey: 'test', fetchImpl: model(true), today: new Date('2026-10-31'), log: () => {} });
+    const receipt = await lane.runLane({ root: dir, env: KEY, plan: PLAN, fetchImpl: model(true), today: new Date('2026-10-31'), log: () => {} });
     expect(receipt.outcome).toBe('NONE_PASSED_GUARDS');
     expect(receipt.rejected.length).toBeGreaterThan(0);
     expect(fs.readFileSync(path.join(dir, 'data/authority/content_registry.json'), 'utf8')).toBe(before);
@@ -127,10 +140,39 @@ describe('refresh lane run', () => {
 
   it('names a stop instead of generating when no free model key is present', async () => {
     const dir = fixture();
-    const receipt = await lane.runLane({ root: dir, apiKey: '', fetchImpl: model(false), today: new Date('2026-10-31'), log: () => {} });
+    const receipt = await lane.runLane({ root: dir, env: {}, plan: PLAN, fetchImpl: model(false), today: new Date('2026-10-31'), log: () => {} });
     expect(receipt.outcome).toBe('MODEL_UNAVAILABLE');
-    expect(receipt.stop).toBe('NO_FREE_MODEL_KEY');
+    expect(receipt.stop).toBe('FREE_MODEL_KEY_MISSING');
     expect(receipt.refreshed).toEqual([]);
+  });
+
+  it('names a stop and generates nothing when every $0 lane on the plan is down', async () => {
+    const dir = fixture();
+    const before = fs.readFileSync(path.join(dir, 'data/authority/content_registry.json'), 'utf8');
+    const down = async () => ({ ok: false, status: 503, headers: new Headers(), json: async () => ({}), text: async () => '{"error":{"message":"down"}}' });
+    const receipt = await lane.runLane({ root: dir, env: KEY, plan: PLAN, fetchImpl: down, today: new Date('2026-10-31'), log: () => {} });
+    expect(receipt.outcome).toBe('MODEL_UNAVAILABLE');
+    expect(receipt.stop).toBe('NO_FREE_MODEL');
+    expect(fs.readFileSync(path.join(dir, 'data/authority/content_registry.json'), 'utf8')).toBe(before);
+  });
+
+  it('keeps a model call inside the lane budget instead of waiting out the reader', async () => {
+    const dir = fixture();
+    const hang = (_url: string, init: { signal: AbortSignal }) => new Promise((_resolve, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))));
+    const t0 = Date.now();
+    const receipt = await lane.runLane({ root: dir, env: KEY, plan: PLAN, fetchImpl: hang, budgetMs: 300, today: new Date('2026-10-31'), log: () => {} });
+    expect(Date.now() - t0).toBeLessThan(4000);
+    expect(receipt.outcome).toBe('MODEL_UNAVAILABLE');
+    expect(receipt.refreshed).toEqual([]);
+  });
+
+  it('fails the run on a reported cost instead of keeping the answer', async () => {
+    const dir = fixture();
+    const priced = async (url: string, init: { body: string }) => {
+      const body = JSON.stringify({ model: JSON.parse(init.body).model, choices: [{ message: { content: '{}' } }], usage: { cost: 0.0004 } });
+      return { ok: true, status: 200, headers: new Headers(), json: async () => JSON.parse(body), text: async () => body };
+    };
+    await expect(lane.runLane({ root: dir, env: KEY, plan: PLAN, fetchImpl: priced, today: new Date('2026-10-31'), log: () => {} })).rejects.toBeInstanceOf(PaidCostError);
   });
 });
 

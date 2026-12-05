@@ -28,8 +28,8 @@
 //      are re-picked by the publisher's own relatedness rule;
 //   2. re-composes the scaffold around the sentences from the CURRENT composition
 //      spec, so a scaffold that moved since the page was written is brought in line;
-//   3. asks a $0 model (scripts/llm/free_router.mjs - the only model door in this
-//      repo) to rewrite the three sentences against the page's measured target
+//   3. asks a $0 model (scripts/llm/plan_reader.mjs - the model plan's kind 4,
+//      the only model door for scripts) to rewrite the three sentences against the page's measured target
 //      query, under the authoring rules every seed is held to;
 //   4. accepts the rewrite only if it passes deterministic fact guards: no figure
 //      that is not already on the page, no new proper noun (people, brands,
@@ -54,7 +54,7 @@ import { pathToFileURL } from 'node:url';
 
 import { isComplete, findPlaceholders } from '../../lib/authority-complete.mjs';
 import { aboutnessTokens, composeGuide, extractSeed } from '../../lib/authority-compose.mjs';
-import { routeChat, PaidCostError } from '../llm/free_router.mjs';
+import { routeChat, PaidCostError } from '../llm/plan_reader.mjs';
 import refreshDebtModule from './refresh_debt.cjs';
 
 const { sitemapUrls, refreshDebt, cadenceToday } = refreshDebtModule;
@@ -295,7 +295,7 @@ const writeJson = (root, rel, value) => {
 const daysBetween = (a, b) => Math.floor((new Date(b) - new Date(a)) / 86400000);
 const guideSlug = (loc) => (loc.match(/\/guides\/([^/?#]+)$/) || [])[1] || null;
 
-export async function runLane({ root = process.cwd(), fetchImpl = globalThis.fetch, apiKey = process.env.OPENROUTER_API_KEY || '', today = cadenceToday(), budgetMs = Number(process.env.REFRESH_LANE_BUDGET_MS || DEFAULT_BUDGET_MS), log = console.log } = {}) {
+export async function runLane({ root = process.cwd(), fetchImpl = globalThis.fetch, env = process.env, plan, today = cadenceToday(), budgetMs = Number(process.env.REFRESH_LANE_BUDGET_MS || DEFAULT_BUDGET_MS), log = console.log } = {}) {
   const day = today.toISOString().slice(0, 10);
   const started = Date.now();
   const doc = readJson(root, REGISTRY);
@@ -344,7 +344,7 @@ export async function runLane({ root = process.cwd(), fetchImpl = globalThis.fet
     let accepted = null;
     let lastProblems = [];
     for (let attempt = 0; attempt < 2 && !accepted; attempt++) {
-      const res = await routeChat({ messages: buildMessages(page, target, rules, feedback), purpose: `refresh-lane:${c.slug}`, apiKey, fetchImpl, maxTokens: 2000, temperature: 0.4 });
+      const res = await routeChat({ messages: buildMessages(page, target, rules, feedback), purpose: `refresh-lane:${c.slug}`, env, plan, fetchImpl, deadline: started + budgetMs, maxTokens: 2000, temperature: 0.4 });
       if (res.status !== 'OK') { stop = { outcome: 'MODEL_UNAVAILABLE', stop: res.stop, reason: res.reason }; break; }
       const next = parseReply(res.content);
       if (!next) { lastProblems = [`model reply was not the JSON object asked for (${res.model}: ${JSON.stringify(String(res.content).slice(0, 120))})`]; feedback = ['reply with the JSON object only, no other text']; continue; }
@@ -407,7 +407,7 @@ export async function runLane({ root = process.cwd(), fetchImpl = globalThis.fet
     refreshes_needed_before: debt.refreshes_needed,
     refreshed,
     rejected,
-    unblocked_by: outcome.outcome === 'MODEL_UNAVAILABLE' ? 'a $0 model answering on the next run (scripts/llm/free_router.mjs --check --ping)' : outcome.outcome === 'NONE_PASSED_GUARDS' ? `the next run tries the next pages; rejected pages retry after ${COOL_OFF_DAYS} days` : null,
+    unblocked_by: outcome.outcome === 'MODEL_UNAVAILABLE' ? 'a $0 model answering on the next run (scripts/llm/plan_reader.mjs --check --ping)' : outcome.outcome === 'NONE_PASSED_GUARDS' ? `the next run tries the next pages; rejected pages retry after ${COOL_OFF_DAYS} days` : null,
   };
   writeJson(root, OUTCOME, receipt);
   return receipt;

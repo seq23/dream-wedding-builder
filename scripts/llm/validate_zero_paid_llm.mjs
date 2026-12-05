@@ -14,13 +14,19 @@
 //   5. a paid-lane entry script, run without CONFIRM_PAID, does anything but a
 //      named stop with no network call;
 //   6. the router, exercised with a stubbed provider, falls back to paid, keeps
-//      a reported cost, or generates without a key.
+//      a reported cost, or generates without a key; or the scripts' door
+//      (scripts/llm/plan_reader.mjs, the model plan through search-loop's shared
+//      reader), run for real against a stub plan, does any of those, counts an
+//      unreadable plan or price list as free, or a script outside lib/ calls the
+//      app router's own model list instead of the plan.
 // Hard-fails on zero items at every stage.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { policyErrors, geminiPolicyErrors, readConfig, routeChat, loadPolicy, PaidCostError, describeKey } from './free_router.mjs';
+import { routeChat as planChat, checkPlanPricing, PaidCostError as PlanPaidCostError, PLAN_KIND } from './plan_reader.mjs';
+import { resetFreeReader } from 'search-loop/free-reader';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
@@ -32,6 +38,8 @@ const config = readConfig();
 for (const e of policyErrors(config)) errors.push(`policy: ${e}`);
 for (const e of geminiPolicyErrors(config)) errors.push(`policy: ${e}`);
 const ROUTER = 'scripts/llm/free_router.mjs';
+const PLAN_READER = 'scripts/llm/plan_reader.mjs';
+const DOORS = new Set([ROUTER, PLAN_READER]);
 const SELF = 'scripts/llm/validate_zero_paid_llm.mjs';
 const lanes = Array.isArray(config.paid_lanes) ? config.paid_lanes : [];
 const laneScripts = new Set(lanes.flatMap((l) => l.scripts || []));
@@ -68,6 +76,22 @@ for (const r of callers) {
 }
 for (const s of laneScripts) if (!fs.existsSync(path.join(ROOT, s))) errors.push(`paid lane script ${s} does not exist`);
 if (!callers.includes(ROUTER)) errors.push(`scan did not find the router's own endpoint marker in ${ROUTER}; the scan is not reaching code`);
+// The app router's own model list serves only the Worker's AI (lib/). Every script
+// asks the model plan through ${PLAN_READER}; a script reaching for the app's list
+// would be a second model list beside the plan.
+let appRouterUsers = 0;
+for (const f of codeFiles) {
+  const r = rel(f);
+  if (r === SELF || DOORS.has(r)) continue;
+  const text = fs.readFileSync(f, 'utf8');
+  for (const m of text.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"][^'"]*free_router(?:\.mjs)?['"]/g)) {
+    const model = m[1].split(',').map((x) => x.trim().split(/\s+as\s+/)[0]).filter((n) => ['routeChat', 'callGemini', 'probeGeminiBilling'].includes(n));
+    if (!model.length) continue;
+    if (r.startsWith('lib/')) { appRouterUsers++; continue; }
+    errors.push(`${r} calls the app router's own model list (${model.join(', ')} from ${ROUTER}); scripts ask the model plan through ${PLAN_READER}`);
+  }
+}
+if (!appRouterUsers) errors.push(`scan found no lib/ caller of ${ROUTER}; the app-router guard is not reaching code`);
 
 // 3/4. Workflows -----------------------------------------------------------------
 const WF_DIR = path.join(ROOT, '.github', 'workflows');
@@ -138,13 +162,14 @@ for (const wf of workflows) {
     const files = withImports(reached(step));
     const hits = [...files].filter((f) => laneScripts.has(f));
     if (hits.length) errors.push(`scheduled workflow ${wf} reaches paid lane script(s) ${hits.join(', ')}`);
-    const viaRouter = files.has(ROUTER) && [...files].every((f) => !callers.includes(f) || f === ROUTER);
+    const viaRouter = [...files].some((f) => DOORS.has(f)) && [...files].every((f) => !callers.includes(f) || DOORS.has(f));
     if (KEY_RE.test(step) && !viaRouter) errors.push(`scheduled workflow ${wf} hands a provider key to a step that is not the free router:\n${step.split('\n').slice(0, 3).join('\n')}`);
     if (KEY_RE.test(step) && viaRouter) routerSteps++;
   }
 }
 if (!scheduledCount) errors.push('workflows: zero scheduled workflows found; the schedule scan is not reaching anything');
 if (!routerSteps) errors.push('no scheduled workflow runs the free router check (npm run llm:check); the $0 routing is never proven live');
+if (!/plan_reader\.mjs --check --ping/.test(npmScripts['llm:check'] || '')) errors.push(`npm run llm:check does not run ${PLAN_READER} --check --ping; the scripts' door to the model plan is never proven live`);
 
 if (!lanes.length) errors.push('config.paid_lanes is empty; every probe must be declared');
 for (const lane of lanes) {
@@ -223,6 +248,53 @@ if (policy) {
   notes.push(`router behaviour: 11 cases`);
 }
 
+// 6b. The scripts' door: the real shared reader, a stub plan, a stubbed provider --
+// Models come only from the model plan (boss-os chains.json); these cases pass a
+// stub plan so they never depend on the network, and walk the real reader path.
+{
+  const FREE = 'test/free-model:free';
+  const plan = {
+    version: 1, cooldownMinutes: 1, geminiKeyPool: ['ZP_TEST_GEMINI_KEY'],
+    models: { gemini_free: ['gemini-test'], openrouter_free: [FREE], workers_ai: '@cf/test' },
+    lanes: { gemini_free: { pay: 'free' }, openrouter_free: { pay: 'free' }, claude_api: { pay: 'capped' } },
+    kinds: { [PLAN_KIND]: { name: 'public_bulk', order: [{ lane: 'gemini_free' }, { lane: 'openrouter_free' }, { lane: 'claude_api' }] } },
+  };
+  const env = { OPENROUTER_API_KEY: 'k' };
+  const msg = [{ role: 'user', content: 'x' }];
+  const resp = (status, body) => async () => ({ ok: status < 300, status, headers: new Headers(), json: async () => body, text: async () => JSON.stringify(body) });
+  const run = async (o) => { resetFreeReader(); return planChat({ messages: msg, config, plan, env, ...o }); };
+  const calls = [];
+  const failing = async (url) => { calls.push(String(url)); return { ok: false, status: 503, headers: new Headers(), json: async () => ({ error: { message: 'down' } }), text: async () => '{}' }; };
+  const p1 = await run({ fetchImpl: failing });
+  if (p1.status !== 'NAMED_STOP' || p1.stop !== 'NO_FREE_MODEL' || p1.generated !== false) errors.push(`plan reader: every free lane down did not end in NAMED_STOP NO_FREE_MODEL (got ${p1.status} ${p1.stop})`);
+  if (!calls.length || calls.some((u) => !u.includes('openrouter.ai'))) errors.push(`plan reader: did not try only the plan's $0 lane: ${calls.join(', ') || 'no call'}`);
+  let threw = false;
+  try { await run({ fetchImpl: resp(200, { model: FREE, choices: [{ message: { content: 'hi' } }], usage: { cost: 0.0003 } }) }); } catch (e) { threw = e instanceof PlanPaidCostError; }
+  if (!threw) errors.push('plan reader: a non-zero reported cost did not throw PaidCostError');
+  threw = false;
+  try { await run({ fetchImpl: resp(200, { model: 'openai/gpt-4o-mini', choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) }); } catch (e) { threw = e instanceof PlanPaidCostError; }
+  if (!threw) errors.push('plan reader: an answer from a model off the plan did not throw');
+  const ok = await run({ fetchImpl: resp(200, { model: FREE, choices: [{ message: { content: 'hi' } }], usage: { cost: 0 } }) });
+  if (ok.status !== 'OK' || ok.model !== FREE || ok.lane !== 'openrouter_free' || ok.content !== 'hi' || ok.cost_usd !== 0) errors.push('plan reader: a $0 answer from the plan was not returned as OK');
+  let fetched = false;
+  const nokey = await run({ env: {}, fetchImpl: async () => { fetched = true; return {}; } });
+  if (nokey.status !== 'NAMED_STOP' || nokey.stop !== 'FREE_MODEL_KEY_MISSING' || fetched) errors.push(`plan reader: no key did not end in NAMED_STOP FREE_MODEL_KEY_MISSING without a network call (got ${nokey.stop}, fetched=${fetched})`);
+  resetFreeReader({ plan: true });
+  const noplan = await planChat({ messages: msg, config, env, fetchImpl: async () => { throw new Error('offline'); } });
+  if (noplan.status !== 'NAMED_STOP' || noplan.stop !== 'MODEL_PLAN_UNREADABLE') errors.push(`plan reader: an unreadable model plan did not end in NAMED_STOP MODEL_PLAN_UNREADABLE (got ${noplan.status} ${noplan.stop})`);
+  const thrown = await checkPlanPricing({ check: async () => { throw new Error('offline'); } });
+  const unread = await checkPlanPricing({ check: async () => ({ ok: false, problems: ['OpenRouter pricing could not be read (offline); $0 is not proven'], notes: [], receipt: {} }) });
+  const nowPaid = await checkPlanPricing({ check: async () => ({ ok: false, problems: ['x/y:free: OpenRouter lists pricing.prompt=0.0001, not $0'], notes: [], receipt: {} }) });
+  const planGone = await checkPlanPricing({ check: async () => ({ ok: false, problems: ['offline'], notes: [], receipt: { stop: 'MODEL_PLAN_UNREADABLE' } }) });
+  if (thrown.state !== 'FAIL' || unread.state !== 'UNREAD' || nowPaid.state !== 'FAIL' || planGone.state !== 'FAIL') errors.push(`plan reader: the pricing check counted a failure as free or mislabelled it (threw=${thrown.state}, unread=${unread.state}, paid=${nowPaid.state}, no plan=${planGone.state})`);
+  for (const bad of [{ ...config, policy: { ...config.policy, max_cost_usd: 0.01 } }, { ...config, policy: { ...config.policy, paid_fallback: true } }]) {
+    let refusedLoad = false;
+    try { await planChat({ messages: msg, config: bad, plan, env, fetchImpl: failing }); } catch (e) { refusedLoad = e.code === 'POLICY_REFUSED'; }
+    if (!refusedLoad) errors.push('plan reader: a non-$0 policy was run instead of refused');
+  }
+  notes.push(`plan reader behaviour: 13 cases on the shared reader, kind ${PLAN_KIND}`);
+}
+
 // 7. The rule is where the next agent will look, and this reads it ---------------
 // A policy only config files carry is a policy an agent editing this repo never
 // sees. The Search Readiness checklist (item i10) asks for the doc and a
@@ -238,6 +310,7 @@ if (policy) {
     if (!/nothing paid/i.test(claudeMd)) errors.push('CLAUDE.md does not say "nothing paid"');
     if (!claudeMd.includes(doc)) errors.push(`CLAUDE.md does not point at ${doc}`);
     if (!claudeMd.includes('config/llm_routing.json')) errors.push('CLAUDE.md does not point at config/llm_routing.json, the policy the router actually reads');
+    if (!claudeMd.includes(PLAN_READER)) errors.push(`CLAUDE.md does not point at ${PLAN_READER}, the scripts' door to the model plan`);
     notes.push('CLAUDE.md states the rule and points at the doc and the config');
   }
   if (config.owner_policy?.doc && config.owner_policy.doc !== doc) errors.push(`config/llm_routing.json owner_policy.doc is ${config.owner_policy.doc}, not ${doc}`);
@@ -248,4 +321,4 @@ if (errors.length) {
   for (const e of errors) console.error(` - ${e}`);
   process.exit(1);
 }
-console.log(`zero-paid-llm: PASS — ${policy.models.length} $0 models (snapshot ${config.pricing_snapshot.date}), ${codeFiles.length} code files scanned, provider callers: ${callers.join(', ')}; ${scheduledCount} scheduled workflows clear, ${routerSteps} free-router step(s); ${lanes.length} paid lane(s) dispatch-only behind confirm_paid and refusing without it; ${notes.join('; ')}`);
+console.log(`zero-paid-llm: PASS — ${policy.models.length} $0 models (snapshot ${config.pricing_snapshot.date}), ${codeFiles.length} code files scanned, provider callers: ${callers.join(', ')}; ${scheduledCount} scheduled workflows clear, ${routerSteps} free-router/plan-reader step(s); scripts read the model plan (kind ${PLAN_KIND}); ${lanes.length} paid lane(s) dispatch-only behind confirm_paid and refusing without it; ${notes.join('; ')}`);

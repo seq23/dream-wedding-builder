@@ -10,7 +10,7 @@
     "paid_fallback": false,
     "on_no_free_model": "NAMED_STOP (exit 0, receipt, nothing generated)",
     "on_reported_cost": "throw PaidCostError and fail the run",
-    "read_by": "scripts/llm/free_router.mjs"
+    "read_by": "scripts/llm/plan_reader.mjs (every script: models from the model plan, kind 4) and scripts/llm/free_router.mjs (the app runtime in lib/ only: the models below)"
   },
   "pricing_snapshot": {
     "date": "2026-10-11",
