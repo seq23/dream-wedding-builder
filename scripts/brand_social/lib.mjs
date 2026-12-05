@@ -97,14 +97,29 @@ export function platformForReferrer(refererHost, referrers) {
  * reads an empty metric, which is why the tag is never hardcoded.
  */
 export function resolveSiteTags(siteInfo, hosts) {
-  const tags = {};
+  return siteField(siteInfo, hosts, 'site_tag');
+}
+
+/**
+ * { host: site_token } from the same list: the token Cloudflare accepts on that host's
+ * own /cdn-cgi/rum. A zone's edge answers 404 to another zone's token, so the live
+ * beacon is held to THIS value, never to data/cf_web_analytics.json (which carried
+ * weddingchecklistpdf.com's token onto weddingplannerfree.com from 29 Nov to 4 Dec 2026,
+ * and every page load there was dropped).
+ */
+export function resolveSiteTokens(siteInfo, hosts) {
+  return siteField(siteInfo, hosts, 'site_token');
+}
+
+function siteField(siteInfo, hosts, field) {
+  const out = {};
   for (const site of siteInfo ?? []) {
     const names = [site?.ruleset?.zone_name, site?.host].map(cleanHost).filter(Boolean);
     for (const host of hosts) {
-      if (!tags[host] && site?.site_tag && names.includes(cleanHost(host))) tags[host] = site.site_tag;
+      if (!out[host] && site?.[field] && names.includes(cleanHost(host))) out[host] = site[field];
     }
   }
-  return tags;
+  return out;
 }
 
 /**
@@ -156,6 +171,7 @@ export function beaconProblem(html, expectedToken) {
   const beacons = cloudflareBeacons(html);
   if (beacons.length !== 1) return `the home page carries ${beacons.length} Cloudflare Web Analytics beacon(s), not exactly 1`;
   const beacon = beacons[0];
+  if (!expectedToken) return 'Cloudflare Web Analytics has no site token for this host, so no beacon can record';
   if (!beacon || beacon.token !== expectedToken) return `the beacon token is ${beacon?.token ?? 'unreadable'}, not ${expectedToken}`;
   if (beacon.send?.to !== BEACON_ENDPOINT) return `the beacon posts to ${beacon.send?.to ?? 'https://cloudflareinsights.com/cdn-cgi/rum'}, which the browser blocks; nothing is recorded`;
   return null;

@@ -34,6 +34,12 @@ chosen because it relies on an undocumented branch.
   `send.to` = `/cdn-cgi/rum`. Every build-time check was green for the 33 days this was
   broken, which is why the guard lives where the edge is read.
 - **Unit:** `lib/__tests__/web-analytics.test.ts` pins the payload shape.
+- **Daily, against Cloudflare:** `collect_metrics.mjs` holds each live beacon to the `site_token`
+  Cloudflare lists for that host's zone (`resolveSiteTokens`), not to `data/cf_web_analytics.json`.
+  A zone's own `/cdn-cgi/rum` answers **404** to another zone's token: from 29 Nov to 4 Dec 2026
+  weddingplannerfree.com carried weddingchecklistpdf.com's token (the json was re-keyed in #287),
+  every page load was dropped, and the old check compared the page with the same wrong json and
+  said `ok`. A mismatch is now `broken` (red the same day).
 
 ## What reads it
 
