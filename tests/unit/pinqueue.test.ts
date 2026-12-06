@@ -19,7 +19,7 @@ import { anglesFor, derivedAngles, eligiblePaths, guideFacts, metaDescription, p
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { BRAND, LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
 import angles from '@/data/pinterest/angles.json';
-import { auditQueue, copyIssue, isFrozen, layoutIssue, photoIssue, salesIssue } from '../../scripts/pinterest/quality.mjs';
+import { auditQueue, copyIssue, gateQueue, isFrozen, layoutIssue, photoIssue, salesIssue } from '../../scripts/pinterest/quality.mjs';
 
 const HOST = 'weddingplannerfree.com';
 const queue = rawQueue as PinQueue;
@@ -277,6 +277,55 @@ describe('release schedule', () => {
     expect(spreadViolations([pin('2026-12-01', 'x'), pin('2026-12-03', 'y'), pin('2026-12-06', 'z')], '2026-12-01')).toHaveLength(1);
     expect(spreadViolations([pin('2026-12-01', 'x'), pin('2026-12-08', 'y'), pin('2026-12-15', 'z')], '2026-12-01')).toEqual([]);
     expect(spreadViolations([pin('2026-12-01', 'x'), pin('2026-12-04', 'x')], '2026-12-01')).toHaveLength(1);
+  });
+
+  it('gateQueue never reworks a pin onto a photo already used by the same page within 7 days', async () => {
+    const q = clone();
+    const base = q.variants.find((v) => v.path === '/printable-wedding-checklist' && v.generation === q.config.generation && v.image?.shape?.brand === BRAND);
+    expect(base).toBeDefined();
+    const otherLayout = LAYOUTS.find((l) => l !== base!.layout) ?? base!.layout;
+    const otherPalette = Object.keys(PALETTES).find((p) => p !== base!.palette) ?? base!.palette;
+    const oldPins: PinVariant[] = ['/pinterest/topic-art/checklist-v4-3.jpg', '/pinterest/topic-art/checklist-v4-4.jpg', '/pinterest/topic-art/checklist-v4-5.jpg'].map((art, idx) => ({
+      ...base!,
+      id: `spread-guard-old-${idx}`,
+      seq: 8990 + idx,
+      release_date: `2098-12-${10 + idx}`,
+      art,
+      layout: otherLayout,
+      palette: otherPalette,
+      image: undefined,
+    }));
+    const releasedPin: PinVariant = {
+      ...base!,
+      id: 'spread-guard-released',
+      seq: 9001,
+      release_date: '2099-01-04',
+      art: '/pinterest/topic-art/checklist-v4-2.jpg',
+      layout: otherLayout,
+      palette: otherPalette,
+      image: undefined,
+    };
+    const waitingPin: PinVariant = {
+      ...base!,
+      id: 'spread-guard-waiting',
+      seq: 9002,
+      release_date: '2099-01-07',
+      art: '/pinterest/topic-art/checklist-v4-1.jpg',
+      image: undefined,
+    };
+    const synthetic = { ...q, variants: [...oldPins, releasedPin, waitingPin], questions: [], held: [] };
+    await gateQueue(synthetic as never, '2099-01-05', {
+      render: async (cand: PinVariant) => ({
+        image: { path: base!.image!.path, length: base!.image!.length },
+        text: base!.image!.text,
+        shape: cand.art === '/pinterest/topic-art/checklist-v4-1.jpg'
+          ? { ...base!.image!.shape!, photo_fraction: 0.4 }
+          : base!.image!.shape,
+      }),
+    });
+    expect(synthetic.held).toEqual([]);
+    expect(waitingPin.art).not.toBe('/pinterest/topic-art/checklist-v4-2.jpg');
+    expect(spreadViolations(synthetic.variants, '2099-01-05')).toEqual([]);
   });
 
   it('the check itself catches the same page on consecutive days', () => {

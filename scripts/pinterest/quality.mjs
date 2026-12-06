@@ -31,7 +31,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { addDays, scheduleVariants, spreadViolations } from '../../lib/pinqueue.mjs';
+import { addDays, scheduleVariants, SPREAD, spreadViolations } from '../../lib/pinqueue.mjs';
 import { anglesFor, imageRecord, pageItems, pageSource, searchesFor, topicFor, topicImages } from './pin_sources.mjs';
 import { BRAND, LAYOUTS, PALETTES, renderToFile } from './render_pin.mjs';
 
@@ -204,9 +204,19 @@ export async function gateQueue(queue, today, { render = renderToFile } = {}) {
     const i = page.indexOf(v);
     const neighbours = [page[i - 1], page[i + 1]].filter(Boolean);
     const otherCopy = new Set(page.filter((x) => x !== v).map(copyKey));
+    const windowLow = v.release_date ? addDays(v.release_date, -(SPREAD.days - 1)) : null;
+    const windowHigh = v.release_date ? addDays(v.release_date, SPREAD.days - 1) : null;
+    const windowArts = new Set(
+      v.release_date
+        ? all
+            .filter((x) => x !== v && x.path === v.path && x.release_date && x.release_date >= windowLow && x.release_date <= windowHigh && x.art)
+            .map((x) => norm(x.art))
+        : [],
+    );
     const check = async (cand, drawn) => {
       const issue = designIssue(cand);
       if (issue) return issue;
+      if (cand.art && windowArts.has(norm(cand.art))) return `repeats photo ${cand.art} within ${SPREAD.days} days on ${v.path}`;
       if (neighbours.some((n) => n.layout === cand.layout || n.palette === cand.palette)) return 'shares a layout or palette with the page\'s neighbouring pin';
       if (!drawn) return null;
       return layoutIssue(cand, drawn.shape) || thumbnailIssue(cand, drawn.text) || nearIssue(await dHash(fs.readFileSync(path.join(ROOT, 'public', drawn.image.path))), recent);
@@ -231,7 +241,8 @@ export async function gateQueue(queue, today, { render = renderToFile } = {}) {
         const cheap = salesIssue(base) || copyIssue(base);
         if (cheap) { firstReason ||= cheap; continue; }
         for (const [layout, palette] of skins) {
-          for (const art of arts.slice(0, 3)) {
+          const allowedArts = arts.filter((a) => !windowArts.has(norm(a)));
+          for (const art of (allowedArts.length ? allowedArts : arts).slice(0, 3)) {
             const cand = { ...base, layout, palette, art };
             const pre = await check(cand, null);
             if (pre) { firstReason ||= pre; continue; }
@@ -272,7 +283,7 @@ export async function gateAndReschedule(queue, today, opts = {}) {
   for (let pass = 0; pass < 3; pass++) {
     const r = await gateQueue(queue, today, opts);
     all.reworked.push(...r.reworked); all.held.push(...r.held);
-    if (!r.held.length) break;
+    if (!r.held.length && spreadViolations([...queue.variants, ...(queue.questions ?? [])], addDays(today, 1)).length === 0) break;
     for (const v of queue.variants) if (v.release_date && v.release_date > today) v.release_date = null;
     scheduleVariants(queue.variants, { pinsPerDay: queue.config.pins_per_day, firstDay: [queue.config.drip_start, addDays(today, 1)].sort().pop() });
   }
