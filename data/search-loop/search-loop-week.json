@@ -2,31 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-05T20:20:24.207Z",
+  "generated_at": "2026-12-06T20:21:31.329Z",
   "state": "slow",
-  "published": 2,
+  "published": 3,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 935,
+  "ai_bot_hits": 931,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding coordinator checklist printable",
-      "strengthen": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-29"
-    },
-    {
-      "query": "wedding coordinator checklist on the day",
-      "strengthen": "https://weddingchecklistpdf.com/guides/day-of-coordinator-checklist",
-      "matched_by": "same wording",
-      "at": "2026-11-29"
-    },
     {
       "query": "free wedding planning app with a checklist",
       "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
@@ -138,15 +126,14 @@
   ],
   "cap": {
     "max_live_pages": 35,
-    "live": 18,
-    "room": 17,
+    "live": 19,
+    "room": 16,
     "why": "up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-03",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+    "CHECK runs weekly in mode=slow; last ran 2026-12-03"
   ],
   "lanes": {
     "ratio": {
@@ -154,7 +141,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 12,
+      "pages": 13,
       "measured": 8,
       "top3": 0,
       "hit_rate": 0
@@ -190,7 +177,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 5
+    "could_not_tell": 6
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -199,7 +186,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 5,
+    "configured": 8,
     "built": [],
     "strengthened": [],
     "answered_by": [
@@ -227,8 +214,20 @@
       {
         "query": "wedding checklist with a month by month timeline",
         "reason": "dropped by the page gate, tried again later: facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-licenses (HTTP 404); https://www."
+      },
+      {
+        "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47564791080"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47697114008"
 }
