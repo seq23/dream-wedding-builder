@@ -1,9 +1,9 @@
 {
   "schema": "search-loop-cap-v1",
-  "max_live_pages": 35,
+  "max_live_pages": 39,
   "config_value": null,
-  "reason": "up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before",
-  "last_eval_week": "2026-W49",
+  "reason": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)",
+  "last_eval_week": "2026-W50",
   "history": [
     {
       "at": "2026-11-03T12:59:45.059Z",
@@ -45,11 +45,18 @@
       "from": 31,
       "to": 35,
       "reason": "up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before"
+    },
+    {
+      "at": "2026-12-08T01:50:24.560Z",
+      "week": "2026-W50",
+      "from": 35,
+      "to": 39,
+      "reason": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)"
     }
   ],
   "held": {},
   "impressions": {
-    "last_28": 364,
-    "prev_28": 82
+    "last_28": 308,
+    "prev_28": 0
   }
 }

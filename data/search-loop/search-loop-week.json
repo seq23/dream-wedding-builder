@@ -1,26 +1,20 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W49",
+  "week": "2026-W50",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-06T20:21:31.329Z",
+  "generated_at": "2026-12-08T01:50:24.560Z",
   "state": "slow",
   "published": 3,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 931,
+  "ai_bot_hits": 570,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "free wedding planning app with a checklist",
-      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-11-30"
-    },
     {
       "query": "how much to wedding planners cost",
       "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
@@ -125,14 +119,15 @@
     }
   ],
   "cap": {
-    "max_live_pages": 35,
-    "live": 19,
-    "room": 16,
-    "why": "up from 31 to 35: Google impressions 364 in the last 28 days beat 82 in the 28 before"
+    "max_live_pages": 39,
+    "live": 20,
+    "room": 19,
+    "why": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
+    "cap: up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)",
     "CHECK runs weekly in mode=slow; last ran 2026-12-03"
   ],
   "lanes": {
@@ -147,7 +142,7 @@
       "hit_rate": 0
     },
     "striking": {
-      "pages": 27,
+      "pages": 28,
       "measured": 5,
       "top3": 0,
       "hit_rate": 0
@@ -167,7 +162,7 @@
         "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
       }
     ],
-    "competition": "ok: 5 top-10 read(s) via brave"
+    "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
     "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
@@ -187,7 +182,13 @@
   },
   "seeds": {
     "configured": 8,
-    "built": [],
+    "built": [
+      {
+        "query": "how to plan a wedding in 3 months",
+        "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+        "at": "2026-12-07"
+      }
+    ],
     "strengthened": [],
     "answered_by": [
       {
@@ -204,30 +205,26 @@
       {
         "query": "wedding planning app with no account and no vendor spam",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
-      },
-      {
-        "query": "how to plan a wedding in 3 months",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       }
     ],
     "queued": [
       {
         "query": "wedding checklist with a month by month timeline",
-        "reason": "dropped by the page gate, tried again later: facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.usa.gov/marriage-licenses (HTTP 404); https://www."
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47697114008"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47965877228"
 }

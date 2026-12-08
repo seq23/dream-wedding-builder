@@ -2177,6 +2177,48 @@
           "after_hash": "fd4ea50d9fa8f53ba9f9476ec6e3a6caa721787f966e81354a3c234e373e31fa"
         }
       ],
+      "checks": {},
+      "indexnow_at": "2026-12-07"
+    },
+    {
+      "slug": "how-to-plan-a-wedding-in-3-months",
+      "query": "how to plan a wedding in 3 months",
+      "lane": "striking",
+      "seed": true,
+      "score": 15,
+      "scores": {
+        "striking": 15,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/how-to-plan-a-wedding-in-3-months.html",
+      "route": "/questions/how-to-plan-a-wedding-in-3-months",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "published_at": "2026-12-07",
+      "status": "live",
+      "hash": "35971f42b69e0ded5d3a059629ee381bb9e0e34f1c21febf631a52443e7d896d",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/diy-backyard-wedding-checklist.html",
+          "route": "/questions/diy-backyard-wedding-checklist",
+          "before_hash": "e1badd60e7dea34559b9a03952b73fe66c4e29f522a4a5547c26286881706b76",
+          "after_hash": "f8d3a6a3d6357cc74b9e9cecb40417446c6a5c2435ccb1525b9c360b7354a067"
+        }
+      ],
       "checks": {}
     }
   ],
