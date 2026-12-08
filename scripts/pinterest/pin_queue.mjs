@@ -48,7 +48,7 @@ import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePage
 import { pinBoards } from '../../lib/pinboards.mjs';
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { anglesFor, artFor, eligiblePaths, HOST, pageSource, questionPin, topicFor, topicImages } from './pin_sources.mjs';
-import { gateAndReschedule, gateNewPin, gateQueue, isFrozen } from './quality.mjs';
+import { copyIssue, gateAndReschedule, gateNewPin, gateQueue, isFrozen, salesIssue } from './quality.mjs';
 import { closeRenderer, renderToFile } from './render_pin.mjs';
 
 const ROOT = process.cwd();
@@ -193,7 +193,8 @@ if (queue.variants.length !== before) log.push(`DROPPED ${before - queue.variant
 if (queue.variants.length !== before) for (const v of queue.variants) if (v.release_date && v.release_date > today) delete v.release_date;
 
 // 2. Refill.
-const pages = queue.pages.filter((p) => owned.has(p.path) && !Object.hasOwn(pageRescue.redirects, p.path)).map((p) => ({ ...p, angles: requeue ? handWritten(p.path) : anglesFor(p.path) }));
+const passable = (pagePath, list) => list.filter((a) => !salesIssue({ ...a, path: pagePath, id: 'cand' }) && !copyIssue({ ...a, path: pagePath, id: 'cand' }));
+const pages = queue.pages.filter((p) => owned.has(p.path) && !Object.hasOwn(pageRescue.redirects, p.path)).map((p) => ({ ...p, angles: passable(p.path, requeue ? handWritten(p.path) : anglesFor(p.path)) }));
 const paused = pace.action === 'pause';
 const joining = pages.filter((p) => !queue.variants.some((v) => v.path === p.path) && !queue.pending.some((v) => v.path === p.path));
 const lowStock = needsRefill(queue, today);
