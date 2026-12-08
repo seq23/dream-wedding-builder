@@ -2219,6 +2219,41 @@
           "after_hash": "f8d3a6a3d6357cc74b9e9cecb40417446c6a5c2435ccb1525b9c360b7354a067"
         }
       ],
+      "checks": {},
+      "indexnow_at": "2026-12-08"
+    },
+    {
+      "slug": "free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
+      "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
+      "lane": "striking",
+      "seed": true,
+      "score": 10,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 11,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120.html",
+      "route": "/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
+      "url": "https://weddingplannerfree.com/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "2fcda68a6545e05de7e4bffc79a9b5acde7edfd001256ae07f0462cc94c68803",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [],
       "checks": {}
     }
   ],
@@ -2820,6 +2855,17 @@
       "gate": 2,
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hitched.co.uk/wedding-planning/organising-and-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher)"
+      ]
+    },
+    {
+      "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
+      "at": "2026-12-08",
+      "gate": 2,
+      "reason": [
+        "b5 FAQ answer is 24 words (aim 40-60): \"Is there a monthly fee for these tools?\"",
+        "invented: unsourced price \"If you prefer a pre-formatted structure, the Wedding Checklist PDF costs $9, paid once, and arrives \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "rivals: nothing the page says about \"Microsoft Excel\" is a verified fact; put it in \"facts\" with a source that states it, or leave Microsoft Excel out",
+        "rivals: nothing the page says about \"Google Sheets\" is a verified fact; put it in \"facts\" with a source that states it, or leave Google Sheets out"
       ]
     }
   ],

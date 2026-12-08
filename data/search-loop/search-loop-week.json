@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-08T01:50:24.560Z",
+  "generated_at": "2026-12-08T23:28:26.739Z",
   "state": "slow",
-  "published": 3,
+  "published": 4,
   "indexed": 2,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 570,
+  "ai_bot_hits": 612,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -120,14 +120,13 @@
   ],
   "cap": {
     "max_live_pages": 39,
-    "live": 20,
-    "room": 19,
+    "live": 21,
+    "room": 18,
     "why": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "cap: up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)",
     "CHECK runs weekly in mode=slow; last ran 2026-12-03"
   ],
   "lanes": {
@@ -142,7 +141,7 @@
       "hit_rate": 0
     },
     "striking": {
-      "pages": 28,
+      "pages": 29,
       "measured": 5,
       "top3": 0,
       "hit_rate": 0
@@ -172,7 +171,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 7
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -187,6 +186,11 @@
         "query": "how to plan a wedding in 3 months",
         "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
         "at": "2026-12-07"
+      },
+      {
+        "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
+        "url": "https://weddingplannerfree.com/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
+        "at": "2026-12-08"
       }
     ],
     "strengthened": [],
@@ -214,11 +218,7 @@
       },
       {
         "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
-        "reason": "on this week's list for BUILD"
-      },
-      {
-        "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
-        "reason": "on this week's list for BUILD"
+        "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 24 words (aim 40-60): \"Is there a monthly fee for these tools?\""
       },
       {
         "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
@@ -226,5 +226,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/47965877228"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/48186964419"
 }

@@ -1,0 +1,97 @@
+{
+  "h1": "How to Manage Reception Seating for 120 Guests",
+  "title_lead": "Reception Seating for 120 Guests",
+  "meta_description": "Organize your wedding seating chart for 120 guests, including tips for separating divorced relatives and finding the right planning tools for your needs.",
+  "direct_answer": "Reception seating is the process of assigning guests to tables to ensure comfort and social harmony. For 120 guests, you need a clear visual layout. Dream Wedding Builder provides a free, browser-based planning tool, though it does not include a dedicated drag-and-drop seating chart feature for your guest list.",
+  "sections": [
+    {
+      "heading": "How to organize your seating chart",
+      "paragraphs": [
+        "Planning a layout for 120 guests requires patience and a clear strategy. Start by confirming your final guest count once RSVPs arrive. Group your guests by social circles, such as family, work colleagues, and friends. When you need to keep divorced relatives apart, place them at tables on opposite sides of the room. Use physical distance or large centerpieces to create a sense of separation. Avoid placing them at the same table or at tables that share a direct line of sight.",
+        "A manual approach works well for many couples. Use sticky notes on a large piece of poster board to represent tables. This allows you to move people around without erasing your work. Once you have a layout that keeps everyone comfortable, transfer the names to a final list. This method is free and gives you complete control over the process. If you prefer digital tools, look for software that allows you to drag and drop names into table templates."
+      ],
+      "bullets": [
+        "Confirm your final guest count before starting.",
+        "Group guests by their social connections.",
+        "Place separated relatives at opposite ends of the room.",
+        "Use physical barriers like decor to block sightlines.",
+        "Keep a master list of table assignments for the venue."
+      ]
+    },
+    {
+      "heading": "Choosing the right planning tools",
+      "paragraphs": [
+        "When selecting a tool, consider whether you need a simple list or a visual diagram. Some couples prefer a basic spreadsheet to track names and table numbers. Others find a visual seating chart essential for managing 120 people. Dream Wedding Builder is a free wedding planner that runs in your web browser at weddingplannerfree.com/free-wedding-planner. It helps you organize your timeline and tasks, but it does not include a visual seating chart feature. It is a good fit if you want a straightforward, private way to track your planning tasks without an account.",
+        "If you require a visual drag-and-drop seating tool, you may need to look at other software options. Many online platforms offer these features, often with different levels of complexity. Always check if a tool requires a subscription or if it sells your data. Dream Wedding never sells your email or your plan, and your information stays in your browser. This keeps your planning private until you decide to save your progress."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How to choose your planning method",
+      "paragraphs": [
+        "The best method depends on your personal organization style. Some people thrive with paper checklists and physical diagrams. Others prefer digital tools that sync across devices. Think about how much time you want to spend learning new software. A simple spreadsheet is often faster than a complex design tool. If you choose a digital platform, ensure it respects your privacy. Dream Wedding Builder is designed for couples who want to plan without the distraction of vendor ads or complex account setups. It is not a vendor marketplace and does not book services for you."
+      ],
+      "bullets": [],
+      "table": {
+        "columns": [
+          "Method",
+          "Best For",
+          "Privacy Level"
+        ],
+        "rows": [
+          [
+            "Manual Board",
+            "Visual planners",
+            "High"
+          ],
+          [
+            "Spreadsheet",
+            "Data-focused",
+            "High"
+          ],
+          [
+            "Digital Tool",
+            "Automated tasks",
+            "Varies"
+          ]
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Dream Wedding Builder have a seating chart tool?",
+      "a": "Dream Wedding Builder does not have a visual seating chart tool. It focuses on task management and timeline planning. You can use it to track your guest list, but you will need a separate method or tool to draw your floor plan."
+    },
+    {
+      "q": "Is the Dream Wedding planner free to use?",
+      "a": "You can use the wedding planner for free directly in your web browser at weddingplannerfree.com/free-wedding-planner. You do not need an account or email to begin. If you decide to save your work, you may provide your email address, though choosing to receive marketing materials remains entirely your own choice."
+    },
+    {
+      "q": "How can I keep divorced relatives apart?",
+      "a": "To keep relatives apart, seat them at tables on opposite sides of the room. You can use tall floral arrangements as decor to block their view of each other. Additionally, ensure they are not placed near the same buffet line or entrance to prevent them from crossing paths during the event."
+    },
+    {
+      "q": "Does Dream Wedding Builder sell my data?",
+      "a": "We never sell your email address or your wedding plans. Your information stays within your browser for your use only. We only send marketing emails if you specifically choose to tick the optional box. Protecting your privacy is our main goal while you organize your wedding details using our digital tools."
+    }
+  ],
+  "facts_heading": "Before you finalize your seating plan",
+  "facts": [
+    {
+      "claim": "The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 written tasks and 10 payments.",
+      "source_url": "https://weddingplannerfree.com/products/checklist-pdf",
+      "source_name": "Weddingplannerfree.com",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "The Dream Wedding Operations Suite costs $39, paid once.",
+      "source_url": "https://weddingplannerfree.com/products/operations-suite",
+      "source_name": "Weddingplannerfree.com",
+      "verified": true,
+      "checked_status": 200
+    }
+  ],
+  "rivals": []
+}

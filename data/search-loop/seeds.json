@@ -38,14 +38,16 @@
     "between both budget cost couple marriage parent set split spreadsheet": {
       "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
       "status": "queued",
-      "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 24 words (aim 40-60): \"Is there a monthly fee for these tools?\"",
+      "at": "2026-12-08"
     },
     "120 apart chart divorc free guest keep reception relativ seat tool": {
       "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
-      "status": "queued",
+      "status": "built",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-08",
+      "url": "https://weddingplannerfree.com/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
+      "route": "/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120"
     },
     "4pm ceremony hair hour hour makeup photograph schedule timeline vendor": {
       "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
