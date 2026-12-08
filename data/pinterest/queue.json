@@ -3992,7 +3992,7 @@
         ]
       },
       "generation": "dw-v2",
-      "release_date": "2026-12-10"
+      "release_date": "2026-12-08"
     },
     {
       "id": "guides-day-of-coordinator-checklist-10",
@@ -4787,8 +4787,8 @@
       "subline": "Give a vendor sheet with arrival times",
       "title": "Day-of Coordinator Checklist: A Vendor Sheet With Arrival Times",
       "description": "For each supplier the day-of coordinator needs a name, a mobile number, an arrival time and a load-in location.",
-      "layout": "band-low",
-      "palette": "blush",
+      "layout": "band-top",
+      "palette": "ivory",
       "art": "/pinterest/topic-art/coordinator-v4-4.jpg",
       "topic": "coordinator",
       "generation": "dw-v3",
@@ -4797,7 +4797,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 230820,
+        "length": 281745,
         "text": [
           {
             "role": "headline",
@@ -4807,8 +4807,8 @@
               "Checklist"
             ],
             "fit": true,
-            "ink": "#3A2828",
-            "ground": "#EAE0D8"
+            "ink": "#2B2622",
+            "ground": "#ECECE9"
           },
           {
             "role": "subline",
@@ -4817,8 +4817,8 @@
               "Give a vendor sheet with arrival times"
             ],
             "fit": true,
-            "ink": "#5E4844",
-            "ground": "#EAE0D8"
+            "ink": "#564C43",
+            "ground": "#ECECE9"
           },
           {
             "role": "brand",
@@ -4827,18 +4827,18 @@
               "Dream Wedding"
             ],
             "fit": true,
-            "ink": "#5E4844",
-            "ground": "#EAE0D8"
+            "ink": "#564C43",
+            "ground": "#ECECE9"
           }
         ],
         "shape": {
-          "layout": "band-low",
+          "layout": "band-top",
           "photo_fraction": 0.725,
           "bands": 1,
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-11"
+      "release_date": "2026-12-08"
     },
     {
       "id": "products-checklist-pdf-13",
@@ -4957,7 +4957,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-16"
+      "release_date": "2026-12-11"
     },
     {
       "id": "printable-wedding-checklist-14",
@@ -6397,7 +6397,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-16"
+      "release_date": null
     },
     {
       "id": "wedding-cost-per-guest-01",
@@ -6524,7 +6524,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-09"
+      "release_date": "2026-12-27"
     },
     {
       "id": "wedding-cost-per-guest-03",
@@ -6537,7 +6537,7 @@
       "description": "A food and beverage minimum behaves as a floor, not a per-head cost: below the minimum you pay it anyway, so cutting guests under a venue minimum saves nothing.",
       "layout": "band-frame",
       "palette": "ivory",
-      "art": "/pinterest/topic-art/seating-v4-2.jpg",
+      "art": "/pinterest/topic-art/seating-v4-5.jpg",
       "topic": "seating",
       "generation": "dw-v3",
       "image": {
@@ -6545,7 +6545,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 210889,
+        "length": 206128,
         "text": [
           {
             "role": "headline",
@@ -6556,7 +6556,7 @@
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#F4F0EC"
+            "ground": "#F2EEE8"
           },
           {
             "role": "subline",
@@ -6566,7 +6566,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F4F0EC"
+            "ground": "#F2EEE8"
           },
           {
             "role": "brand",
@@ -6576,7 +6576,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F4F0EC"
+            "ground": "#F2EEE8"
           }
         ],
         "shape": {
@@ -6597,7 +6597,7 @@
       "subline": "Name who closes the evening",
       "title": "Rehearsal Dinner Timeline: Name who closes the evening",
       "description": "A rehearsal dinner timeline should be anchored to the moment the ceremony rehearsal actually ends, because that is the variable everything else inherits.",
-      "layout": "band-top",
+      "layout": "band-low",
       "palette": "ivory",
       "art": "/pinterest/topic-art/rehearsal-dinner-v4-2.jpg",
       "topic": "rehearsal-dinner",
@@ -6607,7 +6607,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 224933,
+        "length": 228584,
         "text": [
           {
             "role": "headline",
@@ -6618,7 +6618,7 @@
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#F1EBE3"
+            "ground": "#F4F1EB"
           },
           {
             "role": "subline",
@@ -6628,7 +6628,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F1EBE3"
+            "ground": "#F4F1EB"
           },
           {
             "role": "brand",
@@ -6638,17 +6638,17 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F1EBE3"
+            "ground": "#F4F1EB"
           }
         ],
         "shape": {
-          "layout": "band-top",
+          "layout": "band-low",
           "photo_fraction": 0.725,
           "bands": 1,
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-12"
+      "release_date": "2026-12-09"
     },
     {
       "id": "guides-wedding-emergency-kit-08",
@@ -6659,8 +6659,8 @@
       "subline": "Body · Paper · Power",
       "title": "Wedding Emergency Kit List: Body · Paper · Power",
       "description": "Pack a wedding emergency kit by failure mode (garment, body, paper, power, weather) in two bags, one for getting ready and one for the venue.",
-      "layout": "band-top",
-      "palette": "blush",
+      "layout": "band-low",
+      "palette": "ivory",
       "art": "/pinterest/topic-art/emergency-kit-v4-1.jpg",
       "topic": "emergency-kit",
       "generation": "dw-v3",
@@ -6669,7 +6669,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 290058,
+        "length": 264053,
         "text": [
           {
             "role": "headline",
@@ -6679,8 +6679,8 @@
               "Emergency Kit List"
             ],
             "fit": true,
-            "ink": "#3A2828",
-            "ground": "#EFE4DE"
+            "ink": "#2B2622",
+            "ground": "#F2F0EA"
           },
           {
             "role": "subline",
@@ -6689,8 +6689,8 @@
               "Body · Paper · Power"
             ],
             "fit": true,
-            "ink": "#5E4844",
-            "ground": "#EFE4DE"
+            "ink": "#564C43",
+            "ground": "#F2F0EA"
           },
           {
             "role": "brand",
@@ -6699,18 +6699,18 @@
               "Dream Wedding"
             ],
             "fit": true,
-            "ink": "#5E4844",
-            "ground": "#EFE4DE"
+            "ink": "#564C43",
+            "ground": "#F2F0EA"
           }
         ],
         "shape": {
-          "layout": "band-top",
+          "layout": "band-low",
           "photo_fraction": 0.725,
           "bands": 1,
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-13"
+      "release_date": "2026-12-09"
     },
     {
       "id": "guides-wedding-planning-timeline-11",
@@ -7206,7 +7206,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-08"
+      "release_date": "2026-12-11"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-13",
@@ -7269,7 +7269,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-08"
+      "release_date": "2026-12-11"
     },
     {
       "id": "guides-wedding-planning-timeline-13",
@@ -7404,8 +7404,8 @@
       "subline": "Ending with the readings and handoffs",
       "title": "Wedding Rehearsal Timeline: Ending with the readings and handoffs",
       "description": "Run a wedding rehearsal in under an hour: processional in reverse, positions before movement, the full sequence twice, then readings and handoffs.",
-      "layout": "band-frame",
-      "palette": "ivory",
+      "layout": "band-low",
+      "palette": "blush",
       "art": "/pinterest/topic-art/rehearsal-v4-2.jpg",
       "topic": "rehearsal",
       "generation": "dw-v3",
@@ -7414,18 +7414,18 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 262953,
+        "length": 178646,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "Wedding",
-              "Rehearsal Timeline"
+              "Wedding Rehearsal",
+              "Timeline"
             ],
             "fit": true,
-            "ink": "#2B2622",
-            "ground": "#F5F4F1"
+            "ink": "#3A2828",
+            "ground": "#E6DCD6"
           },
           {
             "role": "subline",
@@ -7435,8 +7435,8 @@
               "readings and handoffs"
             ],
             "fit": true,
-            "ink": "#564C43",
-            "ground": "#F5F4F1"
+            "ink": "#5E4844",
+            "ground": "#E6DCD6"
           },
           {
             "role": "brand",
@@ -7445,18 +7445,18 @@
               "Dream Wedding"
             ],
             "fit": true,
-            "ink": "#564C43",
-            "ground": "#F5F4F1"
+            "ink": "#5E4844",
+            "ground": "#E6DCD6"
           }
         ],
         "shape": {
-          "layout": "band-frame",
-          "photo_fraction": 0.61,
+          "layout": "band-low",
+          "photo_fraction": 0.69,
           "bands": 1,
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-14"
+      "release_date": "2026-12-13"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-14",
@@ -7518,7 +7518,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-10"
+      "release_date": "2026-12-13"
     },
     {
       "id": "guides-wedding-planning-timeline-14",
@@ -7529,7 +7529,7 @@
       "subline": "Attire · Stationery · Transport",
       "title": "Wedding Planning Timeline: Attire · Stationery · Transport",
       "description": "A wedding planning timeline is a dependency order rather than a calendar, because each locked decision is what makes the next one answerable.",
-      "layout": "band-low",
+      "layout": "band-top",
       "palette": "blush",
       "art": "/pinterest/topic-art/planning-timeline-v4-3.jpg",
       "topic": "planning-timeline",
@@ -7539,18 +7539,18 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 243824,
+        "length": 236021,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "Wedding",
-              "Planning Timeline"
+              "Wedding Planning",
+              "Timeline"
             ],
             "fit": true,
             "ink": "#3A2828",
-            "ground": "#F3E9E5"
+            "ground": "#E9DED8"
           },
           {
             "role": "subline",
@@ -7560,7 +7560,7 @@
             ],
             "fit": true,
             "ink": "#5E4844",
-            "ground": "#F3E9E5"
+            "ground": "#E9DED8"
           },
           {
             "role": "brand",
@@ -7570,11 +7570,11 @@
             ],
             "fit": true,
             "ink": "#5E4844",
-            "ground": "#F3E9E5"
+            "ground": "#E9DED8"
           }
         ],
         "shape": {
-          "layout": "band-low",
+          "layout": "band-top",
           "photo_fraction": 0.725,
           "bands": 1,
           "brand": "Dream Wedding"
@@ -7704,7 +7704,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": null
+      "release_date": "2026-12-20"
     },
     {
       "id": "guides-wedding-day-timeline-17",
@@ -7720,7 +7720,7 @@
       "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": null,
+      "release_date": "2026-12-21",
       "image": {
         "path": "/pinterest/drip/guides-wedding-day-timeline-17.jpg",
         "type": "image/jpeg",
@@ -7777,7 +7777,7 @@
       "title": "Wedding Seating Chart Accessibility Planning: Ask what accommodation is helpful",
       "description": "Accessibility planning should begin before table placement and should be confirmed directly with the guest and venue.",
       "layout": "band-top",
-      "palette": "ivory",
+      "palette": "blush",
       "art": "/pinterest/topic-art/seating-v4-5.jpg",
       "topic": "seating",
       "generation": "dw-v3",
@@ -7786,7 +7786,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 215177,
+        "length": 214122,
         "text": [
           {
             "role": "headline",
@@ -7796,8 +7796,8 @@
               "Chart Accessibility"
             ],
             "fit": true,
-            "ink": "#2B2622",
-            "ground": "#F3EEE8"
+            "ink": "#3A2828",
+            "ground": "#F0E3DE"
           },
           {
             "role": "subline",
@@ -7806,8 +7806,8 @@
               "Ask what accommodation is helpful"
             ],
             "fit": true,
-            "ink": "#564C43",
-            "ground": "#F3EEE8"
+            "ink": "#5E4844",
+            "ground": "#F0E3DE"
           },
           {
             "role": "brand",
@@ -7816,8 +7816,8 @@
               "Dream Wedding"
             ],
             "fit": true,
-            "ink": "#564C43",
-            "ground": "#F3EEE8"
+            "ink": "#5E4844",
+            "ground": "#F0E3DE"
           }
         ],
         "shape": {
@@ -7827,7 +7827,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-15"
+      "release_date": "2026-12-18"
     },
     {
       "id": "products-checklist-pdf-17",
@@ -7838,7 +7838,7 @@
       "subline": "A suggested owner on every dated task",
       "title": "Wedding Checklist PDF: A suggested owner on every dated task",
       "description": "Every task dated from your wedding date: about 100 tasks with final payments and a suggested owner, plus an editable spreadsheet and a 13-page printable packet.",
-      "layout": "band-top",
+      "layout": "band-low",
       "palette": "ivory",
       "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "topic": "checklist",
@@ -7848,7 +7848,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 197176,
+        "length": 194758,
         "text": [
           {
             "role": "headline",
@@ -7884,13 +7884,13 @@
           }
         ],
         "shape": {
-          "layout": "band-top",
+          "layout": "band-low",
           "photo_fraction": 0.69,
           "bands": 1,
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-15"
+      "release_date": "2026-12-19"
     },
     {
       "id": "printable-wedding-checklist-18",
@@ -8201,7 +8201,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-12"
+      "release_date": "2026-12-14"
     },
     {
       "id": "guides-elopement-planning-checklist-18",
@@ -8264,7 +8264,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-11"
+      "release_date": "2026-12-23"
     },
     {
       "id": "guides-courthouse-wedding-checklist-19",
@@ -8326,7 +8326,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-09"
+      "release_date": "2026-12-12"
     },
     {
       "id": "guides-destination-wedding-checklist-19",
@@ -8389,7 +8389,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-11"
+      "release_date": "2026-12-14"
     },
     {
       "id": "guides-wedding-day-timeline-19",
@@ -8400,7 +8400,7 @@
       "subline": "Family · Wedding party · Photographer",
       "title": "Wedding Day Timeline: Family · Wedding party · Photographer",
       "description": "A wedding-day timeline should coordinate people, places, vendors, dependencies, and buffers from venue access through breakdown.",
-      "layout": "band-frame",
+      "layout": "band-low",
       "palette": "ivory",
       "art": "/pinterest/topic-art/wedding-day-v4-1.jpg",
       "topic": "wedding-day",
@@ -8410,18 +8410,17 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 176858,
+        "length": 211214,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "Wedding",
-              "Day Timeline"
+              "Wedding Day Timeline"
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#EBE8E1"
+            "ground": "#F5F1EB"
           },
           {
             "role": "subline",
@@ -8432,7 +8431,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#EBE8E1"
+            "ground": "#F5F1EB"
           },
           {
             "role": "brand",
@@ -8442,12 +8441,12 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#EBE8E1"
+            "ground": "#F5F1EB"
           }
         ],
         "shape": {
-          "layout": "band-frame",
-          "photo_fraction": 0.61,
+          "layout": "band-low",
+          "photo_fraction": 0.754,
           "bands": 1,
           "brand": "Dream Wedding"
         }
@@ -8514,7 +8513,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-14"
+      "release_date": "2026-12-26"
     },
     {
       "id": "guides-elopement-planning-checklist-19",
@@ -8576,7 +8575,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-13"
+      "release_date": "2026-12-27"
     },
     {
       "id": "guides-courthouse-wedding-checklist-20",
@@ -8638,7 +8637,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-12"
+      "release_date": "2026-12-21"
     },
     {
       "id": "guides-destination-wedding-checklist-20",
@@ -8701,7 +8700,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-13"
+      "release_date": "2026-12-21"
     },
     {
       "id": "printable-wedding-checklist-21",
@@ -8717,7 +8716,7 @@
       "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": null,
+      "release_date": "2026-12-31",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-21.jpg",
         "type": "image/jpeg",
@@ -8779,7 +8778,7 @@
       "art": "/pinterest/topic-art/courthouse-v4-3.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": null,
+      "release_date": "2026-12-28",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-21.jpg",
         "type": "image/jpeg",
@@ -8842,7 +8841,7 @@
       "art": "/pinterest/topic-art/destination-v2-3.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": null,
+      "release_date": "2026-12-27",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-21.jpg",
         "type": "image/jpeg",
@@ -8886,6 +8885,2557 @@
         "shape": {
           "layout": "band-frame",
           "photo_fraction": 0.61,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-bridal-shower-checklist-14",
+      "seq": 319,
+      "path": "/guides/bridal-shower-checklist",
+      "eyebrow": "BRIDAL SHOWER CHECKLIST",
+      "headline": "Bridal Shower Checklist",
+      "subline": "Then the guest list, date and party",
+      "title": "Bridal Shower Checklist: Settle Who Hosts and Who Pays First",
+      "description": "A bridal shower is somebody else’s hosted event, so settle who decides and who pays first, then the guest list, the date and the party itself.",
+      "layout": "band-frame",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/bridal-shower-v4-1.jpg",
+      "topic": "bridal-shower",
+      "generation": "dw-v3",
+      "release_date": "2026-12-10",
+      "image": {
+        "path": "/pinterest/drip/guides-bridal-shower-checklist-14.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 174046,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Bridal Shower",
+              "Checklist"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F7EFEA"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Then the guest list, date and party"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7EFEA"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7EFEA"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-36",
+      "seq": 320,
+      "path": "/guides/day-of-coordinator-checklist",
+      "eyebrow": "DAY-OF COORDINATOR",
+      "headline": "Day of Coordinator Checklist",
+      "subline": "Timeline · vendors · contracts · payments",
+      "title": "Day of Coordinator Checklist: Hand Over Everything in One Packet",
+      "description": "A day-of coordinator can only run what they were handed: the frozen timeline, the vendor contact sheet, signed contracts, payment envelopes, the seating chart and the setup diagram.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/coordinator-v4-5.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-10",
+      "image": {
+        "path": "/pinterest/drip/guides-day-of-coordinator-checklist-36.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 199158,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Day of Coordinator",
+              "Checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#EDE7DC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Timeline · vendors ·",
+              "contracts · payments"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#EDE7DC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#EDE7DC"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-28",
+      "seq": 321,
+      "path": "/guides/rehearsal-dinner-timeline",
+      "eyebrow": "REHEARSAL DINNER",
+      "headline": "Rehearsal Dinner Timeline",
+      "subline": "The variable everything inherits",
+      "title": "Rehearsal Dinner Timeline: Start From When the Rehearsal Ends",
+      "description": "A rehearsal dinner timeline should be anchored to the moment the ceremony rehearsal actually ends, because that is the variable everything else inherits.",
+      "layout": "band-top",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/rehearsal-dinner-v4-2.jpg",
+      "topic": "rehearsal-dinner",
+      "generation": "dw-v3",
+      "release_date": "2026-12-16",
+      "image": {
+        "path": "/pinterest/drip/guides-rehearsal-dinner-timeline-28.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 224696,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Rehearsal",
+              "Dinner Timeline"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#ECE3D4"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The variable everything inherits"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#ECE3D4"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#ECE3D4"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-emergency-kit-29",
+      "seq": 322,
+      "path": "/guides/wedding-emergency-kit",
+      "eyebrow": "WEDDING EMERGENCY KIT",
+      "headline": "Wedding Emergency Kit",
+      "subline": "Garment · body · paper · power · weather",
+      "title": "Wedding Emergency Kit List: Pack It by What Can Go Wrong",
+      "description": "Pack a wedding emergency kit by failure mode rather than by product: garment, body, paper, power and weather.",
+      "layout": "band-top",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/emergency-kit-v4-2.jpg",
+      "topic": "emergency-kit",
+      "generation": "dw-v3",
+      "release_date": "2026-12-12",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-emergency-kit-29.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 356941,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Emergency Kit"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E9EAE1"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Garment · body · paper",
+              "· power · weather"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E9EAE1"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E9EAE1"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-bridal-shower-checklist-15",
+      "seq": 323,
+      "path": "/guides/bridal-shower-checklist",
+      "eyebrow": "BRIDAL SHOWER GUESTS",
+      "headline": "Bridal Shower",
+      "subline": "The guest-list rule that prevents trouble",
+      "title": "Bridal Shower Guest List: Invite Only People Invited to the Wedding",
+      "description": "Build the bridal shower guest list from the wedding list: anyone invited to the shower must already be invited to the wedding.",
+      "layout": "band-top",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/bridal-shower-v4-3.jpg",
+      "topic": "bridal-shower",
+      "generation": "dw-v3",
+      "release_date": "2026-12-15",
+      "image": {
+        "path": "/pinterest/drip/guides-bridal-shower-checklist-15.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 119610,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Bridal Shower"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#EBEEE8"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The guest-list rule",
+              "that prevents trouble"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EBEEE8"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EBEEE8"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.754,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-37",
+      "seq": 324,
+      "path": "/guides/day-of-coordinator-checklist",
+      "eyebrow": "DAY-OF COORDINATOR",
+      "headline": "Wedding Day of Coordinator",
+      "subline": "Write the decision list down",
+      "title": "Wedding Day of Coordinator: What They May Decide Alone",
+      "description": "Write down which decisions the day-of coordinator may make alone and which must escalate and to whom; absorbing decisions is the value of the role.",
+      "layout": "band-frame",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/coordinator-v4-1.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-15",
+      "image": {
+        "path": "/pinterest/drip/guides-day-of-coordinator-checklist-37.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 143054,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Day",
+              "of Coordinator"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#EBEBE3"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Write the decision list down"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#EBEBE3"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#EBEBE3"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-29",
+      "seq": 325,
+      "path": "/guides/rehearsal-dinner-timeline",
+      "eyebrow": "REHEARSAL DINNER TOASTS",
+      "headline": "Rehearsal Dinner",
+      "subline": "A welcome first, remarks between courses",
+      "title": "Rehearsal Dinner Timeline: Place Toasts Between Courses",
+      "description": "Place the toasts deliberately: a welcome before or during the first course, and remaining remarks between courses rather than stacked at the end.",
+      "layout": "band-low",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/rehearsal-dinner-v4-3.jpg",
+      "topic": "rehearsal-dinner",
+      "generation": "dw-v3",
+      "release_date": "2026-12-12",
+      "image": {
+        "path": "/pinterest/drip/guides-rehearsal-dinner-timeline-29.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 227556,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Rehearsal Dinner"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F6F1E9"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "A welcome first, remarks",
+              "between courses"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F6F1E9"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F6F1E9"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.754,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-emergency-kit-30",
+      "seq": 326,
+      "path": "/guides/wedding-emergency-kit",
+      "eyebrow": "WEDDING EMERGENCY KIT",
+      "headline": "Wedding Emergency Kit List",
+      "subline": "Split into getting-ready and venue bags",
+      "title": "Wedding Emergency Kit: Split It Into Two Bags",
+      "description": "The getting-ready room and the venue need different things, so split the wedding emergency kit into a getting-ready bag and a venue bag.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/emergency-kit-v4-4.jpg",
+      "topic": "emergency-kit",
+      "generation": "dw-v3",
+      "release_date": "2026-12-16",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-emergency-kit-30.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 166800,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Emergency Kit List"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F3ECE0"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Split into getting-ready",
+              "and venue bags"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3ECE0"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3ECE0"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-operations-suite-35",
+      "seq": 327,
+      "path": "/products/operations-suite",
+      "eyebrow": "WEDDING PLANNING BUNDLE",
+      "headline": "Wedding Budget Spreadsheet",
+      "subline": "Four planners that share one plan",
+      "title": "Wedding Planning Templates: Run Budget, Timeline, Seating and Checklist Together",
+      "description": "The Dream Wedding Operations Suite bundles the Wedding Checklist PDF, Budget Spreadsheet, Timeline Template and Seating Chart Maker, so budget, timeline and seating work from one plan.",
+      "layout": "band-frame",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/bundle-v4-3.jpg",
+      "topic": "bundle",
+      "generation": "dw-v3",
+      "release_date": "2026-12-18",
+      "image": {
+        "path": "/pinterest/drip/products-operations-suite-35.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 124637,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Budget",
+              "Spreadsheet"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#EDEFE8"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Four planners that share one plan"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EDEFE8"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EDEFE8"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-bridal-shower-checklist-16",
+      "seq": 328,
+      "path": "/guides/bridal-shower-checklist",
+      "eyebrow": "BRIDAL SHOWER DATE",
+      "headline": "Bridal Shower Checklist",
+      "subline": "Not during headcount or final payments",
+      "title": "Bridal Shower Checklist: Pick a Date Away From Wedding Deadlines",
+      "description": "Choose a bridal shower date that avoids the weeks holding wedding deadlines such as final headcount, stationery mailing and final payments.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/bridal-shower-v4-4.jpg",
+      "topic": "bridal-shower",
+      "generation": "dw-v3",
+      "release_date": "2026-12-17",
+      "image": {
+        "path": "/pinterest/drip/guides-bridal-shower-checklist-16.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 226698,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Bridal Shower",
+              "Checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F2EADC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Not during headcount",
+              "or final payments"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EADC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EADC"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-38",
+      "seq": 329,
+      "path": "/guides/day-of-coordinator-checklist",
+      "eyebrow": "COORDINATOR HANDOVER",
+      "headline": "Wedding Timeline Day of",
+      "subline": "Time to produce anything missing",
+      "title": "Wedding Timeline Day of: Book the Handover Before the Final Week",
+      "description": "Book the handover meeting far enough ahead that anything missing can still be produced, not in the final week.",
+      "layout": "band-top",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/coordinator-v4-2.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-17",
+      "image": {
+        "path": "/pinterest/drip/guides-day-of-coordinator-checklist-38.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 327292,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Timeline Day of"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#EEE4DC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Time to produce anything missing"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#EEE4DC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#EEE4DC"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-30",
+      "seq": 330,
+      "path": "/guides/rehearsal-dinner-timeline",
+      "eyebrow": "REHEARSAL DINNER",
+      "headline": "Rehearsal Dinner",
+      "subline": "Set menu or ordered on the night",
+      "title": "Rehearsal Dinner Timeline: Give the Kitchen a Time It Can Hold",
+      "description": "Agree a service time with the venue that the kitchen can actually hold, and confirm whether it is a set menu or ordered on the night.",
+      "layout": "band-frame",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/rehearsal-dinner-v4-4.jpg",
+      "topic": "rehearsal-dinner",
+      "generation": "dw-v3",
+      "release_date": "2026-12-19",
+      "image": {
+        "path": "/pinterest/drip/guides-rehearsal-dinner-timeline-30.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 213416,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Rehearsal Dinner"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F4E9E4"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Set menu or ordered on the night"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4E9E4"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4E9E4"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.703,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-29",
+      "seq": 332,
+      "path": "/guides/wedding-rehearsal-timeline",
+      "eyebrow": "WEDDING REHEARSAL",
+      "headline": "Wedding Rehearsal Timeline",
+      "subline": "Positions, processional, readings",
+      "title": "Wedding Rehearsal Timeline: Run It in Under an Hour",
+      "description": "Run a wedding rehearsal in under an hour: processional in reverse, positions before movement, the full sequence twice, then readings and handoffs.",
+      "layout": "band-top",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/rehearsal-v4-4.jpg",
+      "topic": "rehearsal",
+      "generation": "dw-v3",
+      "release_date": "2026-12-18",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-rehearsal-timeline-29.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 269344,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Rehearsal",
+              "Timeline"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F9F5F0"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Positions, processional, readings"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F9F5F0"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F9F5F0"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-operations-suite-36",
+      "seq": 333,
+      "path": "/products/operations-suite",
+      "eyebrow": "BUDGET SPREADSHEET",
+      "headline": "Wedding Budget Planning",
+      "subline": "Vendor contact and payment trackers",
+      "title": "Wedding Budget Spreadsheet: Keep Every Vendor Payment in One Place",
+      "description": "The Operations Suite includes the Wedding Budget Spreadsheet plus vendor contact and payment trackers, so every vendor, contact and payment sits in one place.",
+      "layout": "band-top",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/bundle-v4-4.jpg",
+      "topic": "bundle",
+      "generation": "dw-v3",
+      "release_date": "2026-12-13",
+      "image": {
+        "path": "/pinterest/drip/products-operations-suite-36.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 183972,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Budget",
+              "Planning"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F5EEE2"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Vendor contact and payment trackers"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F5EEE2"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F5EEE2"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-bridal-shower-checklist-17",
+      "seq": 334,
+      "path": "/guides/bridal-shower-checklist",
+      "eyebrow": "BRIDAL SHOWER GIFTS",
+      "headline": "Bridal Shower",
+      "subline": "Who records it · who takes gifts home",
+      "title": "Bridal Shower Checklist: Keep a Gift Record for Thank-You Notes",
+      "description": "Gifts are a records problem: decide who records who gave what, how gifts get home and who transports them, then hand the record to the couple.",
+      "layout": "band-frame",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/bridal-shower-v4-1.jpg",
+      "topic": "bridal-shower",
+      "generation": "dw-v3",
+      "release_date": "2026-12-22",
+      "image": {
+        "path": "/pinterest/drip/guides-bridal-shower-checklist-17.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 174172,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Bridal Shower"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F7EFEA"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Who records it · who",
+              "takes gifts home"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7EFEA"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7EFEA"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.67,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-39",
+      "seq": 335,
+      "path": "/guides/day-of-coordinator-checklist",
+      "eyebrow": "COORDINATOR HANDOVER",
+      "headline": "Day of Coordinator Checklist",
+      "subline": "Settle scope without calling you",
+      "title": "Day of Coordinator Checklist: Contracts, Not Summaries",
+      "description": "Hand over the signed contracts so the day-of coordinator can settle a scope dispute on the day without calling you.",
+      "layout": "band-low",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/coordinator-v4-3.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-22",
+      "image": {
+        "path": "/pinterest/drip/guides-day-of-coordinator-checklist-39.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 379182,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Day of Coordinator",
+              "Checklist"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#EDF0E9"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Settle scope without calling you"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EDF0E9"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EDF0E9"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-31",
+      "seq": 336,
+      "path": "/guides/rehearsal-dinner-timeline",
+      "eyebrow": "REHEARSAL DINNER",
+      "headline": "Rehearsal Dinner Timeline",
+      "subline": "Checked at that time of day",
+      "title": "Rehearsal Dinner Timeline: Set Invitation Times From Real Travel",
+      "description": "Add real travel time between the ceremony site and the restaurant, checked at that time of day, then set the invitation time from that arrival.",
+      "layout": "band-top",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/rehearsal-dinner-v4-1.jpg",
+      "topic": "rehearsal-dinner",
+      "generation": "dw-v3",
+      "release_date": "2026-12-23",
+      "image": {
+        "path": "/pinterest/drip/guides-rehearsal-dinner-timeline-31.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 139024,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Rehearsal",
+              "Dinner Timeline"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#ECEFE7"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Checked at that time of day"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE7"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE7"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-emergency-kit-32",
+      "seq": 337,
+      "path": "/guides/wedding-emergency-kit",
+      "eyebrow": "EMERGENCY KIT LIST",
+      "headline": "Wedding Emergency Kit List",
+      "subline": "Pack license and contracts in venue bag",
+      "title": "Wedding Emergency Kit List: License and Contracts Go in the Venue Bag",
+      "description": "Put anything legally or contractually required, such as the marriage license and vendor contracts, in the venue bag rather than in a pocket.",
+      "layout": "band-top",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/emergency-kit-v4-1.jpg",
+      "topic": "emergency-kit",
+      "generation": "dw-v3",
+      "release_date": "2026-12-19",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-emergency-kit-32.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 283470,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Emergency Kit List"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#EFE4DE"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Pack license and",
+              "contracts in venue bag"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#EFE4DE"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#EFE4DE"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-planning-timeline-27",
+      "seq": 338,
+      "path": "/guides/wedding-planning-timeline",
+      "eyebrow": "WEDDING PLANNING TIMELINE",
+      "headline": "Wedding Planning Timeline",
+      "subline": "Each locked decision unlocks the next",
+      "title": "Wedding Planning Timeline: Plan in Dependency Order, Not by Calendar",
+      "description": "A wedding planning timeline is a dependency order rather than a calendar, because each locked decision is what makes the next one answerable.",
+      "layout": "band-low",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/planning-timeline-v4-1.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-17",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-planning-timeline-27.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 156486,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Planning",
+              "Timeline"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E4E6DF"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Each locked decision unlocks the next"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E4E6DF"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E4E6DF"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-30",
+      "seq": 339,
+      "path": "/guides/wedding-rehearsal-timeline",
+      "eyebrow": "WEDDING REHEARSAL",
+      "headline": "Wedding Rehearsal",
+      "subline": "Couple · officiant · wedding party",
+      "title": "Wedding Rehearsal Timeline: Set Positions Before Anyone Walks",
+      "description": "Mark where the couple, officiant and wedding party stand before anybody walks anywhere.",
+      "layout": "band-low",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/rehearsal-v4-5.jpg",
+      "topic": "rehearsal",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-rehearsal-timeline-30.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 228323,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Rehearsal"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#E6DDD6"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Couple · officiant · wedding party"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#E6DDD6"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#E6DDD6"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.788,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-operations-suite-37",
+      "seq": 340,
+      "path": "/products/operations-suite",
+      "eyebrow": "VENUE COMPARISON",
+      "headline": "Wedding Planning Templates",
+      "subline": "Venue comparison worksheet ready to use",
+      "title": "Wedding Planning Templates: Compare Venues Side by Side Before You Book",
+      "description": "A venue comparison worksheet is included in the Dream Wedding Operations Suite, alongside the checklist, budget spreadsheet, timeline template and seating chart maker.",
+      "layout": "band-low",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/bundle-v4-1.jpg",
+      "topic": "bundle",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/products-operations-suite-37.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 127208,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Planning",
+              "Templates"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F8F5EF"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Venue comparison",
+              "worksheet ready to use"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F8F5EF"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F8F5EF"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-bridal-shower-checklist-18",
+      "seq": 341,
+      "path": "/guides/bridal-shower-checklist",
+      "eyebrow": "BRIDAL SHOWER HOSTS",
+      "headline": "Bridal Shower Checklist",
+      "subline": "Guest list and theme first",
+      "title": "Bridal Shower Checklist: Agree What the Host Decides",
+      "description": "Agree which decisions belong to the bridal shower host and which belong to the couple, particularly the guest list and the theme.",
+      "layout": "band-top",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/bridal-shower-v4-2.jpg",
+      "topic": "bridal-shower",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/guides-bridal-shower-checklist-18.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 247916,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Bridal Shower",
+              "Checklist"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F3E8E2"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Guest list and theme first"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F3E8E2"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F3E8E2"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-40",
+      "seq": 342,
+      "path": "/guides/day-of-coordinator-checklist",
+      "eyebrow": "DAY-OF COORDINATOR",
+      "headline": "Wedding Day of Coordinator",
+      "subline": "Name who collects every rental item",
+      "title": "Wedding Day of Coordinator: Agree the Close-Out Before the Night Starts",
+      "description": "Agree the close-out with the day-of coordinator: what comes back at the end of the night, to whom, and where it is stored.",
+      "layout": "band-frame",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/coordinator-v4-4.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/guides-day-of-coordinator-checklist-40.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 264036,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Day",
+              "of Coordinator"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#E8E4D9"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Name who collects",
+              "every rental item"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#E8E4D9"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#E8E4D9"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.61,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-rehearsal-dinner-timeline-32",
+      "seq": 343,
+      "path": "/guides/rehearsal-dinner-timeline",
+      "eyebrow": "REHEARSAL DINNER SPEECHES",
+      "headline": "Rehearsal Dinner",
+      "subline": "Who speaks, in what order, how long",
+      "title": "Rehearsal Dinner Timeline: Tell Each Speaker Their Turn in Advance",
+      "description": "Name who speaks at the rehearsal dinner, in what order and roughly for how long, and tell each of them in advance.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/rehearsal-dinner-v4-2.jpg",
+      "topic": "rehearsal-dinner",
+      "generation": "dw-v3",
+      "release_date": "2026-12-28",
+      "image": {
+        "path": "/pinterest/drip/guides-rehearsal-dinner-timeline-32.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 234151,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Rehearsal Dinner"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F1EBDD"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Who speaks, in what order, how long"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F1EBDD"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F1EBDD"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.788,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-emergency-kit-33",
+      "seq": 344,
+      "path": "/guides/wedding-emergency-kit",
+      "eyebrow": "WEDDING EMERGENCY KIT",
+      "headline": "Wedding Emergency Kit",
+      "subline": "Plus a battery pack",
+      "title": "Wedding Emergency Kit: Match Chargers to the Devices You Actually Use",
+      "description": "Add chargers and a battery pack matched to the actual devices in use on the wedding day, not a generic cable set.",
+      "layout": "band-low",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/emergency-kit-v4-2.jpg",
+      "topic": "emergency-kit",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-emergency-kit-33.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 311412,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Emergency Kit"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E6E5D9"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Plus a battery pack"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E6E5D9"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E6E5D9"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-planning-timeline-28",
+      "seq": 345,
+      "path": "/guides/wedding-planning-timeline",
+      "eyebrow": "PLANNING TIMELINE",
+      "headline": "Wedding Checklist Timeline",
+      "subline": "The four decisions that block the rest",
+      "title": "Wedding Planning Timeline: Lock Date, Venue, Guests and Budget First",
+      "description": "Lock the date, the venue, the guest ceiling and the money ceiling first; every later choice is priced or scheduled against those four.",
+      "layout": "band-frame",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/planning-timeline-v4-2.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-22",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-planning-timeline-28.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 207677,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Checklist",
+              "Timeline"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F3EDE1"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The four decisions",
+              "that block the rest"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3EDE1"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3EDE1"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.61,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-31",
+      "seq": 346,
+      "path": "/guides/wedding-rehearsal-timeline",
+      "eyebrow": "WEDDING REHEARSAL",
+      "headline": "Wedding Rehearsal Timeline",
+      "subline": "Then walk it forward twice",
+      "title": "Wedding Rehearsal: Build the Processional in Reverse",
+      "description": "Place people at the front and send them back down the aisle in order, then walk the processional forward twice at the real pace with the music cue present.",
+      "layout": "band-frame",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/rehearsal-v4-1.jpg",
+      "topic": "rehearsal",
+      "generation": "dw-v3",
+      "release_date": "2026-12-25",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-rehearsal-timeline-31.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 280334,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Rehearsal",
+              "Timeline"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E1E5DC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Then walk it forward twice"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E1E5DC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E1E5DC"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-seating-chart-accessibility-25",
+      "seq": 347,
+      "path": "/guides/wedding-seating-chart-accessibility",
+      "eyebrow": "SEATING CHART",
+      "headline": "Wedding Seating Chart Accessibility",
+      "subline": "Reserve the right table positions",
+      "title": "Wedding Seating Chart: Map Routes and Restroom Access",
+      "description": "Map routes and restroom access, reserve appropriate table positions and avoid blocking mobility devices when building the seating chart.",
+      "layout": "band-frame",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/seating-v4-2.jpg",
+      "topic": "seating",
+      "generation": "dw-v3",
+      "release_date": "2026-12-30",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-seating-chart-accessibility-25.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 210845,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Seating",
+              "Chart Accessibility"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F4F0EC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Reserve the right table positions"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F4F0EC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F4F0EC"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-checklist-pdf-24",
+      "seq": 348,
+      "path": "/products/checklist-pdf",
+      "eyebrow": "WEDDING CHECKLIST PDF",
+      "headline": "Wedding Checklist PDF",
+      "subline": "Sequenced from your actual wedding date",
+      "title": "Wedding Checklist PDF: Plan Every Task From Your Date, Not Month 12",
+      "description": "A wedding checklist PDF that sequences tasks from today through the wedding, so a short engagement starts where you are instead of at a generic month 12. About 100 dated tasks plus an editable spreadsheet and a 13-page printable packet.",
+      "layout": "band-top",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/checklist-v4-1.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-26",
+      "image": {
+        "path": "/pinterest/drip/products-checklist-pdf-24.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 127812,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Checklist PDF"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F4EDE1"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Sequenced from your",
+              "actual wedding date"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F4EDE1"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F4EDE1"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-operations-suite-38",
+      "seq": 349,
+      "path": "/products/operations-suite",
+      "eyebrow": "WEDDING PLANNING BUNDLE",
+      "headline": "Wedding Seating Chart",
+      "subline": "Four tools linked in one workflow",
+      "title": "Wedding Planning Templates: Stop Juggling Four Separate Templates",
+      "description": "One bundle instead of four separate templates: the Wedding Checklist PDF, Wedding Budget Spreadsheet, Wedding Timeline Template and Wedding Seating Chart Maker.",
+      "layout": "band-frame",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/bundle-v4-2.jpg",
+      "topic": "bundle",
+      "generation": "dw-v3",
+      "release_date": "2026-12-26",
+      "image": {
+        "path": "/pinterest/drip/products-operations-suite-38.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 130464,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Seating Chart"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F8ECE6"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Four tools linked in one workflow"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F8ECE6"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F8ECE6"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-bridal-shower-checklist-19",
+      "seq": 350,
+      "path": "/guides/bridal-shower-checklist",
+      "eyebrow": "BRIDAL SHOWER VENUE",
+      "headline": "Bridal Shower",
+      "subline": "Outside food · decorations · alcohol",
+      "title": "Bridal Shower Checklist: Check the Venue’s Food, Decor and Alcohol Rules",
+      "description": "Confirm whether the shower venue permits outside food, decorations or alcohol; home and restaurant hosting differ on all three.",
+      "layout": "band-low",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/bridal-shower-v4-3.jpg",
+      "topic": "bridal-shower",
+      "generation": "dw-v3",
+      "release_date": "2026-12-29",
+      "image": {
+        "path": "/pinterest/drip/guides-bridal-shower-checklist-19.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 99252,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Bridal Shower"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E9EBE3"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Outside food · decorations · alcohol"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E9EBE3"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E9EBE3"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.788,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-day-of-coordinator-checklist-41",
+      "seq": 351,
+      "path": "/guides/day-of-coordinator-checklist",
+      "eyebrow": "VENDOR CONTACT SHEET",
+      "headline": "Wedding Timeline Day of",
+      "subline": "Name · mobile · arrival · load-in",
+      "title": "Wedding Timeline Day of: A Vendor Sheet With Arrival Times",
+      "description": "For each supplier the day-of coordinator needs a name, a mobile number, an arrival time and a load-in location.",
+      "layout": "band-top",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/coordinator-v4-5.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-29",
+      "image": {
+        "path": "/pinterest/drip/guides-day-of-coordinator-checklist-41.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 226532,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Timeline Day of"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F1EDE6"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Name · mobile · arrival · load-in"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F1EDE6"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F1EDE6"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-emergency-kit-34",
+      "seq": 352,
+      "path": "/guides/wedding-emergency-kit",
+      "eyebrow": "WEDDING EMERGENCY KIT",
+      "headline": "Wedding Emergency Kit List",
+      "subline": "Before the ceremony, not during a problem",
+      "title": "Wedding Emergency Kit: Tell Everyone Where It Is Before the Ceremony",
+      "description": "Tell the wedding party and the coordinator where both emergency kit bags are before the ceremony, not during a problem.",
+      "layout": "band-frame",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/emergency-kit-v4-4.jpg",
+      "topic": "emergency-kit",
+      "generation": "dw-v3",
+      "release_date": "2026-12-29",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-emergency-kit-34.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 157386,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Emergency Kit List"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F1EADE"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Before the ceremony,",
+              "not during a problem"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F1EADE"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F1EADE"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.61,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-planning-timeline-29",
+      "seq": 353,
+      "path": "/guides/wedding-planning-timeline",
+      "eyebrow": "PLANNING TIMELINE",
+      "headline": "Wedding Planning Timeline",
+      "subline": "Photographer · officiant · catering first",
+      "title": "Wedding Planning Timeline: Book Vendors by Scarcity",
+      "description": "Book the vendors whose calendars fill first and who cannot be duplicated on the day: photographer, officiant, catering and any single-crew supplier.",
+      "layout": "band-top",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/planning-timeline-v4-3.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-25",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-planning-timeline-29.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 239005,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Planning",
+              "Timeline"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#ECE8E3"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Photographer · officiant · catering first"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#ECE8E3"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#ECE8E3"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-day-timeline-22",
+      "seq": 354,
+      "path": "/guides/wedding-day-timeline",
+      "eyebrow": "WEDDING DAY TIMELINE",
+      "headline": "Wedding Day Timeline",
+      "subline": "Back for prep, forward for reception",
+      "title": "Wedding Day Timeline: Build a Realistic Schedule From Fixed Anchors",
+      "description": "Build the wedding-day timeline from fixed anchors, work backward for preparation and forward for reception and breakdown.",
+      "layout": "band-frame",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
+      "topic": "wedding-day",
+      "generation": "dw-v3",
+      "release_date": "2026-12-28",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-day-timeline-22.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 272792,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Day",
+              "Timeline"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F5EFE2"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Back for prep, forward for reception"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F5EFE2"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F5EFE2"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-rehearsal-timeline-32",
+      "seq": 355,
+      "path": "/guides/wedding-rehearsal-timeline",
+      "eyebrow": "WEDDING REHEARSAL",
+      "headline": "Wedding Rehearsal",
+      "subline": "Anything that changes hands",
+      "title": "Wedding Rehearsal Timeline: Rehearse Every Ring and Reading Handoff",
+      "description": "Rehearse the moments that involve an object changing hands: rings, readings, unity elements and any document to be signed.",
+      "layout": "band-top",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/rehearsal-v4-2.jpg",
+      "topic": "rehearsal",
+      "generation": "dw-v3",
+      "release_date": "2026-12-30",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-rehearsal-timeline-32.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 272210,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Rehearsal"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#EFEBE1"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Anything that changes hands"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#EFEBE1"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#EFEBE1"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.788,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-seating-chart-accessibility-26",
+      "seq": 356,
+      "path": "/guides/wedding-seating-chart-accessibility",
+      "eyebrow": "ACCESSIBLE SEATING",
+      "headline": "Accessible Wedding Seating",
+      "subline": "Then plan the chart around it",
+      "title": "Accessible Wedding Seating: Ask What Accommodation Helps",
+      "description": "Ask each guest what accommodation is helpful before building the seating chart, and confirm it with the venue.",
+      "layout": "band-top",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/seating-v4-3.jpg",
+      "topic": "seating",
+      "generation": "dw-v3",
+      "release_date": "2026-12-25",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-seating-chart-accessibility-26.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 147830,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Accessible",
+              "Wedding Seating"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F2E7E3"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Then plan the chart around it"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F2E7E3"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F2E7E3"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-checklist-pdf-25",
+      "seq": 357,
+      "path": "/products/checklist-pdf",
+      "eyebrow": "EDITABLE + PRINTABLE",
+      "headline": "Wedding Checklist Printable",
+      "subline": "13 printable pages + an editable checklist",
+      "title": "Wedding Checklist Printable: 13 Pages + Editable Checklist",
+      "description": "A 13-page printable PDF plus an editable XLSX and setup CSV: a wedding checklist on paper and on screen, with columns for owners, dependencies, priorities and deadlines.",
+      "layout": "band-low",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-31",
+      "image": {
+        "path": "/pinterest/drip/products-checklist-pdf-25.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 226287,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Checklist",
+              "Printable"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F5F3ED"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "13 printable pages +",
+              "an editable checklist"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F5F3ED"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F5F3ED"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-operations-suite-39",
+      "seq": 358,
+      "path": "/products/operations-suite",
+      "eyebrow": "WEDDING-WEEK HANDOFF",
+      "headline": "Wedding Timeline Template",
+      "subline": "Emergency contacts + responsibility matrix",
+      "title": "Wedding Planning Templates: Hand Off Wedding Week With Contacts and Roles",
+      "description": "The Operations Suite includes a wedding-week handoff packet with emergency contacts and a responsibility matrix, so the people running the week know who does what.",
+      "layout": "band-top",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/bundle-v4-3.jpg",
+      "topic": "bundle",
+      "generation": "dw-v3",
+      "release_date": "2026-12-31",
+      "image": {
+        "path": "/pinterest/drip/products-operations-suite-39.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 124359,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Timeline",
+              "Template"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#EDEFE8"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Emergency contacts",
+              "+ responsibility matrix"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EDEFE8"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EDEFE8"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-planning-timeline-30",
+      "seq": 359,
+      "path": "/guides/wedding-planning-timeline",
+      "eyebrow": "PLANNING TIMELINE",
+      "headline": "Wedding Checklist Timeline",
+      "subline": "Stationery · headcount · payments · license",
+      "title": "Wedding Planning Timeline: Schedule the Deadlines Imposed on You",
+      "description": "Schedule the deadlines that are imposed on you rather than chosen: stationery mail dates, final headcount, final payment dates and license collection.",
+      "layout": "band-low",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/planning-timeline-v4-4.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-30",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-planning-timeline-30.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 253065,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding Checklist",
+              "Timeline"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F4EAE6"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Stationery · headcount",
+              "· payments · license"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4EAE6"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4EAE6"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "guides-wedding-day-timeline-23",
+      "seq": 360,
+      "path": "/guides/wedding-day-timeline",
+      "eyebrow": "WEDDING DAY TIMELINE",
+      "headline": "Wedding Timeline Day of",
+      "subline": "Couple · family · photographer · vendors",
+      "title": "Wedding Day Timeline: Give Each Role Its Own Version",
+      "description": "Issue role-specific versions of the wedding day timeline for the couple, family, wedding party, photographer and vendors.",
+      "layout": "band-top",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/wedding-day-v4-5.jpg",
+      "topic": "wedding-day",
+      "generation": "dw-v3",
+      "release_date": "2026-12-23",
+      "image": {
+        "path": "/pinterest/drip/guides-wedding-day-timeline-23.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 288577,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "Timeline Day of"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F6F1EA"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Couple · family ·",
+              "photographer · vendors"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F6F1EA"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F6F1EA"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
           "bands": 1,
           "brand": "Dream Wedding"
         }
@@ -9805,6 +12355,136 @@
         }
       },
       "release_date": "2026-11-30"
+    },
+    {
+      "id": "q-how-to-plan-a-wedding-reception-checklist",
+      "seq": 0,
+      "path": "/questions/how-to-plan-a-wedding-reception-checklist",
+      "eyebrow": "WEDDING PLANNING Q&A",
+      "headline": "How to plan a\nwedding reception\nchecklist?",
+      "subline": "The short answer + next steps",
+      "title": "How to plan a wedding reception checklist?",
+      "description": "Learn how to organize your wedding reception with a practical checklist. Manage your timeline, seating plan, and logistics without hiring a professional.",
+      "layout": "band-low",
+      "palette": "sage",
+      "topic": "checklist",
+      "search": [
+        "how to plan a wedding reception checklist"
+      ],
+      "art": "/pinterest/topic-art/checklist-v4-5.jpg",
+      "generation": "dw-v3",
+      "image": {
+        "path": "/pinterest/drip/q-how-to-plan-a-wedding-reception-checklist.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 185869,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "How to plan a wedding",
+              "reception checklist?"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E7E9E2"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The short answer + next steps"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E7E9E2"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E7E9E2"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      },
+      "release_date": "2026-12-07"
+    },
+    {
+      "id": "q-how-to-plan-a-wedding-checklist-template",
+      "seq": 0,
+      "path": "/questions/how-to-plan-a-wedding-checklist-template",
+      "eyebrow": "WEDDING PLANNING Q&A",
+      "headline": "How to plan a\nwedding checklist\ntemplate?",
+      "subline": "The short answer + next steps",
+      "title": "How to plan a wedding checklist template?",
+      "description": "Learn how to organize your wedding planning with a clear, dated checklist template. Get actionable steps to manage your timeline, seating, and tasks easily.",
+      "layout": "band-top",
+      "palette": "blush",
+      "topic": "checklist",
+      "search": [
+        "how to plan a wedding checklist template"
+      ],
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "generation": "dw-v3",
+      "image": {
+        "path": "/pinterest/drip/q-how-to-plan-a-wedding-checklist-template.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 242947,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "How to plan a wedding",
+              "checklist template?"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F4EAE5"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The short answer + next steps"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4EAE5"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4EAE5"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      },
+      "release_date": "2026-12-07"
     }
   ],
   "pending": [],
@@ -10801,6 +13481,13 @@
       "headline": "Get the Budget Spreadsheet and Seating Chart Maker Together",
       "reason": "headline \"Get the Budget Spreadsheet and Seating Chart Maker Together\" has 9 words, at most 7 read at grid size",
       "at": "2026-12-04"
+    },
+    {
+      "id": "guides-wedding-emergency-kit-31",
+      "path": "/guides/wedding-emergency-kit",
+      "headline": "Name Who Carries the Wedding Emergency Kit",
+      "reason": "photo fills 58% of the pin, need >= 60%",
+      "at": "2026-12-07"
     }
   ]
 }
