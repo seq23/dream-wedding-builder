@@ -78,6 +78,17 @@ export const STALL_RUN_DAYS = 3;
 // three attempts and one refresh. Seven minutes buys the per-run target.
 const DEFAULT_BUDGET_MS = 420000;
 
+/**
+ * The queue this lane owes work on. Stale pages it can never refresh (hub or product pages, which age with
+ * their hub source file, or guides inside their rejection cool-off) are not owed while they hold nothing up:
+ * counting them made the stall check red every night from 4 Dec 2026, when four hub pages went stale with
+ * 0 refreshes needed to lift the publishing hold. If the hold does need refreshes, the whole stale count is
+ * owed again, so a lane that cannot lift a real hold still stalls loudly.
+ */
+export function owedQueue(stale, refreshesNeeded, candidates) {
+  return candidates > 0 || refreshesNeeded > 0 ? stale : 0;
+}
+
 /** Pages to refresh this run: enough to clear the needed count in DRAIN_DAYS. */
 export function perRun(refreshesNeeded, queued) {
   if (!queued) return 0;
@@ -395,7 +406,7 @@ export async function runLane({ root = process.cwd(), fetchImpl = globalThis.fet
   else if (stop) outcome = stop;
   else outcome = { outcome: 'NONE_PASSED_GUARDS', reason: `${rejected.length} candidate(s) tried, none passed the fact guards; reasons are in ${LEDGER}` };
 
-  ledger.runs = [...ledger.runs.filter((r) => r.at !== day || r.refreshed > 0 || refreshed.length === 0), { at: day, outcome: outcome.outcome, refreshed: refreshed.length, queued: debt.stale }].slice(-30);
+  ledger.runs = [...ledger.runs.filter((r) => r.at !== day || r.refreshed > 0 || refreshed.length === 0), { at: day, outcome: outcome.outcome, refreshed: refreshed.length, queued: owedQueue(debt.stale, debt.refreshes_needed, candidates.length) }].slice(-30);
   ledger.updated_at = day;
   writeJson(root, LEDGER, ledger);
 
