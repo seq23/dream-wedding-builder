@@ -109,5 +109,22 @@
     "by_variant": {
       "guides-day-of-coordinator-checklist-07": 1
     }
+  },
+  {
+    "generated_at": "2026-12-08T00:22:01.580Z",
+    "status": "MEASURED",
+    "window": "4 day(s), 2026-12-04 to 2026-12-07",
+    "window_from": "2026-12-04",
+    "window_to": "2026-12-07",
+    "total": 121,
+    "pins_released": 14,
+    "sales": 0,
+    "signups": 0,
+    "by_variant": {
+      "(launch item, no utm_content)": 116,
+      "guides-rehearsal-dinner-timeline-04": 2,
+      "guides-wedding-rehearsal-timeline-04": 2,
+      "x": 1
+    }
   }
 ]

@@ -1,16 +1,21 @@
 {
-  "generated_at": "2026-12-04T14:24:09.549Z",
+  "generated_at": "2026-12-08T00:22:01.580Z",
   "status": "MEASURED",
   "source": "D1 pinterest_visits (own edge page-view log, lib/pinterest-visits.ts)",
-  "window": "6 day(s), 2026-11-28 to 2026-12-03",
-  "window_from": "2026-11-28",
-  "window_to": "2026-12-03",
-  "total": 1,
-  "pins_released": 19,
+  "window": "4 day(s), 2026-12-04 to 2026-12-07",
+  "window_from": "2026-12-04",
+  "window_to": "2026-12-07",
+  "total": 121,
+  "pins_released": 14,
   "sales": 0,
   "signups": 0,
   "by_variant": {
-    "guides-day-of-coordinator-checklist-07": 1
+    "(launch item, no utm_content)": 116,
+    "guides-rehearsal-dinner-timeline-04": 2,
+    "guides-wedding-rehearsal-timeline-04": 2,
+    "x": 1
   },
-  "unknown_variants": []
+  "unknown_variants": [
+    "x"
+  ]
 }
