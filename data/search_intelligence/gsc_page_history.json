@@ -24725,6 +24725,622 @@
       },
       "clicks": 0,
       "impressions": 1
+    },
+    {
+      "observation_id": "ae661af19624bbabf020",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingseatingchartmaker.com",
+      "page": "https://weddingseatingchartmaker.com/guides/children-high-chairs-seating-chart",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "01ed1b96c2cd8932ac9a",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingseatingchartmaker.com",
+      "page": "https://weddingseatingchartmaker.com/guides/round-table-seating-plan",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "2d44a47abd3bf7e15c4b",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingbudgetspreadsheet.com",
+      "page": "https://weddingbudgetspreadsheet.com/",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "4b9feb535e429f0e48fa",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 165
+    },
+    {
+      "observation_id": "9a82cc20df479665d35e",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/editorial-policy",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "b29cb8636fbf46ffbaa3",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "dd358c18185848e69f8d",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/backyard-wedding-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "3865e00e9a7a54cfaceb",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/brunch-wedding-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "8a80293a9b69e40d490a",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/evening-wedding-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "49974c9dcf13176feeb3",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/wedding-day-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "88fbf96f928eb148fa9b",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/wedding-party-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "39e95c19cd49ef9a2371",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/guides/wedding-photography-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "122d153e4bff44b8eddc",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingtimelinetemplate.com",
+      "page": "https://weddingtimelinetemplate.com/products/timeline-template",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "5155c3ffc75bd3418d93",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 151
+    },
+    {
+      "observation_id": "56d97315d5db83510645",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 41
+    },
+    {
+      "observation_id": "ea14a8f3792fc5ab4baa",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 25
+    },
+    {
+      "observation_id": "75f54c73f065d9957f35",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 22
+    },
+    {
+      "observation_id": "265e0ad9b3a92431bca1",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 15
+    },
+    {
+      "observation_id": "164c1932cd7329132e38",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 14
+    },
+    {
+      "observation_id": "3eccfac05c8690a233a9",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 14
+    },
+    {
+      "observation_id": "8f3ab40551c67ab2ffeb",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/nigerian-traditional-and-white-wedding",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 14
+    },
+    {
+      "observation_id": "2630306d9422ca4fa31d",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/bridal-shower-checklist",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 12
+    },
+    {
+      "observation_id": "518ca729ebb1cb1fff44",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 9
+    },
+    {
+      "observation_id": "536a2edb13f1e86aa52a",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "observation_id": "b811cac118b89ea963f4",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "observation_id": "5b230b34ae7d25cd7f92",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-to-do-list",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 7
+    },
+    {
+      "observation_id": "6a848ef282808ebe51c8",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/methodology",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "observation_id": "434f0cd824f79b99044b",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "observation_id": "e03e81fc082cff83cbb0",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-guest-list-template",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 5
+    },
+    {
+      "observation_id": "a53a722d177109200b0c",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "observation_id": "63375debeac9cb91cb38",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-without-a-coordinator",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 4
+    },
+    {
+      "observation_id": "28b541e6692f5112dacd",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "2b2e5ada644037a772a8",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/micro-wedding-planning",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "692f918e3b39a39ad61f",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "430dad39bca58002a5b1",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 3
+    },
+    {
+      "observation_id": "38c409c964c1c88053db",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/amazon/wedding-vows",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "2c5f60652235d348e419",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/disclaimer",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "2f672082683c2e699193",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/maid-of-honor-duties",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 2
+    },
+    {
+      "observation_id": "145a95ed410012237776",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/about",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "1f90f14b888bdd5c0f3d",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "4e92b5dda8492b3e5f6b",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/products/checklist-pdf",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "bfabd06f59e0c7a709fc",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/questions",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "5db2add8ee3cc1783967",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/wedding-planning-reality-check",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
+    },
+    {
+      "observation_id": "91921590e8959720d277",
+      "observed_at": "2026-12-08T23:46:25.741Z",
+      "provider": "google_search_console",
+      "dimension": "page",
+      "host": "weddingplannerfree.com",
+      "page": "https://weddingplannerfree.com/who-pays-for-what-wedding",
+      "period": {
+        "start": "2026-11-09",
+        "end": "2026-12-06"
+      },
+      "clicks": 0,
+      "impressions": 1
     }
   ]
 }
