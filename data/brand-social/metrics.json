@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-11-23T22:56:19.154Z",
-  "headline_host": "weddingchecklistpdf.com",
+  "updatedAt": "2026-12-08T00:57:38.703Z",
+  "headline_host": "weddingplannerfree.com",
   "window": {
     "days": 28,
-    "since": "2026-10-27",
-    "until": "2026-11-23",
-    "from": "2026-10-26T22:56:19.154Z",
-    "to": "2026-11-23T22:56:19.154Z"
+    "since": "2026-11-11",
+    "until": "2026-12-08",
+    "from": "2026-11-10T00:57:38.703Z",
+    "to": "2026-12-08T00:57:38.703Z"
   },
-  "posts_published_28d": 5,
+  "posts_published_28d": 17,
   "social_visits_28d": 0,
   "by_platform": {
     "posts": {
-      "instagram": 2,
-      "tiktok": 3
+      "instagram": 8,
+      "tiktok": 9
     },
     "visits": {
       "instagram": 0,
@@ -31,10 +31,10 @@
     }
   ],
   "by_host": {
-    "weddingchecklistpdf.com": {
-      "site_tag": "1a97575237ad472683f60409f6ef88b3",
-      "pageloads": 390,
-      "first_pageload_date": "2026-11-09",
+    "weddingplannerfree.com": {
+      "site_tag": "bc982ef97b2644b085208c90e85fc58e",
+      "pageloads": 60,
+      "first_pageload_date": "2026-12-05",
       "social_visits": 0,
       "by_platform": {
         "instagram": 0,
@@ -44,7 +44,7 @@
     },
     "weddingbudgetspreadsheet.com": {
       "site_tag": "3cc32ae54a9b4847986ef7548be8b012",
-      "pageloads": 10,
+      "pageloads": 40,
       "first_pageload_date": "2026-11-16",
       "social_visits": 0,
       "by_platform": {
@@ -66,7 +66,7 @@
     },
     "weddingseatingchartmaker.com": {
       "site_tag": "a931b1ad0d1c4dfebb494e51a5ebcd1f",
-      "pageloads": 10,
+      "pageloads": 20,
       "first_pageload_date": "2026-11-13",
       "social_visits": 0,
       "by_platform": {
