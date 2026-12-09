@@ -55,6 +55,15 @@ describe('refresh lane fact guards', () => {
     expect(lane.perRun(5, 30)).toBe(1);
     expect(lane.perRun(0, 0)).toBe(0);
   });
+  it('owes no queue for stale pages it can never refresh unless they hold the publishing hold', () => {
+    expect(lane.owedQueue(4, 0, 0)).toBe(0); // four hub pages, nothing needed, no guide to refresh
+    expect(lane.owedQueue(4, 0, 2)).toBe(4); // a guide it could refresh is waiting
+    expect(lane.owedQueue(4, 3, 0)).toBe(4); // the hold needs refreshes and none can be made: still a stall
+    const run = (at: string, queued: number) => ({ at, refreshed: 0, queued });
+    const days = ['2026-12-05', '2026-12-06', '2026-12-07'];
+    expect(lane.stalled({ runs: days.map((d) => run(d, lane.owedQueue(4, 0, 0))) })).toBe(false);
+    expect(lane.stalled({ runs: days.map((d) => run(d, lane.owedQueue(4, 3, 0))) })).toBe(true);
+  });
   it('calls a lane stalled only after three run days with nothing refreshed and a queue', () => {
     const run = (at: string, refreshed: number, queued = 60) => ({ at, refreshed, queued });
     expect(lane.stalled({ runs: [run('2026-11-01', 0), run('2026-11-02', 0)] })).toBe(false);
