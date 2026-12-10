@@ -1,13 +1,39 @@
 name: Device gate (Simulator)
 on:
-  schedule:
-    - cron: '0 8 * * *'   # nightly on main, 02:00 CST
   workflow_dispatch:
     inputs:
       mutate: { description: 'none, all, or patch names', default: none, type: string }
       group: { description: 'all, or group names', default: all, type: string }
+  # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
+  # a pull request or a merge to main that touches the app or this gate, a push to device-gate/mutate*, or by
+  # hand before each store build. paths = build-paths below + the gate's own folder + this file.
+  pull_request:
+    paths:
+      - 'apps/mobile/app/**'
+      - 'apps/mobile/src/**'
+      - 'apps/mobile/assets/**'
+      - 'apps/mobile/app.config.ts'
+      - 'apps/mobile/package.json'
+      - 'apps/mobile/package-lock.json'
+      - 'apps/mobile/metro.config.js'
+      - 'apps/mobile/tsconfig.json'
+      - 'lib/**'
+      - 'apps/mobile/scripts/device-gate/**'
+      - '.github/workflows/device-gate.yml'
   push:
-    branches: ['device-gate/mutate**']
+    branches: [main, 'device-gate/mutate**']
+    paths:
+      - 'apps/mobile/app/**'
+      - 'apps/mobile/src/**'
+      - 'apps/mobile/assets/**'
+      - 'apps/mobile/app.config.ts'
+      - 'apps/mobile/package.json'
+      - 'apps/mobile/package-lock.json'
+      - 'apps/mobile/metro.config.js'
+      - 'apps/mobile/tsconfig.json'
+      - 'lib/**'
+      - 'apps/mobile/scripts/device-gate/**'
+      - '.github/workflows/device-gate.yml'
 permissions:
   contents: read
   actions: read
