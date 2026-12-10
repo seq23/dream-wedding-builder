@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { decodeEntities, elementTexts, hostIs, jsonForScript, loadsClarity, scriptElements, visibleText } from '../../scripts/lib/safe-parse.mjs';
+import { decodeEntities, elementTexts, hostIs, jsonLdBlocks, jsonForScript, loadsClarity, scriptElements, visibleText } from '../../scripts/lib/safe-parse.mjs';
 import { cloudflareBeacons } from '../../scripts/brand_social/lib.mjs';
 // @ts-expect-error plain .mjs module with no type declarations
 import { linkbackField } from '../../scripts/entity/entity_watch_lib.mjs';
@@ -27,6 +27,10 @@ describe('HTML is read by a parser, never a tag regex', () => {
     expect(visibleText('<p>Tom &amp; Jerry</p><script>var a = 1</script ><p>after</p><style>.x{}</style>')).toBe('Tom & Jerry after');
     expect(elementTexts('<h2>What&#x27;s <em>next</em>?</h2><h2>Two</h2>', 'h2')).toEqual(["What's next ?", 'Two']);
     expect(scriptElements('<script src=/a.js></script>')[0].attrs.src).toBe('/a.js');
+  });
+
+  it('a JSON-LD block with an unquoted type is still read, and a lookalike type is not', () => {
+    expect(jsonLdBlocks('<script type=application/ld+json>{"@type":"Thing"}</script><script type="application/json">{}</script>')).toEqual(['{"@type":"Thing"}']);
   });
 
   it('a beacon payload written with decimal entities is still read', () => {

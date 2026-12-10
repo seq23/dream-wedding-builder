@@ -56,6 +56,11 @@ export function isEnabledScript(script) {
   return !script.inert && (!type || JS_TYPE.test(type));
 }
 
+/** The raw text of each <script type="application/ld+json"> block, in document order. */
+export function jsonLdBlocks(html) {
+  return scriptElements(html).filter((s) => (s.attrs.type ?? '').trim().toLowerCase() === 'application/ld+json').map((s) => s.text);
+}
+
 const CLARITY_SRC = /clarity\.ms|clarity\.js|\/clarity[-.]/i;
 /**
  * The Search Readiness auditor's `loadsClarity` rule: only an ENABLED <script> loads a

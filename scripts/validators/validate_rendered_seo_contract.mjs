@@ -58,7 +58,7 @@ import path from 'node:path';
 import net from 'node:net';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
-import { decodeEntities, loadsClarity, visibleText as visibleTextOf } from '../lib/safe-parse.mjs';
+import { decodeEntities, jsonLdBlocks, loadsClarity, visibleText as visibleTextOf } from '../lib/safe-parse.mjs';
 import { DESC_MAX, DESC_MIN, TITLE_MAX, TITLE_MIN, belowFloor, floorOf } from '../../lib/length-floor.mjs';
 
 const ROOT = process.cwd();
@@ -155,8 +155,8 @@ function jsonLdNodes(html) {
     nodes.push(value);
     for (const nested of Object.values(value)) if (nested && typeof nested === 'object') push(nested);
   };
-  for (const match of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
-    try { push(JSON.parse(match[1].replace(/\\u003c/g, '<'))); } catch { nodes.push({ __malformed: true }); }
+  for (const block of jsonLdBlocks(html)) {
+    try { push(JSON.parse(block)); } catch { nodes.push({ __malformed: true }); }
   }
   return nodes;
 }
@@ -165,9 +165,9 @@ function jsonLdNodes(html) {
 // of its @graph. Nested property values (an Article's author) are not included.
 function pageNodes(html) {
   const out = [];
-  for (const match of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+  for (const block of jsonLdBlocks(html)) {
     let parsed;
-    try { parsed = JSON.parse(match[1].replace(/\\u003c/g, '<')); } catch { continue; }
+    try { parsed = JSON.parse(block); } catch { continue; }
     for (const root of [].concat(parsed)) {
       if (!root || typeof root !== 'object') continue;
       if (Array.isArray(root['@graph'])) out.push(...root['@graph'].filter((node) => node && typeof node === 'object'));

@@ -61,7 +61,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BEACON_ENDPOINT, cloudflareBeacons } from '../brand_social/lib.mjs';
-import { loadsClarity } from '../lib/safe-parse.mjs';
+import { jsonLdBlocks, loadsClarity } from '../lib/safe-parse.mjs';
 
 const ROOT = process.cwd();
 const UA = 'Mozilla/5.0 (compatible; DreamWeddingBuilder-live-check/1.0; +https://weddingplannerfree.com/)';
@@ -117,8 +117,8 @@ function jsonLdNodes(html) {
     nodes.push(value);
     if (value['@graph']) push(value['@graph']);
   };
-  for (const match of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
-    try { push(JSON.parse(match[1].replace(/\\u003c/g, '<'))); } catch { /* a malformed block is reported by the type assertions below */ }
+  for (const block of jsonLdBlocks(html)) {
+    try { push(JSON.parse(block)); } catch { /* a malformed block is reported by the type assertions below */ }
   }
   return nodes;
 }

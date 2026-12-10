@@ -9,3 +9,4 @@ export function isEnabledScript(script: ScriptElement): boolean;
 export function loadsClarity(html: unknown): boolean;
 export function visibleText(html: unknown): string;
 export function elementTexts(html: unknown, tag: string): string[];
+export function jsonLdBlocks(html: unknown): string[];
