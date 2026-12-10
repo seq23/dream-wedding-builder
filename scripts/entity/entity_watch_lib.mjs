@@ -16,18 +16,17 @@
 //                   network). Not proof the profile is gone, so it is never removed on one
 //                   bad fetch; it is reported and the job goes red.
 
+import { hostIs, hostOf } from '../lib/safe-parse.mjs';
+
 export const JS_RENDERED_HOSTS = ['instagram.com', 'gumroad.com', 'maps.google.com', 'google.com', 'goo.gl', 'tiktok.com', 'threads.net', 'x.com', 'twitter.com', 'linkedin.com'];
 
 /** Statuses a platform uses to refuse a robot it will not serve without a sign-in. */
 export const WALL_STATUSES = [401, 403, 429];
 
-export function hostOf(url) {
-  try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
-}
+export { hostOf };
 
 export function isJsRendered(url) {
-  const host = hostOf(url);
-  return JS_RENDERED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+  return JS_RENDERED_HOSTS.some((h) => hostIs(url, h));
 }
 
 /** fetchResult: { status: number|null, body: string, error?: string } */
@@ -51,11 +50,10 @@ export function entityRecords(entity) {
 
 /** The profile field the owner edits to add a link-back, named per platform. */
 export function linkbackField(url) {
-  const host = hostOf(url);
-  if (host.endsWith('pinterest.com')) return 'Pinterest > Settings > Edit profile > Website (and Claimed accounts > Websites)';
-  if (host.endsWith('facebook.com')) return 'Facebook Page > Edit Page info > Website';
-  if (host.endsWith('youtube.com')) return 'YouTube Studio > Customisation > Basic info > Links';
-  if (host.endsWith('github.com')) return 'GitHub > Settings > Public profile > URL';
+  if (hostIs(url, 'pinterest.com')) return 'Pinterest > Settings > Edit profile > Website (and Claimed accounts > Websites)';
+  if (hostIs(url, 'facebook.com')) return 'Facebook Page > Edit Page info > Website';
+  if (hostIs(url, 'youtube.com')) return 'YouTube Studio > Customisation > Basic info > Links';
+  if (hostIs(url, 'github.com')) return 'GitHub > Settings > Public profile > URL';
   return 'the profile\'s website or links field';
 }
 

@@ -43,6 +43,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jsonForScript } from './lib/safe-parse.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -86,7 +87,7 @@ if (missing.length || extra.length) {
 // A cached loader or a delayed SDK response must not start recording a guide
 // after a client-side navigation. Components stop the running SDK on unmount;
 // this guard covers the interval before the SDK has finished loading.
-const loaderJs = `(function(w,d,m){var h=(w.location.hostname||"").toLowerCase().replace(/^www\\./,"");var id=m[h];var selector='form[data-session-recording]';if(!id||!d.querySelector(selector))return;if(w.clarity){w.clarity('start');return}w.clarity=function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};var s=d.createElement("script");s.async=1;s.src="https://www.clarity.ms/tag/"+id;s.onload=function(){if(!d.querySelector(selector))w.clarity('stop')};var f=d.getElementsByTagName("script")[0];f.parentNode.insertBefore(s,f)})(window,document,${JSON.stringify(projects)})\n`;
+const loaderJs = `(function(w,d,m){var h=(w.location.hostname||"").toLowerCase().replace(/^www\\./,"");var id=m[h];var selector='form[data-session-recording]';if(!id||!d.querySelector(selector))return;if(w.clarity){w.clarity('start');return}w.clarity=function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};var s=d.createElement("script");s.async=1;s.src="https://www.clarity.ms/tag/"+id;s.onload=function(){if(!d.querySelector(selector))w.clarity('stop')};var f=d.getElementsByTagName("script")[0];f.parentNode.insertBefore(s,f)})(window,document,${jsonForScript(projects)})\n`;
 
 const out = resolve(ROOT, cfg.public_root ?? 'public', 'assets/clarity-loader.js');
 mkdirSync(dirname(out), { recursive: true });

@@ -50,10 +50,12 @@ function credentials() {
   return null;
 }
 
-async function api(token, url) {
+// `label` names the endpoint in an error without the account id: the URL itself is never
+// logged (code scanning js/clear-text-logging; the old regex mask missed an id with a slash).
+async function api(token, url, label) {
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok || !body.success) throw new Error(`GET ${url.replace(/accounts\/[^/]+/, 'accounts/<id>')} -> HTTP ${res.status} ${JSON.stringify(body.errors ?? [])}`);
+  if (!res.ok || !body.success) throw new Error(`GET ${label} -> HTTP ${res.status} ${JSON.stringify(body.errors ?? [])}`);
   return body.result;
 }
 
@@ -69,7 +71,7 @@ async function main() {
   const base = 'https://api.cloudflare.com/client/v4';
   let account = process.env.CLOUDFLARE_ACCOUNT_ID || config.account_id;
   if (!account) {
-    const accounts = await api(cred.token, `${base}/accounts`);
+    const accounts = await api(cred.token, `${base}/accounts`, '/accounts');
     if (accounts.length !== 1) { console.error(`live cron: FAIL set CLOUDFLARE_ACCOUNT_ID (${accounts.length} accounts visible)`); process.exit(1); }
     account = accounts[0].id;
   }
@@ -79,7 +81,7 @@ async function main() {
   let problems = [];
   let live = [];
   for (let attempt = 1; attempt <= 3; attempt++) {
-    live = (await api(cred.token, `${base}/accounts/${account}/workers/scripts/${name}/schedules`)).schedules ?? [];
+    live = (await api(cred.token, `${base}/accounts/${account}/workers/scripts/${name}/schedules`, `/accounts/<id>/workers/scripts/${name}/schedules`)).schedules ?? [];
     problems = compareSchedules(expected, live);
     if (problems.length === 0) break;
     if (attempt < 3) await new Promise((r) => setTimeout(r, 5000));

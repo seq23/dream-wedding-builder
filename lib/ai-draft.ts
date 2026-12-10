@@ -146,9 +146,51 @@ function firstJsonObject(text: string): unknown {
   if (end > start) { try { return JSON.parse(text.slice(start, end + 1)); } catch { /* fall through to salvage */ } }
   const out: Record<string, unknown> = {};
   const body = text.slice(start);
-  for (const m of body.matchAll(/"(\w+)"\s*:\s*"((?:[^"\\]|\\.)*)"/g)) out[m[1]] = m[2];
-  for (const m of body.matchAll(/"(\w+)"\s*:\s*\[((?:\s*"(?:[^"\\]|\\.)*"\s*,?)*)\s*\]/g)) out[m[1]] = [...m[2].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(x => x[1]);
+  salvagePairs(body, out);
   return Object.keys(out).length ? out : null;
+}
+
+// A JSON string starting at i (text[i] === '"'): its raw content (escapes kept) and the
+// index after its closing quote, or null when it never closes (the answer was cut off).
+function readString(text: string, i: number): [string, number] | null {
+  for (let j = i + 1; j < text.length; j++) {
+    if (text[j] === '\\') { j++; continue; }
+    if (text[j] === '"') return [text.slice(i + 1, j), j + 1];
+  }
+  return null;
+}
+const skipSpace = (text: string, i: number) => { while (i < text.length && /\s/.test(text[i])) i++; return i; };
+
+// The complete "key": "value" and "key": ["a", "b"] pairs of a cut-off object, read in
+// one linear pass (a regex with nested quantifiers here was exponential: code scanning
+// js/redos). A pair whose value is cut off is left out.
+function salvagePairs(text: string, out: Record<string, unknown>) {
+  let i = text.indexOf('"');
+  while (i >= 0 && i < text.length) {
+    const key = readString(text, i);
+    if (!key) return;
+    let j = skipSpace(text, key[1]);
+    if (text[j] !== ':' || !/^\w+$/.test(key[0])) { i = text.indexOf('"', key[1]); continue; }
+    j = skipSpace(text, j + 1);
+    if (text[j] === '"') {
+      const value = readString(text, j);
+      if (!value) return;
+      out[key[0]] = value[0];
+      i = text.indexOf('"', value[1]);
+    } else if (text[j] === '[') {
+      const items: string[] = [];
+      let k = skipSpace(text, j + 1);
+      while (text[k] === '"') {
+        const item = readString(text, k);
+        if (!item) return;
+        items.push(item[0]);
+        k = skipSpace(text, item[1]);
+        if (text[k] === ',') k = skipSpace(text, k + 1);
+      }
+      if (text[k] === ']') out[key[0]] = items;
+      i = text.indexOf('"', k);
+    } else i = text.indexOf('"', j);
+  }
 }
 
 const plainText = (value: unknown, max: number) => typeof value === 'string' ? value.replace(/[<>\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, max) : '';

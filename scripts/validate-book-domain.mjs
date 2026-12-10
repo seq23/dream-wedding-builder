@@ -45,6 +45,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { hostIs } from './lib/safe-parse.mjs';
 
 const ROOT = process.cwd();
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -180,7 +181,7 @@ if (!networkAvailable) {
     const result = await probe(url);
     if (!result.ok) errors.push(`${url}: did not answer (${result.error})`);
     else if (pendingAllowed && result.finalStatus === 200 && new URL(result.finalUrl).host === PREVIOUS_HOST) { pending += 1; notes.push(`${url}: PENDING DEPLOY, still ends on ${PREVIOUS_HOST}`); }
-    else if (result.finalStatus !== 200 || !result.finalUrl.includes(CANONICAL_HOST)) errors.push(`${url}: ends at ${result.finalStatus} ${result.finalUrl}, expected a working page on ${CANONICAL_HOST}`);
+    else if (result.finalStatus !== 200 || !hostIs(result.finalUrl, CANONICAL_HOST)) errors.push(`${url}: ends at ${result.finalStatus} ${result.finalUrl}, expected a working page on ${CANONICAL_HOST}`);
     rows.push({ url, status: result.ok ? result.status : null, final_status: result.ok ? result.finalStatus : null, final_url: result.ok ? result.finalUrl : null, error: result.ok ? undefined : result.error });
   }
 }

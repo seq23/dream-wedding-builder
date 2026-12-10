@@ -5,6 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { loadsClarity } from '../../scripts/lib/safe-parse.mjs';
 import clarity from '@/data/clarity_projects.json';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import PlannerPage from '@/app/free-wedding-planner/page';
@@ -28,17 +29,6 @@ const EXPECTED: Record<string, string> = {
  * page served nothing but a preload (e6/i8, 31 Oct 2026), so these tests
  * assert the executable tag and the string is never enough again.
  */
-function loadsClarity(html: string): boolean {
-  const active = html
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<(template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
-  return [...active.matchAll(/<script\b([^>]*)>/gi)].some((m) => {
-    const src = /\bsrc\s*=\s*"([^"]*)"/i.exec(m[1])?.[1] ?? '';
-    const type = /\btype\s*=\s*"([^"]*)"/i.exec(m[1])?.[1] ?? '';
-    if (type && !/^(?:module|(?:text|application)\/(?:java|ecma)script)$/i.test(type.trim())) return false;
-    return /clarity\.ms|clarity\.js|\/clarity[-.]/i.test(src);
-  });
-}
 
 const hasConversionForm = (html: string) => /<form\b[^>]*data-session-recording/.test(html);
 
