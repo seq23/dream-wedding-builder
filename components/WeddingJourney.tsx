@@ -15,7 +15,7 @@ const STEPS = ['Tell us', 'See it', 'Keep', 'Plan'];
 const PHOTO_SIDE = 640;
 
 type Path = 'idea' | 'dk' | null;
-interface PhotoState { id: string; url: string; colours: string[]; loves: string[]; file: File }
+interface PhotoState { id: string; thumb: string; colours: string[]; loves: string[]; file: File }
 interface Facts { where: string; guests: string; budget: string; tradition: string; venueBooked: boolean; dateSet: boolean }
 interface Answer { read: WeddingRead; remaining: number | null; limit: number; reason: string }
 export interface JourneyFacts { where: string; guests: string; budget: string }
@@ -45,6 +45,18 @@ function photoColours(img: HTMLImageElement): string[] {
     if (k) { k.n += o.n; k.r += o.r; k.g += o.g; k.b += o.b; } else groups.push({ ...o });
   }
   return groups.sort((a, b) => b.n - a.n).slice(0, 5).map(o => '#' + [o.r, o.g, o.b].map(v => Math.round(v / o.n).toString(16).padStart(2, '0')).join(''));
+}
+
+/** A small square preview drawn from the photo's pixels (centre crop, like object-cover), so the page never
+ * points an <img> at the chosen file itself. 144 px is 2x the 72 px box. Stays in this browser. */
+function photoThumb(img: HTMLImageElement, size = 144): string {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const x = c.getContext('2d');
+  if (!x) return '';
+  const side = Math.min(img.naturalWidth, img.naturalHeight);
+  x.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+  return c.toDataURL('image/jpeg', 0.82);
 }
 
 const loadImage = (url: string) => new Promise<HTMLImageElement>((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = url; });
@@ -130,8 +142,9 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
     const url = URL.createObjectURL(file);
     try {
       const img = await loadImage(url);
-      setPhotos(list => list.length >= 3 ? list : [...list, { id: `${Date.now()}-${list.length}`, url, colours: photoColours(img), loves: [], file }]);
-    } catch { URL.revokeObjectURL(url); setProblem('That photo could not be opened. Try a JPEG or PNG.'); }
+      const thumb = photoThumb(img);
+      setPhotos(list => list.length >= 3 ? list : [...list, { id: `${Date.now()}-${list.length}`, thumb, colours: photoColours(img), loves: [], file }]);
+    } catch { setProblem('That photo could not be opened. Try a JPEG or PNG.'); } finally { URL.revokeObjectURL(url); }
   };
   const updatePhoto = (id: string, change: Partial<PhotoState>) => setPhotos(list => list.map(p => (p.id === id ? { ...p, ...change } : p)));
 
@@ -204,14 +217,14 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
       {path && <div className="grid gap-2" data-testid="journey-photos">
         <p className={MONO}>Photos you love (optional, up to 3)</p>
         {photos.map((p, i) => <div key={p.id} data-testid="journey-photo" className="flex items-start gap-2.5 rounded-xl border border-rule bg-white p-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element -- a local object URL, never uploaded */}
-          <img alt={`Your photo ${i + 1}`} src={p.url} className="h-[72px] w-[72px] flex-none rounded-lg object-cover" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- a preview drawn in this browser, never uploaded */}
+          <img data-testid="journey-photo-preview" alt={`Your photo ${i + 1}`} src={p.thumb} className="h-[72px] w-[72px] flex-none rounded-lg object-cover" />
           <div className="grid min-w-0 gap-2">
             <span className="text-sm text-midnight-muted">What do you love in it?</span>
             <div className="flex flex-wrap gap-1.5">{LOVES.map(l => <Chip key={l} on={p.loves.includes(l)} onClick={() => updatePhoto(p.id, { loves: p.loves.includes(l) ? p.loves.filter(x => x !== l) : [...p.loves, l] })}>{l}</Chip>)}</div>
             <Swatches colours={p.colours.map(hex => ({ hex }))} />
             <span className="text-sm text-midnight-muted" data-testid="photo-stays">Photos stay on your phone; only the colours are used.</span>
-            <button type="button" className="justify-self-start text-sm underline underline-offset-4" onClick={() => { URL.revokeObjectURL(p.url); setPhotos(list => list.filter(x => x.id !== p.id)); }}>Remove this photo</button>
+            <button type="button" className="justify-self-start text-sm underline underline-offset-4" onClick={() => setPhotos(list => list.filter(x => x.id !== p.id))}>Remove this photo</button>
           </div>
         </div>)}
         {photos.length < 3 && <label className="inline-flex min-h-11 cursor-pointer items-center font-medium underline underline-offset-4">Add a photo ›<input data-testid="journey-photo-input" type="file" accept="image/*" className="sr-only" onChange={e => { void addPhoto(e.target.files?.[0]); e.target.value = ''; }} /></label>}

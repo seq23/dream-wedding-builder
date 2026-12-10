@@ -37,6 +37,10 @@ test('step 1 asks nothing until she chooses, needs no email, and shows her weddi
   writeFileSync(path.join(dir, 'p.png'), png);
   await page.getByTestId('journey-photo-input').setInputFiles(path.join(dir, 'p.png'));
   await expect(page.getByTestId('journey-photo')).toHaveCount(1);
+  // The preview is drawn from the photo's pixels in the browser (CodeQL js/xss-through-dom #16): never the file's own URL.
+  const preview = page.getByTestId('journey-photo-preview');
+  await expect(preview).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+  expect(await preview.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByTestId('photo-stays')).toHaveText('Photos stay on your phone; only the colours are used.');
   await expect(page.getByTestId('photo-allow-ai')).toHaveCount(0);
   await page.getByTestId('journey-continue').click();
