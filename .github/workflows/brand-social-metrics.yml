@@ -38,6 +38,8 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with: { node-version: '20' }
+      # scripts/lib/safe-parse.mjs reads HTML with htmlparser2 + entities (#316), so install the lockfile first.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Read Buffer and Cloudflare Web Analytics
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
