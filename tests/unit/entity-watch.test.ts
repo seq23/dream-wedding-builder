@@ -6,6 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain .mjs module with no type declarations
 import { classify, heal } from '../../scripts/entity/entity_watch_lib.mjs';
+import { jsonForScript } from '../../scripts/lib/safe-parse.mjs';
 
 const PIN = 'https://www.pinterest.com/example/';
 const IG = 'https://www.instagram.com/example/';
@@ -76,7 +77,7 @@ describe('entity_backlink_watch.mjs (real script)', () => {
       sites: { 'a.com': { sameAs: [], profiles_pending: [] } }
     };
     fs.writeFileSync(path.join(dir, 'data/seo/entity.json'), JSON.stringify(entity));
-    const stub = `globalThis.fetch = async (url) => { const host = new URL(url).hostname; const status = ${JSON.stringify(statuses)}[host] ?? 200; return new Response(status === 200 ? '<a href="https://a.com/">' : '', { status }); };`;
+    const stub = `globalThis.fetch = async (url) => { const host = new URL(url).hostname; const status = ${jsonForScript(statuses)}[host] ?? 200; return new Response(status === 200 ? '<a href="https://a.com/">' : '', { status }); };`;
     const out = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(stub)}`, SCRIPT], { cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } });
     const report = JSON.parse(fs.readFileSync(path.join(dir, 'reports/entity/backlink_watch.json'), 'utf8'));
     return { code: out.status, stdout: out.stdout, report };

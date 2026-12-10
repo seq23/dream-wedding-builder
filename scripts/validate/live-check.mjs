@@ -61,6 +61,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BEACON_ENDPOINT, cloudflareBeacons } from '../brand_social/lib.mjs';
+import { loadsClarity } from '../lib/safe-parse.mjs';
 
 const ROOT = process.cwd();
 const UA = 'Mozilla/5.0 (compatible; DreamWeddingBuilder-live-check/1.0; +https://weddingplannerfree.com/)';
@@ -87,28 +88,9 @@ const failures = [];
 let assertions = 0;
 let conversionPages = 0;
 
-/**
- * The Search Readiness auditor's own rule (boss-os
- * src/shared/boss/searchReadiness/audit.mjs, mirrored in
- * scripts/validators/validate_rendered_seo_contract.mjs): only an ENABLED
- * <script> loads a recorder. A <link rel="preload"> warms the cache and runs
- * nothing, and markup inside a comment, <template> or <noscript> is inert. The
- * bare string "/assets/clarity-loader.js" is what passed for five weeks while
- * only a preload shipped, so it is never the thing to test for.
- */
-const CLARITY_SRC = /clarity\.ms|clarity\.js|\/clarity[-.]/i;
-function loadsClarity(html) {
-  const active = String(html ?? '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<(template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
-  return [...active.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].some((match) => {
-    const attrs = match[1];
-    const type = /\btype\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
-    if (type && !/^(?:module|(?:text|application)\/(?:java|ecma)script)$/i.test(type.trim())) return false;
-    const src = /\bsrc\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
-    return src ? CLARITY_SRC.test(src) : CLARITY_SRC.test(match[2]);
-  });
-}
+// loadsClarity (scripts/lib/safe-parse.mjs) is the Search Readiness auditor's rule: only an
+// ENABLED <script> loads a recorder; the bare string "/assets/clarity-loader.js" passed for five
+// weeks while only a preload shipped, so it is never the thing to test for.
 const fail = (host, message) => { failures.push(`${host}: ${message}`); };
 const assert = (host, condition, message) => { assertions += 1; if (!condition) fail(host, message); };
 

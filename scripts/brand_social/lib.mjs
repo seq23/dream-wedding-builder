@@ -10,6 +10,7 @@
 //   updatedAt            an ISO timestamp  no older than 9 days, else SOURCE_STALE
 // A metric that could not be measured is ABSENT and `unread.<field>` says why. It is
 // never written as 0: a zero nobody measured would read as "the channel is dead".
+import { scriptElements } from '../lib/safe-parse.mjs';
 
 export const WINDOW_DAYS = 28;
 export const MAX_AGE_DAYS = 9;
@@ -156,12 +157,10 @@ export function tallyVisits(rows, siteTags, referrers) {
  * scripts/validate/live-check.mjs assertion 9.
  */
 export function cloudflareBeacons(html) {
-  const active = String(html ?? '').replace(/<!--[\s\S]*?-->/g, '');
-  return [...active.matchAll(/<script\b([^>]*)>/gi)]
-    .filter((match) => /\bsrc\s*=\s*"[^"]*cloudflareinsights\.com\/beacon(?:\.min)?\.js/i.test(match[1]))
-    .map((match) => {
-      const raw = /\bdata-cf-beacon\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(match[1]);
-      const text = raw ? (raw[1] ?? raw[2]).replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&') : null;
+  return scriptElements(html)
+    .filter((script) => /cloudflareinsights\.com\/beacon(?:\.min)?\.js/i.test(script.attrs.src ?? ''))
+    .map((script) => {
+      const text = script.attrs['data-cf-beacon'];
       try { return text ? JSON.parse(text) : null; } catch { return null; }
     });
 }

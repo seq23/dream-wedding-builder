@@ -75,5 +75,10 @@ export function isExpiredDownloadToken(token: string, secret: string, now = Date
 
 export function safeEmail(value?: string | null) {
   const email = String(value || '').trim().toLowerCase();
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+  // One @, something before it, and a dot inside the domain with something on each
+  // side; no whitespace. Read without a regex: the old pattern backtracked polynomially
+  // on a long dotted domain (code scanning js/polynomial-redos).
+  const at = email.indexOf('@');
+  if (at < 1 || at !== email.lastIndexOf('@') || /\s/.test(email)) return null;
+  return email.slice(at + 2, -1).includes('.') ? email : null;
 }

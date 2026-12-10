@@ -58,6 +58,7 @@ import path from 'node:path';
 import net from 'node:net';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
+import { decodeEntities, loadsClarity, visibleText as visibleTextOf } from '../lib/safe-parse.mjs';
 import { DESC_MAX, DESC_MIN, TITLE_MAX, TITLE_MIN, belowFloor, floorOf } from '../../lib/length-floor.mjs';
 
 const ROOT = process.cwd();
@@ -134,10 +135,7 @@ async function waitForServer() {
 }
 if (!(await waitForServer())) { shutdown(); die(`next start never became ready on port ${port}. Server output:\n${serverLog.slice(-800)}`); }
 
-const decode = (value) => value
-  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/\s+/g, ' ').trim();
+const decode = (value) => decodeEntities(value).replace(/\s+/g, ' ').trim();
 const metaContent = (html, attr, name) => {
   const tag = html.match(new RegExp(`<meta[^>]*${attr}="${name}"[^>]*>`, 'i'))?.[0];
   return tag ? decode(tag.match(/content="([^"]*)"/i)?.[1] ?? '') : null;
@@ -180,39 +178,12 @@ function pageNodes(html) {
 }
 const typesOf = (node) => [].concat(node['@type'] ?? []);
 const nodesOfType = (nodes, re) => nodes.filter((node) => typesOf(node).some((type) => re.test(String(type))));
-function visibleText(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&[a-z]+;|&#\d+;/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .toLowerCase();
-}
+const visibleText = (html) => visibleTextOf(html).toLowerCase();
 
 let pagesExamined = 0;
 let schemaChecks = 0;
 let conversionPages = 0;
 
-/*
- * The Search Readiness auditor's `loadsClarity` rule, byte for byte in intent
- * (boss-os src/shared/boss/searchReadiness/audit.mjs): only an ENABLED <script>
- * element loads a recorder. A <link rel="preload"> warms the cache and runs
- * nothing, and markup inside a comment, <template> or <noscript> is inert.
- */
-const CLARITY_SRC = /clarity\.ms|clarity\.js|\/clarity[-.]/i;
-function loadsClarity(html) {
-  const active = String(html ?? '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<(template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
-  return [...active.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].some((match) => {
-    const attrs = match[1];
-    const type = /\btype\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
-    if (type && !/^(?:module|(?:text|application)\/(?:java|ecma)script)$/i.test(type.trim())) return false;
-    const src = /\bsrc\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
-    return src ? CLARITY_SRC.test(src) : CLARITY_SRC.test(match[2]);
-  });
-}
 const pricedOffers = new Map(); // host -> the page that carried one
 const byTitle = new Map();
 const byDesc = new Map();

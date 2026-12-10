@@ -64,7 +64,7 @@ function findDate(text: string, today: string): { date: string; month: number | 
     // "may" is also a verb: only count it with a lead word or a year.
     if (word === 'may' && !m[1] && !m[3]) return { date: '', month: null };
     const mo = monthIndex(word) + 1;
-    const y = m[3] ? fullYear(m[3].replace("'", '')) : nextMonth(mo, now);
+    const y = m[3] ? fullYear(m[3].startsWith("'") ? m[3].slice(1) : m[3]) : nextMonth(mo, now);
     return { date: iso(y, mo, 15), month: mo };
   }
   return { date: '', month: null };

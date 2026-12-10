@@ -114,7 +114,9 @@ exit 0
   fs.chmodSync(hook, 0o755);
 }
 
-const runPushBack = (cwd) => sh('bash', [scriptPath, 'main'], { cwd, env: { ...process.env, PUSH_BACK_BACKOFF_SECONDS: '0', PUSH_BACK_ATTEMPTS: '3' } });
+// The script is run as itself (it is committed executable), never through a shell
+// (code scanning js/shell-command-injection-from-environment).
+const runPushBack = (cwd) => sh(scriptPath, ['main'], { cwd, env: { ...process.env, PUSH_BACK_BACKOFF_SECONDS: '0', PUSH_BACK_ATTEMPTS: '3' } });
 const outcomeOf = (r) => ((r.stdout || '').match(/^push_back: ([A-Z_]+)/m) || [])[1] || '(none)';
 
 let scenarios = 0;
@@ -127,7 +129,9 @@ scenario('apply-then-reject: the bare push the workflows used to run fails', () 
   const f = fixture('prefix');
   installApplyThenReject(f.remote, f.work);
   fs.writeFileSync(path.join(f.work, 'r'), 'receipts\n'); git(f.work, 'add', 'r'); git(f.work, 'commit', '-qm', 'record receipts');
-  const r = sh('bash', ['-c', 'git pull -q --rebase --autostash origin main && git push origin HEAD:main'], { cwd: f.work });
+  // The old workflow line `git pull -q --rebase --autostash origin main && git push origin HEAD:main`, run without a shell.
+  const pull = sh('git', ['pull', '-q', '--rebase', '--autostash', 'origin', 'main'], { cwd: f.work });
+  const r = pull.status === 0 ? sh('git', ['push', 'origin', 'HEAD:main'], { cwd: f.work }) : pull;
   const remoteMain = git(f.remote, 'rev-parse', 'main');
   const head = git(f.work, 'rev-parse', 'HEAD');
   if (r.status === 0) throw new Error('the pre-fix bare push exited 0 against an apply-then-reject server, so this fixture does not reproduce run 34957914196 and the scenarios below prove nothing');

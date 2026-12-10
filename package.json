@@ -132,6 +132,8 @@
     "@types/react-dom": "^19.2.3",
     "@types/sql.js": "^1.4.9",
     "autoprefixer": "^10.4.22",
+    "entities": "^8.1.0",
+    "htmlparser2": "^12.0.0",
     "postcss": "^8.5.23",
     "search-loop": "github:seq23/search-loop#v1.23.0",
     "sql.js": "^1.13.0",

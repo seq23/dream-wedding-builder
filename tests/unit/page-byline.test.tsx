@@ -14,6 +14,7 @@
 // every canonical host, and proves it negatively: the same assertion fails on the
 // same page rendered without its byline.
 import { renderToStaticMarkup } from 'react-dom/server';
+import { elementTexts, visibleText } from '../../scripts/lib/safe-parse.mjs';
 import { describe, expect, it, vi } from 'vitest';
 
 let currentHost = 'weddingplannerfree.com';
@@ -26,8 +27,7 @@ import GuidesIndex from '@/app/guides/page';
 const HOSTS = Object.keys(ownership.hosts);
 // The same shape page-quality-sample.mjs uses for checklist item b3.
 const QUESTION = /\?\s*$|^(what|how|why|when|where|who|which|is|are|can|does|do|should|will|was|were)\b/i;
-const visibleText = (html: string) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const h2s = (html: string) => [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => visibleText(m[1]));
+const h2s = (html: string) => elementTexts(html, 'h2');
 const authorNames = (node: Record<string, unknown>) => [(node.author as { name?: string } | undefined)?.name].filter(Boolean) as string[];
 
 describe('the byline a reader sees is the author declared in the markup (checklist c6)', () => {

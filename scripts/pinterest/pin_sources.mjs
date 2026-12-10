@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { decodeEntities } from '../lib/safe-parse.mjs';
 
 export const HOST = 'weddingplannerfree.com';
 const ROOT = process.cwd();
@@ -263,7 +264,6 @@ export function wrapQuestion(text) {
   return null;
 }
 
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 /** The page's <meta name="description"> content, whatever order its attributes are in. */
 export function metaDescription(html) {
@@ -284,7 +284,7 @@ export function questionPin(page, slConfig, id) {
   const file = path.join(ROOT, slConfig.output.dir, `${page.route.slice(slConfig.output.url_prefix.length).replace(/\/$/, '')}.html`);
   if (!fs.existsSync(file)) return null;
   const html = fs.readFileSync(file, 'utf8');
-  const meta = decode(metaDescription(html)).trim();
+  const meta = decodeEntities(metaDescription(html)).trim();
   const q = page.query.trim().replace(/\?*$/, '');
   // Search queries arrive lower-case; print the acronyms a reader expects in capitals.
   const shown = q.replace(/\b(diy|pdf|dj|rsvp|faq)\b/gi, (w) => w.toUpperCase());
