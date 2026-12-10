@@ -3388,5 +3388,15 @@
       ]
     }
   ],
-  "strengthen": []
+  "strengthen": [
+    {
+      "query": "wedding rehearsal timeline and checklist",
+      "page": "/guides/wedding-rehearsal-timeline",
+      "url": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "score": 48.3,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-09"
+    }
+  ]
 }

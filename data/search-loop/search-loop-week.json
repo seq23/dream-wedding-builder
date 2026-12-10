@@ -2,25 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-08T23:28:26.739Z",
+  "generated_at": "2026-12-10T02:53:02.780Z",
   "state": "slow",
-  "published": 4,
-  "indexed": 2,
+  "published": 5,
+  "indexed": 8,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 612,
+  "ai_bot_hits": 609,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "how much to wedding planners cost",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-02"
-    },
     {
       "query": "wedding guest checklist template",
       "strengthen": "https://weddingplannerfree.com/wedding-guest-list-template",
@@ -116,18 +110,28 @@
       "strengthen": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-04"
+    },
+    {
+      "query": "wedding rehearsal timeline and checklist",
+      "strengthen": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "matched_by": "same wording",
+      "at": "2026-12-09"
     }
   ],
   "cap": {
     "max_live_pages": 39,
-    "live": 21,
-    "room": 18,
+    "live": 22,
+    "room": 17,
     "why": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-03"
+    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 30 -> 27 (0% of 7 can-be-#1 pages picked on it reached the top 3)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 36 -> 32.4 (0% of 7 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -136,20 +140,20 @@
     },
     "can_be_one": {
       "pages": 13,
-      "measured": 8,
+      "measured": 11,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
-      "pages": 29,
+      "pages": 30,
       "measured": 5,
       "top3": 0,
       "hit_rate": 0
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 30,
-      "weak_top10": 36,
+      "unanswered": 27,
+      "weak_top10": 32.4,
       "demand": 10
     },
     "weight_changes": [
@@ -159,6 +163,20 @@
         "from": 40,
         "to": 36,
         "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W50",
+        "signal": "unanswered",
+        "from": 30,
+        "to": 27,
+        "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W50",
+        "signal": "weak_top10",
+        "from": 36,
+        "to": 32.4,
+        "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 15 top-10 read(s) via brave"
@@ -222,9 +240,9 @@
       },
       {
         "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
-        "reason": "on this week's list for BUILD"
+        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a structured list, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/48186964419"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/48459994577"
 }

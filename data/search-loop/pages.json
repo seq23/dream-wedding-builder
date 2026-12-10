@@ -876,6 +876,18 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -890,11 +902,16 @@
         "before_hash": "dcfdaf80084c8f2c21f93b0e27ff20ea69763d316a42e18837603546c9d2f9d4",
         "after_hash": "e111f3ba0768b10c50a18b545c43b39bf517275cb908fcd77655466745c2497d"
       },
-      "inspected_at": "2026-11-27",
-      "indexed": false,
+      "inspected_at": "2026-12-09",
+      "indexed": true,
       "extra_queries": [
         "how to plan a wedding without a planner"
-      ]
+      ],
+      "indexed_at": "2026-12-09",
+      "refreshed": {
+        "at": "2026-12-09",
+        "changes": []
+      }
     },
     {
       "slug": "what-do-you-need-to-consider-when-planning-a-wedding",
@@ -932,14 +949,27 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "indexnow_at": "2026-11-09",
       "extra_queries": [
         "do i need a wedding planner"
       ],
-      "inspected_at": "2026-11-27",
-      "indexed": false
+      "inspected_at": "2026-12-09",
+      "indexed": true,
+      "indexed_at": "2026-12-09"
     },
     {
       "slug": "is-a-wedding-planner-worth-it",
@@ -1003,6 +1033,18 @@
           "ai_visits_today": 0,
           "indexed": true,
           "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        },
+        "w4": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
           "lane": "can_be_one",
           "top3": false
         }
@@ -1096,6 +1138,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1104,8 +1158,9 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"Where can I find a reliable task list for independ\""
       ],
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-11-27",
-      "indexed": false
+      "inspected_at": "2026-12-09",
+      "indexed": true,
+      "indexed_at": "2026-12-09"
     },
     {
       "slug": "beach-wedding-checklist-pdf",
@@ -1177,6 +1232,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1184,7 +1251,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"How do I keep guests cool during an outdoor beach \""
       ],
       "indexnow_at": "2026-11-12",
-      "inspected_at": "2026-11-27",
+      "inspected_at": "2026-12-09",
       "indexed": false
     },
     {
@@ -1355,7 +1422,7 @@
         "do i need a wedding planner or coordinator",
         "do i need a wedding coordinator"
       ],
-      "inspected_at": "2026-11-27",
+      "inspected_at": "2026-12-09",
       "indexed": false
     },
     {
@@ -1439,7 +1506,10 @@
       "extra_queries": [
         "destination wedding planning checklist printable"
       ],
-      "indexnow_at": "2026-11-15"
+      "indexnow_at": "2026-11-15",
+      "inspected_at": "2026-12-09",
+      "indexed": true,
+      "indexed_at": "2026-12-09"
     },
     {
       "slug": "complete-checklist-for-wedding-planning",
@@ -1505,7 +1575,9 @@
       "indexnow_at": "2026-11-16",
       "extra_queries": [
         "outdoor wedding planning checklist"
-      ]
+      ],
+      "inspected_at": "2026-12-09",
+      "indexed": false
     },
     {
       "slug": "diy-wedding-planning-checklist-printable",
@@ -1600,7 +1672,10 @@
         "diy wedding planning spreadsheet",
         "diy wedding planning template",
         "wedding planning checklist printable"
-      ]
+      ],
+      "inspected_at": "2026-12-09",
+      "indexed": true,
+      "indexed_at": "2026-12-09"
     },
     {
       "slug": "outdoor-wedding-checklist-printable",
@@ -1684,7 +1759,9 @@
           "top3": false
         }
       },
-      "indexnow_at": "2026-11-18"
+      "indexnow_at": "2026-11-18",
+      "inspected_at": "2026-12-09",
+      "indexed": false
     },
     {
       "slug": "wedding-venue-questions-checklist-pdf",
@@ -1756,7 +1833,10 @@
         "wedding venue questions checklist",
         "wedding venue questions checklist printable"
       ],
-      "indexnow_at": "2026-11-19"
+      "indexnow_at": "2026-11-19",
+      "inspected_at": "2026-12-09",
+      "indexed": true,
+      "indexed_at": "2026-12-09"
     },
     {
       "slug": "outdoor-wedding-checklist-pdf",
@@ -1830,7 +1910,9 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"Do I need a backup tent if the forecast looks sunn\"",
         "b5 FAQ answer is 36 words (aim 40-60): \"How many restrooms do we need for an outdoor party\""
       ],
-      "indexnow_at": "2026-11-20"
+      "indexnow_at": "2026-11-20",
+      "inspected_at": "2026-12-09",
+      "indexed": false
     },
     {
       "slug": "backyard-wedding-checklist-printable",
@@ -1884,8 +1966,23 @@
           "after_hash": "f79acc6423854afb053fcdee9aae05e62691008bb19e401c3049acbaadd507d7"
         }
       ],
-      "checks": {},
-      "indexnow_at": "2026-11-21"
+      "checks": {
+        "w2": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-11-21",
+      "inspected_at": "2026-12-09",
+      "indexed": false
     },
     {
       "slug": "free-wedding-checklist-pdf",
@@ -1955,14 +2052,29 @@
           "after_hash": "3f8c0875602428c81525f01dc6c938f70fa107adf780ce01a9c0ec9e874c0501"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b1 title does not put the search first"
       ],
       "indexnow_at": "2026-11-22",
       "extra_queries": [
         "how to plan your own wedding checklist"
-      ]
+      ],
+      "inspected_at": "2026-12-09",
+      "indexed": false
     },
     {
       "slug": "diy-backyard-wedding-checklist",
@@ -2016,13 +2128,28 @@
           "after_hash": "4b24857dee537f4cbeb7468edbdcd16d8d958fc3b4c758829f9fb901d42f306d"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-09",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b5 FAQ answer is 39 words (aim 40-60): \"Do I need a permit for a backyard wedding?\"",
         "b5 FAQ answer is 36 words (aim 40-60): \"How many bathrooms do I need for fifty guests?\"",
         "b5 FAQ answer is 37 words (aim 40-60): \"What should I do if it rains on my backyard weddin\""
       ],
-      "indexnow_at": "2026-11-23"
+      "indexnow_at": "2026-11-23",
+      "inspected_at": "2026-12-09",
+      "indexed": false
     },
     {
       "slug": "wedding-venue-checklist",
@@ -2254,7 +2381,68 @@
         "https://weddingplannerfree.com/products/operations-suite"
       ],
       "linked_from": [],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-09"
+    },
+    {
+      "slug": "how-much-does-a-wedding-planner-cost-in-india",
+      "query": "how much does a wedding planner cost in india",
+      "lane": "striking",
+      "priority": "wedding planner cost",
+      "score": 45,
+      "scores": {
+        "striking": 45,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "bing_suggest": true,
+        "google_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 1
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 1 answer the exact question"
+          ]
+        }
+      },
+      "rel": "public/questions/how-much-does-a-wedding-planner-cost-in-india.html",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "published_at": "2026-12-09",
+      "status": "live",
+      "hash": "0bd9e59ce3e6300603a96ddc26215f1ccfa46bdd805cb2e7684b8257f75cf791",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/is-it-necessary-to-hire-a-wedding-planner.html",
+          "route": "/questions/is-it-necessary-to-hire-a-wedding-planner",
+          "before_hash": "b4e03541d1b08614dcc2df1c0fdbfc6827ee3d9b5727ac13bf319b7ebb91b0f9",
+          "after_hash": "b8f9d3db3b0a46f0ccb13d14c593627acb1b721af9be30185e4eb47492c69ff7"
+        }
+      ],
+      "checks": {},
+      "gate_notes": [
+        "b4 direct answer does not define: \"X is ...\""
+      ]
     }
   ],
   "dropped": [
@@ -2866,6 +3054,24 @@
         "invented: unsourced price \"If you prefer a pre-formatted structure, the Wedding Checklist PDF costs $9, paid once, and arrives \" (drop the amount, or move it into \"facts\" with a dated source that states it)",
         "rivals: nothing the page says about \"Microsoft Excel\" is a verified fact; put it in \"facts\" with a source that states it, or leave Microsoft Excel out",
         "rivals: nothing the page says about \"Google Sheets\" is a verified fact; put it in \"facts\" with a source that states it, or leave Google Sheets out"
+      ]
+    },
+    {
+      "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
+      "at": "2026-12-09",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you want a structured list, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost uk",
+      "at": "2026-12-09",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.hitched.co.uk/wedding-planning/organising-and-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher); https://www.guidesforbrides.co.uk/wedding-ideas/wedding-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced statistic \"Percentage-based fees usually range from 10% to 15% of the total budget, which c\"",
+        "invented: unsourced price \"Full planning typically ranges from £3,000 to £10,000 or more, while partial planning or on-the-day \" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     }
   ],
@@ -3809,6 +4015,16 @@
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "wedding day timeline",
       "stage": "draft"
+    },
+    {
+      "query": "wedding rehearsal timeline and checklist",
+      "at": "2026-12-09",
+      "url": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "route": "/guides/wedding-rehearsal-timeline",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "wedding rehearsal timeline",
+      "stage": "search"
     }
   ]
 }
