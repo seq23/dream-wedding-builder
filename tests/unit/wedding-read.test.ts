@@ -334,6 +334,9 @@ describe('$0: no paid route is reachable from the journey', () => {
     const src = readFileSync('lib/wedding-read.ts', 'utf8') + readFileSync('app/api/wedding-read/route.ts', 'utf8') + readFileSync('components/WeddingJourney.tsx', 'utf8');
     expect(src).not.toMatch(/https?:\/\/(?!localhost)[a-z0-9.-]+\.(?:com|ai|io|xyz)/i);
     expect(src.match(/from '@\/scripts\/llm\/[^']+'/g)).toEqual(["from '@/scripts/llm/free_router.mjs'"]);
+    // The fixed-list answer is bundled into the phone app (apps/mobile, @core/fixed-read): no model, key, database or network code.
+    const fixed = readFileSync('lib/fixed-read.ts', 'utf8');
+    expect(fixed).not.toMatch(/scripts\/llm|ai-draft|llm_routing|scrub-for-model|\bfetch\(|https?:\/\//);
   });
 });
 

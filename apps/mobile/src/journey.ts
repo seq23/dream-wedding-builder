@@ -7,6 +7,7 @@ import { addCustomTask, taskKey, type PlanProgress } from '@core/plan-progress';
 import { PLAN_WINDOWS, placePicks } from '@core/dated-plan';
 import { keptColours, pickable, togglePick, type JourneyPick } from '@core/journey-picks';
 import type { WeddingRead } from '@core/wedding-read-shared';
+import { cleanAnswers, fixedRead, withColours } from '@core/fixed-read';
 import { ownTaskKey } from './planTasks';
 import { TRADITION_PREVIEWS, addTraditionExample, hasTraditionPack } from './traditionPacks';
 import type { DateStorage } from './weddingDate';
@@ -33,7 +34,9 @@ export interface JourneyAnswers {
 export interface SentPhoto { loves: string[]; colours: string[] }
 export type ReadReason = 'ai' | 'visitor_limit' | 'daily_ceiling' | 'off' | 'no_model' | 'checks_failed' | 'no_consent';
 export type ReadReply =
-  | { ok: true; read: WeddingRead; reason: ReadReason; remaining: number | null; limit: number }
+  | { ok: true; read: WeddingRead; reason: ReadReason; remaining: number | null; limit: number;
+      /** Set when this is the phone's fixed-list answer: the website's answer if it arrives later, else null. */
+      late?: Promise<ReadReply | null> }
   | { ok: false; message: string };
 type Transport = (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | 'json'>>;
 
@@ -71,46 +74,81 @@ export function answersToSend(a: JourneyAnswers, date: string): JourneyAnswers {
   return season ? { ...a, season, dateSet: true } : { ...a, dateSet: false };
 }
 
+/** How long step 2 waits for the website before it opens from our fixed lists instead. With
+ * the AI box off the website answers from fixed lists in under a second; with it on, a free
+ * model may take longer. A late answer still replaces the fixed one (see `late`). */
+export const READ_WAIT_MS = 5000;
+export const AI_READ_WAIT_MS = 12000;
+
+/** The fixed-list answer the website would give, built on the phone: no network, never fails
+ * (lib/fixed-read.ts, the same code the website runs). */
+export function phoneFixedRead(body: unknown): WeddingRead {
+  const a = cleanAnswers(body);
+  return withColours(fixedRead(a), a);
+}
+
 /** Asks the website for her wedding page. The preview marks its calls as tests so they never count.
- *  Retries once on a transient network/TLS transport error (cold iOS TLS handshake drops). */
-export function weddingReadClient(preview: boolean, send: Transport = fetch, retryDelayMs = 300) {
-  let pending = false;
+ *  Retries once on a transient network/TLS transport error (cold iOS TLS handshake drops). Step 2
+ *  never depends on the network: when the website fails, or has not answered within READ_WAIT_MS
+ *  (AI_READ_WAIT_MS with the AI box ticked), the reply is the fixed-list answer built on the phone,
+ *  and `late` resolves with the website's answer if it arrives after that (null if it never does). */
+export function weddingReadClient(preview: boolean, send: Transport = fetch, { retryDelayMs = 300, waitMs, giveUpMs = 45000 }: { retryDelayMs?: number; waitMs?: number; giveUpMs?: number } = {}) {
+  let current: AbortController | null = null;
   return {
     /** consent: her tick on step 1. Without it the website answers from fixed lists and calls no AI model (Apple 5.1.2(i)). */
     async request(a: JourneyAnswers, photos: SentPhoto[] = [], consent = false): Promise<ReadReply> {
-      if (pending) return { ok: false, message: 'Your wedding is still being written.' };
       if (a.path === 'idea' && a.wish.trim().length < 3 && !photos.length) return { ok: false, message: 'Say it in a few words, add a photo, or tap “I don’t know yet”.' };
-      pending = true;
+      // A new ask replaces an older one still in flight: its answer is never applied.
+      current?.abort();
+      const controller = new AbortController();
+      current = controller;
       const headers = { 'Content-Type': 'application/json', ...(preview ? { 'x-dw-test': '1' } : {}) };
-      const payload = JSON.stringify({
+      const body = {
         consent: consent === true, path: a.path, wish: a.path === 'idea' ? a.wish : '', colours: a.colours, season: a.season, setting: a.setting, moods: a.moods,
         photos: photos.slice(0, 3).map(p => ({ loves: p.loves, colours: p.colours })),
         facts: { where: a.where, guests: a.guests, budget: a.budget, tradition: a.tradition, venueBooked: a.venueBooked, dateSet: a.dateSet },
-      });
+      };
+      const payload = JSON.stringify(body);
       const attempt = async () => {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 45000);
+        const timer = setTimeout(() => controller.abort(), giveUpMs);
         try {
           return await send(ORIGIN + '/api/wedding-read', { method: 'POST', signal: controller.signal, headers, body: payload });
         } finally { clearTimeout(timer); }
       };
-      try {
-        let res: Pick<Response, 'ok' | 'json'>;
+      const fromWebsite = (async (): Promise<ReadReply | null> => {
         try {
-          res = await attempt();
-        } catch {
-          if (retryDelayMs > 0) await new Promise(resolve => setTimeout(resolve, retryDelayMs));
-          res = await attempt();
-        }
-        const body = await res.json() as Record<string, unknown>;
-        if (!res.ok || body?.ok !== true || !isRead(body.read)) throw new Error('bad reply');
-        return { ok: true, read: body.read, reason: (body.reason as ReadReason) ?? 'no_model',
-          remaining: typeof body.remaining === 'number' ? body.remaining : null, limit: typeof body.limit === 'number' ? body.limit : 3 };
-      } catch {
-        return { ok: false, message: READ_FAILED };
-      } finally { pending = false; }
+          let res: Pick<Response, 'ok' | 'json'>;
+          try {
+            res = await attempt();
+          } catch {
+            if (controller.signal.aborted) return null;
+            if (retryDelayMs > 0) await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+            res = await attempt();
+          }
+          const reply = await res.json() as Record<string, unknown>;
+          if (!res.ok || reply?.ok !== true || !isRead(reply.read) || controller.signal.aborted) return null;
+          return { ok: true, read: reply.read, reason: (reply.reason as ReadReason) ?? 'no_model',
+            remaining: typeof reply.remaining === 'number' ? reply.remaining : null, limit: typeof reply.limit === 'number' ? reply.limit : 3 };
+        } catch { return null; }
+        finally { if (current === controller) current = null; }
+      })();
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const waited = new Promise<'slow'>(resolve => { timer = setTimeout(() => resolve('slow'), waitMs ?? (consent ? AI_READ_WAIT_MS : READ_WAIT_MS)); });
+      const first = await Promise.race([fromWebsite, waited]);
+      clearTimeout(timer);
+      if (first && first !== 'slow') return first;
+      // Failed or slow: her page from our fixed lists, honestly labelled, and the website's
+      // answer later only if it was still on its way.
+      return { ok: true, read: phoneFixedRead(body), reason: consent ? 'no_model' : 'no_consent', remaining: null, limit: 3,
+        late: first === 'slow' ? fromWebsite : Promise.resolve(null) };
     },
   };
+}
+
+/** Whether the website's late answer may replace step 2: only while the fixed-list page it
+ * would replace is still the one shown and she has kept nothing from it. */
+export function lateReplaces(shown: object, current: object | null, kept: number): boolean {
+  return current === shown && kept === 0;
 }
 
 const VENUE_TASK = PLAN_WINDOWS.flatMap(w => w.tasks.map(t => ({ windowId: w.id, text: t }))).find(t => /^Book the venue\b/.test(t.text));
