@@ -1,5 +1,5 @@
 import { NO_ACCOUNT_LINE } from '../src/firstScreen';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { TypingBox, flushFields, useTypedState } from '../src/TypingBox';
 import { router } from 'expo-router';
@@ -13,7 +13,7 @@ import { useFullPlanPrice } from '../src/useFullPlanPrice';
 import { WeddingDatePicker } from '../src/WeddingDatePicker';
 import { canSaveDate } from '../src/welcomeStart';
 import { MAX_PHOTOS, pickPhoto, type JourneyPhoto } from '../src/photos';
-import { BUDGETS, COLOURS_NOT_SURE, EMPTY_ANSWERS, LOVES, MOODS, READ_FAILED, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, answersToSend, applyPicks, applyTradition, colourView, journeyStore, pickable, placePicks, quotaNote, readLabel, toggleColour, togglePick, toggleTradition, traditionList, weddingReadClient,
+import { BUDGETS, COLOURS_NOT_SURE, EMPTY_ANSWERS, LOVES, MOODS, READ_FAILED, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, answersToSend, applyPicks, applyTradition, colourView, journeyStore, lateReplaces, pickable, placePicks, quotaNote, readLabel, toggleColour, togglePick, toggleTradition, traditionList, weddingReadClient,
   type JourneyAnswers, type JourneyPick, type ReadReason, type WeddingRead } from '../src/journey';
 import { color, font, radius, space, type } from '../src/theme';
 import { detailStore, journeyDetails } from '../src/draftReview';
@@ -90,6 +90,10 @@ export default function Feel() {
   const [savedOn, setSavedOn] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // What the late website answer checks before it replaces the page (see ask()).
+  const pageRef = useRef<Page | null>(null);
+  const picksRef = useRef<JourneyPick[]>([]);
+  useEffect(() => { pageRef.current = page; picksRef.current = picks; }, [page, picks]);
   const [askPast, setAskPast] = useState<{ date: string; then: '/plan' | '/more/packet' } | null>(null);
   useEffect(() => {
     store.read().then(saved => {
@@ -118,8 +122,18 @@ export default function Feel() {
       const sent = photos.map(p => ({ loves: p.loves, colours: p.colours }));
       const reply = await client.request(answersToSend(a, canSaveDate(date) ? date : ''), sent, aiOk);
       if (!reply.ok) { setError(reply.message); return; }
-      setPage({ read: reply.read, reason: reply.reason, remaining: reply.remaining, limit: reply.limit }); setPicks([]); setStep(2);
+      const shown: Page = { read: reply.read, reason: reply.reason, remaining: reply.remaining, limit: reply.limit };
+      pageRef.current = shown; picksRef.current = [];
+      setPage(shown); setPicks([]); setStep(2);
       await store.save({ answers: a, read: reply.read, reason: reply.reason, picks: [] }).catch(() => {});
+      // The website answered after step 2 opened from our fixed lists: its answer replaces that
+      // page, but only while the page is still the one shown and she has kept nothing from it.
+      void reply.late?.then(later => {
+        if (!later?.ok || !lateReplaces(shown, pageRef.current, picksRef.current.length)) return;
+        const next: Page = { read: later.read, reason: later.reason, remaining: later.remaining, limit: later.limit };
+        pageRef.current = next; setPage(next);
+        void store.save({ answers: a, read: later.read, reason: later.reason, picks: [] }).catch(() => {});
+      });
     } catch { setError(READ_FAILED); }
     finally { setBusy(false); }
   }

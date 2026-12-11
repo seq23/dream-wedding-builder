@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { emptyProgress, taskKey, toggleDone } from '@core/plan-progress';
 import { PLAN_WINDOWS } from '@core/dated-plan';
 import { directionPick, ideaPick, venuePick } from '@core/journey-picks';
-import { READ_FAILED, applyPicks, applyTradition, colourView, isPick, journeyStore, keptColours, pickable, readLabel, togglePick, weddingReadClient, type JourneyAnswers, type WeddingRead } from '../src/journey';
+import { AI_READ_WAIT_MS, READ_WAIT_MS, applyPicks, applyTradition, colourView, isPick, journeyStore, keptColours, lateReplaces, pickable, readLabel, togglePick, weddingReadClient, type JourneyAnswers, type WeddingRead } from '../src/journey';
 import { base64Bytes, strongestColours } from '../src/photoColours';
 import { ownTaskKey, taskRows } from '../src/planTasks';
 
@@ -60,11 +60,20 @@ test('the client sends her answers to the website, marks preview calls as tests,
   assert.equal((calls[1].init.headers as Record<string, string>)['x-dw-test'], undefined, 'a store build never marks itself as a test');
 });
 
-test('the client turns a bad reply or no connection into a plain message, and an empty idea is not sent', async () => {
+const isFixedPage = (r: Awaited<ReturnType<ReturnType<typeof weddingReadClient>['request']>>) =>
+  r.ok && r.read.by === 'fixed' && r.read.headline.length > 0 && r.read.directions.length === 2 && r.read.ask.length > 0 && r.read.colourIdeas!.length > 0;
+
+test('a bad reply or no connection still opens step 2 from our fixed lists, honestly labelled; an empty idea is not sent', async () => {
   const bad = await weddingReadClient(false, async () => ({ ok: true, json: async () => ({ ok: true, read: { headline: 1 } }) })).request(answers);
-  assert.equal(bad.ok, false);
+  assert.ok(isFixedPage(bad), 'a broken reply is never shown; the fixed-list page is');
+  assert.ok(bad.ok && bad.reason === 'no_consent' && bad.remaining === null);
   const down = await weddingReadClient(false, async () => { throw new Error('offline'); }).request(answers);
-  assert.ok(!down.ok && down.message === READ_FAILED && !/photo|untick/i.test(down.message));
+  assert.ok(isFixedPage(down));
+  assert.ok(down.ok && readLabel(down.read.by, down.reason) === readLabel('fixed', 'no_consent'), 'AI box off: the label says she chose fixed lists');
+  assert.equal(down.ok && await down.late, null, 'nothing arrives later from a request that failed');
+  const downAi = await weddingReadClient(false, async () => { throw new Error('offline'); }, { retryDelayMs: 0 }).request(answers, [], true);
+  assert.ok(isFixedPage(downAi));
+  assert.ok(downAi.ok && downAi.reason === 'no_model' && !/Written by an AI/.test(readLabel(downAi.read.by, downAi.reason)), 'AI box on: never claims AI wrote it');
   let sent = 0;
   const empty = await weddingReadClient(false, async () => { sent++; return { ok: true, json: async () => ({}) }; }).request({ ...answers, path: 'idea', wish: '  ' });
   assert.equal(empty.ok, false); assert.equal(sent, 0);
@@ -79,25 +88,63 @@ test('the client retries once on a transient network error, never on a bad serve
     tries++;
     if (tries === 1) throw new Error('TLS handshake closed');
     return { ok: true, json: async () => ({ ok: true, read, reason: 'ai', remaining: 2, limit: 3 }) };
-  }, 0).request(answers);
-  assert.equal(recovered.ok, true);
+  }, { retryDelayMs: 0 }).request(answers);
+  assert.ok(recovered.ok && recovered.read.by === 'ai' && recovered.late === undefined);
   assert.equal(tries, 2);
 
   let badTries = 0;
   const bad = await weddingReadClient(false, async () => {
     badTries++;
     return { ok: false, json: async () => ({ ok: false }) };
-  }, 0).request(answers);
-  assert.equal(bad.ok, false);
+  }, { retryDelayMs: 0 }).request(answers);
+  assert.ok(isFixedPage(bad));
   assert.equal(badTries, 1, 'server error is not retried');
 
   let downTries = 0;
   const down = await weddingReadClient(false, async () => {
     downTries++;
     throw new Error('offline');
-  }, 0).request(answers);
-  assert.ok(!down.ok && down.message === READ_FAILED);
-  assert.equal(downTries, 2, 'network error retries once then returns READ_FAILED');
+  }, { retryDelayMs: 0 }).request(answers);
+  assert.ok(isFixedPage(down));
+  assert.equal(downTries, 2, 'network error retries once, then the fixed-list page');
+});
+
+// Device gate run 48716423556: the read failed with a TLS error after 16 s, the retry hung, and
+// the couple sat on step 1 behind a spinner. Step 2 must open within the wait, whatever the network does.
+test('a slow or hanging read opens step 2 from our fixed lists within the wait, and a late answer arrives afterwards', async () => {
+  let answer: (v: { ok: boolean; json: () => Promise<unknown> }) => void = () => {};
+  const slow = weddingReadClient(false, () => new Promise(resolve => { answer = resolve; }), { retryDelayMs: 0, waitMs: 30 });
+  const started = Date.now();
+  const reply = await slow.request(answers);
+  assert.ok(Date.now() - started < 1000, 'did not wait on the network');
+  assert.ok(isFixedPage(reply));
+  assert.ok(reply.ok && reply.reason === 'no_consent');
+  answer({ ok: true, json: async () => ({ ok: true, read, reason: 'no_consent', remaining: 2, limit: 3 }) });
+  const later = reply.ok ? await reply.late : null;
+  assert.ok(later?.ok && later.read.headline === read.headline, 'the website answer still arrives, to replace the fixed page');
+
+  // The gate's exact failure: a TLS error, then a retry that never answers.
+  let tries = 0;
+  const tls = await weddingReadClient(false, async (_u, init) => { tries++; if (tries === 1) throw new Error('TLS error'); return new Promise((_r, reject) => { init.signal?.addEventListener('abort', () => reject(new Error('aborted'))); }); }, { retryDelayMs: 0, waitMs: 30, giveUpMs: 200 }).request(answers);
+  assert.ok(isFixedPage(tls)); assert.equal(tries, 2);
+
+  // The defaults are a few seconds, never the 45 s the old client waited.
+  assert.ok(READ_WAIT_MS <= 5000 && AI_READ_WAIT_MS <= 15000);
+});
+
+test('a newer ask drops the older one, and a late answer never replaces a page she has kept from', async () => {
+  const answers2: ((v: { ok: boolean; json: () => Promise<unknown> }) => void)[] = [];
+  const client = weddingReadClient(false, () => new Promise(resolve => { answers2.push(resolve); }), { retryDelayMs: 0, waitMs: 20, giveUpMs: 100 });
+  const first = await client.request(answers);
+  await client.request({ ...answers, season: 'Spring' });
+  // The older answer comes back after the newer ask was sent: it is never applied.
+  answers2[0]({ ok: true, json: async () => ({ ok: true, read, reason: 'no_consent', remaining: 2, limit: 3 }) });
+  assert.equal(first.ok && await first.late, null, 'the older ask is dropped');
+  const shown = {}; const other = {};
+  assert.equal(lateReplaces(shown, shown, 0), true);
+  assert.equal(lateReplaces(shown, shown, 1), false, 'she kept something: her page stays');
+  assert.equal(lateReplaces(shown, other, 0), false, 'a newer page is never replaced by an older answer');
+  assert.equal(lateReplaces(shown, null, 0), false);
 });
 
 test('the label says honestly who wrote it', () => {
