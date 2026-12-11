@@ -17,6 +17,7 @@ on:
       - 'apps/mobile/package-lock.json'
       - 'apps/mobile/metro.config.js'
       - 'apps/mobile/tsconfig.json'
+      - 'apps/mobile/release/config.json'
       - 'lib/**'
       - 'apps/mobile/scripts/device-gate/**'
       - '.github/workflows/device-gate.yml'
@@ -31,6 +32,7 @@ on:
       - 'apps/mobile/package-lock.json'
       - 'apps/mobile/metro.config.js'
       - 'apps/mobile/tsconfig.json'
+      - 'apps/mobile/release/config.json'
       - 'lib/**'
       - 'apps/mobile/scripts/device-gate/**'
       - '.github/workflows/device-gate.yml'
@@ -46,6 +48,6 @@ jobs:
     with:
       app-name: DreamWedding
       app-dir: apps/mobile
-      build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/app.config.ts apps/mobile/package.json apps/mobile/package-lock.json apps/mobile/metro.config.js apps/mobile/tsconfig.json lib
+      build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/app.config.ts apps/mobile/package.json apps/mobile/package-lock.json apps/mobile/metro.config.js apps/mobile/tsconfig.json apps/mobile/release/config.json lib
       mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
       group: ${{ github.event.inputs.group || 'all' }}
