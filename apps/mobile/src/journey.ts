@@ -18,7 +18,7 @@ export { placePicks };
 export { keptColours, pickable, togglePick };
 export type { JourneyPick, WeddingRead };
 
-const ORIGIN = 'https://weddingplannerfree.com';
+import { SERVER_ORIGIN as ORIGIN } from './server';
 export const JOURNEY_STORE_KEY = 'dw.journey.v1';
 /** Her own tasks made from a pick carry this id prefix, so the plan can mark them "Your pick". */
 export const PICK_PREFIX = 'pick-';

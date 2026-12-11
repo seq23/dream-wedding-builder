@@ -1,9 +1,10 @@
+import { SERVER_ORIGIN } from '../server';
 // Google Play's reviewer only (REVIEW-UNLOCK-DESIGN.md). On Android, in a store build, on the full-plan screen while
 // this wedding is not paid for and the server says a review window is open, a small "Have a review code?" link opens
 // a 10-digit code box. The app sends only the typed code and RevenueCat's anonymous purchase ID; the server
 // (lib/review-unlock.ts) checks the code and asks RevenueCat for a 7-day grant. Then the app verifies exactly like
 // Restore (checkout 'review'): the server door decides what is delivered. Nothing here decides "paid".
-export const REVIEW_URL = 'https://weddingplannerfree.com/api/review';
+export const REVIEW_URL = `${SERVER_ORIGIN}/api/review`;
 export type ReviewResult = 'unlocked' | 'wrong' | 'usedUp' | 'slow' | 'tryAgain';
 export const REVIEW_LINK = 'Have a review code?';
 export const REVIEW_BUTTON = 'Use this code';

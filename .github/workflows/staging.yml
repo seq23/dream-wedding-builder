@@ -1,0 +1,49 @@
+name: Staging release
+
+# Staging-first deploys (docs/STAGING.md). Every production deploy already runs the
+# staging release inside `npm run deploy` (Workers Builds), so main needs nothing here.
+# This lane proves a change to the deploy path itself, or a new D1 migration, on the
+# real staging Worker BEFORE it merges: build, apply migrations to staging D1, deploy to
+# staging, run the TEST smoke (page, D1, a Stripe TEST checkout session), mark green.
+# It never touches production. workflow_dispatch reruns it on any branch.
+on:
+  pull_request:
+    paths:
+      - wrangler.jsonc
+      - worker.ts
+      - open-next.config.ts
+      - package.json
+      - package-lock.json
+      - migrations/**
+      - lib/staging-guard.ts
+      - scripts/deploy/**
+      - .github/workflows/staging.yml
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency:
+  # One staging Worker: releases queue, never race or cancel each other.
+  group: staging-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: npx vitest run tests/unit/staging-deploy.test.ts
+      - name: Build, migrate staging D1, deploy staging, TEST smoke, mark green
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STAGING_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: npm run deploy:staging
+      - name: The production gate now passes for this commit
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STAGING_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/deploy/staging-gate.mjs

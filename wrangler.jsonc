@@ -62,5 +62,57 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
+	},
+	// The top level above IS production (weddingplannerfree.com and the other hosts).
+	// Staging is a second Worker with its own D1 and R2, Stripe TEST keys only, no crons
+	// and no email key, so nothing it does reaches a buyer. Every production deploy goes
+	// through it first (scripts/deploy/staging-release.mjs, then staging-gate.mjs), and
+	// every branch preview is a version of it, never of production. See docs/STAGING.md.
+	"env": {
+		"staging": {
+			"name": "dream-wedding-builder-staging",
+			"workers_dev": true,
+			"preview_urls": true,
+			"triggers": { "crons": [] },
+			"version_metadata": { "binding": "CF_VERSION_METADATA" },
+			"vars": {
+				"APP_ENV": "staging",
+				"STRIPE_MODE": "test",
+				"APP_BASE_URL": "https://dream-wedding-builder-staging.seq-taylor.workers.dev",
+				// Stripe TEST-mode prices (the DWB test account); production keeps its own.
+				"STRIPE_SEATING_CHART_MAKER_PRICE_ID": "price_1UbWWKLQYQp4nqlqn3YxXND2",
+				"STRIPE_BUDGET_SPREADSHEET_PRICE_ID": "price_1UbWWKLQYQp4nqlqZorMOW6m",
+				"STRIPE_TIMELINE_TEMPLATE_PRICE_ID": "price_1UbWWLLQYQp4nqlqZOjq7U0E",
+				"STRIPE_CHECKLIST_PDF_PRICE_ID": "price_1Uab5YLQYQp4nqlqveXn2YNB",
+				"STRIPE_OPERATIONS_SUITE_PRICE_ID": "price_1UbWWMLQYQp4nqlqtjW27PAJ",
+				"STRIPE_COURTHOUSE_WEDDING_KIT_PRICE_ID": "price_1UbWWMLQYQp4nqlqiGIu1POH",
+				"STRIPE_WEDDING_VOWS_WORKBOOK_PRICE_ID": "price_1UbWWNLQYQp4nqlqjuVt04iO",
+				"STRIPE_MAID_OF_HONOR_KIT_PRICE_ID": "price_1UbWWNLQYQp4nqlq3qVYk9Ow"
+			},
+			"services": [
+				{
+					"binding": "WORKER_SELF_REFERENCE",
+					"service": "dream-wedding-builder-staging"
+				}
+			],
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "dream-wedding-builder-staging",
+					"database_id": "a30ed885-a2d2-44a6-938b-642e50756d0b"
+				}
+			],
+			"r2_buckets": [
+				{
+					"binding": "NEXT_INC_CACHE_R2_BUCKET",
+					"bucket_name": "dream-wedding-builder-staging-opennext-cache"
+				},
+				{
+					"binding": "PRODUCT_RELEASES",
+					"bucket_name": "dream-wedding-builder-staging-products"
+				}
+			],
+			"images": { "binding": "IMAGES" }
+		}
 	}
 }

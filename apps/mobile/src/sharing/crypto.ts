@@ -1,8 +1,9 @@
+import { SERVER_ORIGIN } from '../server';
 import { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
 import { bytesToHex, hexToBytes } from '@noble/ciphers/utils.js';
 
 export const SHARE_UNAVAILABLE = 'Shared plan unavailable. Ask your partner for a new link.';
-export const SHARE_ORIGIN = 'https://weddingplannerfree.com';
+export const SHARE_ORIGIN = SERVER_ORIGIN;
 export interface ShareLink { id: string; key: string }
 const hex = /^[a-f0-9]{64}$/;
 export function validateLink(link: ShareLink) {

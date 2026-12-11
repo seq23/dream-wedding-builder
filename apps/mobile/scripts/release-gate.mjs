@@ -9,6 +9,8 @@ const STORE_KEYS = { ios: ['EXPO_PUBLIC_REVENUECAT_IOS_API_KEY', 'appl_'], andro
 export function stops(config, env, scorecard) {
   const out = [];
   if (env.EXPO_PUBLIC_DW_PREVIEW) out.push('PREVIEW_BUILD');
+  // A build pointed at the staging server (src/server.ts) never reaches a store.
+  if (env.EXPO_PUBLIC_DW_SERVER) out.push('STAGING_SERVER');
   // EAS sets EAS_BUILD_PLATFORM; a manual run (no platform) checks both stores.
   const platforms = STORE_KEYS[env.EAS_BUILD_PLATFORM] ? [env.EAS_BUILD_PLATFORM] : Object.keys(STORE_KEYS);
   if (platforms.some(p => !env[STORE_KEYS[p][0]]?.startsWith(STORE_KEYS[p][1]))) out.push('REVENUECAT_KEY_MISSING');
