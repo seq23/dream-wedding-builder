@@ -1,12 +1,9 @@
 # App Store listing: the text for the 1.0 resubmission
 
-**Status: READY, NOT SUBMITTED (4 Dec 2026).** 1.0 is in App Review with build 14 (read from App Store
-Connect 4 Dec 2026: version 1.0 `WAITING_FOR_REVIEW`). The replacement is build 16 (VALID in TestFlight,
-built from main `5a3dca9`; Android versionCode 8 is a draft on the Play internal track). When the
-coordinator pulls 1.0 and resubmits it with build 16, paste the promotional text and description below into App Store Connect
-(Dream Wedding, app 6834891267, en-US), and the App Review notes from `store/review-notes.md`. Nothing here
-is sent by an agent. English only: the app ships no other language, so there is no other listing to write.
-The Play listing (`store/google-play.json`) uses this same description word for word.
+**Status: 1.0.1, STORE TEXT AND SHOTS REWRITTEN FOR SEARCH (11 Dec 2026).** 1.0 has been on the App Store since 9 Dec 2026
+(build 16). 1.0.1 carries the new name, subtitle and keywords below (Apple changes those only with a new version) and the
+reordered shots; the promotional text and the Google Play listing (title, short text, description, 8 shots) were changed
+on 11 Dec 2026 and read back. English only: the app ships no other language.
 
 ## Why the first lines changed
 
@@ -36,28 +33,45 @@ The partner-on-a-second-phone line stays out: store builds have sharing switched
 (`src/sharingSwitch.ts`). Bring it back only in the version whose store build sets
 `EXPO_PUBLIC_DW_SHARING=1` (its deadline is in the spry brain, 28 Feb 2027).
 
+## Name (≤ 30)
+
+Dream Wedding: Checklist
+
+## Subtitle (≤ 30)
+
+Planner & budget tracker
+
+The name was "Dream Wedding Builder" and the subtitle "Ideas, planner & checklist" (read from App Store Connect
+11 Dec 2026). "Dream Wedding" alone is also a bridal makeover game with 117,000 ratings, and no couple searches
+"builder"; "wedding checklist", "wedding planner" and "wedding budget tracker" are what they type (the brand name
+stays Dream Wedding, per the Dream Wedding brain's Voice). No price word ("free") in the name or subtitle
+(App Review 2.3.7, the ApprovalPrep rejection of 10 Dec 2026). Changes only with a new App Store version.
+
 ## Keywords (≤ 100)
 
-Replaces the keywords in App Store Connect (read 27 Nov 2026), which include "day of coordinator": that
-reads as a person hired for the day, and the app is software, never a human planner or coordinator.
+Chosen 11 Dec 2026 from App Store search results (scratchpad scoring of 58 wedding searches: how many ratings the top 10 apps
+have). None repeats a word already in the name ("Dream Wedding: Checklist") or subtitle ("Planner & budget tracker"):
+Apple combines words across the three fields. No "coordinator": the app is software, never a human planner.
 
-ideas,inspiration,theme,colors,dated,timeline,to do,diy,day of,run sheet,budget,bride,traditions
+bride,bridal,to do,timeline,schedule,day of,payments,diy,small,elopement,courthouse,engaged,seating
 
 ## Promotional text (≤ 170)
 
-Engaged? Get a wedding checklist dated to your day in a minute. Free, with no account. The full plan is one payment, never a subscription.
+Engaged? Get a wedding checklist dated to your day in a minute, plus a budget tracker for every vendor payment. Free, no account, and never a subscription.
 
-## Description (≤ 4000) — 2202 characters
+## Description (≤ 4000) — 2,736 characters
 
-Dream Wedding Builder is a wedding planner app for couples planning their own wedding without paying a wedding planner. Give your wedding date and get a wedding checklist dated to your day: what to do now, what comes next, and what to catch up on if your date is close. Free to download and use with no account and no email. The full plan is one payment per wedding, never a subscription.
+Dream Wedding is a wedding planner and wedding checklist app for couples planning their own wedding without paying a wedding planner. Give your wedding date and get a wedding checklist dated to your day: what to do now, what comes next, and what to catch up on if your date is close. Free to download and use with no account and no email. The full plan adds a wedding budget tracker, payment by payment, and is one payment per wedding, never a subscription.
 
 Not sure what you want yet? Start there.
 
-Say what you picture in a sentence, add photos you love, or tap "I don't know yet" and choose a season, a setting and a mood. Dream Wedding Builder shows you your wedding on one page: the look and feel, your colors, the kinds of venues that carry it, ideas to match, and what to ask. Keep the parts you love.
+Say what you picture in a sentence, add photos you love, or tap "I don't know yet" and choose a season, a setting and a mood. Dream Wedding shows you your wedding on one page: the look and feel, your colors, the kinds of venues that carry it, ideas to match, and what to ask. Keep the parts you love.
 
 Then give your date. Everything you kept goes into your plan, worked back from your day. Tick tasks off and add your own.
 
 Free: your wedding on one page, your dated plan, ticks and your own tasks, and a copy of your dated tasks to print or send. No account and no password; your plan stays on your phone. Your photos never leave your phone; only their colors are used. Nothing goes to the AI unless you tick yes, and without it your wedding page comes from our fixed lists. No vendor ads, and we never sell your plan.
+
+Your wedding budget, one payment at a time (full plan): add each vendor payment with its amount and due date, mark it paid, and see the total agreed, what is paid so far and what is still owed, grouped into past due, due in the next 30 days and later.
 
 The full plan is one payment, no subscription:
 • Your payments and final-payment schedule, dated to your day.
@@ -67,6 +81,8 @@ The full plan is one payment, no subscription:
 
 Planner + Printables adds the printable checklist, budget, timeline and seating planners. The Day-of kit adds the day's run sheet to print.
 
-Your wedding page is written by an AI planner, not a person: three AI answers a day, and after that it comes from our fixed lists. It never names businesses, prices or availability. Dream Wedding Builder is software. It gives general planning steps, not a human planner, vendor bookings or prices. Check details with your vendors, officiant and county.
+Who it is for: brides and couples planning a DIY wedding, a small wedding, an elopement or a courthouse wedding, and anyone who just got engaged and wants a wedding to-do list and timeline without signing up for a vendor site.
+
+Your wedding page is written by an AI planner, not a person: three AI answers a day, and after that it comes from our fixed lists. It never names businesses, prices or availability. Dream Wedding is software. It gives general planning steps, not a human planner, vendor bookings or prices. Check details with your vendors, officiant and county.
 
 ## End of description

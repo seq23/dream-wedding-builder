@@ -151,3 +151,17 @@ test('the slot check fails on a short set and a wrong size (negative proof)', ()
   assert.ok(slotProblems('google-play', /^phone-\d+\.png$/, { w: 1080, h: 1920 }, 9)[0] === 'google-play: 8 of 9');
   assert.ok(slotProblems('app-store', /^dream-wedding-01\.png$/, { w: 1080, h: 1920 }, 1).some(p => p.includes('1320x2868')));
 });
+
+// The App Store name, subtitle and keywords (11 Dec 2026): inside Apple's limits, no price word in the name or subtitle
+// (App Review 2.3.7), and no keyword that repeats a name or subtitle word (Apple combines the three fields).
+test('the App Store name, subtitle and keywords fit, carry no price word and never repeat each other', () => {
+  const field = (h: string) => between(apple, `## ${h}`, '\n## ').split('\n').slice(1).map(l => l.trim()).filter(Boolean);
+  const [name] = field('Name'), [subtitle] = field('Subtitle');
+  const keywords = field('Keywords').at(-1) ?? '';
+  assert.ok(name.length > 0 && name.length <= 30, `name ${name.length}`);
+  assert.ok(subtitle.length > 0 && subtitle.length <= 30, `subtitle ${subtitle.length}`);
+  assert.ok(keywords.length > 0 && keywords.length <= 100 && !/\s,|,\s/.test(keywords), `keywords ${keywords.length}`);
+  assert.doesNotMatch(`${name} ${subtitle}`, /\bfree\b|\$\d/i);
+  const titleWords = new Set(`${name} ${subtitle}`.toLowerCase().match(/[a-z]+/g));
+  assert.deepEqual(keywords.split(',').flatMap(k => k.split(' ')).filter(w => titleWords.has(w)), []);
+});
