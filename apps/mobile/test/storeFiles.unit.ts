@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { OFFER_NAME, PRODUCTS, type ProductId } from '../src/billing/offers';
 // @ts-ignore plain JavaScript module
 import { catalog as playCatalog } from '../scripts/store/play-products.mjs';
+import { softMin } from '../../../tests/soft-limit';
 
 const root = join(import.meta.dirname, '..');
 const store = (f: string) => readFileSync(join(root, 'store', f), 'utf8');
@@ -31,7 +32,9 @@ test('the Play listing is the App Store description word for word, inside every 
   const en = play.listings.en;
   assert.ok(en, 'an English Play listing');
   assert.equal(en.full, description);
-  assert.ok(description.length > 1000 && description.length <= 4000, `description ${description.length}`);
+  // 4,000 is the stores' limit (hard); the 1,000 floor is our own length, so it only warns (no-petty-tests).
+  assert.ok(description.length > 0 && description.length <= 4000, `description ${description.length}`);
+  softMin(description.length, 1000, 'store description');
   assert.ok(promo.length > 0 && promo.length <= 170, `promotional text ${promo.length}`);
   assert.ok(en.title.length > 0 && en.title.length <= 30, `title ${en.title.length}`);
   assert.ok(en.short.length > 0 && en.short.length <= 80, `short ${en.short.length}`);
