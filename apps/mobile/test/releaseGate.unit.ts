@@ -11,6 +11,7 @@ const keys = { EXPO_PUBLIC_REVENUECAT_IOS_API_KEY: 'appl_test', EXPO_PUBLIC_REVE
 test('store gate rejects each unsafe setting independently and permits a clean configuration', () => {
   assert.deepEqual(stops(config, keys, receipt), []);
   assert.deepEqual(stops(config, { ...keys, EXPO_PUBLIC_DW_PREVIEW: '1' }, receipt), ['PREVIEW_BUILD']);
+  assert.deepEqual(stops(config, { ...keys, EXPO_PUBLIC_DW_SERVER: 'staging' }, receipt), ['STAGING_SERVER']);
   assert.deepEqual(stops({ ...config, bundleId: config.bundleId + '.placeholder' }, keys, receipt), ['BUNDLE_ID_PLACEHOLDER']);
   for (const field of ['privacyUrl', 'termsUrl']) {
     assert.deepEqual(stops({ ...config, [field]: '' }, keys, receipt), ['LEGAL_LINKS_MISSING']);

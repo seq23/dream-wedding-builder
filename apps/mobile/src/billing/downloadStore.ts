@@ -4,7 +4,7 @@ import { parseTraditionPack, TRADITION_PREVIEWS, type TraditionPack } from '../t
 import type { DateStorage } from '../weddingDate';
 
 export const DOWNLOAD_CACHE_KEY = 'dw.billing.downloads.v1';
-const ORIGIN = 'https://weddingplannerfree.com';
+import { SERVER_ORIGIN as ORIGIN } from '../server';
 const DOOR = '/api/app-unlock';
 const LIMIT = 2 * 1024 * 1024;
 const MESSAGE = 'Could not download your full plan. Your saved plan has not changed. Restore your purchase and try again.';

@@ -46,7 +46,10 @@ export function forwardsFetch(src) {
   if (/fetch:\s*handler\.fetch\s*[,}\n]/.test(src)) return true;
   const m = src.match(/\bfetch\s*\(\s*request\b[^)]*\)\s*(?::[^{]*)?\{([\s\S]*?)\n  \}/);
   if (!m) return false;
-  const returns = m[1].match(/\breturn\b[^;]*;/g) ?? [];
+  // The one allowed early answer: the staging Worker's Stripe TEST-key stop
+  // (lib/staging-guard.ts), which is null on production and so never short-circuits it.
+  const body = m[1].replace(/\n\s*if \(stop\) return stagingStopResponse\(stop\);/, '');
+  const returns = body.match(/\breturn\b[^;]*;/g) ?? [];
   // Exactly one way out, and it is the OpenNext handler: either directly, or as the app
   // behind the edge page cache (lib/edge-cache.ts), which calls it for every request it
   // does not already hold a public page for (optionally followed by the shared R2 copy).

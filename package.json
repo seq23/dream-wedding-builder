@@ -31,7 +31,7 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "cloudflare:discover": "node scripts/providers/cloudflare-discover.mjs",
     "d1:migrate:remote": "wrangler d1 execute dream-wedding-builder --remote --file=migrations/0001_fulfillment.sql",
-    "deploy": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare deploy && node scripts/check-live-cron.mjs",
+    "deploy": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/deploy/staging-release.mjs && node scripts/deploy/staging-gate.mjs && opennextjs-cloudflare deploy && node scripts/check-live-cron.mjs",
     "dev": "next dev",
     "distribution:gsc": "node scripts/distribution/submit_gsc_sitemaps.mjs",
     "distribution:indexnow": "node scripts/distribution/submit_indexnow.mjs",
@@ -76,7 +76,7 @@
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
     "typecheck": "tsc --noEmit",
-    "upload": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare upload",
+    "upload": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && env -u WRANGLER_CI_OVERRIDE_NAME -u WRANGLER_CI_MATCH_TAG opennextjs-cloudflare upload --env staging && node scripts/deploy/staging-gate.mjs --probe",
     "validate:all": "npm run typecheck && npm run test && npm run validate:structural && node node_modules/search-loop/bin/model-call-check.mjs",
     "validate:amazon-paths": "node scripts/validate-amazon-landing-paths.mjs",
     "validate:authority-registry": "node scripts/validate-authority-registry.mjs",
@@ -116,7 +116,8 @@
     "brand-social:collect": "node scripts/brand_social/collect_metrics.mjs",
     "brand-social:prove": "node scripts/brand_social/collect_metrics.mjs --prove",
     "brand-social:stop-check": "node scripts/brand_social/stop_check.mjs",
-    "load:app-day": "node scripts/load/app-day.mjs"
+    "load:app-day": "node scripts/load/app-day.mjs",
+    "deploy:staging": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/deploy/staging-release.mjs"
   },
   "dependencies": {
     "file-type": "22.3.0",

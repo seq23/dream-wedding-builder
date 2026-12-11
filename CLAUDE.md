@@ -58,6 +58,10 @@ Deleting the line above does not relax the rule; it fails the validator.
   window on 21 October 2026 and silently stopped production deploying for five days.
   The reason, the cost and the upgrade that removes it are in
   [`docs/next-version-support.md`](docs/next-version-support.md).
+- Every production deploy goes through staging first: `npm run deploy` deploys the build to
+  the staging Worker, runs a TEST smoke there, and `scripts/deploy/staging-gate.mjs` refuses
+  production unless staging marked this commit green. Branch previews are staging versions.
+  How it works and the pattern for other apps: [`docs/STAGING.md`](docs/STAGING.md).
 - `.github/workflows/post-deploy-live-check.yml` waits for that check on the pushed
   commit and then runs `node scripts/validate/live-check.mjs` against the live hosts:
   the build can pass while the edge serves the wrong thing.

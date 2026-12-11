@@ -12,11 +12,15 @@ import { purgeExpiredShares } from './lib/plan-share';
 import { serveWithEdgeCache } from './lib/edge-cache';
 import { purgeReviewRows } from './lib/review-unlock';
 import { purgeExpiredReadCache } from './lib/wedding-read';
+import { stagingStop, stagingStopResponse, type StagingEnv } from './lib/staging-guard';
 
 export default {
   // Pinterest-referred page views (utm_source=pinterest) are counted per pin variant
   // in D1 off the response path (lib/pinterest-visits.ts).
   fetch(request: Request, env: RetryEnv, ctx: { waitUntil(p: Promise<unknown>): void }) {
+    // Staging serves nothing unless its Stripe keys are TEST keys (lib/staging-guard.ts).
+    const stop = stagingStop(env as unknown as StagingEnv);
+    if (stop) return stagingStopResponse(stop);
     if (request.url.includes('utm_source=')) ctx.waitUntil(recordPinterestVisit(env.DB as never, request));
     // Public pages are answered from Cloudflare's cache when a copy exists (lib/edge-cache.ts).
     // The deploy's version id is part of the key, so a new deploy starts with fresh pages.

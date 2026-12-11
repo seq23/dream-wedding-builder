@@ -1,3 +1,4 @@
+import { SERVER_ORIGIN } from './server';
 import type { DateStorage } from './weddingDate';
 
 export const INSTALLATION_KEY = 'dw.metrics.installation.v1';
@@ -25,7 +26,7 @@ export function planReach(storage: DateStorage, makeId: () => string, transport:
         await storage.setItem(INSTALLATION_KEY, id);
       }
       if (controller.signal.aborted) return;
-      const response = await transport('https://weddingplannerfree.com/api/app-plan-reach', {
+      const response = await transport(`${SERVER_ORIGIN}/api/app-plan-reach`, {
         method: 'POST', headers: { 'x-dw-installation': id }, signal: controller.signal, redirect: 'error',
       });
       if (response.status !== 204) throw Error('Plan reach was not recorded');
