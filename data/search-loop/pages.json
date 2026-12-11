@@ -2347,7 +2347,10 @@
         }
       ],
       "checks": {},
-      "indexnow_at": "2026-12-08"
+      "indexnow_at": "2026-12-08",
+      "extra_queries": [
+        "wedding checklist by month"
+      ]
     },
     {
       "slug": "free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
@@ -2442,7 +2445,12 @@
       "checks": {},
       "gate_notes": [
         "b4 direct answer does not define: \"X is ...\""
-      ]
+      ],
+      "extra_queries": [
+        "wedding planner prices near me",
+        "wedding planner prices packages"
+      ],
+      "indexnow_at": "2026-12-10"
     }
   ],
   "dropped": [
@@ -3072,6 +3080,15 @@
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 0); these failed the check, replace each with a page that exists: https://www.hitched.co.uk/wedding-planning/organising-and-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher); https://www.guidesforbrides.co.uk/wedding-ideas/wedding-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher)",
         "invented: unsourced statistic \"Percentage-based fees usually range from 10% to 15% of the total budget, which c\"",
         "invented: unsourced price \"Full planning typically ranges from £3,000 to £10,000 or more, while partial planning or on-the-day \" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "average cost of wedding planner uk",
+      "at": "2026-12-10",
+      "gate": 2,
+      "reason": [
+        "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hitched.co.uk/wedding-planning/organising-and-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher)",
+        "invented: unsourced price \"Full-service planning typically ranges from £3,000 to £10,000 or more, while partial planning or on-\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     }
   ],
@@ -4025,6 +4042,56 @@
       "matched_by": "same wording",
       "matched_text": "wedding rehearsal timeline",
       "stage": "search"
+    },
+    {
+      "query": "wedding planning checklist pdf",
+      "at": "2026-12-10",
+      "url": "https://weddingplannerfree.com/wedding-planning-checklist",
+      "route": "/wedding-planning-checklist",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "wedding planning checklist",
+      "stage": "search"
+    },
+    {
+      "query": "wedding checklist by month",
+      "at": "2026-12-10",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "route": "/questions/how-to-plan-a-wedding-in-3-months",
+      "kind": "page",
+      "matched_by": "same wording",
+      "matched_text": "Planning a wedding in 3 months — Wedding Checklist PDF",
+      "stage": "draft"
+    },
+    {
+      "query": "printable wedding checklist pdf",
+      "at": "2026-12-10",
+      "url": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "route": "/printable-wedding-checklist",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "printable wedding checklist",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner prices near me",
+      "at": "2026-12-10",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "draft"
+    },
+    {
+      "query": "wedding planner prices packages",
+      "at": "2026-12-10",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "draft"
     }
   ]
 }

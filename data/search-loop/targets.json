@@ -3390,6 +3390,51 @@
   ],
   "strengthen": [
     {
+      "query": "wedding planner prices packages",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "wedding planner prices near me",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "printable wedding checklist pdf",
+      "page": "/printable-wedding-checklist",
+      "url": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "wedding checklist by month",
+      "page": "/questions/how-to-plan-a-wedding-in-3-months",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-10"
+    },
+    {
+      "query": "wedding planning checklist pdf",
+      "page": "/wedding-planning-checklist",
+      "url": "https://weddingplannerfree.com/wedding-planning-checklist",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-10"
+    },
+    {
       "query": "wedding rehearsal timeline and checklist",
       "page": "/guides/wedding-rehearsal-timeline",
       "url": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
