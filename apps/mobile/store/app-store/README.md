@@ -18,3 +18,12 @@ App Store screens (392 × 720 CSS × 3) and three Play screens (360 × 640 × 3)
 rule at y=210, the DM Mono plan label on paid screens), as `storyboard.json` lists them: 6 the wedding week with who to
 call, 7 the date that moves every task, 8 traditions, 9 the copy to print or send, 10 one payment, never a
 subscription. Shots 1-5 and phone-1..5 are unchanged. `test/storeFiles.unit.ts` fails when a slot is empty.
+
+## Shots 1-5 reordered for search (11 Dec 2026)
+
+An App Store marketer's order for the searches couples type ("wedding checklist", "wedding budget tracker"): 1 the dated
+plan ("Your wedding checklist, dated to your day."), 2 the Payments tab ("Your wedding budget, every payment dated."),
+3 your wedding on one page, 4 "Not sure yet? Start with what you love." (the old shot 1), 5 keep the parts you love. The
+screens are the same real screens, cut from the old 1-5 and framed again by `scripts/store-shots/compose.mjs` with these
+captions. Google Play's phone-1..8 are now the App Store shots 1, 2, 3, 4, 6, 7, 9 and 10 scaled to 1080 wide and cut to
+1920 tall, so both stores lead with the same three.
