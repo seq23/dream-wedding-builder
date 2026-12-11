@@ -4,9 +4,9 @@ Dream Wedding's real iPhone app, built in Release for the iOS Simulator from `ma
 
 ## When it runs
 
-`.github/workflows/device-gate.yml` runs on three triggers (never on `pull_request` and never on `push` to `main`):
+`.github/workflows/device-gate.yml` runs when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
 
-- **Nightly on `main`:** `schedule` (`cron: '0 8 * * *'`, 02:00 CST).
+- **On change:** `pull_request` and `push` to `main`, filtered by `paths`.
 - **By hand before a store build:** `workflow_dispatch` with optional `group` (`all` or group names `A`, `B`, `C`) and `mutate` (`none`, `all`, or patch names).
 - **Mutation proof:** `push` to any `device-gate/mutate**` branch (runs `mutate=all`).
 
