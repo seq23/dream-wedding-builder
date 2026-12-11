@@ -11,11 +11,11 @@
 
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { greenFor, greenMessage, resolveSha, STAGING_WORKER } from './staging-lib.mjs';
+import { greenFor, greenMessage, resolveSha, stagingChildEnv, STAGING_WORKER } from './staging-lib.mjs';
 
 export function listStagingDeployments() {
   const out = execFileSync('npx', ['wrangler', 'deployments', 'list', '--env', 'staging', '--json'], {
-    encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, CI: '1' }
+    encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: stagingChildEnv(process.env)
   });
   return JSON.parse(out);
 }

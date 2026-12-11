@@ -11,6 +11,18 @@ export const SMOKE_SKU = 'DWB-CHECKLIST-001';
 
 const SHA = /^[0-9a-f]{40}$/;
 
+// Workers Builds sets these so every wrangler call in the build targets the Worker the
+// build belongs to: PRODUCTION. Left in place, `--env staging` would deploy the staging
+// build, with staging bindings, onto the production Worker (seen in the PR #324 preview
+// build log: "Overriding using the CI provided Worker name"). Every staging command runs
+// without them.
+export const CI_NAME_OVERRIDES = ['WRANGLER_CI_OVERRIDE_NAME', 'WRANGLER_CI_MATCH_TAG'];
+export function stagingChildEnv(env) {
+  const out = { ...env, CI: '1' };
+  for (const key of CI_NAME_OVERRIDES) delete out[key];
+  return out;
+}
+
 /** The commit being released: an explicit STAGING_SHA, then Workers Builds, then Actions, then git. */
 export function resolveSha(env, gitHead = () => '') {
   const raw = String(env.STAGING_SHA || env.WORKERS_CI_COMMIT_SHA || env.GITHUB_SHA || gitHead() || '').trim().toLowerCase();

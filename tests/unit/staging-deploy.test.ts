@@ -128,7 +128,8 @@ describe('staging TEST smoke', () => {
 describe('staging release (staging-release.mjs)', () => {
   const deps = (smokeOk: boolean, listed = [dep(`STAGING_CANDIDATE:${SHA}`, 'v9')]) => {
     const calls: string[][] = [];
-    return { calls, d: { ...quiet, run: (cmd: string, args: string[]) => { calls.push([cmd, ...args]); }, list: () => listed, gitHead: () => '', base: () => BASE,
+    const envs: Record<string, string>[] = [];
+    return { calls, envs, d: { ...quiet, run: (cmd: string, args: string[], env: Record<string, string>) => { calls.push([cmd, ...args]); envs.push(env); }, list: () => listed, gitHead: () => '', base: () => BASE,
       smoke: async () => ({ ok: smokeOk, checks: [{ name: 'stripe-test', ok: smokeOk, detail: 'x' }] }) } };
   };
   it('migrates staging, deploys the candidate, smokes, then marks that version green', async () => {
@@ -138,6 +139,17 @@ describe('staging release (staging-release.mjs)', () => {
     expect(calls[0]).toContain('dream-wedding-builder-staging');
     expect(calls[1]).toEqual(expect.arrayContaining(['deploy', '--env', 'staging', `STAGING_CANDIDATE:${SHA}`]));
     expect(calls[2]).toEqual(expect.arrayContaining(['versions', 'deploy', 'v9@100', '--env', 'staging', `STAGING_GREEN:${SHA}`]));
+  });
+  it('runs every staging command without the Workers Builds production name override', async () => {
+    const { envs, d } = deps(true);
+    const ci = { WORKERS_CI_COMMIT_SHA: SHA, WRANGLER_CI_OVERRIDE_NAME: 'dream-wedding-builder', WRANGLER_CI_MATCH_TAG: 'bac8', KEEP: 'x' };
+    expect(await release(ci, d)).toBe(0);
+    expect(envs).toHaveLength(3);
+    for (const env of envs) {
+      expect(env.WRANGLER_CI_OVERRIDE_NAME).toBeUndefined();
+      expect(env.WRANGLER_CI_MATCH_TAG).toBeUndefined();
+      expect(env.KEEP).toBe('x');
+    }
   });
   it('never marks green after a red smoke', async () => {
     const { calls, d } = deps(false);
@@ -167,7 +179,7 @@ describe('deploy path wiring (package.json, wrangler.jsonc)', () => {
     expect(steps[at('staging-gate.mjs')]).not.toContain('--probe');
   });
   it('branch previews are versions of the staging Worker, never production', () => {
-    expect(scripts.upload).toMatch(/opennextjs-cloudflare upload --env staging/);
+    expect(scripts.upload).toMatch(/env -u WRANGLER_CI_OVERRIDE_NAME -u WRANGLER_CI_MATCH_TAG opennextjs-cloudflare upload --env staging/);
   });
   it('staging is its own Worker, D1 and R2, Stripe TEST, no crons', () => {
     const config = readWranglerConfig();

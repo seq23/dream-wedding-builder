@@ -12,10 +12,10 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 // @ts-ignore -- plain .mjs
 import { readWranglerConfig } from '../check-live-cron.mjs';
-import { candidateMessage, candidateVersion, greenMessage, resolveSha, smoke, STAGING_D1, STAGING_WORKER } from './staging-lib.mjs';
+import { candidateMessage, candidateVersion, greenMessage, resolveSha, smoke, stagingChildEnv, STAGING_D1, STAGING_WORKER } from './staging-lib.mjs';
 import { gitHead, listStagingDeployments } from './staging-gate.mjs';
 
-const run = (cmd, args) => execFileSync(cmd, args, { stdio: 'inherit', env: { ...process.env, CI: '1' } });
+const run = (cmd, args, env) => execFileSync(cmd, args, { stdio: 'inherit', env });
 
 export async function main(env, deps = {
   run, list: listStagingDeployments, smoke, gitHead, log: console.log, error: console.error,
@@ -24,9 +24,11 @@ export async function main(env, deps = {
   const sha = resolveSha(env, deps.gitHead);
   if (!sha) { deps.error('NAMED STOP [NO_SHA] the commit being released is unknown; nothing was deployed.'); return 1; }
   const base = deps.base();
+  // Never the CI-provided (production) Worker name: see stagingChildEnv.
+  const childEnv = stagingChildEnv(env);
   try {
-    deps.run('npx', ['wrangler', 'd1', 'migrations', 'apply', STAGING_D1, '--env', 'staging', '--remote']);
-    deps.run('npx', ['opennextjs-cloudflare', 'deploy', '--env', 'staging', '--message', candidateMessage(sha)]);
+    deps.run('npx', ['wrangler', 'd1', 'migrations', 'apply', STAGING_D1, '--env', 'staging', '--remote'], childEnv);
+    deps.run('npx', ['opennextjs-cloudflare', 'deploy', '--env', 'staging', '--message', candidateMessage(sha)], childEnv);
   } catch (error) {
     deps.error(`NAMED STOP [STAGING_DEPLOY_FAILED] ${error instanceof Error ? error.message.split('\n')[0] : error}`);
     return 1;
@@ -40,7 +42,7 @@ export async function main(env, deps = {
   if (!result.ok) { deps.error(`NAMED STOP [STAGING_SMOKE_RED] ${base} failed its TEST smoke; staging is not marked green and production will not deploy.`); return 1; }
 
   try {
-    deps.run('npx', ['wrangler', 'versions', 'deploy', `${version}@100`, '--env', 'staging', '--message', greenMessage(sha), '--yes']);
+    deps.run('npx', ['wrangler', 'versions', 'deploy', `${version}@100`, '--env', 'staging', '--message', greenMessage(sha), '--yes'], childEnv);
   } catch (error) {
     deps.error(`NAMED STOP [STAGING_MARK_FAILED] ${error instanceof Error ? error.message.split('\n')[0] : error}`);
     return 1;

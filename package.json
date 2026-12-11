@@ -76,7 +76,7 @@
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
     "typecheck": "tsc --noEmit",
-    "upload": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && opennextjs-cloudflare upload --env staging && node scripts/deploy/staging-gate.mjs --probe",
+    "upload": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && env -u WRANGLER_CI_OVERRIDE_NAME -u WRANGLER_CI_MATCH_TAG opennextjs-cloudflare upload --env staging && node scripts/deploy/staging-gate.mjs --probe",
     "validate:all": "npm run typecheck && npm run test && npm run validate:structural && node node_modules/search-loop/bin/model-call-check.mjs",
     "validate:amazon-paths": "node scripts/validate-amazon-landing-paths.mjs",
     "validate:authority-registry": "node scripts/validate-authority-registry.mjs",
