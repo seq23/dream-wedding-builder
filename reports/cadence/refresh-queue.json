@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-12",
   "refresh_window_days": 91,
   "stale": 4,
   "refreshes_needed": 0,
@@ -9,7 +9,7 @@
     {
       "loc": "https://weddingplannerfree.com/backyard-wedding-planning",
       "lastmod": "2026-09-02",
-      "age_days": 100,
+      "age_days": 101,
       "registry_slug": null,
       "refresh_lane": {
         "status": "NOT_A_REGISTRY_GUIDE",
@@ -20,7 +20,7 @@
     {
       "loc": "https://weddingplannerfree.com/micro-wedding-planning",
       "lastmod": "2026-09-02",
-      "age_days": 100,
+      "age_days": 101,
       "registry_slug": null,
       "refresh_lane": {
         "status": "NOT_A_REGISTRY_GUIDE",
@@ -31,7 +31,7 @@
     {
       "loc": "https://weddingplannerfree.com/wedding-planning-reality-check",
       "lastmod": "2026-09-02",
-      "age_days": 100,
+      "age_days": 101,
       "registry_slug": null,
       "refresh_lane": {
         "status": "NOT_A_REGISTRY_GUIDE",
@@ -42,7 +42,7 @@
     {
       "loc": "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding",
       "lastmod": "2026-09-02",
-      "age_days": 100,
+      "age_days": 101,
       "registry_slug": null,
       "refresh_lane": {
         "status": "NOT_A_REGISTRY_GUIDE",

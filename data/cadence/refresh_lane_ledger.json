@@ -116,12 +116,6 @@
   },
   "runs": [
     {
-      "at": "2026-11-01",
-      "outcome": "REFRESHED",
-      "refreshed": 3,
-      "queued": 65
-    },
-    {
       "at": "2026-11-02",
       "outcome": "REFRESHED",
       "refreshed": 3,
@@ -294,7 +288,13 @@
       "outcome": "NONE_PASSED_GUARDS",
       "refreshed": 0,
       "queued": 0
+    },
+    {
+      "at": "2026-12-12",
+      "outcome": "NONE_PASSED_GUARDS",
+      "refreshed": 0,
+      "queued": 0
     }
   ],
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-12"
 }
