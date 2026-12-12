@@ -117,3 +117,12 @@ test('finding 4: guests, town and budget from the journey fill the details, neve
   assert.deepEqual(journeyDetails({}, { guests: '120', where: 'Memphis', budget: '$10,000 to $25,000' }), { guestCount: '120', locations: 'Memphis', budgetTarget: '$10,000 to $25,000' });
   assert.deepEqual(journeyDetails({ guestCount: '90' }, { guests: '120', where: '', budget: '' }), { guestCount: '90' });
 });
+
+test('the AI draft screen labels every result as written by AI, above the result', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { AI_DRAFT_LINE } = await import('../src/aiDraft');
+  assert.equal(AI_DRAFT_LINE, 'Written by AI, not a person or a licensed planner. Check anything that matters with your vendors.');
+  const screen = readFileSync(new URL('../app/(tabs)/plan/ai-draft.tsx', import.meta.url), 'utf8');
+  const label = screen.indexOf('{AI_DRAFT_LINE}');
+  assert.ok(label > 0 && label < screen.indexOf('Save the ticked details'), 'the AI line shows above the draft the person saves');
+});

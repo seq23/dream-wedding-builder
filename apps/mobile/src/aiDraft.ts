@@ -1,4 +1,6 @@
 import { SERVER_ORIGIN as ORIGIN } from './server';
+/** Shown above every AI draft result (counsel pass 11 Dec 2026). A legal line, pinned word for word. */
+export const AI_DRAFT_LINE = 'Written by AI, not a person or a licensed planner. Check anything that matters with your vendors.';
 export interface DraftInput { description: string; consent: boolean }
 export type DraftReply = { ok: boolean; message: string; draft?: Record<string, unknown> };
 type Transport = (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | 'json'>>;
