@@ -1,5 +1,6 @@
 import { sharingControlsShown } from '../../../src/sharingSwitch';
 import { activePlan } from '../../../src/sharing/runtime';
+import { boundedRead } from '../../../src/boundedRead';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
 import { useCallback, useState } from 'react';
@@ -43,7 +44,7 @@ export default function Plan() {
   const [keptAfter, setKeptAfter] = useState<string | null>(null);
   useFocusEffect(useCallback(() => {
     let active = true;
-    Promise.all([savedDate.read(), savedProgress.read(), activePlan(), detailStore(AsyncStorage).read().catch(() => ({}))]).then(async ([d, p, shared, details]) => {
+    boundedRead(() => Promise.all([savedDate.read(), savedProgress.read(), activePlan(), detailStore(AsyncStorage).read().catch(() => ({}))])).then(async ([d, p, shared, details]) => {
       const began = await planStartStore(AsyncStorage).read(d ?? '', localToday()).catch(() => localToday());
       journeyStore(AsyncStorage).read().then(j => { if (active) setJourney(j); }).catch(() => {});
       const kept = await AsyncStorage.getItem(AFTER_KEY).catch(() => null);
