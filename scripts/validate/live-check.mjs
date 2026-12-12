@@ -82,6 +82,9 @@ const indexNowKey = fs.existsSync(path.join(ROOT, 'public/indexnow-key.txt'))
 // every domain's sessions under one project and still answer 200.
 const clarityProjects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/clarity_projects.json'), 'utf8')).projects ?? {};
 // Per-host Web Analytics site tokens: the same file app/layout.tsx renders the beacon from.
+// The app store links (config/app-stores.json): every listed store's /go/ link must
+// redirect, on every host, to exactly the configured listing.
+const appStores = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/app-stores.json'), 'utf8')).stores ?? {};
 const beaconTokens = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cf_web_analytics.json'), 'utf8'));
 
 const failures = [];
@@ -126,6 +129,11 @@ const hasType = (nodes, type) => nodes.some((node) => [].concat(node['@type'] ??
 
 async function checkHost(host) {
   const origin = `https://${host}`;
+  for (const [id, store] of Object.entries(appStores)) {
+    const go = await fetchOnce(`${origin}/go/${id}`);
+    if (store.listed === true) assert(host, go.status === 302 && go.location === store.url, `/go/${id} answered ${go.status ?? go.error} to ${go.location ?? 'nowhere'}, expected 302 to ${store.url}`);
+    else assert(host, go.status === 404, `/go/${id} is not listed but answered ${go.status ?? go.error}${go.location ? ` to ${go.location}` : ''}, expected 404`);
+  }
 
   // 1. Crawl files.
   const robots = await fetchOnce(`${origin}/robots.txt`);

@@ -9,6 +9,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { PLAN_WINDOWS } from '@/lib/dated-plan';
 import { productById } from '@/lib/products';
+import { StoreBadges } from '@/components/StoreBadges';
+import { listedStores } from '@/lib/app-stores';
 
 export const FREE_TASK_COUNT = PLAN_WINDOWS.reduce((n, w) => n + w.tasks.length, 0);
 
@@ -38,5 +40,11 @@ export function FullPlanCard() {
       <Link href={pdf.route} className="rounded-2xl bg-blue px-6 py-4 text-center font-bold text-white">Get the {pdf.name} — ${pdf.price} ›</Link>
       <Link href={bundle.route} className="rounded-2xl border-2 border-charcoal px-6 py-3 text-center font-bold">Get the {bundle.name} — ${bundle.price} ›</Link>
     </div>
+    {/* The settled end of the free plan (6 Nov 2026): the PDF and bundle, plus "Get the full plan in the app". */}
+    {listedStores().length ? <div data-testid="full-plan-app" className="mt-5 border-t border-charcoal/15 pt-4">
+      <p className="text-sm font-bold">Get the full plan in the app</p>
+      <p className="mt-1 text-sm leading-6 text-charcoal/70">Every task dated to your day, your payments and reminders on your phone. One payment per wedding, never a subscription.</p>
+      <StoreBadges testId="full-plan-store-badges" className="mt-3" />
+    </div> : null}
   </div>;
 }

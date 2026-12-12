@@ -351,6 +351,12 @@
       "indexable": true
     },
     {
+      "path": "/app",
+      "host": "weddingplannerfree.com",
+      "type": "parent",
+      "indexable": true
+    },
+    {
       "path": "/questions",
       "host": "weddingplannerfree.com",
       "type": "hub",

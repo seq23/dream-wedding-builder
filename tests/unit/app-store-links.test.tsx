@@ -1,0 +1,160 @@
+import { describe, expect, it, vi } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { NextRequest } from 'next/server';
+import config from '@/config/app-stores.json';
+import { listedStores, storeTarget } from '@/lib/app-stores';
+import { GET } from '@/app/go/[store]/route';
+import { middleware } from '@/middleware';
+import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
+import { FullPlanCard } from '@/components/FullPlanCard';
+import AppPage, { metadata } from '@/app/app/page';
+import { checkStoreLinks, verdict } from '@/scripts/validate/store-links.mjs';
+
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+const { AppShell } = await import('@/components/AppShell');
+
+const PLAY = config.stores['google-play'];
+const APPLE = config.stores['app-store'];
+const call = (store: string, host = 'weddingplannerfree.com') => GET(new Request(`https://${host}/go/${store}`, { headers: { host } }), { params: Promise.resolve({ store }) });
+const storeHrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => /apps\.apple\.com|play\.google\.com/.test(h));
+
+describe('which stores are shown', () => {
+  it('both listed: App Store first (Apple asks for it), both badges the same height', () => {
+    const stores = listedStores();
+    expect(stores.map((s) => s.id)).toEqual(['app-store', 'google-play']);
+    expect(new Set(stores.map((s) => s.height)).size).toBe(1);
+    expect(stores[0].height).toBeGreaterThanOrEqual(40);
+  });
+  it('a store not listed is hidden, and anything but listed === true counts as not listed', () => {
+    const hidden = { ...config.stores, 'app-store': { ...APPLE, listed: false } };
+    expect(listedStores(hidden).map((s) => s.id)).toEqual(['google-play']);
+    expect(listedStores({ ...config.stores, 'app-store': { ...APPLE, listed: 'true' } }).map((s) => s.id)).toEqual(['google-play']);
+    expect(listedStores({ ...config.stores, 'app-store': { ...APPLE, url: 'http://apps.apple.com/x' } }).map((s) => s.id)).toEqual(['google-play']);
+    expect(storeTarget('app-store', hidden)).toBeNull();
+  });
+});
+
+describe('/go/<store>', () => {
+  it('redirects each listed store to its configured listing, uncached so every tap is counted', async () => {
+    for (const [id, store] of [['google-play', PLAY], ['app-store', APPLE]] as const) {
+      const res = await call(id);
+      expect(res.status).toBe(302);
+      expect(res.headers.get('location')).toBe(store.url);
+      expect(res.headers.get('cache-control')).toBe('no-store');
+    }
+  });
+  it('an unknown store answers 404, never a redirect', async () => {
+    const res = await call('windows-store');
+    expect(res.status).toBe(404);
+    expect(res.headers.get('location')).toBeNull();
+  });
+  it('the middleware lets /go/ through on every host, with no hop to the main site first', () => {
+    for (const host of ['weddingplannerfree.com', 'weddingbudgetspreadsheet.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com']) {
+      const res = middleware(new NextRequest(`https://${host}/go/google-play`, { headers: { host } }));
+      expect(res.headers.get('location'), host).toBeNull();
+    }
+  });
+});
+
+describe('the badges', () => {
+  it('link only through /go/, with the official alt text', () => {
+    const html = renderToStaticMarkup(<StoreBadges />);
+    expect(html).toContain('href="/go/app-store"');
+    expect(html).toContain('href="/go/google-play"');
+    expect(storeHrefs(html)).toEqual([]);
+    expect(html).toContain('alt="Download on the App Store"');
+    expect(html).toContain('alt="Get it on Google Play"');
+  });
+  it('carry both trademark credits while both stores are listed', () => {
+    expect(storeTrademarkLine()).toMatch(/Apple Inc\./);
+    expect(storeTrademarkLine()).toMatch(/Google LLC/);
+  });
+  it('are in the footer of every host, with the trademark line and a link to /app', () => {
+    for (const host of ['weddingplannerfree.com', 'weddingbudgetspreadsheet.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com']) {
+      const html = renderToStaticMarkup(<AppShell siteHost={host}><p>page</p></AppShell>);
+      expect(html, host).toContain('data-testid="footer-store-badges"');
+      expect(html, host).toContain('href="/go/google-play"');
+      expect(html, host).toContain('href="https://weddingplannerfree.com/app"');
+      expect(html, host).toContain('Google LLC');
+      expect(storeHrefs(html), host).toEqual([]);
+    }
+  });
+  it('end the free plan card: "Get the full plan in the app"', () => {
+    const html = renderToStaticMarkup(<FullPlanCard />);
+    expect(html).toContain('data-testid="full-plan-store-badges"');
+    expect(html).toContain('Get the full plan in the app');
+  });
+});
+
+describe('weddingplannerfree.com/app', () => {
+  it('shows the badges through /go/ and fits the title and description limits', () => {
+    const html = renderToStaticMarkup(<AppPage />);
+    expect(html).toContain('data-testid="app-store-badges"');
+    expect(html).not.toContain('data-testid="app-no-store"');
+    expect(storeHrefs(html)).toEqual([]);
+    const title = String(metadata.title && typeof metadata.title === 'object' && 'absolute' in metadata.title ? metadata.title.absolute : metadata.title);
+    expect(title.length).toBeGreaterThanOrEqual(30);
+    expect(title.length).toBeLessThanOrEqual(65);
+    expect(String(metadata.description).length).toBeGreaterThanOrEqual(120);
+    expect(String(metadata.description).length).toBeLessThanOrEqual(160);
+  });
+  it('never claims partner sharing, which is not switched on in the app', () => {
+    expect(renderToStaticMarkup(<AppPage />)).not.toMatch(/partner|second phone|two phones/i);
+  });
+});
+
+// The CI check (scripts/validate/store-links.mjs) against fake store answers.
+type Answer = { status: number; body?: string } | Error;
+function fakeFetch(answers: Record<string, Answer>) {
+  return (async (url: string) => {
+    const key = Object.keys(answers).find((k) => url.includes(k));
+    const a = key ? answers[key] : { status: 404 };
+    if (a instanceof Error) throw a;
+    return new Response(a.body ?? '', { status: a.status });
+  }) as unknown as typeof fetch;
+}
+const lookup = (results: unknown[]) => JSON.stringify({ resultCount: results.length, results });
+const good: Record<string, Answer> = {
+  'play.google.com': { status: 200, body: `<html>${PLAY.package_id}</html>` },
+  'apps.apple.com': { status: 200, body: '<html></html>' },
+  'itunes.apple.com/lookup': { status: 200, body: lookup([{ trackId: Number(APPLE.app_id), bundleId: APPLE.bundle_id }]) }
+};
+
+describe('the store link check', () => {
+  it('passes when every listed store answers with the right app', async () => {
+    const r = await checkStoreLinks(config, fakeFetch(good));
+    expect(r.checked).toEqual(['google-play', 'app-store']);
+    expect(verdict(r).ok).toBe(true);
+  });
+  it('fails a Play listing that answers 404', async () => {
+    const r = await checkStoreLinks(config, fakeFetch({ ...good, 'play.google.com': { status: 404 } }));
+    expect(verdict(r).ok).toBe(false);
+    expect(r.failures.map((f) => f.store)).toEqual(['google-play']);
+  });
+  it('fails an App Store app the lookup no longer returns (the page itself still answers 200)', async () => {
+    const r = await checkStoreLinks(config, fakeFetch({ ...good, 'itunes.apple.com/lookup': { status: 200, body: lookup([]) } }));
+    expect(r.failures.map((f) => f.store)).toEqual(['app-store']);
+  });
+  it('fails a store URL that points at another app', async () => {
+    const wrongPlay = { ...config, stores: { ...config.stores, 'google-play': { ...PLAY, url: 'https://play.google.com/store/apps/details?id=com.xogrp.planner' } } };
+    expect((await checkStoreLinks(wrongPlay, fakeFetch(good))).failures.map((f) => f.store)).toEqual(['google-play']);
+    const wrongBundle = fakeFetch({ ...good, 'itunes.apple.com/lookup': { status: 200, body: lookup([{ trackId: Number(APPLE.app_id), bundleId: 'com.other.app' }]) } });
+    expect((await checkStoreLinks(config, wrongBundle)).failures.map((f) => f.store)).toEqual(['app-store']);
+  });
+  it('a network failure is a failure, never a pass', async () => {
+    const r = await checkStoreLinks(config, fakeFetch({ ...good, 'itunes.apple.com/lookup': new Error('ECONNRESET') }));
+    expect(verdict(r).ok).toBe(false);
+  });
+  it('a hidden App Store is skipped, not failed', async () => {
+    const hidden = { ...config, stores: { ...config.stores, 'app-store': { ...APPLE, listed: false } } };
+    const r = await checkStoreLinks(hidden, fakeFetch({ 'play.google.com': good['play.google.com'] }));
+    expect(r.hidden).toEqual(['app-store']);
+    expect(verdict(r).ok).toBe(true);
+  });
+  it('zero stores checked fails (Rule 0)', async () => {
+    const none = { ...config, stores: { 'google-play': { ...PLAY, listed: false }, 'app-store': { ...APPLE, listed: false } } };
+    const v = verdict(await checkStoreLinks(none, fakeFetch(good)));
+    expect(v.ok).toBe(false);
+    expect(v.line).toContain('NO_STORE_LINKS_CHECKED');
+  });
+});

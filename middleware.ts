@@ -9,7 +9,9 @@ import { PIN_COOKIE, PIN_COOKIE_MAX_AGE, pinRefFromUrl } from '@/lib/pinterest-c
 // The matcher catches everything outside _next, so without a passthrough the
 // host-ownership rules would redirect the verification request and Google would
 // never see the file.
-const passthroughPrefixes = ['/api/', '/_next/', '/google'];
+// /go/ (app store redirects, app/go/[store]/route.ts) answers on every host, so a badge
+// tap on a tool site goes straight to the store with no hop to the main site first.
+const passthroughPrefixes = ['/api/', '/_next/', '/google', '/go/'];
 // The first path segment of every route this app serves, which is what tells an
 // unknown path from a real one before Next's router sees it. Kept honest by
 // tests/unit/middleware-trailing-slash.test.ts, which reads the app directory and
@@ -18,9 +20,9 @@ const passthroughPrefixes = ['/api/', '/_next/', '/google'];
 export const KINDLE_SLASH_PATHS = ['/amazon/courthouse-wedding-planner', '/amazon/wedding-vows', '/amazon/maid-of-honor-handbook'];
 
 export const ROUTE_SEGMENTS = [
-  'about', 'admin', 'amazon', 'api', 'apple-touch-icon.png', 'backyard-wedding-planning',
+  'about', 'admin', 'amazon', 'api', 'app', 'apple-touch-icon.png', 'backyard-wedding-planning',
   'courthouse-wedding', 'dashboard', 'disclaimer', 'editorial-policy', 'favicon.ico', 'free-wedding-planner',
-  'full-plan', 'guides', 'icon-192.png', 'icon-512.png', 'llms.txt', 'maid-of-honor-duties', 'methodology',
+  'full-plan', 'go', 'guides', 'icon-192.png', 'icon-512.png', 'llms.txt', 'maid-of-honor-duties', 'methodology',
   'micro-wedding-planning', 'nigerian-traditional-and-white-wedding', 'og.png', 'order', 'pack', 'photos',
   'pinfeed', 'pinfeed.xml', 'printable-wedding-checklist', 'privacy', 'products', 'questions',
   'readiness-score', 'refund-policy', 'robots.txt', 'shop', 'site.webmanifest', 'sitemap.xml', 'terms',
