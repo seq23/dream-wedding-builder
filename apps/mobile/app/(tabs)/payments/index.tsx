@@ -19,7 +19,8 @@ import { PlannedScreen, GoButton } from '../../../src/ui';
 import { WeddingDatePicker } from '../../../src/WeddingDatePicker';
 import { savedDate } from '../../../src/savedDate';
 import { color, type, space } from '../../../src/theme';
-import { loadPayments, refreshPaymentDraft, type PaymentDraft, amountCents, paymentRows, paymentSummary, paymentGroup, paymentsStore, validatePayment, SAMPLE_PAYMENTS, type Payment, type PaymentState } from '../../../src/payments';
+import { boundedRead } from '../../../src/boundedRead';
+import { refreshPaymentDraft, type PaymentDraft, amountCents, paymentRows, paymentSummary, paymentGroup, paymentsStore, validatePayment, SAMPLE_PAYMENTS, type Payment, type PaymentState } from '../../../src/payments';
 const preview = process.env.EXPO_PUBLIC_DW_PREVIEW === '1';
 const store = paymentsStore(AsyncStorage, preview ? 'dw.payments.preview.v1' : 'dw.payments.v1');
 const money = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n/100);
@@ -43,7 +44,7 @@ export default function Payments() {
   useFocusEffect(useCallback(() => {
     let active = true;
     setReady(false); setLoadFailed(false); setError('');
-    loadPayments(async () => {
+    boundedRead(async () => {
       const [d,plan,progress] = await Promise.all([savedDate.read(),activePlan(),savedProgress.read()]);
       const s = plan
         ? await sharingDetails(AsyncStorage,SHARED_PAYMENTS_KEY,plan.event.id,()=>({own:[],edits:{}} as PaymentState)).read()

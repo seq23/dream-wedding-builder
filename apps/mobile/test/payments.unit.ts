@@ -1,4 +1,5 @@
-import { loadPayments, refreshPaymentDraft } from '../src/payments';
+import { refreshPaymentDraft } from '../src/payments';
+import { boundedRead as loadPayments } from '../src/boundedRead';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -63,8 +64,15 @@ test('payment loading ends failed or stalled refreshes and ignores late storage 
   const stalled = new Promise<typeof state>(resolve => { finish = resolve; });
   let applied = false;
   const result = loadPayments(() => stalled, 5).then(value => { applied = true; return value; });
-  await assert.rejects(result, /PAYMENTS_LOAD_TIMEOUT/);
+  await assert.rejects(result, /READ_TIMEOUT/);
   finish(state);
-  await assert.rejects(result, /PAYMENTS_LOAD_TIMEOUT/);
+  await assert.rejects(result, /READ_TIMEOUT/);
   assert.equal(applied, false);
+  // A cold first read that fails is read once more before the tab gives up.
+  let calls = 0;
+  assert.equal(await loadPayments(async () => { calls++; if (calls === 1) throw Error('cold start'); return state; }), state);
+  assert.equal(calls, 2);
+  calls = 0;
+  await assert.rejects(loadPayments(async () => { calls++; throw Error('still down'); }), /still down/);
+  assert.equal(calls, 2);
 });
