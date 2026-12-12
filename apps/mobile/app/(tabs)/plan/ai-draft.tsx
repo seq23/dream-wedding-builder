@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Linking, Pressable, Text } from 'react-native';
 import { TypingBox, flushFields, useTypedState } from '../../../src/TypingBox';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { aiDraftClient } from '../../../src/aiDraft';
+import { AI_DRAFT_LINE, aiDraftClient } from '../../../src/aiDraft';
 import { detailLabels, detailStore, initialDetails, journeyDetails, reviewFields, type Details } from '../../../src/draftReview';
 import { journeyStore } from '../../../src/journey';
 import { savedDate } from '../../../src/savedDate';
@@ -50,6 +50,7 @@ export default function AiDraft() {
   return <PlannedScreen route="/plan/ai-draft">
     <Text style={type.title}>{review ? 'Check your draft' : 'Guests, place and budget'}</Text>
     {review ? <>
+      <Text style={type.sub}>{AI_DRAFT_LINE}</Text>
       <Text style={type.body}>Nothing has changed yet. Choose the details you want to keep.</Text>
       {(Object.keys(review) as (keyof Details)[]).map(key => <Pressable key={key} accessibilityRole="checkbox" aria-checked={!excluded.includes(key)} disabled={busy} onPress={() => setExcluded(old => old.includes(key) ? old.filter(k => k !== key) : [...old, key])} style={{ minHeight: 48 }}><Text style={type.body}>{excluded.includes(key) ? '☐' : '☑'} {detailLabels[key]}: {review[key]}</Text></Pressable>)}
       {button('Save the ticked details ›', () => save(Object.fromEntries(Object.entries(review).filter(([key]) => !excluded.includes(key)))), Object.keys(review).every(key => excluded.includes(key)))}
