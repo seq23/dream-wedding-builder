@@ -1,29 +1,4 @@
 {
   "last_check": "2026-12-09",
-  "history": [],
-  "zero_published": {
-    "since": "2026-12-11T05:45:47.768Z",
-    "runs": 1,
-    "last_at": "2026-12-11T05:45:47.768Z",
-    "quota": 1,
-    "drop_reasons": {
-      "same intent as an existing page, so no new page": 3,
-      "facts: needs at least 2 distinct sources whose URLs answered 200": 1,
-      "invented: unsourced price \"…\"": 1
-    },
-    "reasons": [
-      {
-        "reason": "same intent as an existing page, so no new page",
-        "count": 3
-      },
-      {
-        "reason": "facts: needs at least 2 distinct sources whose URLs answered 200",
-        "count": 1
-      },
-      {
-        "reason": "invented: unsourced price \"…\"",
-        "count": 1
-      }
-    ]
-  }
+  "history": []
 }

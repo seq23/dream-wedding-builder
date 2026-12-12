@@ -2,61 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-11T05:45:47.768Z",
+  "generated_at": "2026-12-12T05:45:30.429Z",
   "state": "slow",
-  "published": 5,
+  "published": 6,
   "indexed": 8,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 414,
+  "ai_bot_hits": 439,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "what is the best free wedding planning website",
-      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-04"
-    },
-    {
-      "query": "diy wedding planning spreadsheet",
-      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-04"
-    },
-    {
-      "query": "diy wedding planning template",
-      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-04"
-    },
-    {
-      "query": "wedding planning checklist printable",
-      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-04"
-    },
-    {
-      "query": "wedding planning checklist free",
-      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
-      "matched_by": "same wording",
-      "at": "2026-12-04"
-    },
-    {
-      "query": "wedding planning checklist free printable",
-      "strengthen": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-      "matched_by": "same wording",
-      "at": "2026-12-04"
-    },
-    {
-      "query": "wedding day timeline template free",
-      "strengthen": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-04"
-    },
     {
       "query": "wedding rehearsal timeline and checklist",
       "strengthen": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
@@ -92,20 +50,38 @@
       "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "at": "2026-12-10"
+    },
+    {
+      "query": "wedding planning timeline template",
+      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-11"
+    },
+    {
+      "query": "wedding planning timeline 1 year",
+      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-11"
+    },
+    {
+      "query": "wedding planning timeline 6 months",
+      "strengthen": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-11"
     }
   ],
   "cap": {
     "max_live_pages": 39,
-    "live": 22,
-    "room": 17,
+    "live": 23,
+    "room": 16,
     "why": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 5 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 1 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-09"
+    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-09",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -119,7 +95,7 @@
       "hit_rate": 0
     },
     "striking": {
-      "pages": 30,
+      "pages": 31,
       "measured": 5,
       "top3": 0,
       "hit_rate": 0
@@ -171,26 +147,6 @@
     "confirmed": 0,
     "queued": []
   },
-  "zero_published": {
-    "runs": 1,
-    "since": "2026-12-11T05:45:47.768Z",
-    "quota": 1,
-    "reasons": [
-      {
-        "reason": "same intent as an existing page, so no new page",
-        "count": 3
-      },
-      {
-        "reason": "facts: needs at least 2 distinct sources whose URLs answered 200",
-        "count": 1
-      },
-      {
-        "reason": "invented: unsourced price \"…\"",
-        "count": 1
-      }
-    ],
-    "red": false
-  },
   "seeds": {
     "configured": 8,
     "built": [
@@ -238,5 +194,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/48723086879"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/48937902843"
 }

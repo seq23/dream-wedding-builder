@@ -1,0 +1,80 @@
+{
+  "h1": "Understanding Wedding Planner Fee Structures",
+  "title_lead": "Wedding Planner Fee Structures",
+  "meta_description": "Learn how wedding planners charge for their services, from flat fees to percentages, to help you decide if hiring professional help fits your wedding budget.",
+  "direct_answer": "A wedding planner fee structure is the method a professional uses to charge for their coordination services. Common models include a flat fee for full-service planning, a percentage of the total wedding budget, or an hourly rate for partial assistance. These structures define what tasks the planner manages versus what you handle.",
+  "sections": [
+    {
+      "heading": "Common Ways Planners Charge",
+      "paragraphs": [
+        "Professional planners typically use one of three main pricing models. A flat fee is a single, agreed-upon amount for the entire project. This provides clarity on costs from the start. Some planners charge a percentage of your total wedding budget, which scales based on the complexity and size of your event. Others bill by the hour, which is often used for consultations or specific tasks like vendor research.",
+        "Before choosing a model, clarify exactly what is included. Some packages cover everything from venue selection to final cleanup. Others focus only on day-of coordination. Understanding these differences helps you avoid unexpected costs later. If you prefer to manage the budget yourself, you might find that using a structured checklist is more cost-effective than hiring a full-service professional."
+      ],
+      "bullets": [
+        "Flat fees for predictable budgeting.",
+        "Percentage-based fees for comprehensive support.",
+        "Hourly rates for targeted assistance.",
+        "Defined service scopes to prevent overruns."
+      ]
+    },
+    {
+      "heading": "Should You Hire a Planner?",
+      "paragraphs": [
+        "Deciding whether to hire a planner depends on your available time and your comfort level with logistics. If you enjoy organizing details and managing timelines, you can successfully plan your own wedding. Many couples find that using a structured tool helps them stay on track without the need for a professional. You can read more about this in our guide, Can You Plan a Wedding Without a Wedding Planner?",
+        "If your wedding involves complex travel, multiple venues, or a large guest list, a planner might save you significant stress. However, you must weigh the cost against your own capacity to manage the work. For many, the balance lies in using a digital planning tool to handle the heavy lifting of scheduling and task management while keeping the creative decisions in their own hands."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Using Digital Tools Instead",
+      "paragraphs": [
+        "You do not need a professional planner to keep your wedding organized. Dream Wedding Builder is a free wedding planner that runs in your web browser at weddingplannerfree.com/free-wedding-planner. You start the free planner with no account and no email; it asks for your email when you keep your plan, and marketing email goes only to people who tick an optional box. The planner turns what you tell it about your wedding, including the date, into dated planning tasks.",
+        "Your plan stays in your browser. The planner's ideas never name a business, a price, availability or contract advice. Dream Wedding never sells your email or your plan. For those who need more structure, the Wedding Checklist PDF provides 100 written tasks and 10 payments, while the Dream Wedding Operations Suite offers advanced tools. These options provide a clear path forward without the high costs associated with traditional planning services."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Managing Your Own Timeline",
+      "paragraphs": [
+        "When you manage your own wedding, the most important step is creating a reliable timeline. Start by identifying your key dates and working backward. Break large projects into small, actionable steps. If you are worried about missing details, look for resources that offer a clear, chronological checklist. This ensures that you address seating plans, vendor communications, and guest lists in a logical order.",
+        "Remember that Dream Wedding Builder has no app in the App Store or Google Play today. It is not a vendor marketplace: it does not book vendors, show vendor prices or availability, or send vendor ads. It is not a wedding website builder or a gift registry. It has no monthly subscription. By focusing on these core tools, you maintain full control over your wedding planning experience while keeping your budget focused on the day itself."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do planners charge extra for travel?",
+      "a": "Local travel is often included in the base fee. However, destination weddings usually require extra payments for airfare, lodging, and daily expenses. You should check your initial contract for these specific travel expectations. Clarifying these details early helps you avoid any unexpected costs when planning your event far from home."
+    },
+    {
+      "q": "Is a percentage fee better than a flat fee?",
+      "a": "A flat fee provides more budget certainty, whereas a percentage fee links the planner's pay to the total wedding scale. You should choose the payment model that makes you feel most comfortable regarding your overall spending. Consider which option better suits your financial preferences before you sign any service agreement."
+    },
+    {
+      "q": "Does a planner handle vendor payments?",
+      "a": "Some planners manage budgets and facilitate payments, but most require you to pay vendors directly. You must ask if your planner will act as a financial intermediary or just offer advice on payment schedules. Confirming this role early ensures you understand exactly who is responsible for handling your vendor transactions."
+    },
+    {
+      "q": "What if I only need help on the wedding day?",
+      "a": "Day-of coordination is a specific service typically costing less than full-service planning. It focuses on executing the arrangements you have already made rather than assisting with initial design or vendor selection. This option is best if you have already completed the planning process and just need professional help onsite."
+    }
+  ],
+  "facts_heading": "Before you plan your budget",
+  "facts": [
+    {
+      "claim": "The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 written tasks and 10 payments.",
+      "source_url": "https://weddingplannerfree.com/products/checklist-pdf",
+      "source_name": "Dream Wedding Products",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "The Dream Wedding Operations Suite costs $39, paid once.",
+      "source_url": "https://weddingplannerfree.com/products/operations-suite",
+      "source_name": "Dream Wedding Products",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}

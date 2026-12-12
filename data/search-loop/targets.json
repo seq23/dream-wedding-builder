@@ -3390,6 +3390,33 @@
   ],
   "strengthen": [
     {
+      "query": "wedding planning timeline 6 months",
+      "page": "/questions/how-to-plan-a-wedding-in-3-months",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-11"
+    },
+    {
+      "query": "wedding planning timeline 1 year",
+      "page": "/guides/wedding-planning-timeline",
+      "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-11"
+    },
+    {
+      "query": "wedding planning timeline template",
+      "page": "/guides/wedding-planning-timeline",
+      "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "score": 40,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-11"
+    },
+    {
       "query": "wedding planner prices packages",
       "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
       "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",

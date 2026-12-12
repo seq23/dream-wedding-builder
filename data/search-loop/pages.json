@@ -2349,7 +2349,8 @@
       "checks": {},
       "indexnow_at": "2026-12-08",
       "extra_queries": [
-        "wedding checklist by month"
+        "wedding checklist by month",
+        "wedding planning timeline 6 months"
       ]
     },
     {
@@ -2451,6 +2452,48 @@
         "wedding planner prices packages"
       ],
       "indexnow_at": "2026-12-10"
+    },
+    {
+      "slug": "wedding-planner-fees-structure",
+      "query": "wedding planner fees structure",
+      "lane": "striking",
+      "priority": "wedding planner cost",
+      "score": 40,
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/wedding-planner-fees-structure.html",
+      "route": "/questions/wedding-planner-fees-structure",
+      "url": "https://weddingplannerfree.com/questions/wedding-planner-fees-structure",
+      "published_at": "2026-12-11",
+      "status": "live",
+      "hash": "a57a8e2f847c2088b287722e1767664bbf33a67ad3f8d6d7ea13f26dfe8d992b",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/how-much-does-a-wedding-planner-cost-in-india.html",
+          "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+          "before_hash": "637fa0dcbd8393c510eb54207758c59d74031c08b335bd841c99798aec5b5cc5",
+          "after_hash": "e98750b93cf79d804cf679a98400376372105ac7f7ac0b4ea77a3b0915f8af48"
+        }
+      ],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -4092,6 +4135,36 @@
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "matched_text": "how much does a wedding planner cost in india",
       "stage": "draft"
+    },
+    {
+      "query": "wedding planning timeline template",
+      "at": "2026-12-11",
+      "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "route": "/guides/wedding-planning-timeline",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planning timeline",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planning timeline 1 year",
+      "at": "2026-12-11",
+      "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "route": "/guides/wedding-planning-timeline",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planning timeline",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planning timeline 6 months",
+      "at": "2026-12-11",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "route": "/questions/how-to-plan-a-wedding-in-3-months",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Planning a wedding in 3 months — Wedding Checklist PDF",
+      "stage": "search"
     }
   ]
 }
