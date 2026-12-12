@@ -9,7 +9,7 @@
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-12-11T04:30:52.596Z",
+      "submitted_at": "2026-12-12T04:19:49.218Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -22,7 +22,7 @@
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-12-11T04:30:52.738Z",
+      "submitted_at": "2026-12-12T04:19:49.297Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -35,7 +35,7 @@
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-12-11T04:30:52.844Z",
+      "submitted_at": "2026-12-12T04:19:49.360Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -48,7 +48,7 @@
       "status": "SUBMITTED",
       "http_status": 204,
       "error": null,
-      "submitted_at": "2026-12-11T04:30:53.196Z",
+      "submitted_at": "2026-12-12T04:19:49.428Z",
       "claims_indexed": false,
       "citation_proof": false
     }
