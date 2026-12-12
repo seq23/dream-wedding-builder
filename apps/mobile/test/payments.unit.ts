@@ -67,4 +67,11 @@ test('payment loading ends failed or stalled refreshes and ignores late storage 
   finish(state);
   await assert.rejects(result, /PAYMENTS_LOAD_TIMEOUT/);
   assert.equal(applied, false);
+  // A cold first read that fails is read once more before the tab gives up.
+  let calls = 0;
+  assert.equal(await loadPayments(async () => { calls++; if (calls === 1) throw Error('cold start'); return state; }), state);
+  assert.equal(calls, 2);
+  calls = 0;
+  await assert.rejects(loadPayments(async () => { calls++; throw Error('still down'); }), /still down/);
+  assert.equal(calls, 2);
 });
