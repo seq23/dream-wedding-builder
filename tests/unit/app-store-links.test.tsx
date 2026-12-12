@@ -10,7 +10,8 @@ import { FullPlanCard } from '@/components/FullPlanCard';
 import AppPage, { metadata } from '@/app/app/page';
 import { checkStoreLinks, verdict } from '@/scripts/validate/store-links.mjs';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+let currentPath = '/';
+vi.mock('next/navigation', () => ({ usePathname: () => currentPath }));
 const { AppShell } = await import('@/components/AppShell');
 
 const PLAY = config.stores['google-play'];
@@ -79,10 +80,19 @@ describe('the badges', () => {
       expect(storeHrefs(html), host).toEqual([]);
     }
   });
-  it('end the free plan card: "Get the full plan in the app"', () => {
+  it('step aside on /app, which has its own badges (Apple: one App Store badge per layout)', () => {
+    currentPath = '/app';
+    const html = renderToStaticMarkup(<AppShell siteHost="weddingplannerfree.com"><AppPage /></AppShell>);
+    currentPath = '/';
+    expect(html).not.toContain('data-testid="footer-app"');
+    expect(html.match(/href="\/go\/app-store"/g)?.length).toBe(1);
+    expect(html).toContain('data-testid="app-trademarks"');
+  });
+  it('end the free plan card with "Get the full plan in the app", a link to /app and no second badge', () => {
     const html = renderToStaticMarkup(<FullPlanCard />);
-    expect(html).toContain('data-testid="full-plan-store-badges"');
     expect(html).toContain('Get the full plan in the app');
+    expect(html).toContain('href="https://weddingplannerfree.com/app"');
+    expect(html).not.toContain('/go/app-store');
   });
 });
 

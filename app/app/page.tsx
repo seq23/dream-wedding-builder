@@ -4,7 +4,7 @@ import { canonicalUrl, PARENT_HOST } from '@/lib/site-config';
 import { ORGANIZATION, ORGANIZATION_ID } from '@/lib/site-home';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
-import { StoreBadges } from '@/components/StoreBadges';
+import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
 import { listedStores } from '@/lib/app-stores';
 import { PLANNER_ABSOLUTE } from '@/lib/planner-seed';
 
@@ -86,6 +86,7 @@ export default function AppPage() {
       <p className="mt-5"><a href={PLANNER_ABSOLUTE} className="inline-flex rounded-2xl bg-blue px-6 py-4 font-bold text-white">Open the free wedding planner ›</a></p>
       <p className="mt-6 text-sm leading-6 text-charcoal/60">Dream Wedding is software, not a person. It gives general planning steps, not a human planner, vendor bookings or prices; the AI wedding page never names businesses, prices or availability. Check details with your vendors, officiant and county.</p>
     </section>
+    {storeTrademarkLine() ? <p data-testid="app-trademarks" className="text-xs leading-5 text-charcoal/55">{storeTrademarkLine()}</p> : null}
     <JsonLd data={app} />
   </article>;
 }
