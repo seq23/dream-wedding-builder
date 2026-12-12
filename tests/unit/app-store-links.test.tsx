@@ -87,6 +87,7 @@ describe('the badges', () => {
     expect(html).not.toContain('data-testid="footer-app"');
     expect(html.match(/href="\/go\/app-store"/g)?.length).toBe(1);
     expect(html).toContain('data-testid="app-trademarks"');
+    expect(html).not.toContain('data-testid="planner-banner"');
   });
   it('end the free plan card with "Get the full plan in the app", a link to /app and no second badge', () => {
     const html = renderToStaticMarkup(<FullPlanCard />);
