@@ -51,7 +51,6 @@ jobs:
     env:
       CI: '1'
       EXPO_NO_TELEMETRY: '1'
-      EXPO_PUBLIC_DW_PREVIEW: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -62,7 +61,11 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: node --test scripts/preview/host.unit.mjs
+      # Only the preview build is a preview: the flag points the app at staging (PR #324), so it must
+      # never reach npm run check above, whose tests expect the production build (11 Dec 2026).
       - run: npm run preview:web
+        env:
+          EXPO_PUBLIC_DW_PREVIEW: '1'
       - uses: actions/upload-artifact@v4
         id: preview
         with:
