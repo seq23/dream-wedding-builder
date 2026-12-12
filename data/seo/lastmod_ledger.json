@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "5cfe68cbd8bbd4c5650c39fc97be6403da6ee66c",
+  "generated_from_commit": "b48b4819294bc0f40e530c7fd821ca6afc179d9c",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
@@ -44,6 +44,10 @@
     "/amazon/wedding-vows": {
       "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-vows"
+    },
+    "/app": {
+      "lastmod": "2026-12-12",
+      "source": "app/app/page.tsx"
     },
     "/backyard-wedding-planning": {
       "lastmod": "2026-09-02",
