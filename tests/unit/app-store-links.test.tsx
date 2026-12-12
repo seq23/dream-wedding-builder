@@ -49,7 +49,7 @@ describe('/go/<store>', () => {
     expect(res.status).toBe(404);
     expect(res.headers.get('location')).toBeNull();
   });
-  it('the middleware lets /go/ through on every host, with no hop to the main site first', () => {
+  it('the middleware leaves /go/ alone on every host (no route owns it), so a tap never hops to the main site first', () => {
     for (const host of ['weddingplannerfree.com', 'weddingbudgetspreadsheet.com', 'weddingtimelinetemplate.com', 'weddingseatingchartmaker.com']) {
       const res = middleware(new NextRequest(`https://${host}/go/google-play`, { headers: { host } }));
       expect(res.headers.get('location'), host).toBeNull();
@@ -137,7 +137,7 @@ describe('the store link check', () => {
     expect(verdict(r).ok).toBe(true);
   });
   it('fails a Play listing that answers 404', async () => {
-    const r = await checkStoreLinks(config, fakeFetch({ ...good, 'play.google.com': { status: 404 } }));
+    const r = await checkStoreLinks(config, fakeFetch({ ...good, 'play.google.com': { status: 404, body: `not found: ${PLAY.package_id}` } }));
     expect(verdict(r).ok).toBe(false);
     expect(r.failures.map((f) => f.store)).toEqual(['google-play']);
   });

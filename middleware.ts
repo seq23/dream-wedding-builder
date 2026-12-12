@@ -9,9 +9,7 @@ import { PIN_COOKIE, PIN_COOKIE_MAX_AGE, pinRefFromUrl } from '@/lib/pinterest-c
 // The matcher catches everything outside _next, so without a passthrough the
 // host-ownership rules would redirect the verification request and Google would
 // never see the file.
-// /go/ (app store redirects, app/go/[store]/route.ts) answers on every host, so a badge
-// tap on a tool site goes straight to the store with no hop to the main site first.
-const passthroughPrefixes = ['/api/', '/_next/', '/google', '/go/'];
+const passthroughPrefixes = ['/api/', '/_next/', '/google'];
 // The first path segment of every route this app serves, which is what tells an
 // unknown path from a real one before Next's router sees it. Kept honest by
 // tests/unit/middleware-trailing-slash.test.ts, which reads the app directory and
