@@ -193,6 +193,45 @@
         "hour by hour",
         "vendor schedule"
       ]
+    },
+    {
+      "query": "what to book first with 6 months until the wedding",
+      "wants": [
+        "checklist",
+        "timeline"
+      ]
+    },
+    {
+      "query": "track wedding deposits paid and how much each set of parents gave",
+      "wants": [
+        "free",
+        "budget tracker",
+        "deposits",
+        "contributions"
+      ]
+    },
+    {
+      "query": "arrange seating for 100 wedding guests and print table list and place cards",
+      "wants": [
+        "free",
+        "seating chart",
+        "print",
+        "place cards"
+      ]
+    },
+    {
+      "query": "what time should photographer dj and caterer arrive for 5:30 ceremony",
+      "wants": [
+        "day-of timeline"
+      ]
+    },
+    {
+      "query": "what should a paid wedding planning kit include to be worth it",
+      "wants": [
+        "one-time",
+        "kit",
+        "templates"
+      ]
     }
   ],
   "product": {
