@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { PlannerCtaProvider } from '@/components/PlannerCta';
 import { PLANNER_ABSOLUTE, PLANNER_ROUTE } from '@/lib/planner-seed';
 import type { DirectoryLink } from '@/lib/site-directory';
+import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
 
 const products = [
   { label: 'Wedding Seating Chart Maker — $19', href: 'https://weddingseatingchartmaker.com/products/seating-chart-maker' },
@@ -34,7 +35,10 @@ export function AppShell({ children, siteHost, directory = [] }: { children: Rea
   const [open, setOpen] = useState(false);
   // On the planner itself the banner's "Open the free wedding planner" pointed at the
   // page the couple was already on (hostile review, 6 Nov 2026).
-  const onPlanner = (usePathname() ?? '') === PLANNER_ROUTE;
+  const pathname = usePathname() ?? '';
+  const onPlanner = pathname === PLANNER_ROUTE;
+  // Apple allows one App Store badge per layout: /app shows its own, so the footer band steps aside there.
+  const showAppBand = pathname !== '/app' && storeTrademarkLine() !== null;
   const site = siteLinks[siteHost] ?? siteLinks['weddingplannerfree.com'];
   // Grouped in render order; lib/site-directory.ts already sorted by group.
   const directoryGroups = directory.reduce<{ group: string; links: DirectoryLink[] }[]>((groups, link) => {
@@ -50,7 +54,8 @@ export function AppShell({ children, siteHost, directory = [] }: { children: Rea
         the thing a search visitor can actually use on arrival. "Look inside the
         files" is still one click away in the nav, the footer, and on every product
         page, where it answers a question the reader has by then actually asked. */}
-    {onPlanner ? null : <div data-testid="planner-banner" className="no-print bg-blue-soft px-4 py-2.5 text-center text-[13px] font-semibold text-charcoal">No account, no app. Your plan stays in your browser. <a href={(builderStepLinks[siteHost] ?? builderStepLinks['weddingplannerfree.com']).href} data-testid="planner-banner-link" className="ml-1 font-bold text-blue underline underline-offset-4">{(builderStepLinks[siteHost] ?? builderStepLinks['weddingplannerfree.com']).label}</a></div>}
+    {/* "No account, no app" sells the browser planner; on /app, the page about the app, it would contradict the page. */}
+    {onPlanner || pathname === '/app' ? null : <div data-testid="planner-banner" className="no-print bg-blue-soft px-4 py-2.5 text-center text-[13px] font-semibold text-charcoal">No account, no app. Your plan stays in your browser. <a href={(builderStepLinks[siteHost] ?? builderStepLinks['weddingplannerfree.com']).href} data-testid="planner-banner-link" className="ml-1 font-bold text-blue underline underline-offset-4">{(builderStepLinks[siteHost] ?? builderStepLinks['weddingplannerfree.com']).label}</a></div>}
     <header className="no-print sticky top-0 z-50 border-b border-charcoal/10 bg-ivory/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-4 md:px-6">
         <Link href={currentHome} className="inline-flex min-h-11 shrink-0 items-center">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/dream-wedding-logo.svg" alt="Dream Wedding Builder" width={210} height={38} className="block h-[38px] w-auto md:h-[44px]" /></Link>
@@ -61,6 +66,9 @@ export function AppShell({ children, siteHost, directory = [] }: { children: Rea
     </header>
     <PlannerCtaProvider plannerAbsolute={siteHost !== 'weddingplannerfree.com'}><main className="mx-auto max-w-[1440px] px-4 py-6 md:px-6 md:py-6">{children}</main></PlannerCtaProvider>
     <footer className="no-print mt-20 bg-charcoal text-linen"><div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 md:grid-cols-4 md:px-8"><div><p>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/dream-wedding-logo-dark.svg" alt="Dream Wedding Builder" width={220} height={40} className="block h-10 w-auto" /></p><p className="mt-3 text-sm leading-6 text-linen/65">Planning guides, transparent product previews, and four paid execution tools.</p></div><div><p className="font-bold">Wedding planning tools</p><div className="mt-3 grid gap-2 text-sm text-linen/75">{products.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</div></div><div><p className="font-bold">Resources</p><div className="mt-3 grid gap-2 text-sm text-linen/75"><Link href={site.hub}>{site.label} Hub</Link><Link href="https://weddingplannerfree.com/guides">Guides</Link><a href="https://weddingplannerfree.com/questions">Wedding Planning Questions</a><Link href={site.product}>Look Inside the Paid Files</Link><a href={PLANNER_ABSOLUTE}>Free wedding planner</a></div></div><div className="grid content-start gap-2 text-sm text-linen/75"><a href="mailto:info@weddingplannerfree.com">info@weddingplannerfree.com</a><a data-testid="footer-fresh-link" href="https://weddingplannerfree.com/order/link">Already bought? Get your link again.</a><a href="https://weddingplannerfree.com/about">About Dream Wedding</a><a href="https://weddingplannerfree.com/editorial-policy">Editorial Policy</a><a href="https://weddingplannerfree.com/privacy">Privacy Policy</a><a href="https://weddingplannerfree.com/disclaimer">Disclaimer</a><a href="https://weddingplannerfree.com/terms">Terms of Use</a><a href="https://weddingplannerfree.com/refund-policy">Digital Product Refund Policy</a></div></div>
+      {/* The app, on every page of all four sites (task dw-store-buttons): the store
+          badges link /go/<store>, and only listed stores render. Not on /app, which has its own. */}
+      {showAppBand ? <div data-testid="footer-app" className="border-t border-linen/15"><div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-8 md:flex-row md:items-center md:justify-between md:px-8"><div><p className="font-serif text-2xl leading-tight">The whole plan, on your phone</p><p className="mt-1 text-sm leading-6 text-linen/70">Your dated checklist, payments and wedding week in the Dream Wedding app. <a href="https://weddingplannerfree.com/app" data-testid="footer-app-link" className="font-bold text-linen underline underline-offset-4">See what the app does ›</a></p></div><StoreBadges testId="footer-store-badges" className="shrink-0" /></div><p className="mx-auto max-w-[1440px] px-5 pb-6 text-xs leading-5 text-linen/55 md:px-8">{storeTrademarkLine()}</p></div> : null}
       {/* Site directory. Derived from data/seo/route_ownership.json, which is the
           same file that produces the sitemap, so a page cannot be published to
           crawlers without also being linked from every page of its own host.

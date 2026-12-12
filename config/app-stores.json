@@ -1,0 +1,19 @@
+{
+  "_about": "The one place the app's store links live, for all four sites (one Worker serves them). Every badge links to /go/<store>, which redirects here, so a click is one countable request and a URL change is one edit. A store renders only when listed is true. listed was set by reading the real listing: Google Play answered 200 for the package page; the App Store lookup API returned the app (resultCount 1, released 2026-12-09). scripts/validate/store-links.mjs re-reads both in CI and fails on a listed store that no longer answers or names a different app.",
+  "checked": "2026-12-12",
+  "stores": {
+    "google-play": {
+      "label": "Google Play",
+      "listed": true,
+      "package_id": "com.weddingchecklistpdf.dreamwedding",
+      "url": "https://play.google.com/store/apps/details?id=com.weddingchecklistpdf.dreamwedding"
+    },
+    "app-store": {
+      "label": "App Store",
+      "listed": true,
+      "app_id": "6834891267",
+      "bundle_id": "com.weddingchecklistpdf.dreamwedding",
+      "url": "https://apps.apple.com/us/app/dream-wedding-builder/id6834891267"
+    }
+  }
+}

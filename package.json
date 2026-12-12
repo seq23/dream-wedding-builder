@@ -92,6 +92,7 @@
     "validate:fulfillment-path": "node scripts/validate-fulfillment-path.mjs",
     "validate:kpi-truth": "node scripts/authority_scale/validate_kpi_truth.mjs",
     "validate:live-check": "node scripts/validate/live-check.mjs",
+    "validate:store-links": "node scripts/validate/store-links.mjs",
     "validate:no-theater": "node scripts/validate-no-theater.mjs",
     "validate:pinfeed": "vitest run tests/unit/pinfeed.test.ts",
     "validate:pinqueue": "vitest run tests/unit/pinqueue.test.ts",
