@@ -126,5 +126,17 @@
       "guides-wedding-rehearsal-timeline-04": 2,
       "x": 1
     }
+  },
+  {
+    "generated_at": "2026-12-12T06:35:52.227Z",
+    "status": "MEASURED",
+    "window": "4 day(s), 2026-12-08 to 2026-12-11",
+    "window_from": "2026-12-08",
+    "window_to": "2026-12-11",
+    "total": 0,
+    "pins_released": 12,
+    "sales": 0,
+    "signups": 0,
+    "by_variant": {}
   }
 ]

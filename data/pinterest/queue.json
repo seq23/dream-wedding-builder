@@ -8152,7 +8152,7 @@
       "description": "Learn how to choose and use a printable wedding checklist, then see real previews of the paid 13-page PDF and editable planning workbook.",
       "layout": "band-low",
       "palette": "ivory",
-      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
       "image": {
@@ -8160,7 +8160,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 227860,
+        "length": 125916,
         "text": [
           {
             "role": "headline",
@@ -8171,7 +8171,7 @@
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#F5F3ED"
+            "ground": "#F8F5F0"
           },
           {
             "role": "subline",
@@ -8181,7 +8181,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F5F3ED"
+            "ground": "#F8F5F0"
           },
           {
             "role": "brand",
@@ -8191,7 +8191,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F5F3ED"
+            "ground": "#F8F5F0"
           }
         ],
         "shape": {
@@ -12485,6 +12485,71 @@
         }
       },
       "release_date": "2026-12-07"
+    },
+    {
+      "id": "q-wedding-planner-fees-structure",
+      "seq": 0,
+      "path": "/questions/wedding-planner-fees-structure",
+      "eyebrow": "WEDDING PLANNING Q&A",
+      "headline": "Wedding planner fees\nstructure",
+      "subline": "The short answer + next steps",
+      "title": "Wedding planner fees structure",
+      "description": "Learn how wedding planners charge for their services, from flat fees to percentages, to help you decide if hiring professional help fits your wedding budget.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "topic": "checklist",
+      "search": [
+        "wedding planner fees structure"
+      ],
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "generation": "dw-v3",
+      "image": {
+        "path": "/pinterest/drip/q-wedding-planner-fees-structure.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 230135,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding planner",
+              "fees structure"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F0EADE"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The short answer + next steps"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F0EADE"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F0EADE"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      },
+      "release_date": "2026-12-12"
     }
   ],
   "pending": [],

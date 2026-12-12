@@ -1,21 +1,14 @@
 {
-  "generated_at": "2026-12-08T00:22:01.580Z",
+  "generated_at": "2026-12-12T06:35:52.227Z",
   "status": "MEASURED",
   "source": "D1 pinterest_visits (own edge page-view log, lib/pinterest-visits.ts)",
-  "window": "4 day(s), 2026-12-04 to 2026-12-07",
-  "window_from": "2026-12-04",
-  "window_to": "2026-12-07",
-  "total": 121,
-  "pins_released": 14,
+  "window": "4 day(s), 2026-12-08 to 2026-12-11",
+  "window_from": "2026-12-08",
+  "window_to": "2026-12-11",
+  "total": 0,
+  "pins_released": 12,
   "sales": 0,
   "signups": 0,
-  "by_variant": {
-    "(launch item, no utm_content)": 116,
-    "guides-rehearsal-dinner-timeline-04": 2,
-    "guides-wedding-rehearsal-timeline-04": 2,
-    "x": 1
-  },
-  "unknown_variants": [
-    "x"
-  ]
+  "by_variant": {},
+  "unknown_variants": []
 }
