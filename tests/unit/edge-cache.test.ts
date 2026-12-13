@@ -161,4 +161,29 @@ describe('edge cache for public pages', () => {
     }
     expect(objects.size).toBe(before + 1);
   });
+
+  // 13 Dec 2026: the staging page lost its noindex whenever it was answered from the shared copy, so the
+  // staging smoke went red and three of six production releases were blocked.
+  it('a page hidden from search stays hidden when it comes from the shared copy, and a public page gains no such header', async () => {
+    const objects = new Map<string, { body: string; type: string; meta: Record<string, string> }>();
+    const shared: SharedStore = {
+      get: async (k) => { const o = objects.get(k); return o ? { body: new Response(o.body).body!, httpMetadata: { contentType: o.type }, customMetadata: o.meta } : null; },
+      put: async (k, v, opts) => { objects.set(k, { body: typeof v === 'string' ? v : new TextDecoder().decode(v), type: opts.httpMetadata.contentType, meta: opts.customMetadata }); }
+    };
+    const visit = async (url: string, headers: Record<string, string>) => {
+      const c = ctx();
+      const r = await serveWithEdgeCache(get(url), 'v1', memoryCache(), c, () => page('<html>x</html>', headers), shared);
+      await Promise.all(c.pending);
+      return r;
+    };
+    const staging = 'https://dream-wedding-builder-staging.example.workers.dev/';
+    await visit(staging, { 'x-robots-tag': 'noindex, nofollow' });
+    const copy = await visit(staging, {});
+    expect(copy.headers.get('x-edge-cache')).toBe('SHARED');
+    expect(copy.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    await visit('https://weddingplannerfree.com/', {});
+    const live = await visit('https://weddingplannerfree.com/', {});
+    expect(live.headers.get('x-edge-cache')).toBe('SHARED');
+    expect(live.headers.get('x-robots-tag')).toBeNull();
+  });
 });
