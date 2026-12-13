@@ -8155,6 +8155,7 @@
       "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
+      "release_date": "2026-12-14",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-19.jpg",
         "type": "image/jpeg",
@@ -8200,8 +8201,7 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      },
-      "release_date": "2026-12-14"
+      }
     },
     {
       "id": "guides-elopement-planning-checklist-18",
@@ -12545,6 +12545,70 @@
         "shape": {
           "layout": "band-low",
           "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      },
+      "release_date": "2026-12-12"
+    },
+    {
+      "id": "q-wedding-checklist-pdf",
+      "seq": 0,
+      "path": "/questions/wedding-checklist-pdf",
+      "eyebrow": "WEDDING PLANNING Q&A",
+      "headline": "Wedding checklist\nPDF",
+      "subline": "The short answer + next steps",
+      "title": "Wedding checklist PDF",
+      "description": "Organize your wedding with a clear, dated checklist. Learn how to manage your timeline, seating plan, and tasks without the stress of a professional planner.",
+      "layout": "band-low",
+      "palette": "sage",
+      "topic": "checklist",
+      "search": [
+        "wedding checklist pdf"
+      ],
+      "art": "/pinterest/topic-art/checklist-v4-5.jpg",
+      "generation": "dw-v3",
+      "image": {
+        "path": "/pinterest/drip/q-wedding-checklist-pdf.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 181960,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding checklist PDF"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E6E8E0"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The short answer + next steps"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E6E8E0"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E6E8E0"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.788,
           "bands": 1,
           "brand": "Dream Wedding"
         }
