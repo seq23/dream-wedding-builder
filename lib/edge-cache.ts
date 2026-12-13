@@ -89,7 +89,9 @@ async function readShared(store: SharedStore | undefined, request: Request, vers
   if (!store) return null;
   const object = await store.get(sharedCopyKey(request)).catch(() => null);
   if (!object || object.customMetadata?.version !== version) return null;
-  return new Response(object.body, { status: 200, headers: { 'content-type': object.httpMetadata?.contentType ?? 'text/html; charset=utf-8' } });
+  // A preview or staging page stays hidden from search when it comes from the shared copy too.
+  const robots = object.customMetadata?.robots;
+  return new Response(object.body, { status: 200, headers: { 'content-type': object.httpMetadata?.contentType ?? 'text/html; charset=utf-8', ...(robots ? { 'x-robots-tag': robots } : {}) } });
 }
 
 /** Answers from the edge copy when there is one; otherwise asks the app and keeps a public page for next time. */
@@ -116,8 +118,9 @@ export async function serveWithEdgeCache(request: Request, version: string, cach
   if (shared) {
     const copy = response.clone();
     const contentType = response.headers.get('content-type') ?? 'text/html; charset=utf-8';
+    const robots = response.headers.get('x-robots-tag');
     ctx.waitUntil(copy.arrayBuffer().then(body => body.byteLength > SHARED_MAX_BYTES ? undefined
-      : shared.put(sharedCopyKey(request), body, { httpMetadata: { contentType }, customMetadata: { version } })).catch(() => undefined));
+      : shared.put(sharedCopyKey(request), body, { httpMetadata: { contentType }, customMetadata: { version, ...(robots ? { robots } : {}) } })).catch(() => undefined));
   }
   return response;
 }
