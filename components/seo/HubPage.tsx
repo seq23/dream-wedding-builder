@@ -19,7 +19,7 @@ import { CheckoutButton } from '@/components/CheckoutButton';
 
 type Preview = { src: string; title: string; caption: string; alt: string };
 
-export function HubPage({ slug, page }: { slug: string; page: HubPageData }) {
+export function HubPage({ slug, page }: { slug: string; page: HubPageData & { steps?: string[] } }) {
   const shape = budgetShape(slug);
   const editorial = editorialShape(slug);
   if (shape) page = { ...page, faqs: shape.faqs };
