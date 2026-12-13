@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-12T05:45:30.429Z",
+  "generated_at": "2026-12-13T04:17:47.341Z",
   "state": "slow",
   "published": 6,
   "indexed": 8,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 439,
+  "ai_bot_hits": 445,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -68,20 +68,32 @@
       "strengthen": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-11"
+    },
+    {
+      "query": "wedding planner cost",
+      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
+      "matched_by": "same wording",
+      "at": "2026-12-12"
+    },
+    {
+      "query": "diy wedding planning",
+      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "matched_by": "same wording",
+      "at": "2026-12-12"
     }
   ],
   "cap": {
     "max_live_pages": 39,
-    "live": 23,
-    "room": 16,
+    "live": 24,
+    "room": 15,
     "why": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-09",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-09"
   ],
   "lanes": {
     "ratio": {
@@ -95,7 +107,7 @@
       "hit_rate": 0
     },
     "striking": {
-      "pages": 31,
+      "pages": 32,
       "measured": 5,
       "top3": 0,
       "hit_rate": 0
@@ -148,7 +160,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 8,
+    "configured": 13,
     "built": [
       {
         "query": "how to plan a wedding in 3 months",
@@ -191,8 +203,28 @@
       {
         "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
         "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a structured list, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
+      },
+      {
+        "query": "what to book first with 6 months until the wedding",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "track wedding deposits paid and how much each set of parents gave",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "arrange seating for 100 wedding guests and print table list and place cards",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "what should a paid wedding planning kit include to be worth it",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/48937902843"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49065856483"
 }

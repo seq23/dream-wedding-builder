@@ -3390,6 +3390,24 @@
   ],
   "strengthen": [
     {
+      "query": "diy wedding planning",
+      "page": "/questions/diy-wedding-planning-checklist-printable",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-12"
+    },
+    {
+      "query": "wedding planner cost",
+      "page": "/wedding-planner-cost",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-12"
+    },
+    {
       "query": "wedding planning timeline 6 months",
       "page": "/questions/how-to-plan-a-wedding-in-3-months",
       "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",

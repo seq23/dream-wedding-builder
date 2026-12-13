@@ -1671,7 +1671,8 @@
         "diy wedding planning timeline",
         "diy wedding planning spreadsheet",
         "diy wedding planning template",
-        "wedding planning checklist printable"
+        "wedding planning checklist printable",
+        "diy wedding planning"
       ],
       "inspected_at": "2026-12-09",
       "indexed": true,
@@ -2493,7 +2494,59 @@
           "after_hash": "e98750b93cf79d804cf679a98400376372105ac7f7ac0b4ea77a3b0915f8af48"
         }
       ],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-12"
+    },
+    {
+      "slug": "wedding-checklist-pdf",
+      "query": "wedding checklist pdf",
+      "lane": "striking",
+      "priority": "wedding planning checklist",
+      "score": 30,
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/wedding-checklist-pdf.html",
+      "route": "/questions/wedding-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
+      "published_at": "2026-12-12",
+      "status": "live",
+      "hash": "a43c5990433e4067fc78a4c3cca49ec5288315539cab63c3b99142051d3b193c",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/beach-wedding-checklist-pdf.html",
+          "route": "/questions/beach-wedding-checklist-pdf",
+          "before_hash": "28d37daa0b547379502f4539f2e5cac467d1d6ba59cec4b27d878629d2342b35",
+          "after_hash": "e350a98aae25e08a9d577b9365cf54fa278e29d197b5f5aa47ae689f82dba3ad"
+        },
+        {
+          "rel": "public/questions/destination-wedding-planning-checklist-pdf.html",
+          "route": "/questions/destination-wedding-planning-checklist-pdf",
+          "before_hash": "eab3d8ec82cb90da4aa12d01accf8a3a786d738d03665c46f1c3abb379b05216",
+          "after_hash": "ff16800be4c116f1b42ad9367773256fd8bf07d4767f1a04be1597f5ef382a30"
+        }
+      ],
+      "checks": {},
+      "gate_notes": [
+        "b1 title does not put the search first"
+      ]
     }
   ],
   "dropped": [
@@ -3132,6 +3185,14 @@
       "reason": [
         "facts: needs at least 2 distinct sources whose URLs answered 200 (found 1); these failed the check, replace each with a page that exists: https://www.hitched.co.uk/wedding-planning/organising-and-planning/how-much-does-a-wedding-planner-cost/ (HTTP 403: this site refuses automated checks, so cite a different publisher)",
         "invented: unsourced price \"Full-service planning typically ranges from £3,000 to £10,000 or more, while partial planning or on-\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "wedding checklist timeline",
+      "at": "2026-12-12",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 wri\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     }
   ],
@@ -4164,6 +4225,26 @@
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "Planning a wedding in 3 months — Wedding Checklist PDF",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner cost",
+      "at": "2026-12-12",
+      "url": "https://weddingplannerfree.com/wedding-planner-cost",
+      "route": "/wedding-planner-cost",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "wedding planner cost",
+      "stage": "search"
+    },
+    {
+      "query": "diy wedding planning",
+      "at": "2026-12-12",
+      "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
+      "route": "/questions/diy-wedding-planning-checklist-printable",
+      "kind": "page",
+      "matched_by": "same wording",
+      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
       "stage": "search"
     }
   ]
