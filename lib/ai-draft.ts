@@ -37,6 +37,7 @@
 //   never the IP; both are stored as salted hashes only.
 // - Prompt-injection safety: a model's answer (and the rules parser's) passes the
 //   same whitelist (parseDraft); it is never shown as markup.
+import { JSONParser } from '@streamparser/json';
 import { budgetModes, priorityOptions } from '@/data/planning';
 import { AI_DRAFT_USED_TEXT, normalizeEmail } from '@/lib/builder-signup';
 import { daysBetween, parseDay } from '@/lib/dated-plan';
@@ -136,70 +137,29 @@ export function buildMessages(description: string, today: string) {
   ];
 }
 
-// Free reasoning models spend part of max_tokens thinking, so an answer can arrive
-// cut off mid-object (seen 6 Nov 2026 with Nemotron 3 Ultra at 500 tokens). A whole
-// object is parsed; a cut-off one keeps the complete "key": value pairs it has.
-function firstJsonObject(text: string): unknown {
-  const start = text.indexOf('{');
+// Free reasoning models spend part of max_tokens thinking, so an answer can arrive cut off
+// mid-object (seen 6 Nov 2026 with Nemotron 3 Ultra at 500 tokens). The streaming parser
+// hands over each top-level field only once its value is complete, so a cut-off answer keeps
+// the fields before the cut and never half of one ("20" of "200"). It throws at the first
+// character that is not JSON, the prose after a whole object included: what came before stands,
+// and with nothing before it the next free model is asked. A raw line break inside a string is
+// the one slip smoothed over first (between fields it is only white space).
+function firstJsonObject(text: string): Record<string, unknown> | null {
+  const start = text.search(/\{\s*"/);
   if (start < 0) return null;
-  const end = text.lastIndexOf('}');
-  if (end > start) { try { return JSON.parse(text.slice(start, end + 1)); } catch { /* fall through to salvage */ } }
-  const out: Record<string, unknown> = {};
-  const body = text.slice(start);
-  salvagePairs(body, out);
+  const out: Record<string, unknown> = Object.create(null);
+  const parser = new JSONParser({ paths: ['$.*'] });
+  parser.onValue = ({ key, value }) => { out[String(key)] = value; };
+  try { parser.write(text.slice(start).replace(/[\r\n\t]+/g, ' ')); } catch { /* the complete fields are already in out */ }
   return Object.keys(out).length ? out : null;
-}
-
-// A JSON string starting at i (text[i] === '"'): its raw content (escapes kept) and the
-// index after its closing quote, or null when it never closes (the answer was cut off).
-function readString(text: string, i: number): [string, number] | null {
-  for (let j = i + 1; j < text.length; j++) {
-    if (text[j] === '\\') { j++; continue; }
-    if (text[j] === '"') return [text.slice(i + 1, j), j + 1];
-  }
-  return null;
-}
-const skipSpace = (text: string, i: number) => { while (i < text.length && /\s/.test(text[i])) i++; return i; };
-
-// The complete "key": "value" and "key": ["a", "b"] pairs of a cut-off object, read in
-// one linear pass (a regex with nested quantifiers here was exponential: code scanning
-// js/redos). A pair whose value is cut off is left out.
-function salvagePairs(text: string, out: Record<string, unknown>) {
-  let i = text.indexOf('"');
-  while (i >= 0 && i < text.length) {
-    const key = readString(text, i);
-    if (!key) return;
-    let j = skipSpace(text, key[1]);
-    if (text[j] !== ':' || !/^\w+$/.test(key[0])) { i = text.indexOf('"', key[1]); continue; }
-    j = skipSpace(text, j + 1);
-    if (text[j] === '"') {
-      const value = readString(text, j);
-      if (!value) return;
-      out[key[0]] = value[0];
-      i = text.indexOf('"', value[1]);
-    } else if (text[j] === '[') {
-      const items: string[] = [];
-      let k = skipSpace(text, j + 1);
-      while (text[k] === '"') {
-        const item = readString(text, k);
-        if (!item) return;
-        items.push(item[0]);
-        k = skipSpace(text, item[1]);
-        if (text[k] === ',') k = skipSpace(text, k + 1);
-      }
-      if (text[k] === ']') out[key[0]] = items;
-      i = text.indexOf('"', k);
-    } else i = text.indexOf('"', j);
-  }
 }
 
 const plainText = (value: unknown, max: number) => typeof value === 'string' ? value.replace(/[<>\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, max) : '';
 
 /** Keeps only whitelisted fields of the right type and size. The model is never trusted. */
 export function parseDraft(content: string, today: string): AiDraftFields | null {
-  const raw = firstJsonObject(content);
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  const r = raw as Record<string, unknown>;
+  const r = firstJsonObject(content);
+  if (!r) return null;
   const draft: AiDraftFields = { weddingDate: '', guestCount: '', locations: '', season: '', budgetTarget: '', budgetMode: '', priorities: [], notes: [] };
 
   const day = parseDay(r.weddingDate);

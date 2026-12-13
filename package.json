@@ -121,6 +121,7 @@
     "deploy:staging": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/deploy/staging-release.mjs"
   },
   "dependencies": {
+    "@streamparser/json": "^0.0.26",
     "file-type": "22.3.0",
     "next": "15.5.29",
     "react": "^19.2.1",

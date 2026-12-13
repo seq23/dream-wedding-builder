@@ -185,6 +185,35 @@ describe('AI draft: the model is never trusted', () => {
     expect(parseDraft(cut, TODAY)).toMatchObject({ weddingDate: '2027-06-15', guestCount: '200', locations: 'Memphis', season: 'summer', priorities: ['Food + Bar', 'Photography'], budgetTarget: '' });
   });
 
+  const cutOff: [string, string, Record<string, unknown>][] = [
+    ['keeps a guest count written as a bare number', '{"guestCount": 200, "locations": "Memphis", "seas', { guestCount: '200', locations: 'Memphis', season: '' }],
+    ['never keeps half a number', '{"locations": "Memphis", "guestCount": 20', { locations: 'Memphis', guestCount: '' }],
+    ['never keeps half a word', '{"guestCount": "200", "locations": "Mem', { guestCount: '200', locations: '' }],
+    ['never keeps half a list', '{"guestCount": "200", "priorities": ["Photography", "Flo', { guestCount: '200', priorities: [] }],
+    ['reads accents and quotes as written', '{"locations": "Ch\\u00e2teau \\"Bel\\"", "se', { locations: 'Château "Bel"' }],
+    ['does not read a nested field as a top-level one', '{"meta": {"guestCount": "999"}, "locations": "Memphis", "x', { guestCount: '', locations: 'Memphis' }],
+    ['does not read fields through __proto__', '{"__proto__": {"guestCount": "999"}, "locations": "Memphis", "x', { guestCount: '', locations: 'Memphis' }]
+  ];
+  it.each(cutOff)('a cut-off answer %s', (_name, content, expected) => {
+    expect(parseDraft(content, TODAY)).toMatchObject(expected);
+  });
+
+  it('text around the object, braces included, is ignored', () => {
+    const whole = { guestCount: '200', locations: 'Memphis' };
+    const json = JSON.stringify(whole);
+    for (const content of [json, '```json\n' + json + '\n```', json + ' Hope it helps :}', 'I will fill {fields} now: ' + json]) {
+      expect(parseDraft(content, TODAY), content).toMatchObject(whole);
+    }
+  });
+
+  it('a malformed answer keeps the fields before the fault; with none it is null, so the next model is asked', () => {
+    expect(parseDraft('{"locations": "Memphis", // city\n "guestCount": "200"}', TODAY)).toMatchObject({ locations: 'Memphis', guestCount: '' });
+    expect(parseDraft('{"notes": ["bring a\nfan"], "locations": "Memphis"}', TODAY)).toMatchObject({ locations: 'Memphis', notes: ['bring a fan'] });
+    for (const content of ['', '{', '{"', '{"locations"', '{"locations":', "{'locations': 'Memphis'}", '[]', 'null']) {
+      expect(parseDraft(content, TODAY), content).toBeNull();
+    }
+  });
+
   it('an answer with nothing usable is null, never an empty plan', () => {
     expect(parseDraft('I cannot help with that', TODAY)).toBeNull();
     expect(parseDraft(JSON.stringify({ notes: ['x y z'] }), TODAY)).toBeNull();
