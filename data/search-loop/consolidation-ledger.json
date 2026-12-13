@@ -9,6 +9,24 @@
       "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingchecklistpdf.com-fold-root)",
       "redirect": "/trends -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
       "moved": "The standout ideas catalogue (every idea in data/trends.ts with its filters and Add-to-plan), its intro, the line on turning an idea into a booked line item, and the idea submission form now sit in the homepage's #standout-ideas section; the free planner's 'See every standout idea' link points there."
+    },
+    {
+      "at": "2026-12-13",
+      "from": "/backyard-wedding-planning",
+      "into": "/",
+      "query": null,
+      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root; published 2026-09-02, >90 days old)",
+      "redirect": "/backyard-wedding-planning -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "moved": "The backyard infrastructure breakdown (what the house must supply, <50 / 50-75 / >75 guest-count comparison table, 5-step property audit, and backyard tradeoffs) now sits in the homepage's #backyard-wedding-planning section under #planning-scenarios."
+    },
+    {
+      "at": "2026-12-13",
+      "from": "/what-to-do-6-months-before-the-wedding",
+      "into": "/",
+      "query": null,
+      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root; published 2026-09-02, >90 days old)",
+      "redirect": "/what-to-do-6-months-before-the-wedding -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "moved": "The 12/9/6/3/1-month wedding planning sequence, urgent vs non-urgent lead-time distinction at 6 months, and the four-item wedding dependency chain now sit in the homepage's #six-months-before-wedding section under #planning-scenarios."
     }
   ]
 }

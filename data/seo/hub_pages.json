@@ -543,6 +543,14 @@
       "h1": "Wedding timeline template",
       "intro": "A useful wedding timeline is a coordination document, not just a list of ceremony and reception moments. It connects locations, owners, vendor arrivals, setup, travel, photography, meals, and handoffs.",
       "direct_answer": "A usable wedding timeline needs a master schedule plus vendor arrivals, role-specific handoffs, locations, dependencies, buffers, and confirmations. The preview below shows those real paid-file views without giving away the editable template.",
+      "steps": [
+        "Lock the venue's contracted access window, guest arrival window, and hard exit time before scheduling anything else.",
+        "Place immovable anchors on the master grid: ceremony start and duration, meal service, sunset or photo window, and transportation departures.",
+        "Work backward from ceremony start to set hair and makeup, getting-ready, portrait, and vendor load-in times, then work forward through cocktail hour, reception events, and breakdown.",
+        "Insert explicit buffer rows for travel, room flips, elevator or parking transfers, and family-photo grouping instead of hiding padding inside task durations.",
+        "Cut filtered role-specific handoff views for the couple, wedding party, photographer, caterer, venue, and DJ from that single master schedule.",
+        "Confirm every arrival, setup, and clearance time in writing with the responsible vendor, then freeze and date the final version."
+      ],
       "sections": [
         {
           "heading": "Start with immovable anchors",
@@ -633,15 +641,15 @@
       "faqs": [
         {
           "question": "What should be included in a wedding timeline?",
-          "answer": "Include fixed anchors, preparation, vendor arrivals, setup, photography, travel, guest movement, ceremony, reception events, breakdown, owners, locations, and buffers."
+          "answer": "A complete wedding timeline includes fixed venue access and exit anchors, getting-ready milestones, vendor arrival and load-in windows, photography blocks, travel between locations, ceremony cues, reception service and speeches, and end-of-night breakdown. Every line should name an owner, a location, any preceding dependency, and an explicit buffer so transitions stay on track."
         },
         {
           "question": "How much buffer should a wedding timeline have?",
-          "answer": "The right buffer depends on travel, venue access, group size, elevators, parking, photography, and setup. Confirm with the people responsible rather than applying one universal number."
+          "answer": "Buffer time depends on real movement constraints: travel distance, weekend traffic, venue elevator or loading-dock access, guest group size, parking transfers, photography family gathering, and catering room flips. Confirm setup and transition durations directly with your venue, photographer, and transport provider instead of guessing or applying one universal padding rule."
         },
         {
           "question": "Can the CSV be used in Google Sheets?",
-          "answer": "Yes. Import it into Google Sheets, Excel, Numbers, or another compatible spreadsheet tool."
+          "answer": "Yes. The paid Wedding Timeline Template includes both an editable XLSX workbook and a setup CSV that you can import directly into Google Sheets, Microsoft Excel, Apple Numbers, or another compatible spreadsheet app. After importing, verify time formatting and print ranges before sharing filtered handoff views with your vendors and wedding party."
         }
       ],
       "related": [
@@ -661,6 +669,14 @@
       "h1": "Wedding seating chart planner",
       "intro": "A seating chart is complete only when every confirmed guest is assigned or visibly unresolved, table capacities are respected, and the final data can be handed to the venue, caterer, and stationery team.",
       "direct_answer": "A seating chart should reconcile every confirmed guest against table capacity while carrying meals, allergies, accessibility needs, children, and vendor handoff details. The paid-product preview shows how those views are organized.",
+      "steps": [
+        "Build one confirmed guest master with one row per person carrying stable display and sort names, household or social group, RSVP status, meal choice, allergies, accessibility needs, and child or high-chair requirements.",
+        "Enter the venue's approved table types, table labels, maximum and comfortable capacities, accessible routes, and service clearance rules from the floor plan.",
+        "Group households, partners, caregivers, and social circles first, placing guests with mobility, hearing, or high-chair needs at venue-confirmed accessible positions.",
+        "Assign every remaining confirmed guest to a table without exceeding approved capacity, keeping any undecided guests visibly marked as unassigned.",
+        "Reconcile confirmed RSVP totals against assigned plus intentionally unresolved counts, then verify meal counts, allergies, and accessibility notes table by table.",
+        "Freeze one dated version, verify alphabetical and table-order exports match, and log any late RSVP substitutions through a single owner."
+      ],
       "sections": [
         {
           "heading": "Use the confirmed guest list as the source of truth",
@@ -744,15 +760,15 @@
       "faqs": [
         {
           "question": "How do I make a wedding seating chart?",
-          "answer": "Use one confirmed guest list, venue-approved table capacities, household and social grouping, special-needs fields, and a final reconciliation between confirmed and assigned guests."
+          "answer": "Start with one confirmed guest master holding one row per person with household, RSVP status, meal choice, allergies, accessibility needs, and child seating. Enter the venue's approved table sizes and capacities, place households and accessibility needs first, assign remaining confirmed guests without exceeding capacity, and reconcile totals before exporting alphabetical and table-order lists."
         },
         {
           "question": "How many people should sit at a wedding table?",
-          "answer": "Capacity depends on table size, chairs, place settings, service style, room layout, and venue rules. Confirm the approved and comfortable capacity with the venue or rental provider."
+          "answer": "Table capacity depends on the exact table shape and dimensions, chair width, place settings, family-style or plated service, centerpieces, and room clearance. Always confirm both the maximum and comfortable seating capacity directly with your venue or rental provider before assigning guests, and count high chairs and mobility spaces against the table total."
         },
         {
           "question": "When should the seating chart be final?",
-          "answer": "Finalize after the venue and caterer require final counts, while leaving a controlled process for late cancellations or approved substitutions."
+          "answer": "Freeze and date your seating chart right after the final headcount deadline required by your venue and caterer so escort cards, table lists, and meal counts all match one version. Keep a single person in charge of logging any late RSVP cancellations or approved seat substitutions and reissuing updated handoff sheets."
         }
       ],
       "related": [

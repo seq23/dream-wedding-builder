@@ -11,6 +11,9 @@ import { plannerHref } from '@/lib/planner-seed';
 import { PlannerCta } from '@/components/PlannerCta';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { PageByline, bylineAuthorFields } from '@/components/seo/PageByline';
+import { ORGANIZATION_ID } from '@/lib/site-home';
+import { questionHeading } from '@/lib/question-heading';
 
 // One renderer, six hand-written records. The records carry genuinely different
 // content - different questions, different answers, different tables - so this is
@@ -41,8 +44,8 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     description: landing.description,
     mainEntityOfPage: canonical,
     ...dateModifiedFor(`/${landing.slug}`),
-    ...budgetArticleFields(landing.slug),
-    publisher: { '@type': 'Organization', name: 'Dream Wedding Builder', url: 'https://weddingplannerfree.com/' }
+    ...(shape ? budgetArticleFields(landing.slug) : bylineAuthorFields(landing.host, `/${landing.slug}`)),
+    publisher: { '@id': ORGANIZATION_ID }
   };
   const faq = {
     '@context': 'https://schema.org',
@@ -71,6 +74,12 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
 
     {children}
 
+    {landing.steps && <section className="rounded-[12px] bg-white p-7 md:p-9" data-testid="landing-steps">
+      <h2 className="font-serif text-4xl">{landing.steps.heading}</h2>
+      {landing.steps.intro && <p className="mt-4 text-base leading-7 text-charcoal/70">{landing.steps.intro}</p>}
+      <ol className="mt-5 list-decimal space-y-3 pl-6 text-base leading-7 text-charcoal/80">{landing.steps.items.map((item) => <li key={item}>{item}</li>)}</ol>
+    </section>}
+
     {landing.table && <section className="rounded-[12px] bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">{landing.table.caption}</h2>
       <div className="mt-5 overflow-x-auto">
@@ -83,7 +92,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     </section>}
 
     {landing.sections.map((section) => <section key={section.heading} className="rounded-[12px] bg-white p-7 md:p-9">
-      <h2 className="font-serif text-4xl md:text-5xl">{shape ? (landing.slug === 'wedding-cost-per-guest' ? ['Which costs change with the guest count?', 'What does cost per guest tell me?', 'What can I change if the budget does not fit?'] : ['How do I compare wedding budget tradeoffs?', 'Which tradeoffs can reduce the total?', 'Which cuts can create extra costs?'])[landing.sections.indexOf(section)] ?? section.heading : section.heading}</h2>
+      <h2 className="font-serif text-4xl md:text-5xl">{shape ? (landing.slug === 'wedding-cost-per-guest' ? ['Which costs change with the guest count?', 'What does cost per guest tell me?', 'What can I change if the budget does not fit?'] : ['How do I compare wedding budget tradeoffs?', 'Which tradeoffs can reduce the total?', 'Which cuts can create extra costs?'])[landing.sections.indexOf(section)] ?? section.heading : questionHeading(section.heading)}</h2>
       {section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-base leading-7 text-charcoal/70">{paragraph}</p>)}
       {section.bullets && <ul className="mt-5 grid gap-3">{section.bullets.map((item) => <li key={item} className="rounded-2xl bg-ivory p-4 leading-7">{item}</li>)}</ul>}
     </section>)}
@@ -106,7 +115,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     </section>
     {!shape && <PlannerCta label={landing.ctaLabel} seed={landing.seed} />}
 
-    <section id={shape ? "budget-faq" : undefined}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">Frequently asked questions</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
+    <section id={shape ? "budget-faq" : "landing-faq"}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">Frequently asked questions</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details open key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
 
     {landing.seeAlso?.length ? <section className="no-print rounded-[12px] border border-charcoal/10 bg-white p-7" data-testid="landing-see-also">
       <h2 className="font-serif text-4xl">Also on this site</h2>
@@ -126,6 +135,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     </section>}
 
     <footer className="rounded-[12px] border border-charcoal/10 bg-white p-6 text-sm leading-6 text-midnight-muted">{landing.verificationBoundary}</footer>
+    {!shape && <PageByline path={`/${landing.slug}`} />}
     {shape && <><p>What this guide is best for: comparing your own wedding scenarios before you book. <Link href={hrefFrom(landing.host, `${product?.route}?page_kind=landing&slug=${landing.slug}`)}>Review {product?.name} — ${product?.price}</Link></p><BudgetEvidence slug={landing.slug} /></>}
     <JsonLd data={[article, faq]} />
   </article>;

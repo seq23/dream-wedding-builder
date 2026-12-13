@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import content from '@/data/seo/budget_page_shape.json';
 
-export function budgetShape(slug: string) {
-  return (content as Record<string, typeof content['wedding-budget-spreadsheet']>)[slug];
+export type BudgetShapeTable = { heading: string; headers: string[]; rows: string[][]; note?: string };
+export type BudgetShape = typeof content['wedding-budget-spreadsheet'] & { table?: BudgetShapeTable; section_headings?: Record<string, string> };
+
+export function budgetShape(slug: string): BudgetShape | undefined {
+  return (content as Record<string, BudgetShape>)[slug];
 }
 
 export function BudgetEvidence({ slug }: { slug: string }) {

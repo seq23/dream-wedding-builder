@@ -73,7 +73,26 @@
       }
     ],
     "published": "2026-08-27",
-    "updated": "2026-11-02"
+    "updated": "2026-12-13",
+    "section_headings": {
+      "Six columns, because one number answers nothing": "Why does a wedding budget template need six separate columns?",
+      "Preserve the estimate after the contract arrives": "Why should you preserve the original estimate after signing a contract?",
+      "Total by due month, not only by category": "Why should you total wedding costs by due month instead of only by category?",
+      "Give the additions their own lines": "Where should taxes, service charges, delivery, and gratuities go in the budget?"
+    },
+    "table": {
+      "heading": "Which columns belong in a wedding budget template?",
+      "headers": ["Column", "What it records", "Why it stays separate"],
+      "rows": [
+        ["Estimate", "Initial planning assumption before vendor quotes arrive", "Shows whether your remaining estimates run high or low once contracts settle"],
+        ["Quote received", "Written vendor figure with its issue date and expiration date", "Prevents expired or verbal proposals from being treated as locked commitments"],
+        ["Contracted amount", "Signed agreement total with a document reference", "Separates legally committed spend from provisional estimates"],
+        ["Paid to date", "Cleared deposits and installments matched to receipts", "Reconciles actual cash outflow against vendor statements"],
+        ["Balance outstanding", "Formula: contracted amount minus paid to date", "Updates automatically when payments post so remaining liability stays exact"],
+        ["Due month", "Calendar month each unpaid balance falls due", "Reveals cash-flow spikes that category totals hide"]
+      ],
+      "note": "Keep tax, service charge, delivery, overtime, and gratuity on separate rows beneath the vendor so every figure reconciles against the written invoice."
+    }
   },
   "wedding-budget-calculator": {
     "definition": "A wedding budget calculator is a set of formulas that compares a spending ceiling with planned costs, signed commitments and payments. It can show remaining capacity and balances, but its result depends on complete inputs, consistent categories and verified quotes rather than automatically knowing what a particular wedding will cost.",
@@ -92,7 +111,24 @@
       }
     ],
     "published": "2026-08-27",
-    "updated": "2026-11-02"
+    "updated": "2026-12-13",
+    "section_headings": {
+      "Calculate downward from what exists": "How do you calculate a wedding budget downward from what you can spend?",
+      "Separate fixed costs from per-guest costs before dividing": "Why should you separate fixed costs from per-guest costs before dividing?",
+      "Add the three lines that are usually missing": "Which three hidden lines are usually missing from a wedding budget calculation?",
+      "Test the answer against a lower guest count": "How do you test your wedding budget against a lower guest count?"
+    },
+    "table": {
+      "heading": "Which wedding costs stay fixed and which scale per guest?",
+      "headers": ["Cost group", "Typical categories", "Moves with guest count?", "How to handle in the calculation"],
+      "rows": [
+        ["Fixed costs", "Venue hire, photography, video, attire, officiant, stationery design, planner fee", "No", "Subtract the full fixed block from your confirmed total before dividing"],
+        ["Per-guest costs", "Catering, bar, rentals and place settings, favors, printed stationery, shuttles", "Yes — directly", "Divide the post-fixed remainder by your guest ceiling to test real catering quotes"],
+        ["Mixed costs", "Florals (ceremony installation plus per-table centerpieces), linens, table rentals", "Steps by table count", "Split the fixed installation line from the per-table line so headcount tests stay honest"],
+        ["Contract additions", "Sales tax, service charge, overtime rates, gratuities", "Scales on subtotal or hours", "Read exact percentages from the written contract and add them before comparing totals"]
+      ],
+      "note": "Re-run the downward calculation at two lower guest counts before signing catering contracts to see how much headroom a smaller list creates."
+    }
   },
   "wedding-budget-spreadsheet-categories": {
     "definition": "Wedding budget spreadsheet categories are groups of related expenses used to compare a spending plan with quotes and payments. They help couples spot omitted charges, assign each vendor to a clear place and preserve useful detail without counting the same expense in both a main category and a subcategory.",
