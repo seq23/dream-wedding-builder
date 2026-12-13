@@ -71,6 +71,12 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
 
     {children}
 
+    {landing.steps && <section className="rounded-[12px] bg-white p-7 md:p-9" data-testid="landing-steps">
+      <h2 className="font-serif text-4xl">{landing.steps.heading}</h2>
+      {landing.steps.intro && <p className="mt-4 text-base leading-7 text-charcoal/70">{landing.steps.intro}</p>}
+      <ol className="mt-5 list-decimal space-y-3 pl-6 text-base leading-7 text-charcoal/80">{landing.steps.items.map((item) => <li key={item}>{item}</li>)}</ol>
+    </section>}
+
     {landing.table && <section className="rounded-[12px] bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">{landing.table.caption}</h2>
       <div className="mt-5 overflow-x-auto">

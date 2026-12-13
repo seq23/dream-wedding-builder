@@ -543,6 +543,14 @@
       "h1": "Wedding timeline template",
       "intro": "A useful wedding timeline is a coordination document, not just a list of ceremony and reception moments. It connects locations, owners, vendor arrivals, setup, travel, photography, meals, and handoffs.",
       "direct_answer": "A usable wedding timeline needs a master schedule plus vendor arrivals, role-specific handoffs, locations, dependencies, buffers, and confirmations. The preview below shows those real paid-file views without giving away the editable template.",
+      "steps": [
+        "Lock the venue's contracted access window, guest arrival window, and hard exit time before scheduling anything else.",
+        "Place immovable anchors on the master grid: ceremony start and duration, meal service, sunset or photo window, and transportation departures.",
+        "Work backward from ceremony start to set hair and makeup, getting-ready, portrait, and vendor load-in times, then work forward through cocktail hour, reception events, and breakdown.",
+        "Insert explicit buffer rows for travel, room flips, elevator or parking transfers, and family-photo grouping instead of hiding padding inside task durations.",
+        "Cut filtered role-specific handoff views for the couple, wedding party, photographer, caterer, venue, and DJ from that single master schedule.",
+        "Confirm every arrival, setup, and clearance time in writing with the responsible vendor, then freeze and date the final version."
+      ],
       "sections": [
         {
           "heading": "Start with immovable anchors",
@@ -661,6 +669,14 @@
       "h1": "Wedding seating chart planner",
       "intro": "A seating chart is complete only when every confirmed guest is assigned or visibly unresolved, table capacities are respected, and the final data can be handed to the venue, caterer, and stationery team.",
       "direct_answer": "A seating chart should reconcile every confirmed guest against table capacity while carrying meals, allergies, accessibility needs, children, and vendor handoff details. The paid-product preview shows how those views are organized.",
+      "steps": [
+        "Build one confirmed guest master with one row per person carrying stable display and sort names, household or social group, RSVP status, meal choice, allergies, accessibility needs, and child or high-chair requirements.",
+        "Enter the venue's approved table types, table labels, maximum and comfortable capacities, accessible routes, and service clearance rules from the floor plan.",
+        "Group households, partners, caregivers, and social circles first, placing guests with mobility, hearing, or high-chair needs at venue-confirmed accessible positions.",
+        "Assign every remaining confirmed guest to a table without exceeding approved capacity, keeping any undecided guests visibly marked as unassigned.",
+        "Reconcile confirmed RSVP totals against assigned plus intentionally unresolved counts, then verify meal counts, allergies, and accessibility notes table by table.",
+        "Freeze one dated version, verify alphabetical and table-order exports match, and log any late RSVP substitutions through a single owner."
+      ],
       "sections": [
         {
           "heading": "Use the confirmed guest list as the source of truth",

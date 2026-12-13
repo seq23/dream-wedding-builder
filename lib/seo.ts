@@ -27,6 +27,7 @@ export type HubBundleOffer = {
 };
 export type HubPage = {
   title: string; description: string; host: string; eyebrow: string; h1: string; intro: string; direct_answer: string;
+  steps?: string[];
   sections: HubSection[]; table: { headers: string[]; rows: string[][] }; faqs: { question: string; answer: string }[];
   related: string[]; asset?: { label: string; href: string; secondary_label?: string; secondary_href?: string } | null;
   product_id: string; schema: string; printable?: boolean; bundle_offer?: HubBundleOffer;

@@ -33,6 +33,12 @@ export interface LandingTable {
   note: string;
 }
 
+export interface LandingSteps {
+  heading: string;
+  intro?: string;
+  items: string[];
+}
+
 /** A dated outside source for a fact on the page; rendered under "Sources". */
 export interface LandingSource {
   label: string;
@@ -63,6 +69,7 @@ export interface PlannerLanding {
   /** The complete general answer, given before anything is asked of the reader. */
   directAnswer: string[];
   sections: LandingSection[];
+  steps?: LandingSteps;
   table?: LandingTable;
   faqs: { question: string; answer: string }[];
   /** What the planner does that this page cannot. If this is weak, the page is a blog post. */
@@ -348,6 +355,27 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       }
     ],
+    steps: {
+      heading: 'What order should I check a backyard property in?',
+      intro: 'Run these five checks on the actual property before booking a caterer, tent company, or rental package.',
+      items: [
+        'Confirm municipal permits, noise ordinances, amplified-music curfews, tent permits, and street-parking rules with the local authority.',
+        'Walk the property to verify level dry ground, septic or irrigation zones, electrical capacity, catering staging space, and truck access for deliveries.',
+        'Check whether the house has an indoor space that holds every guest; if not, treat a tent and flooring as mandatory line items rather than a rain contingency.',
+        'Confirm homeowner policy coverage, event liability insurance requirements, and neighbor notice before signing vendor deposits.',
+        'Price the complete infrastructure stack (tent, flooring, generator, restroom trailer, lighting, kitchen staging, waste removal, and labor) side by side against a mid-tier venue quote.'
+      ]
+    },
+    table: {
+      caption: 'How backyard wedding infrastructure compares by guest count',
+      columns: ['Guest count', 'Tent & flooring', 'Restrooms & power', 'Kitchen & parking', 'Cost vs. mid-tier venue'],
+      rows: [
+        ['Under 50 guests', 'Optional only if the house holds everyone indoors; otherwise required', 'Household plumbing and power may suffice if checked in advance', 'Existing driveway or street parking and indoor staging often workable', 'Usually cheaper, sometimes meaningfully so'],
+        ['50 to 75 guests', 'Tent, sidewalls, lighting, and flooring frequently decide the budget', 'Restroom trailer and dedicated generator become standard', 'Catering prep tent and parking plan usually needed', 'Close call; often turns on whether a tent is required'],
+        ['Above 75 guests', 'Full tent, subflooring, and lighting package required', 'Luxury restroom trailer, quiet generator, and cable distribution required', 'Commercial kitchen staging, delivery access, and traffic control required', 'Usually more expensive than a venue that already owns these items']
+      ],
+      note: 'General planning comparison, not a vendor quote. Property layout, local permit rules, and regional rental rates shift each row; verify against written local quotes before committing.'
+    },
     faqs: [
       { question: 'Is a backyard wedding cheaper?', answer: 'Under roughly 50 guests on a suitable property, usually yes. Above roughly 75, usually no — tent, flooring, generator, restroom trailers, kitchen staging, and the labour to install and strike them typically exceed the site fee of a venue that already owns those things.' },
       { question: 'Do I need a tent for a backyard wedding?', answer: 'If there is no indoor space that can hold every guest, yes, and it should be budgeted as a certainty rather than a contingency. A tent booked as a last-minute rain response is not a rain plan.' },
