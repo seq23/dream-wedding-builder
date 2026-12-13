@@ -137,9 +137,15 @@
   "wedding-seating-chart-template": {
     "definition": "A wedding seating chart template is a guest record and table assignment structure used to prepare a reception layout. Each guest has a row connecting their RSVP, household, table and relevant service needs. The same records can support escort cards and catering handoffs without maintaining competing lists of names and meals.",
     "published": "2026-08-27",
-    "updated": "2026-11-03",
+    "updated": "2026-12-13",
     "fields": [],
-    "sections": []
+    "sections": [],
+    "section_headings": {
+      "The template is a data structure before it is a diagram": "Why should a wedding seating chart start as a structured table before a diagram?",
+      "One row per guest, always": "Why should a seating chart template keep one row per guest?",
+      "Design the template so a late change is one edit": "How do you design a seating chart template so a late RSVP is one edit?",
+      "Two outputs, one source": "Which two seating exports do you need from one guest list?"
+    }
   },
   "wedding-day-timeline-template": {
     "definition": "A wedding day timeline template is an editable schedule with fields for activity, start, finish, location and owner. It turns ceremony and venue constraints into instructions that other people can follow. Its role-specific views show each supplier their own arrivals, dependencies and releases while preserving a single master schedule.",

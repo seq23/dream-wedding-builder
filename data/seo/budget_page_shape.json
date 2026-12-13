@@ -73,7 +73,13 @@
       }
     ],
     "published": "2026-08-27",
-    "updated": "2026-11-02",
+    "updated": "2026-12-13",
+    "section_headings": {
+      "Six columns, because one number answers nothing": "Why does a wedding budget template need six separate columns?",
+      "Preserve the estimate after the contract arrives": "Why should you preserve the original estimate after signing a contract?",
+      "Total by due month, not only by category": "Why should you total wedding costs by due month instead of only by category?",
+      "Give the additions their own lines": "Where should taxes, service charges, delivery, and gratuities go in the budget?"
+    },
     "table": {
       "heading": "Which columns belong in a wedding budget template?",
       "headers": ["Column", "What it records", "Why it stays separate"],
@@ -105,7 +111,13 @@
       }
     ],
     "published": "2026-08-27",
-    "updated": "2026-11-02",
+    "updated": "2026-12-13",
+    "section_headings": {
+      "Calculate downward from what exists": "How do you calculate a wedding budget downward from what you can spend?",
+      "Separate fixed costs from per-guest costs before dividing": "Why should you separate fixed costs from per-guest costs before dividing?",
+      "Add the three lines that are usually missing": "Which three hidden lines are usually missing from a wedding budget calculation?",
+      "Test the answer against a lower guest count": "How do you test your wedding budget against a lower guest count?"
+    },
     "table": {
       "heading": "Which wedding costs stay fixed and which scale per guest?",
       "headers": ["Cost group", "Typical categories", "Moves with guest count?", "How to handle in the calculation"],

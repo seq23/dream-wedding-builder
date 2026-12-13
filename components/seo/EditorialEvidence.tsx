@@ -1,6 +1,7 @@
 import shapes from '@/data/seo/editorial_page_shape.json';
 import { ORGANIZATION_ID } from '@/lib/site-home';
-export const editorialShape = (slug: string) => (shapes as Record<string, typeof shapes['wedding-day-timeline']>)[slug];
+export type EditorialShape = typeof shapes['wedding-day-timeline'] & { section_headings?: Record<string, string> };
+export const editorialShape = (slug: string): EditorialShape | undefined => (shapes as Record<string, EditorialShape>)[slug];
 export function editorialArticleFields(slug: string) {
   const shape = editorialShape(slug);
   return { author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Dream Wedding Builder' }, ...(shape ? { datePublished: shape.published, dateModified: shape.updated } : {}), speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.definition', '#guide-faq'] } };

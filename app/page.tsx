@@ -159,6 +159,66 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
     </details>
   </section>
 
+  {/* Folded from /backyard-wedding-planning and /what-to-do-6-months-before-the-wedding
+      on 13 Dec 2026 (Search Readiness f4: 90 days with zero Search Console impressions;
+      both routes 301 here via data/seo/page_rescue.json and are logged in
+      data/search-loop/consolidation-ledger.json). */}
+  <section id="planning-scenarios" aria-labelledby="planning-scenarios-heading" className="scroll-mt-24 rounded-[12px] border border-charcoal/10 bg-white p-7 md:p-10" data-testid="home-planning-scenarios">
+    <p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Common planning scenarios</p>
+    <h2 id="planning-scenarios-heading" className="mt-3 font-serif text-4xl md:text-5xl">How do backyard weddings and 6-month timelines change the checklist?</h2>
+    <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">Two situations reshape a standard checklist immediately: turning a private property into a working venue, and planning on a compressed six-month clock. The full checklists and infrastructure breakdowns live below.</p>
+    <details id="backyard-wedding-planning" className="mt-6 rounded-[12px] border border-charcoal/10 bg-ivory/50 p-5 md:p-6">
+      <summary className="cursor-pointer font-serif text-2xl">Backyard wedding planning: what a free venue actually adds back</summary>
+      <div className="mt-4 space-y-5 text-base leading-7 text-charcoal/75">
+        <p>A backyard wedding removes the site fee and adds everything the site fee paid for: power, water, level ground, shelter, restrooms, catering staging, parking, waste removal, insurance, and setup/strike labor. Under roughly 50 guests at a house with parking, a flat lawn, and an indoor fallback, a backyard is usually cheaper. Above roughly 75 guests, tenting, flooring, generators, and restroom trailers typically push the total past a mid-tier venue that already owns those items.</p>
+        <h3 className="font-serif text-2xl text-charcoal">What order should I check a backyard property in?</h3>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>Confirm municipal permits, noise ordinances, amplified-music curfews, tent permits, and street-parking rules with the local authority.</li>
+          <li>Walk the property to verify level dry ground, septic or irrigation zones, electrical capacity, catering staging space, and delivery truck access.</li>
+          <li>Check whether the house holds every guest indoors; if not, budget a tent, sidewalls, and flooring as a certainty rather than a last-minute rain backup.</li>
+          <li>Confirm homeowner policy limits, event liability insurance, and neighbor notice before signing vendor deposits.</li>
+          <li>Price the full infrastructure stack (tent, flooring, quiet generator, restroom trailer, lighting, kitchen staging, waste haul-away, and labor) side by side against a mid-tier venue quote.</li>
+        </ol>
+        <h3 className="font-serif text-2xl text-charcoal">How does backyard wedding infrastructure compare by guest count?</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
+            <thead><tr><th scope="col" className="border-b border-charcoal/15 p-3 font-bold">Guest count</th><th scope="col" className="border-b border-charcoal/15 p-3 font-bold">Tent &amp; flooring</th><th scope="col" className="border-b border-charcoal/15 p-3 font-bold">Restrooms &amp; power</th><th scope="col" className="border-b border-charcoal/15 p-3 font-bold">Cost vs. mid-tier venue</th></tr></thead>
+            <tbody>
+              <tr><td className="border-b border-charcoal/10 p-3">Under 50 guests</td><td className="border-b border-charcoal/10 p-3">Optional only if the house holds everyone indoors</td><td className="border-b border-charcoal/10 p-3">Household plumbing and circuits may suffice if verified</td><td className="border-b border-charcoal/10 p-3">Usually cheaper on a suitable property</td></tr>
+              <tr><td className="border-b border-charcoal/10 p-3">50 to 75 guests</td><td className="border-b border-charcoal/10 p-3">Tent, sidewalls, lighting, and flooring decide the budget</td><td className="border-b border-charcoal/10 p-3">Restroom trailer and dedicated generator become standard</td><td className="border-b border-charcoal/10 p-3">Close call; turns on whether a tent is required</td></tr>
+              <tr><td className="border-b border-charcoal/10 p-3">Above 75 guests</td><td className="border-b border-charcoal/10 p-3">Full tent, subflooring, and lighting package required</td><td className="border-b border-charcoal/10 p-3">Luxury restroom trailer, quiet generator, and cable ramps</td><td className="border-b border-charcoal/10 p-3">Usually more expensive than a venue that owns these items</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul className="grid gap-2 text-sm md:grid-cols-2">
+          <li className="rounded-xl bg-white p-3">What the house must supply: electrical capacity, level ground away from septic or irrigation lines, caterer prep space, delivery truck width, neighbor notice, and waste haul-away.</li>
+          <li className="rounded-xl bg-white p-3">What a backyard buys that venues rarely sell: flexible hours, no forced vendor list, no food-and-beverage minimum, and family meaning.</li>
+        </ul>
+      </div>
+    </details>
+    <details id="six-months-before-wedding" className="mt-4 rounded-[12px] border border-charcoal/10 bg-ivory/50 p-5 md:p-6">
+      <summary className="cursor-pointer font-serif text-2xl">What to do 6 months before the wedding (and the dependency chain)</summary>
+      <div className="mt-4 space-y-5 text-base leading-7 text-charcoal/75">
+        <p>At six months out, the job is converting shortlists into signed contracts. Six months is the last comfortable window to change venue, date, or guest count before changes become recovery work. Urgent items are anything with a lead time you do not control: attire ordering plus alterations (often four to six months), printed stationery, and scarce vendor calendars. Favors, signage, and playlists can wait until two months out.</p>
+        <h3 className="font-serif text-2xl text-charcoal">What is the full wedding planning sequence by months remaining?</h3>
+        <ol className="list-decimal space-y-2 pl-6">
+          <li><strong>12 months out:</strong> Lock budget ceiling, draft guest list, venue and date, coordinator if used, photographer, and band or DJ.</li>
+          <li><strong>9 months out:</strong> Send save-the-dates, order attire, schedule catering tasting, open hotel blocks, and confirm the officiant.</li>
+          <li><strong>6 months out:</strong> Design invitations, sign catering, bar, florist, hair/makeup, and rentals, and circulate a written timeline to every booked vendor.</li>
+          <li><strong>3 months out:</strong> Mail invitations, finalize menu and bar, start alterations, confirm ceremony details and written rain plan, and book guest transport.</li>
+          <li><strong>1 month out:</strong> Close RSVPs, send final headcount to catering, freeze the seating chart, schedule final payments, obtain the marriage license, and hand a named contact the master vendor list.</li>
+        </ol>
+        <h3 className="font-serif text-2xl text-charcoal">Which four dependencies control a wedding timeline?</h3>
+        <ul className="grid gap-2 text-sm md:grid-cols-2">
+          <li className="rounded-xl bg-white p-3">Ceremony time depends on sunset, which fixes photography, which fixes hair and makeup call times.</li>
+          <li className="rounded-xl bg-white p-3">Final headcount depends on RSVP close, which controls catering counts, rentals, and the seating chart.</li>
+          <li className="rounded-xl bg-white p-3">Venue load-in and strike windows quietly govern what florals and lighting are physically possible.</li>
+          <li className="rounded-xl bg-white p-3">Alterations depend on attire arrival; deferring either cannot be recovered in the final month.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
   <section aria-labelledby="home-faq"><p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Questions couples ask</p><h2 id="home-faq" className="mt-3 font-serif text-4xl md:text-5xl">Wedding Checklist PDF questions</h2><div className="mt-6 grid gap-4">{(home.faqs ?? []).map((item) => <details key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-4 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
   <JsonLd data={homeSchemaNodes({ host: HOST, path: '/', headline: TITLE, description: DESCRIPTION, faqs: home.faqs ?? [], steps: home.steps ?? [], breadcrumbs: [{ name: 'Dream Wedding Builder', canonical: 'https://weddingplannerfree.com/' }], ...dateModifiedFor('/') })} />
 </div>}

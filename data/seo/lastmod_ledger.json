@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "2cecb1bfff62001266de93a6a05475f4cc38afbe",
+  "generated_from_commit": "2d7b7c61131b9d905cb70a393ad454cbf019e894",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
-      "lastmod": "2026-11-29",
-      "source": "app/page.tsx"
+      "lastmod": "2026-12-13",
+      "source": "app/page.tsx (uncommitted at generation; pinned to run date)"
     },
     "/about": {
       "lastmod": "2026-11-29",
@@ -49,10 +49,6 @@
       "lastmod": "2026-12-12",
       "source": "app/app/page.tsx"
     },
-    "/backyard-wedding-planning": {
-      "lastmod": "2026-09-02",
-      "source": "app/backyard-wedding-planning/page.tsx"
-    },
     "/courthouse-wedding": {
       "lastmod": "2026-11-21",
       "source": "app/courthouse-wedding/page.tsx"
@@ -70,7 +66,7 @@
       "source": "app/free-wedding-planner/page.tsx"
     },
     "/guides": {
-      "lastmod": "2026-11-07",
+      "lastmod": "2026-12-13",
       "source": "app/guides/page.tsx + newest listed guide"
     },
     "/guides/bridal-shower-checklist": {
@@ -98,7 +94,7 @@
       "source": "data/seo/consolidated_decisions.json#/guides/rehearsal-dinner-timeline"
     },
     "/guides/wedding-budget-calculator": {
-      "lastmod": "2026-11-02",
+      "lastmod": "2026-12-13",
       "source": "data/seo/budget_page_shape.json#wedding-budget-calculator"
     },
     "/guides/wedding-budget-spreadsheet-categories": {
@@ -106,7 +102,7 @@
       "source": "data/seo/budget_page_shape.json#wedding-budget-spreadsheet-categories"
     },
     "/guides/wedding-budget-template": {
-      "lastmod": "2026-11-02",
+      "lastmod": "2026-12-13",
       "source": "data/seo/budget_page_shape.json#wedding-budget-template"
     },
     "/guides/wedding-day-timeline": {
@@ -134,7 +130,7 @@
       "source": "data/seo/editorial_page_shape.json#wedding-seating-chart-accessibility"
     },
     "/guides/wedding-seating-chart-template": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-12-13",
       "source": "data/seo/consolidated_decisions.json#/guides/wedding-seating-chart-template"
     },
     "/maid-of-honor-duties": {
@@ -170,8 +166,8 @@
       "source": "data/seo/budget_page_shape.json#wedding-budget-spreadsheet + product record"
     },
     "/products/checklist-pdf": {
-      "lastmod": "2026-11-29",
-      "source": "data/products/product_catalog.json#products[id=checklist-pdf]"
+      "lastmod": "2026-12-13",
+      "source": "data/products/product_catalog.json#products[id=checklist-pdf] (uncommitted at generation; pinned to run date)"
     },
     "/products/courthouse-wedding-kit": {
       "lastmod": "2026-11-29",
@@ -186,12 +182,12 @@
       "source": "app/products/operations-suite/page.tsx"
     },
     "/products/seating-chart-maker": {
-      "lastmod": "2026-11-27",
-      "source": "data/products/product_catalog.json#products[id=seating-chart-maker]"
+      "lastmod": "2026-12-13",
+      "source": "data/products/product_catalog.json#products[id=seating-chart-maker] (uncommitted at generation; pinned to run date)"
     },
     "/products/timeline-template": {
-      "lastmod": "2026-11-27",
-      "source": "data/products/product_catalog.json#products[id=timeline-template]"
+      "lastmod": "2026-12-13",
+      "source": "data/products/product_catalog.json#products[id=timeline-template] (uncommitted at generation; pinned to run date)"
     },
     "/products/wedding-vows-workbook": {
       "lastmod": "2026-11-29",
@@ -258,11 +254,11 @@
       "source": "app/wedding-planning-reality-check/page.tsx"
     },
     "/wedding-seating-chart": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-12-13",
       "source": "data/seo/editorial_page_shape.json#wedding-seating-chart"
     },
     "/wedding-timeline-template": {
-      "lastmod": "2026-11-04",
+      "lastmod": "2026-12-13",
       "source": "data/seo/editorial_page_shape.json#wedding-timeline-template"
     },
     "/wedding-to-do-list": {
@@ -272,10 +268,6 @@
     "/wedding-without-a-coordinator": {
       "lastmod": "2026-11-21",
       "source": "app/wedding-without-a-coordinator/page.tsx"
-    },
-    "/what-to-do-6-months-before-the-wedding": {
-      "lastmod": "2026-09-02",
-      "source": "app/what-to-do-6-months-before-the-wedding/page.tsx"
     },
     "/who-pays-for-what-wedding": {
       "lastmod": "2026-11-21",

@@ -88,7 +88,7 @@ for (const file of pages) {
   const before = fs.readFileSync(p, 'utf8');
   const changed = [];
   let blocks = 0;
-  const after = before.replace(BLOCK, (whole, json) => {
+  let after = before.replace(BLOCK, (whole, json) => {
     blocks += 1;
     let data;
     try { data = JSON.parse(json); } catch {
@@ -101,6 +101,20 @@ for (const file of pages) {
     changed.push(...mine);
     return whole.replace(json, JSON.stringify(data));
   });
+  // Ensure every question page carries an explicit linked author byline and /about link (Search Readiness c6).
+  const aboutHref = 'https://weddingplannerfree.com/about';
+  after = after.replace(
+    /<p class="page-dates">Published (<time [^>]+>[^<]+<\/time>) · Dream Wedding Builder<\/p>/,
+    `<p class="page-dates">By <a href="${aboutHref}" rel="author">${brandName}</a> · Publisher: ${brandName}, a Spry Labs company · Published $1</p>`
+  );
+  after = after.replace(
+    /<nav aria-label="Primary"><a href="https:\/\/weddingplannerfree\.com\/questions">Planning questions<\/a><a href="https:\/\/weddingplannerfree\.com\/guides">Guides<\/a><a href="https:\/\/weddingplannerfree\.com\/shop">Shop<\/a><\/nav>/,
+    `<nav aria-label="Primary"><a href="https://weddingplannerfree.com/questions">Planning questions</a><a href="https://weddingplannerfree.com/guides">Guides</a><a href="https://weddingplannerfree.com/shop">Shop</a><a href="${aboutHref}">About</a></nav>`
+  );
+  after = after.replace(
+    /<footer class="site-footer"><p>Dream Wedding Builder, a Spry Labs company\./,
+    `<footer class="site-footer"><p>By <a href="${aboutHref}" rel="author">${brandName}</a>, a Spry Labs company.`
+  );
   if (blocks === 0) { problems.push(`${file}: no page JSON-LD block`); continue; }
   seen += 1;
   if (after !== before) { fs.writeFileSync(p, after); rewritten += 1; }

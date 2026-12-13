@@ -18,7 +18,7 @@ const passthroughPrefixes = ['/api/', '/_next/', '/google'];
 export const KINDLE_SLASH_PATHS = ['/amazon/courthouse-wedding-planner', '/amazon/wedding-vows', '/amazon/maid-of-honor-handbook'];
 
 export const ROUTE_SEGMENTS = [
-  'about', 'admin', 'amazon', 'api', 'app', 'apple-touch-icon.png', 'backyard-wedding-planning',
+  'about', 'admin', 'amazon', 'api', 'app', 'apple-touch-icon.png',
   'courthouse-wedding', 'dashboard', 'disclaimer', 'editorial-policy', 'favicon.ico', 'free-wedding-planner',
   'full-plan', 'go', 'guides', 'icon-192.png', 'icon-512.png', 'llms.txt', 'maid-of-honor-duties', 'methodology',
   'micro-wedding-planning', 'nigerian-traditional-and-white-wedding', 'og.png', 'order', 'pack', 'photos',
@@ -28,7 +28,7 @@ export const ROUTE_SEGMENTS = [
   'wedding-checklist-pdf', 'wedding-cost-per-guest', 'wedding-guest-list-template', 'wedding-planner-cost',
   'wedding-planning-checklist', 'wedding-planning-reality-check', 'wedding-seating-chart',
   'wedding-timeline-template', 'wedding-to-do-list', 'wedding-without-a-coordinator',
-  'what-to-do-6-months-before-the-wedding', 'who-pays-for-what-wedding', 'zola-vs-the-knot'
+  'who-pays-for-what-wedding', 'zola-vs-the-knot'
 ];
 // Per-host icons, manifest and share card (app/<file>/route.ts) answer on every host.
 const passthroughExact = ['/favicon.ico', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/og.png', '/site.webmanifest'];

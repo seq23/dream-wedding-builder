@@ -169,70 +169,6 @@ export const plannerLandings: PlannerLanding[] = [
     relatedSlugs: ['wedding-budget-tradeoffs', 'wedding-planning-reality-check', 'micro-wedding-planning']
   },
   {
-    slug: 'what-to-do-6-months-before-the-wedding',
-    host: 'weddingplannerfree.com',
-    productId: 'timeline-template',
-    title: 'What to do 6 months before the wedding (and at 12, 9, 3, and 1)',
-    h1: 'What to do 6 months before the wedding',
-    directoryLabel: 'What to do 6 months before the wedding',
-    description: 'Six months out, a wedding plan either turns into bookings or stalls. What belongs at 12, 9, 6, 3, and 1 month, and what is genuinely late by now.',
-    question: 'What should I be doing 6 months before my wedding?',
-    directAnswer: [
-      'At six months out, the work is conversion: turning shortlists into signed contracts. Specifically — send invitations or save-the-dates if they have not gone out, lock catering and bar, confirm the photographer and any second shooter, book hair and makeup, order attire that needs alterations, reserve the hotel block, and put a written timeline in front of every booked vendor.',
-      'Six months is not the halfway point of the work. It is the last comfortable moment to change anything structural. After this, changing venue, date, or guest count stops being a decision and starts being a recovery.',
-      'The single most common six-month mistake is treating the timeline as a to-do list rather than a dependency chain. Attire alterations cannot start before attire arrives; the seating chart cannot be finished before RSVPs close; the photography timeline cannot be set before the ceremony time is fixed. Ordering matters more than completeness.'
-    ],
-    sections: [
-      {
-        heading: 'The full sequence, by months remaining',
-        paragraphs: [
-          'Every horizon below assumes the previous one is done. If you are behind, do not skip forward — find the earliest unfinished item and start there, because the later items depend on it.'
-        ],
-        bullets: [
-          '12 months: budget position, guest list draft, venue and date, planner or coordinator if using one, photographer and band or DJ (the three vendors that book out furthest).',
-          '9 months: save-the-dates, attire ordered, catering direction and tasting scheduled, hotel block opened, officiant confirmed.',
-          '6 months: invitations designed, catering and bar contracted, hair and makeup booked, florist contracted, rentals scoped, written timeline circulated to every booked vendor.',
-          '3 months: invitations mailed, menu and bar finalised, alterations begun, ceremony details and readings, rain plan confirmed in writing, transport and shuttles booked.',
-          '1 month: RSVPs closed, final headcount to caterer, seating chart, final payments scheduled, day-of timeline distributed, marriage licence, and a named person who is not you holding the vendor contact list.'
-        ]
-      },
-      {
-        heading: 'What is genuinely late at six months, and what is not',
-        paragraphs: [
-          'Checklists tend to induce panic evenly across every item, which is useless. Some things at six months are urgent and some are simply not.',
-          'Urgent: anything with a lead time you do not control. Attire (ordering plus alterations routinely runs four to six months), printed stationery, and any vendor whose calendar fills a year ahead. Not urgent: favours, signage, playlists, welcome bags, and almost every decision that can be made in an afternoon at the two-month mark.'
-        ]
-      },
-      {
-        heading: 'The dependency chain most timelines get wrong',
-        paragraphs: [
-          'A wedding timeline is not a list of tasks; it is a graph. Four dependencies cause most of the real trouble.'
-        ],
-        bullets: [
-          'Ceremony time depends on sunset, which fixes the photography timeline, which fixes when hair and makeup must start, which fixes the getting-ready call time.',
-          'Final headcount depends on RSVP close, which fixes catering numbers, rentals, and the seating chart — none of which can be finished early no matter how organised you are.',
-          'Load-in and strike windows depend on the venue contract, and they quietly govern what florals and lighting are physically possible.',
-          'Alterations depend on attire arrival, which depends on an order date you may already have missed.'
-        ]
-      }
-    ],
-    faqs: [
-      { question: 'Is 6 months enough time to plan a wedding?', answer: 'Yes, with two conditions: flexibility on date or venue, and willingness to shorten the vendor search rather than the vendor quality. The binding constraints at six months are attire lead times and the calendars of photographers and venues, not the number of tasks.' },
-      { question: 'What should be booked by 6 months before the wedding?', answer: 'Venue, date, photographer, and music should already be signed. At six months you are contracting catering and bar, florist, hair and makeup, and rentals, and circulating a written timeline to everyone already booked.' },
-      { question: 'When do wedding invitations go out?', answer: 'Design and order at around six months, mail at three months for a local wedding and four or more for a destination. Save-the-dates go out at nine months, or as soon as the date and venue are fixed if that is earlier.' },
-      { question: 'What is the most common six-month mistake?', answer: 'Working the list in order of ease rather than dependency. Favours and playlists get done because they are pleasant; alterations and the vendor timeline get deferred because they are not — and those are the two that cannot be recovered later.' }
-    ],
-    plannerAdds: [
-      'Re-derives the sequence from your actual months remaining rather than a generic 12-month chart, so nothing that no longer applies is shown to you.',
-      'Puts your fixed constraints — venue already booked, date immovable, guest count set — ahead of the checklist, which is what changes the order of the remaining work.',
-      'Names the next single decision instead of a list, which is the thing a checklist structurally cannot do.'
-    ],
-    ctaLabel: 'Build your 6-month plan →',
-    seed: { months: '6', focus: 'Timeline / Weekend Flow', mode: 'hard', q: 'I am six months out. What is the next decision, and what is already late?' },
-    verificationBoundary: 'Lead times on this page are typical planning benchmarks. Your vendors\' contracts, your venue\'s load-in terms, and your region\'s stationery and alteration turnarounds override every figure here. Confirm each in writing.',
-    relatedSlugs: ['wedding-planning-reality-check', 'wedding-cost-per-guest', 'backyard-wedding-planning']
-  },
-  {
     slug: 'wedding-budget-tradeoffs',
     host: 'weddingplannerfree.com',
     productId: 'budget-spreadsheet',
@@ -302,95 +238,7 @@ export const plannerLandings: PlannerLanding[] = [
     ctaLabel: 'Test your own tradeoff →',
     seed: { focus: 'Budget + Tradeoffs', mode: 'flexible', protect: 'Food + Bar,Photography', q: 'If I cut this category, can I afford the better venue, and what does it cost me elsewhere?' },
     verificationBoundary: 'Per-guest bar and catering figures are published planning benchmarks, not quotes. Venue minimums, corkage terms, and licensing rules vary by property and jurisdiction and must be confirmed in the contract.',
-    relatedSlugs: ['wedding-cost-per-guest', 'wedding-planning-reality-check', 'backyard-wedding-planning']
-  },
-  {
-    slug: 'backyard-wedding-planning',
-    host: 'weddingplannerfree.com',
-    productId: 'checklist-pdf',
-    title: 'Backyard wedding planning: the costs a blank space adds back',
-    h1: 'Backyard wedding planning — what a free venue actually costs',
-    directoryLabel: 'Backyard wedding planning',
-    description: 'A backyard wedding drops the venue fee but adds a venue\'s worth of infrastructure: what a house must supply, what it cannot, and when it is really cheaper.',
-    question: 'How much does a backyard wedding cost, and what do I have to supply myself?',
-    directAnswer: [
-      'A backyard wedding removes the site fee and adds everything the site fee was paying for. You become the venue: power, water, level ground, shelter, restrooms, a kitchen, parking, waste removal, insurance, and the labour to install and remove all of it.',
-      'For roughly 30 to 60 guests at a house that already has parking, a flat lawn, and neighbours who do not mind, a backyard wedding is genuinely cheaper and often meaningfully so. Above about 75 guests, tenting, restroom trailers, generators, and flooring usually push the total past a mid-tier venue that already owns those things.',
-      'The decision is not about money in the abstract. It is about whether this specific property can absorb the load — and that is a checklist of physical facts, not a matter of taste.'
-    ],
-    sections: [
-      {
-        heading: 'What the house has to supply',
-        paragraphs: [
-          'Work this list against the actual property before pricing anything. Each item that fails becomes a rental line, a permit, or a reason to choose a different format.'
-        ],
-        bullets: [
-          'Power: catering, lighting, and a band draw far more than a domestic supply. A generator plus a distribution plan is the norm, not the exception.',
-          'Shelter: a rain plan for a backyard is a tent, and a tent booked in the week of the wedding is not a rain plan. Tents also need flooring on uneven or soft ground.',
-          'Restrooms: household plumbing is not rated for a hundred people in five hours. Trailers are the standard answer and they need level access and power.',
-          'Kitchen: caterers need prep space, water, refrigeration, and a staging area out of guest sightlines. A domestic kitchen rarely qualifies.',
-          'Ground: heels, tables, and dance floors all need level, dry, load-bearing ground. Irrigation, septic fields, and tree roots all constrain where a tent may be staked.',
-          'Parking and access: guest parking, plus a delivery route wide enough for a tent lorry, plus a load-in and strike window that does not run into the ceremony.',
-          'Permits and neighbours: noise ordinances, curfews, amplified music rules, open flame permits, and — practically — the neighbours whose weekend you are borrowing.',
-          'Insurance: event liability cover, and confirmation of what a homeowner policy does and does not extend to.',
-          'Waste and reinstatement: refuse removal, and the lawn repair nobody budgets for.'
-        ]
-      },
-      {
-        heading: 'When a backyard wedding is genuinely cheaper',
-        paragraphs: [
-          'The economics are strongly size-dependent, and the break point is lower than most couples expect.'
-        ],
-        bullets: [
-          'Under about 50 guests, on a property with existing parking, level lawn, and a usable indoor fallback: usually cheaper, sometimes dramatically.',
-          '50 to 75 guests: depends almost entirely on whether you need a tent. Tent, flooring, and lighting together often exceed a small venue\'s site fee.',
-          'Above 75 guests: the infrastructure stack — tent, generator, restrooms, flooring, kitchen, parking management — typically costs more than a venue that already owns all of it and amortises it across many events.',
-          'Any guest count, if the property has no indoor fallback: price the tent as a certainty, not a contingency, and re-run the comparison.'
-        ]
-      },
-      {
-        heading: 'What a backyard buys that no venue sells',
-        paragraphs: [
-          'Cost is not the only reason to do this, and it is worth being explicit about the actual return: unlimited time, no curfew imposed by a booking after yours, no vendor list, no F&B minimum, and a place that already means something to the family. Couples who choose a backyard for meaning are rarely disappointed. Couples who choose it purely to save money above 75 guests frequently are.'
-        ]
-      }
-    ],
-    steps: {
-      heading: 'What order should I check a backyard property in?',
-      intro: 'Run these five checks on the actual property before booking a caterer, tent company, or rental package.',
-      items: [
-        'Confirm municipal permits, noise ordinances, amplified-music curfews, tent permits, and street-parking rules with the local authority.',
-        'Walk the property to verify level dry ground, septic or irrigation zones, electrical capacity, catering staging space, and truck access for deliveries.',
-        'Check whether the house has an indoor space that holds every guest; if not, treat a tent and flooring as mandatory line items rather than a rain contingency.',
-        'Confirm homeowner policy coverage, event liability insurance requirements, and neighbor notice before signing vendor deposits.',
-        'Price the complete infrastructure stack (tent, flooring, generator, restroom trailer, lighting, kitchen staging, waste removal, and labor) side by side against a mid-tier venue quote.'
-      ]
-    },
-    table: {
-      caption: 'How backyard wedding infrastructure compares by guest count',
-      columns: ['Guest count', 'Tent & flooring', 'Restrooms & power', 'Kitchen & parking', 'Cost vs. mid-tier venue'],
-      rows: [
-        ['Under 50 guests', 'Optional only if the house holds everyone indoors; otherwise required', 'Household plumbing and power may suffice if checked in advance', 'Existing driveway or street parking and indoor staging often workable', 'Usually cheaper, sometimes meaningfully so'],
-        ['50 to 75 guests', 'Tent, sidewalls, lighting, and flooring frequently decide the budget', 'Restroom trailer and dedicated generator become standard', 'Catering prep tent and parking plan usually needed', 'Close call; often turns on whether a tent is required'],
-        ['Above 75 guests', 'Full tent, subflooring, and lighting package required', 'Luxury restroom trailer, quiet generator, and cable distribution required', 'Commercial kitchen staging, delivery access, and traffic control required', 'Usually more expensive than a venue that already owns these items']
-      ],
-      note: 'General planning comparison, not a vendor quote. Property layout, local permit rules, and regional rental rates shift each row; verify against written local quotes before committing.'
-    },
-    faqs: [
-      { question: 'Is a backyard wedding cheaper?', answer: 'Under roughly 50 guests on a suitable property, usually yes. Above roughly 75, usually no — tent, flooring, generator, restroom trailers, kitchen staging, and the labour to install and strike them typically exceed the site fee of a venue that already owns those things.' },
-      { question: 'Do I need a tent for a backyard wedding?', answer: 'If there is no indoor space that can hold every guest, yes, and it should be budgeted as a certainty rather than a contingency. A tent booked as a last-minute rain response is not a rain plan.' },
-      { question: 'Do I need a permit for a backyard wedding?', answer: 'Frequently. Noise ordinances, amplified music curfews, open flame permits, tent permits, and parking restrictions vary by municipality. Check before booking vendors, not after.' },
-      { question: 'How many bathrooms does a backyard wedding need?', answer: 'Household plumbing is not designed for a hundred guests over five hours. Restroom trailers are the standard solution above about 40 guests, and they need level access and a power supply.' }
-    ],
-    plannerAdds: [
-      'Prices the infrastructure stack against your actual guest count, which is the number that decides whether a backyard is cheaper or more expensive.',
-      'Runs the rain plan as a cost rather than a hope, because in a backyard those are the same decision.',
-      'Turns the property audit into vendor questions you can send, rather than a list you read and forget.'
-    ],
-    ctaLabel: 'Cost your backyard wedding →',
-    seed: { venue: 'private home / backyard', focus: 'Venue + Lodging', mode: 'hard', protect: 'Rain Plan,Guest Comfort', q: 'What does my backyard actually have to supply, and at my guest count is it still cheaper?' },
-    verificationBoundary: 'Permits, noise ordinances, tent and open flame rules, and insurance requirements are jurisdiction-specific. Nothing on this page is legal or insurance advice, and every requirement must be confirmed with the local authority and your insurer.',
-    relatedSlugs: ['micro-wedding-planning', 'wedding-cost-per-guest', 'wedding-planning-reality-check']
+    relatedSlugs: ['wedding-cost-per-guest', 'wedding-planning-reality-check', 'micro-wedding-planning']
   },
   {
     slug: 'micro-wedding-planning',
@@ -463,7 +311,7 @@ export const plannerLandings: PlannerLanding[] = [
     ctaLabel: 'Plan your micro wedding →',
     seed: { guests: '30', venue: 'restaurant buyout', focus: 'Full concept', mode: 'hard', protect: 'Food + Bar,Guest Comfort', q: 'What actually changes in my plan at this guest count, and where should the money go instead?' },
     verificationBoundary: 'Marriage licence requirements, waiting periods, witness rules, and courthouse scheduling are jurisdiction-specific and change. Nothing here is legal advice; confirm every requirement with the issuing authority.',
-    relatedSlugs: ['backyard-wedding-planning', 'wedding-cost-per-guest', 'wedding-planning-reality-check']
+    relatedSlugs: ['courthouse-wedding', 'wedding-cost-per-guest', 'wedding-planning-reality-check']
   },
   {
     slug: 'wedding-planning-reality-check',
@@ -858,7 +706,7 @@ export const plannerLandings: PlannerLanding[] = [
     ctaLabel: 'Date my to-do list →',
     seed: { focus: 'Timeline / Weekend Flow', mode: 'hard', q: 'What is on my wedding to-do list, and what date is each task due?' },
     verificationBoundary: 'The tasks and windows are general planning practice, not legal advice; marriage license timing varies by county, so that task says to check yours.',
-    relatedSlugs: ['courthouse-wedding', 'wedding-without-a-coordinator', 'what-to-do-6-months-before-the-wedding']
+    relatedSlugs: ['courthouse-wedding', 'wedding-without-a-coordinator', 'wedding-planning-reality-check']
   },
   {
     slug: 'nigerian-traditional-and-white-wedding',

@@ -641,15 +641,15 @@
       "faqs": [
         {
           "question": "What should be included in a wedding timeline?",
-          "answer": "Include fixed anchors, preparation, vendor arrivals, setup, photography, travel, guest movement, ceremony, reception events, breakdown, owners, locations, and buffers."
+          "answer": "A complete wedding timeline includes fixed venue access and exit anchors, getting-ready milestones, vendor arrival and load-in windows, photography blocks, travel between locations, ceremony cues, reception service and speeches, and end-of-night breakdown. Every line should name an owner, a location, any preceding dependency, and an explicit buffer so transitions stay on track."
         },
         {
           "question": "How much buffer should a wedding timeline have?",
-          "answer": "The right buffer depends on travel, venue access, group size, elevators, parking, photography, and setup. Confirm with the people responsible rather than applying one universal number."
+          "answer": "Buffer time depends on real movement constraints: travel distance, weekend traffic, venue elevator or loading-dock access, guest group size, parking transfers, photography family gathering, and catering room flips. Confirm setup and transition durations directly with your venue, photographer, and transport provider instead of guessing or applying one universal padding rule."
         },
         {
           "question": "Can the CSV be used in Google Sheets?",
-          "answer": "Yes. Import it into Google Sheets, Excel, Numbers, or another compatible spreadsheet tool."
+          "answer": "Yes. The paid Wedding Timeline Template includes both an editable XLSX workbook and a setup CSV that you can import directly into Google Sheets, Microsoft Excel, Apple Numbers, or another compatible spreadsheet app. After importing, verify time formatting and print ranges before sharing filtered handoff views with your vendors and wedding party."
         }
       ],
       "related": [
@@ -760,15 +760,15 @@
       "faqs": [
         {
           "question": "How do I make a wedding seating chart?",
-          "answer": "Use one confirmed guest list, venue-approved table capacities, household and social grouping, special-needs fields, and a final reconciliation between confirmed and assigned guests."
+          "answer": "Start with one confirmed guest master holding one row per person with household, RSVP status, meal choice, allergies, accessibility needs, and child seating. Enter the venue's approved table sizes and capacities, place households and accessibility needs first, assign remaining confirmed guests without exceeding capacity, and reconcile totals before exporting alphabetical and table-order lists."
         },
         {
           "question": "How many people should sit at a wedding table?",
-          "answer": "Capacity depends on table size, chairs, place settings, service style, room layout, and venue rules. Confirm the approved and comfortable capacity with the venue or rental provider."
+          "answer": "Table capacity depends on the exact table shape and dimensions, chair width, place settings, family-style or plated service, centerpieces, and room clearance. Always confirm both the maximum and comfortable seating capacity directly with your venue or rental provider before assigning guests, and count high chairs and mobility spaces against the table total."
         },
         {
           "question": "When should the seating chart be final?",
-          "answer": "Finalize after the venue and caterer require final counts, while leaving a controlled process for late cancellations or approved substitutions."
+          "answer": "Freeze and date your seating chart right after the final headcount deadline required by your venue and caterer so escort cards, table lists, and meal counts all match one version. Keep a single person in charge of logging any late RSVP cancellations or approved seat substitutions and reissuing updated handoff sheets."
         }
       ],
       "related": [
