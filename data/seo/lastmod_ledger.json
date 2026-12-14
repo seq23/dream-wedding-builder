@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "2d7b7c61131b9d905cb70a393ad454cbf019e894",
+  "generated_from_commit": "4489bd27dfe2810eef1303a9f12d1fc09b511af8",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
       "lastmod": "2026-12-13",
-      "source": "app/page.tsx (uncommitted at generation; pinned to run date)"
+      "source": "app/page.tsx"
     },
     "/about": {
       "lastmod": "2026-11-29",
@@ -167,7 +167,7 @@
     },
     "/products/checklist-pdf": {
       "lastmod": "2026-12-13",
-      "source": "data/products/product_catalog.json#products[id=checklist-pdf] (uncommitted at generation; pinned to run date)"
+      "source": "data/products/product_catalog.json#products[id=checklist-pdf]"
     },
     "/products/courthouse-wedding-kit": {
       "lastmod": "2026-11-29",
@@ -183,11 +183,11 @@
     },
     "/products/seating-chart-maker": {
       "lastmod": "2026-12-13",
-      "source": "data/products/product_catalog.json#products[id=seating-chart-maker] (uncommitted at generation; pinned to run date)"
+      "source": "data/products/product_catalog.json#products[id=seating-chart-maker]"
     },
     "/products/timeline-template": {
       "lastmod": "2026-12-13",
-      "source": "data/products/product_catalog.json#products[id=timeline-template] (uncommitted at generation; pinned to run date)"
+      "source": "data/products/product_catalog.json#products[id=timeline-template]"
     },
     "/products/wedding-vows-workbook": {
       "lastmod": "2026-11-29",
