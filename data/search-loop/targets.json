@@ -3390,6 +3390,141 @@
   ],
   "strengthen": [
     {
+      "query": "how much does wedding planner cost in nigeria",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "how much does wedding planner cost in singapore",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "wedding coordinator checklist",
+      "page": "/questions/wedding-coordinator-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/wedding-coordinator-checklist-pdf",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "wedding planner fees",
+      "page": "/questions/wedding-planner-fees-structure",
+      "url": "https://weddingplannerfree.com/questions/wedding-planner-fees-structure",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "how much does a wedding planner cost in italy",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "how much does a wedding planner cost in texas",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "how much does a wedding planner cost in nyc",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "how much does a wedding planner cost in california",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "how much does a wedding planner cost in chicago",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "how much does a wedding planner cost for a small wedding",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "wedding planner prices",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "micro wedding planning",
+      "page": "/micro-wedding-planning",
+      "url": "https://weddingplannerfree.com/micro-wedding-planning",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "wedding checklist free",
+      "page": "/questions/free-wedding-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/free-wedding-checklist-pdf",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "wedding checklist template",
+      "page": "/questions/wedding-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-13"
+    },
+    {
+      "query": "wedding checklist printable",
+      "page": "/printable-wedding-checklist",
+      "url": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "score": 30,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-13"
+    },
+    {
       "query": "diy wedding planning",
       "page": "/questions/diy-wedding-planning-checklist-printable",
       "url": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",

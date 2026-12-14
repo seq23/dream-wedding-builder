@@ -1420,7 +1420,8 @@
       "indexnow_at": "2026-11-14",
       "extra_queries": [
         "do i need a wedding planner or coordinator",
-        "do i need a wedding coordinator"
+        "do i need a wedding coordinator",
+        "wedding coordinator checklist"
       ],
       "inspected_at": "2026-12-09",
       "indexed": false
@@ -2072,7 +2073,8 @@
       ],
       "indexnow_at": "2026-11-22",
       "extra_queries": [
-        "how to plan your own wedding checklist"
+        "how to plan your own wedding checklist",
+        "wedding checklist free"
       ],
       "inspected_at": "2026-12-09",
       "indexed": false
@@ -2449,8 +2451,16 @@
         "b4 direct answer does not define: \"X is ...\""
       ],
       "extra_queries": [
-        "wedding planner prices near me",
-        "wedding planner prices packages"
+        "wedding planner prices packages",
+        "wedding planner prices",
+        "how much does a wedding planner cost for a small wedding",
+        "how much does a wedding planner cost in chicago",
+        "how much does a wedding planner cost in california",
+        "how much does a wedding planner cost in nyc",
+        "how much does a wedding planner cost in texas",
+        "how much does a wedding planner cost in italy",
+        "how much does wedding planner cost in singapore",
+        "how much does wedding planner cost in nigeria"
       ],
       "indexnow_at": "2026-12-10"
     },
@@ -2495,7 +2505,10 @@
         }
       ],
       "checks": {},
-      "indexnow_at": "2026-12-12"
+      "indexnow_at": "2026-12-12",
+      "extra_queries": [
+        "wedding planner fees"
+      ]
     },
     {
       "slug": "wedding-checklist-pdf",
@@ -2546,7 +2559,11 @@
       "checks": {},
       "gate_notes": [
         "b1 title does not put the search first"
-      ]
+      ],
+      "extra_queries": [
+        "wedding checklist template"
+      ],
+      "indexnow_at": "2026-12-13"
     }
   ],
   "dropped": [
@@ -3193,6 +3210,14 @@
       "gate": 2,
       "reason": [
         "invented: unsourced price \"The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 wri\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "backyard wedding planning",
+      "at": "2026-12-13",
+      "gate": 2,
+      "reason": [
+        "invented: a named person or quote \"Permits Hosting an event at \""
       ]
     }
   ],
@@ -4245,6 +4270,156 @@
       "kind": "page",
       "matched_by": "same wording",
       "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "stage": "search"
+    },
+    {
+      "query": "wedding checklist printable",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "route": "/printable-wedding-checklist",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "printable wedding checklist",
+      "stage": "search"
+    },
+    {
+      "query": "wedding checklist template",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
+      "route": "/questions/wedding-checklist-pdf",
+      "kind": "page",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "How to Use a Wedding Checklist PDF for Your Big Day",
+      "stage": "draft"
+    },
+    {
+      "query": "wedding checklist free",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/free-wedding-checklist-pdf",
+      "route": "/questions/free-wedding-checklist-pdf",
+      "kind": "engine",
+      "matched_by": "same wording",
+      "matched_text": "free wedding checklist pdf",
+      "stage": "search"
+    },
+    {
+      "query": "micro wedding planning",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/micro-wedding-planning",
+      "route": "/micro-wedding-planning",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "micro wedding planning",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner prices",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "draft"
+    },
+    {
+      "query": "how much does a wedding planner cost for a small wedding",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "how much does a wedding planner cost in chicago",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "how much does a wedding planner cost in california",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "how much does a wedding planner cost in nyc",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "how much does a wedding planner cost in texas",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "how much does a wedding planner cost in italy",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planner fees",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/wedding-planner-fees-structure",
+      "route": "/questions/wedding-planner-fees-structure",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planner fees structure",
+      "stage": "search"
+    },
+    {
+      "query": "wedding coordinator checklist",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/wedding-coordinator-checklist-pdf",
+      "route": "/questions/wedding-coordinator-checklist-pdf",
+      "kind": "engine",
+      "matched_by": "same wording",
+      "matched_text": "wedding coordinator checklist pdf",
+      "stage": "search"
+    },
+    {
+      "query": "how much does wedding planner cost in singapore",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "how much does wedding planner cost in nigeria",
+      "at": "2026-12-13",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
       "stage": "search"
     }
   ]
