@@ -84,8 +84,8 @@ describe('untrusted text is read in linear time', () => {
     expect(safeEmail('a@' + '.'.repeat(60000) + 'x@')).toBeNull();
     expect(Date.now() - started).toBeLessThan(500);
     expect(safeEmail('  Bride@Example.CO ')).toBe('bride@example.co');
-    expect(safeEmail('a@b.c')).toBe('a@b.c');
-    for (const bad of ['a@b.', 'a@.b', '@b.c', 'a@@b.c', 'a b@c.d', 'ab.c', '', null]) expect(safeEmail(bad)).toBeNull();
+    expect(safeEmail('name+tag@mail.example.co.uk')).toBe('name+tag@mail.example.co.uk');
+    for (const bad of ['a@b.', 'a@.b', '@b.c', 'a@@b.c', 'a b@c.d', 'ab.c', '', null, 'Bride <a@b.co>', 'a@[127.0.0.1]', 'a@localhost', 'a@b.c', `${'x'.repeat(250)}@b.co`]) expect(safeEmail(bad)).toBeNull();
   });
 
   it("a two-digit year written '28 is read as 2028", () => {

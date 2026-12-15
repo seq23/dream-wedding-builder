@@ -102,6 +102,17 @@ describe('a buyer can always get back to what she paid for', () => {
     expect((await rows.all()).results).toEqual([{ channel: FRESH_LINK_CHANNEL, status: 'SENT' }]);
   });
 
+  it('the real route refuses an address that is not one plain address (400, nothing sent) and accepts a plain one', async () => {
+    purchase('o1', BUYER);
+    for (const bad of ['Bride <bride@example.com>', 'bride@[127.0.0.1]', 'bride@localhost', 'bride@example', 'bride @example.com', `${'x'.repeat(250)}@example.com`, '']) {
+      const res = await ask(bad);
+      expect(res.status, bad).toBe(400);
+    }
+    expect(sends).toEqual([]);
+    expect((await ask(BUYER)).status).toBe(200);
+    expect(sends.map(s => s.to[0])).toEqual([BUYER]);
+  });
+
   it('an unknown email, and a refunded purchase, get the same answer and no email', async () => {
     purchase('o1', BUYER);
     purchase('o2', 'refunded@example.com', 'REVOKED');
