@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import isEmail from 'validator/lib/isEmail';
 import { productBySku } from '@/lib/products';
 
 export type StripeSession = {
@@ -75,10 +76,9 @@ export function isExpiredDownloadToken(token: string, secret: string, now = Date
 
 export function safeEmail(value?: string | null) {
   const email = String(value || '').trim().toLowerCase();
-  // One @, something before it, and a dot inside the domain with something on each
-  // side; no whitespace. Read without a regex: the old pattern backtracked polynomially
-  // on a long dotted domain (code scanning js/polynomial-redos).
-  const at = email.indexOf('@');
-  if (at < 1 || at !== email.lastIndexOf('@') || /\s/.test(email)) return null;
-  return email.slice(at + 2, -1).includes('.') ? email : null;
+  // The maintained validator.js reader, on its defaults: one plain address (no "Name <a@b>",
+  // no IP-literal host, a real top-level domain, at most 254 characters). Nothing here is
+  // a hand-built pattern, so the long dotted-domain slowdown code scanning flagged
+  // (js/polynomial-redos) has nothing of ours left to backtrack.
+  return isEmail(email) ? email : null;
 }
