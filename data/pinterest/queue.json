@@ -8713,7 +8713,7 @@
       "description": "Learn how to choose and use a printable wedding checklist, then see real previews of the paid 13-page PDF and editable planning workbook.",
       "layout": "band-top",
       "palette": "sage",
-      "art": "/pinterest/topic-art/checklist-v4-1.jpg",
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
       "release_date": "2026-12-31",
@@ -8722,7 +8722,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 132398,
+        "length": 235082,
         "text": [
           {
             "role": "headline",
@@ -8733,7 +8733,7 @@
             ],
             "fit": true,
             "ink": "#24302A",
-            "ground": "#ECEFE8"
+            "ground": "#EBEFE8"
           },
           {
             "role": "subline",
@@ -8743,7 +8743,7 @@
             ],
             "fit": true,
             "ink": "#46524A",
-            "ground": "#ECEFE8"
+            "ground": "#EBEFE8"
           },
           {
             "role": "brand",
@@ -8753,7 +8753,7 @@
             ],
             "fit": true,
             "ink": "#46524A",
-            "ground": "#ECEFE8"
+            "ground": "#EBEFE8"
           }
         ],
         "shape": {
