@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-08T00:57:38.703Z",
+  "updatedAt": "2026-12-15T09:08:19.486Z",
   "headline_host": "weddingplannerfree.com",
   "window": {
     "days": 28,
-    "since": "2026-11-11",
-    "until": "2026-12-08",
-    "from": "2026-11-10T00:57:38.703Z",
-    "to": "2026-12-08T00:57:38.703Z"
+    "since": "2026-11-18",
+    "until": "2026-12-15",
+    "from": "2026-11-17T09:08:19.486Z",
+    "to": "2026-12-15T09:08:19.486Z"
   },
-  "posts_published_28d": 17,
+  "posts_published_28d": 23,
   "social_visits_28d": 0,
   "by_platform": {
     "posts": {
-      "instagram": 8,
-      "tiktok": 9
+      "instagram": 11,
+      "tiktok": 12
     },
     "visits": {
       "instagram": 0,
@@ -33,7 +33,7 @@
   "by_host": {
     "weddingplannerfree.com": {
       "site_tag": "bc982ef97b2644b085208c90e85fc58e",
-      "pageloads": 60,
+      "pageloads": 220,
       "first_pageload_date": "2026-12-05",
       "social_visits": 0,
       "by_platform": {
@@ -45,7 +45,7 @@
     "weddingbudgetspreadsheet.com": {
       "site_tag": "3cc32ae54a9b4847986ef7548be8b012",
       "pageloads": 40,
-      "first_pageload_date": "2026-11-16",
+      "first_pageload_date": "2026-11-30",
       "social_visits": 0,
       "by_platform": {
         "instagram": 0,
@@ -55,8 +55,8 @@
     },
     "weddingtimelinetemplate.com": {
       "site_tag": "e44403aaa5774a8c80003a21e01f0c8b",
-      "pageloads": 10,
-      "first_pageload_date": "2026-11-16",
+      "pageloads": 0,
+      "first_pageload_date": null,
       "social_visits": 0,
       "by_platform": {
         "instagram": 0,
@@ -66,8 +66,8 @@
     },
     "weddingseatingchartmaker.com": {
       "site_tag": "a931b1ad0d1c4dfebb494e51a5ebcd1f",
-      "pageloads": 20,
-      "first_pageload_date": "2026-11-13",
+      "pageloads": 30,
+      "first_pageload_date": "2026-12-07",
       "social_visits": 0,
       "by_platform": {
         "instagram": 0,
