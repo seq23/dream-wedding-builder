@@ -1,24 +1,4 @@
 {
-  "last_check": "2026-12-09",
-  "history": [],
-  "zero_published": {
-    "since": "2026-12-14T03:42:56.136Z",
-    "runs": 1,
-    "last_at": "2026-12-14T03:42:56.136Z",
-    "quota": 1,
-    "drop_reasons": {
-      "invented: a named person or quote \"…\"": 1,
-      "same intent as an existing page, so no new page": 2
-    },
-    "reasons": [
-      {
-        "reason": "same intent as an existing page, so no new page",
-        "count": 2
-      },
-      {
-        "reason": "invented: a named person or quote \"…\"",
-        "count": 1
-      }
-    ]
-  }
+  "last_check": "2026-12-15",
+  "history": []
 }

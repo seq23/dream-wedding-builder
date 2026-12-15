@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "weddingplannerfree.com",
-  "week": "2026-W50",
-  "generated_at": "2026-12-08T01:50:24.560Z",
+  "week": "2026-W51",
+  "generated_at": "2026-12-15T09:58:43.911Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -38,13 +38,13 @@
     }
   },
   "sources": {
-    "search_console": "ok: 88 rows",
-    "comparison_pull": "ok: 0 row(s)",
+    "search_console": "ok: 189 rows",
+    "comparison_pull": "ok: 2 row(s)",
     "bing_webmaster": "ok: 0 rows",
     "easy_wins": "ok: 0 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 135 of 150 (free model)",
+    "relevance_screen": "ok: kept 115 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
@@ -53,40 +53,43 @@
     "topics": 16,
     "topics_asked": 16,
     "priority_topics": 7,
-    "priority_targets": 80
+    "priority_targets": 96
   },
   "notes": [
     "autocomplete stopped at its budget of 80 calls (40 of 165 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
-    "pulled": "ok: 0 row(s)",
-    "candidates": 0,
-    "confirmed": 0,
-    "queued": []
+    "pulled": "ok: 2 row(s)",
+    "candidates": 2,
+    "confirmed": 2,
+    "queued": [
+      "zola versus the knot",
+      "zola vs the knot"
+    ]
   },
   "lanes": {
     "ratio": {
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 9,
-    "striking": 126,
+    "can_be_one": 49,
+    "striking": 66,
     "weights": {
       "neighbour": 35,
-      "unanswered": 30,
-      "weak_top10": 36,
+      "unanswered": 27,
+      "weak_top10": 32.4,
       "demand": 10
     }
   },
   "counts": {
-    "candidates": 418,
-    "targets": 135,
+    "candidates": 424,
+    "targets": 115,
     "strengthen_candidates": 0,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 8,
-    "queued": 5
+    "configured": 13,
+    "queued": 9
   }
 }

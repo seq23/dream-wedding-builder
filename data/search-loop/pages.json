@@ -969,7 +969,11 @@
       ],
       "inspected_at": "2026-12-09",
       "indexed": true,
-      "indexed_at": "2026-12-09"
+      "indexed_at": "2026-12-09",
+      "refreshed": {
+        "at": "2026-12-15",
+        "changes": []
+      }
     },
     {
       "slug": "is-a-wedding-planner-worth-it",
@@ -1251,7 +1255,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"How do I keep guests cool during an outdoor beach \""
       ],
       "indexnow_at": "2026-11-12",
-      "inspected_at": "2026-12-09",
+      "inspected_at": "2026-12-15",
       "indexed": false
     },
     {
@@ -1322,6 +1326,18 @@
           "ai_visits_today": 0,
           "indexed": true,
           "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        },
+        "w4": {
+          "at": "2026-12-15",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 21,
+          "position": 64.9,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
           "lane": "can_be_one",
           "top3": false
         }
@@ -1409,6 +1425,18 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-15",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1423,7 +1451,7 @@
         "do i need a wedding coordinator",
         "wedding coordinator checklist"
       ],
-      "inspected_at": "2026-12-09",
+      "inspected_at": "2026-12-15",
       "indexed": false
     },
     {
@@ -1494,6 +1522,18 @@
           "ai_visits_today": 0,
           "indexed": null,
           "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        },
+        "w4": {
+          "at": "2026-12-15",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
           "lane": "striking",
           "top3": false
         }
@@ -1567,6 +1607,18 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-15",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1577,7 +1629,7 @@
       "extra_queries": [
         "outdoor wedding planning checklist"
       ],
-      "inspected_at": "2026-12-09",
+      "inspected_at": "2026-12-15",
       "indexed": false
     },
     {
@@ -1658,6 +1710,18 @@
           "ai_visits_today": 0,
           "indexed": null,
           "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        },
+        "w4": {
+          "at": "2026-12-15",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
           "lane": "can_be_one",
           "top3": false
         }
@@ -1759,10 +1823,22 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-15",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "indexnow_at": "2026-11-18",
-      "inspected_at": "2026-12-09",
+      "inspected_at": "2026-12-15",
       "indexed": false
     },
     {
@@ -1913,8 +1989,9 @@
         "b5 FAQ answer is 36 words (aim 40-60): \"How many restrooms do we need for an outdoor party\""
       ],
       "indexnow_at": "2026-11-20",
-      "inspected_at": "2026-12-09",
-      "indexed": false
+      "inspected_at": "2026-12-15",
+      "indexed": true,
+      "indexed_at": "2026-12-15"
     },
     {
       "slug": "backyard-wedding-checklist-printable",
@@ -1983,8 +2060,9 @@
         }
       },
       "indexnow_at": "2026-11-21",
-      "inspected_at": "2026-12-09",
-      "indexed": false
+      "inspected_at": "2026-12-15",
+      "indexed": true,
+      "indexed_at": "2026-12-15"
     },
     {
       "slug": "free-wedding-checklist-pdf",
@@ -2076,8 +2154,9 @@
         "how to plan your own wedding checklist",
         "wedding checklist free"
       ],
-      "inspected_at": "2026-12-09",
-      "indexed": false
+      "inspected_at": "2026-12-15",
+      "indexed": true,
+      "indexed_at": "2026-12-15"
     },
     {
       "slug": "diy-backyard-wedding-checklist",
@@ -2151,7 +2230,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"What should I do if it rains on my backyard weddin\""
       ],
       "indexnow_at": "2026-11-23",
-      "inspected_at": "2026-12-09",
+      "inspected_at": "2026-12-15",
       "indexed": false
     },
     {
@@ -2202,8 +2281,24 @@
           "after_hash": "c9d16e0640fa07ca20d5464095dcdae4f7ae5875f0a4d9d223752af625da7532"
         }
       ],
-      "checks": {},
-      "indexnow_at": "2026-12-02"
+      "checks": {
+        "w2": {
+          "at": "2026-12-15",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 42,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-02",
+      "inspected_at": "2026-12-15",
+      "indexed": true,
+      "indexed_at": "2026-12-15"
     },
     {
       "slug": "how-to-plan-a-wedding-checklist-template",
@@ -2564,6 +2659,64 @@
         "wedding checklist template"
       ],
       "indexnow_at": "2026-12-13"
+    },
+    {
+      "slug": "what-should-a-paid-wedding-planning-kit-include-to-be-worth-it",
+      "query": "what should a paid wedding planning kit include to be worth it",
+      "lane": "can_be_one",
+      "priority": "wedding planner cost",
+      "seed": true,
+      "score": 27,
+      "scores": {
+        "striking": 15,
+        "can_be_one": 27
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 6-word question, and the site holds its parts at position 8"
+      ],
+      "signals": {
+        "words": 12,
+        "question": true,
+        "seed": true,
+        "unanswered": {
+          "words": 6,
+          "covered": 0.33,
+          "parts_best_position": 8,
+          "parts_rows": 1
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/what-should-a-paid-wedding-planning-kit-include-to-be-worth-it.html",
+      "route": "/questions/what-should-a-paid-wedding-planning-kit-include-to-be-worth-it",
+      "url": "https://weddingplannerfree.com/questions/what-should-a-paid-wedding-planning-kit-include-to-be-worth-it",
+      "published_at": "2026-12-15",
+      "status": "live",
+      "hash": "d0f597a1f8afe96fa41ee9668e05899e5cddbe433037c0800f4e8be41cd1fc47",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/complete-checklist-for-wedding-planning.html",
+          "route": "/questions/complete-checklist-for-wedding-planning",
+          "before_hash": "2cbf0ac89531ca99a05dd0fef0e6048fc0e6c547189666341e421fcb277e4b0b",
+          "after_hash": "75c281c8afe09f21d6c0438728a8f29d980a8df6349550676db10246879be62d"
+        },
+        {
+          "rel": "public/questions/what-do-you-need-to-consider-when-planning-a-wedding.html",
+          "route": "/questions/what-do-you-need-to-consider-when-planning-a-wedding",
+          "before_hash": "336de58f5f0eb55c1d9aba6e105d398ec7b74cc60e86b7d30bc77bb59f95871d",
+          "after_hash": "08c9bc7f2f43273369ada9a41bcd9ef1f003be4d4c2bcd91bd5ec5f0b980135e"
+        }
+      ],
+      "checks": {},
+      "gate_notes": [
+        "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
+      ]
     }
   ],
   "dropped": [
@@ -4420,6 +4573,26 @@
       "kind": "engine",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "matched_text": "how much does a wedding planner cost in india",
+      "stage": "search"
+    },
+    {
+      "query": "zola versus the knot",
+      "at": "2026-12-15",
+      "url": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "route": "/zola-vs-the-knot",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "zola vs the knot",
+      "stage": "search"
+    },
+    {
+      "query": "zola vs the knot",
+      "at": "2026-12-15",
+      "url": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "route": "/zola-vs-the-knot",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "zola vs the knot",
       "stage": "search"
     }
   ]

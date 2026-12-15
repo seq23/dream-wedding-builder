@@ -694,6 +694,25 @@
           "GPTBot (OpenAI training)": 2
         }
       }
+    },
+    "2026-12-15": {
+      "ai_visitors": {
+        "total": 0,
+        "by_engine": {},
+        "by_path": {},
+        "source": "web-analytics"
+      },
+      "ai_bot_hits": {
+        "total": 65,
+        "by_bot": {
+          "OAI-SearchBot (ChatGPT search)": 4,
+          "ClaudeBot": 4,
+          "Meta-ExternalAgent": 40,
+          "Bytespider": 1,
+          "Amazonbot": 14,
+          "GPTBot (OpenAI training)": 2
+        }
+      }
     }
   }
 }

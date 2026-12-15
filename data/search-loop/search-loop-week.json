@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W50",
+  "week": "2026-W51",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-14T03:42:56.136Z",
+  "generated_at": "2026-12-15T09:58:43.911Z",
   "state": "slow",
-  "published": 5,
-  "indexed": 8,
+  "published": 4,
+  "indexed": 12,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 470,
+  "ai_bot_hits": 425,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -170,20 +170,36 @@
       "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
       "matched_by": "high token overlap (0.60 >= 0.6)",
       "at": "2026-12-13"
+    },
+    {
+      "query": "zola versus the knot",
+      "strengthen": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-15"
+    },
+    {
+      "query": "zola vs the knot",
+      "strengthen": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "matched_by": "same wording",
+      "at": "2026-12-15"
     }
   ],
   "cap": {
-    "max_live_pages": 39,
-    "live": 24,
-    "room": 15,
-    "why": "up from 35 to 39: Google impressions 308 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-11..2026-11-07: the site had no impressions before 2026-11-08)"
+    "max_live_pages": 43,
+    "live": 25,
+    "room": 18,
+    "why": "up from 39 to 43: Google impressions 792 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 15 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 1 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-09"
+    "cap: up from 39 to 43: Google impressions 792 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)",
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 8 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 27 -> 24.3 (0% of 7 can-be-#1 pages picked on it reached the top 3)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 32.4 -> 29.2 (0% of 7 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -191,21 +207,21 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 13,
+      "pages": 14,
       "measured": 11,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
       "pages": 32,
-      "measured": 5,
+      "measured": 6,
       "top3": 0,
       "hit_rate": 0
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 27,
-      "weak_top10": 32.4,
+      "unanswered": 24.3,
+      "weak_top10": 29.2,
       "demand": 10
     },
     "weight_changes": [
@@ -229,6 +245,20 @@
         "from": 36,
         "to": 32.4,
         "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W51",
+        "signal": "unanswered",
+        "from": 27,
+        "to": 24.3,
+        "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W51",
+        "signal": "weak_top10",
+        "from": 32.4,
+        "to": 29.2,
+        "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 15 top-10 read(s) via brave"
@@ -241,29 +271,16 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 7
+    "could_not_tell": 6
   },
   "comparison": {
-    "pulled": "ok: 0 row(s)",
-    "candidates": 0,
-    "confirmed": 0,
-    "queued": []
-  },
-  "zero_published": {
-    "runs": 1,
-    "since": "2026-12-14T03:42:56.136Z",
-    "quota": 1,
-    "reasons": [
-      {
-        "reason": "same intent as an existing page, so no new page",
-        "count": 2
-      },
-      {
-        "reason": "invented: a named person or quote \"…\"",
-        "count": 1
-      }
-    ],
-    "red": false
+    "pulled": "ok: 2 row(s)",
+    "candidates": 2,
+    "confirmed": 2,
+    "queued": [
+      "zola versus the knot",
+      "zola vs the knot"
+    ]
   },
   "seeds": {
     "configured": 13,
@@ -277,6 +294,11 @@
         "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
         "url": "https://weddingplannerfree.com/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
         "at": "2026-12-08"
+      },
+      {
+        "query": "what should a paid wedding planning kit include to be worth it",
+        "url": "https://weddingplannerfree.com/questions/what-should-a-paid-wedding-planning-kit-include-to-be-worth-it",
+        "at": "2026-12-15"
       }
     ],
     "strengthened": [],
@@ -291,10 +313,6 @@
       {
         "query": "free ai wedding planner that makes a full plan",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
-      },
-      {
-        "query": "wedding planning app with no account and no vendor spam",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       }
     ],
     "queued": [
@@ -303,34 +321,34 @@
         "reason": "on this week's list for BUILD"
       },
       {
+        "query": "wedding planning app with no account and no vendor spam",
+        "reason": "on this week's list for BUILD"
+      },
+      {
         "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
-        "reason": "dropped by the page gate, tried again later: b5 FAQ answer is 24 words (aim 40-60): \"Is there a monthly fee for these tools?\""
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a structured list, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "what to book first with 6 months until the wedding",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "track wedding deposits paid and how much each set of parents gave",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "arrange seating for 100 wedding guests and print table list and place cards",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "what should a paid wedding planning kit include to be worth it",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49207187400"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49513422680"
 }
