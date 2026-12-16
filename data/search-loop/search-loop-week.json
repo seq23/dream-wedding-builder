@@ -2,9 +2,9 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-16T05:52:12.489Z",
+  "generated_at": "2026-12-16T20:59:03.558Z",
   "state": "slow",
-  "published": 4,
+  "published": 3,
   "indexed": 12,
   "pace": 1,
   "ai_visitors": 0,
@@ -15,12 +15,6 @@
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding rehearsal timeline and checklist",
-      "strengthen": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
-      "matched_by": "same wording",
-      "at": "2026-12-09"
-    },
     {
       "query": "wedding planning checklist pdf",
       "strengthen": "https://weddingplannerfree.com/wedding-planning-checklist",
@@ -193,7 +187,7 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD: today's limit (1) already published",
+    "BUILD published 0 of quota 1: 4 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-12-15"
   ],
   "lanes": {
@@ -277,6 +271,26 @@
       "zola vs the knot"
     ]
   },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-16T20:59:03.558Z",
+    "quota": 1,
+    "reasons": [
+      {
+        "reason": "invented: unsourced price \"…\"",
+        "count": 3
+      },
+      {
+        "reason": "rivals: nothing the page says about \"…\" is a verified fact; put it in \"…\" with a source that states",
+        "count": 1
+      },
+      {
+        "reason": "the answer was not the JSON object asked for, with every key filled",
+        "count": 1
+      }
+    ],
+    "red": false
+  },
   "seeds": {
     "configured": 13,
     "built": [
@@ -317,7 +331,7 @@
       },
       {
         "query": "wedding planning app with no account and no vendor spam",
-        "reason": "on this week's list for BUILD"
+        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you need more structure, the Wedding Checklist PDF costs $9, paid once, and arrives dated from yo\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       },
       {
         "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
@@ -329,7 +343,7 @@
       },
       {
         "query": "what to book first with 6 months until the wedding",
-        "reason": "on this week's list for BUILD"
+        "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled"
       },
       {
         "query": "track wedding deposits paid and how much each set of parents gave",
@@ -337,13 +351,13 @@
       },
       {
         "query": "arrange seating for 100 wedding guests and print table list and place cards",
-        "reason": "on this week's list for BUILD"
+        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a structured way to track your overall progress, consider the Wedding Checklist PDF, whi\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       },
       {
         "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
-        "reason": "on this week's list for BUILD"
+        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a printable guide, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49729903234"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49903318398"
 }

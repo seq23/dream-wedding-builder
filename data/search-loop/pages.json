@@ -3373,6 +3373,41 @@
       "reason": [
         "invented: a named person or quote \"Permits Hosting an event at \""
       ]
+    },
+    {
+      "query": "wedding planning app with no account and no vendor spam",
+      "at": "2026-12-16",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you need more structure, the Wedding Checklist PDF costs $9, paid once, and arrives dated from yo\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "arrange seating for 100 wedding guests and print table list and place cards",
+      "at": "2026-12-16",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you want a structured way to track your overall progress, consider the Wedding Checklist PDF, whi\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "what to book first with 6 months until the wedding",
+      "at": "2026-12-16",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
+    },
+    {
+      "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
+      "at": "2026-12-16",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you want a printable guide, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "rivals: nothing the page says about \"The Knot\" is a verified fact; put it in \"facts\" with a source that states it, or leave The Knot out",
+        "rivals: nothing the page says about \"Zola\" is a verified fact; put it in \"facts\" with a source that states it, or leave Zola out",
+        "rivals: nothing the page says about \"WeddingWire\" is a verified fact; put it in \"facts\" with a source that states it, or leave WeddingWire out"
+      ]
     }
   ],
   "redirected": [
