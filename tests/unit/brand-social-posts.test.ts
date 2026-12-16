@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -89,6 +89,15 @@ describe('the Buffer queue stays inside the free plan', () => {
     await expect(waitLive(['https://x/y.jpg'], { waitMs: 0, fetchImpl: (async () => new Response('', { status: 404 })) as typeof fetch })).rejects.toBeInstanceOf(NamedStop);
   });
 
+  it('defers only missing media on the first pass and fails a persistent missing file or an empty input', async () => {
+    const options = { waitMs: 0, fetchImpl: (async () => new Response('', { status: 404 })) as typeof fetch };
+    const urls = ['https://x/post.jpg'];
+    await expect(waitLive(urls, { ...options, deferMissing: true })).rejects.toMatchObject({ code: 'BRAND_SOCIAL_MEDIA_NOT_LIVE', exitCode: 0 });
+    await expect(waitLive(urls, options)).rejects.toMatchObject({ code: 'BRAND_SOCIAL_MEDIA_NOT_LIVE', exitCode: 1 });
+    await expect(waitLive(urls, { ...options, deferMissing: true, fetchImpl: (async () => new Response('', { status: 503 })) as typeof fetch })).rejects.toMatchObject({ exitCode: 1 });
+    await expect(waitLive([], options)).rejects.toMatchObject({ code: 'BRAND_SOCIAL_NO_MEDIA', exitCode: 1 });
+  });
+
   it('switched off, draws and queues nothing and says so', () => {
     const file = join(mkdtempSync(join(tmpdir(), 'bs-')), 'plan.json');
     writeFileSync(file, JSON.stringify({ ...plan, enabled: false }));
@@ -98,12 +107,15 @@ describe('the Buffer queue stays inside the free plan', () => {
 });
 
 describe('switched on with no token', () => {
-  it('is the named stop BUFFER_TOKEN_MISSING, not a quiet pass', () => {
+  it('reports the missing token as an expected hold without contacting Buffer', () => {
     const file = join(mkdtempSync(join(tmpdir(), 'bs-')), 'plan.json');
     writeFileSync(file, JSON.stringify({ ...plan, enabled: true }));
-    let err = '';
-    try { execFileSync('node', ['scripts/brand_social/queue_posts.mjs', '--queue'], { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_BRANDS_ACCESS_TOKEN: '' } }); } catch (e) { err = String((e as { stderr: string }).stderr); }
-    expect(err).toMatch(/NAMED STOP: BUFFER_TOKEN_MISSING/);
+    const run = spawnSync('node', ['scripts/brand_social/queue_posts.mjs', '--queue'], {
+      encoding: 'utf8',
+      env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_BRANDS_ACCESS_TOKEN: '' },
+    });
+    expect(run.status).toBe(0);
+    expect(run.stderr).toMatch(/NAMED STOP: BUFFER_TOKEN_MISSING.*nothing queued/);
   });
 });
 
