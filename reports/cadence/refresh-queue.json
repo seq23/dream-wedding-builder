@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15",
+  "generated_at": "2026-12-16",
   "refresh_window_days": 91,
   "stale": 2,
   "refreshes_needed": 0,
@@ -9,7 +9,7 @@
     {
       "loc": "https://weddingplannerfree.com/micro-wedding-planning",
       "lastmod": "2026-09-02",
-      "age_days": 104,
+      "age_days": 105,
       "registry_slug": null,
       "refresh_lane": {
         "status": "NOT_A_REGISTRY_GUIDE",
@@ -20,7 +20,7 @@
     {
       "loc": "https://weddingplannerfree.com/wedding-planning-reality-check",
       "lastmod": "2026-09-02",
-      "age_days": 104,
+      "age_days": 105,
       "registry_slug": null,
       "refresh_lane": {
         "status": "NOT_A_REGISTRY_GUIDE",
