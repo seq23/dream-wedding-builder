@@ -537,7 +537,7 @@
     },
     "wedding-timeline-template": {
       "title": "Wedding Timeline Template: Build the Wedding-Day Schedule",
-      "description": "Build a coordinated wedding-day schedule, with watermarked previews of the paid master timeline, vendor arrivals, role handoffs, and printable pages.",
+      "description": "A usable wedding timeline needs a master schedule plus vendor arrivals, role-specific handoffs, locations, dependencies, buffers, and confirmations.",
       "host": "weddingtimelinetemplate.com",
       "eyebrow": "Wedding-day scheduling method + real product preview",
       "h1": "Wedding timeline template",

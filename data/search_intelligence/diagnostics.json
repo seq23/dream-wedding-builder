@@ -1,11 +1,25 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-08T23:46:26.188Z",
-  "diagnostics": [],
+  "generated_at": "2026-12-16T06:07:04.644Z",
+  "diagnostics": [
+    {
+      "diagnostic_id": "1ca1fa75dbabd609e3c5",
+      "kind": "high_impression_low_ctr_hub_meta_description",
+      "severity": "AUTO_WATCH",
+      "host": "weddingtimelinetemplate.com",
+      "route": "/wedding-timeline-template",
+      "query": "wedding timeline template",
+      "reason": "56 impressions with 0.00% CTR",
+      "evidence": "google_search_console",
+      "observation_id": "ae20f4361449592ec630"
+    }
+  ],
   "summary": {
-    "total": 0,
-    "by_kind": {},
-    "gsc_observations": 2550,
+    "total": 1,
+    "by_kind": {
+      "high_impression_low_ctr_hub_meta_description": 1
+    },
+    "gsc_observations": 2812,
     "sampled_surface_observations": 0,
     "truth_note": "No evidence is promoted beyond its provider class."
   }

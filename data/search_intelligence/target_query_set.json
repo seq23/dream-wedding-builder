@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-08T23:46:25.890Z",
+  "generated_at": "2026-12-16T06:07:04.328Z",
   "rule": "A target is kept only with a measured number: Search Console impressions in the rolling 28-day window (gsc_truth.json) or a keyword-volume figure held in data/authority_scale/query_atlas.json / data/queries/evidence/evidence_queries.json. Everything else is dropped with its reason. Numbers are never estimated.",
   "hosts": {
     "weddingseatingchartmaker.com": {
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-11-09",
-          "end": "2026-12-06"
+          "start": "2026-11-17",
+          "end": "2026-12-14"
         },
         "totals": {
           "clicks": 0,
-          "impressions": 2,
+          "impressions": 1,
           "ctr": 0,
-          "position": 30.5
+          "position": 8
         }
       },
       "target_count": 3,
@@ -111,14 +111,14 @@
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-11-09",
-          "end": "2026-12-06"
+          "start": "2026-11-17",
+          "end": "2026-12-14"
         },
         "totals": {
           "clicks": 0,
-          "impressions": 3,
+          "impressions": 6,
           "ctr": 0,
-          "position": 77
+          "position": 82.33333333333333
         }
       },
       "target_count": 4,
@@ -129,11 +129,39 @@
       },
       "targets": [
         {
+          "query": "wedding budget tracker",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 88,
+          "pages": [
+            "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
+            "https://weddingbudgetspreadsheet.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 88,
+              "pages": [
+                "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
+                "https://weddingbudgetspreadsheet.com/"
+              ]
+            }
+          ]
+        },
+        {
           "query": "wedding budget spreadsheet",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 1,
-          "position": 78,
+          "number": 2,
+          "position": 86.5,
           "pages": [
             "https://weddingbudgetspreadsheet.com/"
           ],
@@ -142,12 +170,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 1,
+              "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 78,
+              "position": 86.5,
               "pages": [
                 "https://weddingbudgetspreadsheet.com/"
               ]
@@ -157,32 +185,6 @@
               "metric": "monthly_search_volume",
               "number": 2400,
               "file": "data/authority_scale/query_atlas.json"
-            }
-          ]
-        },
-        {
-          "query": "wedding budget tracker",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 96,
-          "pages": [
-            "https://weddingbudgetspreadsheet.com/"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 96,
-              "pages": [
-                "https://weddingbudgetspreadsheet.com/"
-              ]
             }
           ]
         },
@@ -252,20 +254,20 @@
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-11-09",
-          "end": "2026-12-06"
+          "start": "2026-11-17",
+          "end": "2026-12-14"
         },
         "totals": {
           "clicks": 0,
-          "impressions": 165,
+          "impressions": 185,
           "ctr": 0,
-          "position": 59.915151515151514
+          "position": 58.994594594594595
         }
       },
-      "target_count": 24,
-      "dropped_count": 5,
+      "target_count": 26,
+      "dropped_count": 4,
       "by_source": {
-        "google_search_console": 22,
+        "google_search_console": 24,
         "semrush_keyword_magic": 2
       },
       "targets": [
@@ -273,8 +275,8 @@
           "query": "wedding timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 45,
-          "position": 53.7,
+          "number": 56,
+          "position": 51.4,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -283,12 +285,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 45,
+              "number": 56,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 53.7,
+              "position": 51.4,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -305,8 +307,8 @@
           "query": "wedding day timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 36,
-          "position": 69,
+          "number": 45,
+          "position": 67,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -315,12 +317,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 36,
+              "number": 45,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 69,
+              "position": 67,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -337,8 +339,8 @@
           "query": "wedding schedule template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 21,
-          "position": 62,
+          "number": 26,
+          "position": 59.7,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -347,12 +349,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 21,
+              "number": 26,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 62,
+              "position": 59.7,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -363,8 +365,8 @@
           "query": "wedding day schedule template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 8,
-          "position": 62.6,
+          "number": 7,
+          "position": 62.3,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -373,38 +375,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 8,
+              "number": 7,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 62.6,
-              "pages": [
-                "https://weddingtimelinetemplate.com/wedding-timeline-template"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "bridal party timeline template",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 5,
-          "position": 52.4,
-          "pages": [
-            "https://weddingtimelinetemplate.com/wedding-timeline-template"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 5,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 52.4,
+              "position": 62.3,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -415,8 +391,8 @@
           "query": "wedding ceremony timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 5,
-          "position": 72,
+          "number": 4,
+          "position": 71.3,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -425,12 +401,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 5,
+              "number": 4,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 72,
+              "position": 71.3,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -442,7 +418,7 @@
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 4,
-          "position": 64.3,
+          "position": 65.8,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -453,10 +429,10 @@
               "metric": "impressions_28d",
               "number": 4,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 64.3,
+              "position": 65.8,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -464,11 +440,11 @@
           ]
         },
         {
-          "query": "sample wedding day timeline template",
+          "query": "bridal party timeline template",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 3,
-          "position": 68.7,
+          "position": 54.7,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
@@ -479,10 +455,10 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 68.7,
+              "position": 54.7,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -490,25 +466,25 @@
           ]
         },
         {
-          "query": "wedding day of timeline template",
+          "query": "wedding itinerary template",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 3,
-          "position": 68.7,
+          "position": 51.7,
           "pages": [
             "https://weddingtimelinetemplate.com/wedding-timeline-template"
           ],
-          "route": null,
+          "route": "/products/timeline-template",
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 68.7,
+              "position": 51.7,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -531,10 +507,62 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 87,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "sample wedding day timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 69.5,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 69.5,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding day of timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 68,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 68,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -557,10 +585,36 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 46,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding party timeline template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 55.5,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 55.5,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -583,8 +637,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 49.5,
               "pages": [
@@ -609,8 +663,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 66,
               "pages": [
@@ -635,36 +689,10 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 65,
-              "pages": [
-                "https://weddingtimelinetemplate.com/wedding-timeline-template"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "free wedding day timeline maker",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 78,
-          "pages": [
-            "https://weddingtimelinetemplate.com/wedding-timeline-template"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 78,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -687,8 +715,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 58,
               "pages": [
@@ -713,10 +741,36 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 75,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding day of schedule template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 8,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 8,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -739,36 +793,10 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 46,
-              "pages": [
-                "https://weddingtimelinetemplate.com/wedding-timeline-template"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding party timeline template",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 55,
-          "pages": [
-            "https://weddingtimelinetemplate.com/wedding-timeline-template"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 55,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -791,8 +819,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 57,
               "pages": [
@@ -817,8 +845,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 86,
               "pages": [
@@ -843,10 +871,36 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 74,
+              "pages": [
+                "https://weddingtimelinetemplate.com/wedding-timeline-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding timelines templates",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 67,
+          "pages": [
+            "https://weddingtimelinetemplate.com/wedding-timeline-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 67,
               "pages": [
                 "https://weddingtimelinetemplate.com/wedding-timeline-template"
               ]
@@ -893,13 +947,6 @@
           ]
         },
         {
-          "query": "wedding itinerary template",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:query_universe"
-          ]
-        },
-        {
           "query": "wedding order of events",
           "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
           "origins": [
@@ -926,29 +973,28 @@
       "gsc_window": {
         "source": "gsc_truth",
         "period": {
-          "start": "2026-11-09",
-          "end": "2026-12-06"
+          "start": "2026-11-17",
+          "end": "2026-12-14"
         },
         "totals": {
-          "clicks": 0,
-          "impressions": 386,
-          "ctr": 0,
-          "position": 69.82642487046633
+          "clicks": 2,
+          "impressions": 1010,
+          "ctr": 0.0019801980198019802,
+          "position": 69.3970297029703
         }
       },
-      "target_count": 95,
-      "dropped_count": 18,
+      "target_count": 200,
+      "dropped_count": 16,
       "by_source": {
-        "google_search_console": 94,
-        "semrush_keyword_magic": 1
+        "google_search_console": 200
       },
       "targets": [
         {
-          "query": "wedding planner prices",
+          "query": "wedding planner cost",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 30,
-          "position": 95.2,
+          "number": 55,
+          "position": 89,
           "pages": [
             "https://weddingplannerfree.com/wedding-planner-cost"
           ],
@@ -957,12 +1003,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 30,
+              "number": 55,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 95.2,
+              "position": 89,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
               ]
@@ -970,10 +1016,10 @@
           ]
         },
         {
-          "query": "wedding planner cost",
+          "query": "wedding planner prices",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 24,
+          "number": 54,
           "position": 94.8,
           "pages": [
             "https://weddingplannerfree.com/wedding-planner-cost"
@@ -983,38 +1029,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 24,
+              "number": 54,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 94.8,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "average cost of wedding planner",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 20,
-          "position": 94.9,
-          "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 20,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 94.9,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
               ]
@@ -1025,8 +1045,8 @@
           "query": "how much does a wedding planner cost",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 18,
-          "position": 92.6,
+          "number": 38,
+          "position": 91.2,
           "pages": [
             "https://weddingplannerfree.com/wedding-planner-cost"
           ],
@@ -1035,12 +1055,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 18,
+              "number": 38,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 92.6,
+              "position": 91.2,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
               ]
@@ -1048,27 +1068,27 @@
           ]
         },
         {
-          "query": "bridal shower checklist",
+          "query": "average cost of wedding planner",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 12,
-          "position": 58.7,
+          "number": 34,
+          "position": 90.4,
           "pages": [
-            "https://weddingplannerfree.com/guides/bridal-shower-checklist"
+            "https://weddingplannerfree.com/wedding-planner-cost"
           ],
-          "route": "/guides/bridal-shower-checklist",
+          "route": null,
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 12,
+              "number": 34,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 58.7,
+              "position": 90.4,
               "pages": [
-                "https://weddingplannerfree.com/guides/bridal-shower-checklist"
+                "https://weddingplannerfree.com/wedding-planner-cost"
               ]
             }
           ]
@@ -1077,8 +1097,8 @@
           "query": "destination wedding checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 10,
-          "position": 91.4,
+          "number": 31,
+          "position": 86.9,
           "pages": [
             "https://weddingplannerfree.com/guides/destination-wedding-checklist"
           ],
@@ -1087,14 +1107,72 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 10,
+              "number": 31,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 91.4,
+              "position": 86.9,
               "pages": [
                 "https://weddingplannerfree.com/guides/destination-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding planning checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 28,
+          "position": 76.3,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+            "https://weddingplannerfree.com/printable-wedding-checklist",
+            "https://weddingplannerfree.com/wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 28,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 76.3,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+                "https://weddingplannerfree.com/printable-wedding-checklist",
+                "https://weddingplannerfree.com/wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinator checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 20,
+          "position": 60.2,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 20,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 60.2,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
               ]
             }
           ]
@@ -1103,8 +1181,8 @@
           "query": "day of wedding coordinator checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 8,
-          "position": 68.9,
+          "number": 18,
+          "position": 64.7,
           "pages": [
             "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
           ],
@@ -1113,14 +1191,354 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 8,
+              "number": 18,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 68.9,
+              "position": 64.7,
               "pages": [
                 "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding reception checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 17,
+          "position": 90.1,
+          "pages": [
+            "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 17,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 90.1,
+              "pages": [
+                "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "cost of wedding planner",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 15,
+          "position": 89.3,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 15,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 89.3,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much does a 100 person wedding cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 15,
+          "position": 87.9,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 15,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 87.9,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner rates",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 15,
+          "position": 93.3,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 15,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 93.3,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinators checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 14,
+          "position": 66.7,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 14,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 66.7,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "bridal shower checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 13,
+          "position": 60.6,
+          "pages": [
+            "https://weddingplannerfree.com/guides/bridal-shower-checklist"
+          ],
+          "route": "/guides/bridal-shower-checklist",
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 13,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 60.6,
+              "pages": [
+                "https://weddingplannerfree.com/guides/bridal-shower-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding rehearsal timeline",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 13,
+          "position": 72.5,
+          "pages": [
+            "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+            "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 13,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 72.5,
+              "pages": [
+                "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+                "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is a 100 person wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 12,
+          "position": 82.3,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 12,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 82.3,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding list",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 12,
+          "position": 73.7,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-to-do-list"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 12,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 73.7,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-to-do-list"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner fees",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 12,
+          "position": 85.6,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 12,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 85.6,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "budget of wedding planner",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 11,
+          "position": 79.7,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 11,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 79.7,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "cost of a 100 person wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 11,
+          "position": 84.5,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 11,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 84.5,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how to prepare for a wedding reception",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 11,
+          "position": 86.1,
+          "pages": [
+            "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 11,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 86.1,
+              "pages": [
+                "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
               ]
             }
           ]
@@ -1129,8 +1547,8 @@
           "query": "wedding planning timeline",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 8,
-          "position": 70.3,
+          "number": 11,
+          "position": 76.6,
           "pages": [
             "https://weddingplannerfree.com/guides/wedding-planning-timeline"
           ],
@@ -1139,12 +1557,12 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 8,
+              "number": 11,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 70.3,
+              "position": 76.6,
               "pages": [
                 "https://weddingplannerfree.com/guides/wedding-planning-timeline"
               ]
@@ -1158,171 +1576,103 @@
           ]
         },
         {
-          "query": "wedding planner fees",
+          "query": "wedding checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 7,
-          "position": 83.6,
+          "number": 10,
+          "position": 75.4,
           "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
+            "https://weddingplannerfree.com/wedding-checklist",
+            "https://weddingplannerfree.com/wedding-checklist-pdf",
+            "https://weddingplannerfree.com/guides",
+            "https://weddingplannerfree.com/printable-wedding-checklist"
+          ],
+          "route": "/products/checklist-pdf",
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 10,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 75.4,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-checklist",
+                "https://weddingplannerfree.com/wedding-checklist-pdf",
+                "https://weddingplannerfree.com/guides",
+                "https://weddingplannerfree.com/printable-wedding-checklist"
+              ]
+            },
+            {
+              "source": "semrush_keyword_magic",
+              "metric": "monthly_search_volume",
+              "number": 1300,
+              "file": "data/authority_scale/query_atlas.json"
+            }
+          ]
+        },
+        {
+          "query": "zola vs the knot",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 9,
+          "position": 59.1,
+          "pages": [
+            "https://weddingplannerfree.com/zola-vs-the-knot"
           ],
           "route": null,
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 7,
+              "number": 9,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 83.6,
+              "position": 59.1,
               "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
+                "https://weddingplannerfree.com/zola-vs-the-knot"
               ]
             }
           ]
         },
         {
-          "query": "wedding rehearsal timeline",
+          "query": "free wedding planner",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 7,
-          "position": 70.4,
-          "pages": [
-            "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
-            "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 7,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 70.4,
-              "pages": [
-                "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
-                "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "free wedding planning checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 6,
-          "position": 79.7,
+          "number": 8,
+          "position": 86.5,
           "pages": [
             "https://weddingplannerfree.com/",
-            "https://weddingplannerfree.com/wedding-checklist"
+            "https://weddingplannerfree.com/free-wedding-planner"
           ],
           "route": null,
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 6,
+              "number": 8,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 79.7,
+              "position": 86.5,
               "pages": [
                 "https://weddingplannerfree.com/",
-                "https://weddingplannerfree.com/wedding-checklist"
+                "https://weddingplannerfree.com/free-wedding-planner"
               ]
             }
           ]
         },
         {
-          "query": "how much does a 100 person wedding cost",
+          "query": "wedding planner charge",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 6,
-          "position": 90.2,
-          "pages": [
-            "https://weddingplannerfree.com/wedding-cost-per-guest"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 6,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 90.2,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-cost-per-guest"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding coordinator checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 6,
-          "position": 63.7,
-          "pages": [
-            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 6,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 63.7,
-              "pages": [
-                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding coordinators checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 6,
-          "position": 65,
-          "pages": [
-            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 6,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 65,
-              "pages": [
-                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "budget of wedding planner",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 5,
-          "position": 80.2,
+          "number": 8,
+          "position": 88.6,
           "pages": [
             "https://weddingplannerfree.com/wedding-planner-cost"
           ],
@@ -1331,92 +1681,14 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 5,
+              "number": 8,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 80.2,
+              "position": 88.6,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "cost of a 100 person wedding",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 5,
-          "position": 85.4,
-          "pages": [
-            "https://weddingplannerfree.com/wedding-cost-per-guest"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 5,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 85.4,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-cost-per-guest"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "cost of wedding planner",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 5,
-          "position": 86,
-          "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 5,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 86,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "how much is a 100 person wedding",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 5,
-          "position": 87.2,
-          "pages": [
-            "https://weddingplannerfree.com/wedding-cost-per-guest"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 5,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 87.2,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-cost-per-guest"
               ]
             }
           ]
@@ -1425,28 +1697,110 @@
           "query": "wedding planning checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
-          "number": 5,
-          "position": 75.6,
+          "number": 8,
+          "position": 75.4,
           "pages": [
             "https://weddingplannerfree.com/guides",
-            "https://weddingplannerfree.com/wedding-checklist",
-            "https://weddingplannerfree.com/wedding-checklist-pdf"
+            "https://weddingplannerfree.com/wedding-checklist-pdf",
+            "https://weddingplannerfree.com/printable-wedding-checklist",
+            "https://weddingplannerfree.com/wedding-checklist"
           ],
           "route": null,
           "measurements": [
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 5,
+              "number": 8,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 75.6,
+              "position": 75.4,
               "pages": [
                 "https://weddingplannerfree.com/guides",
-                "https://weddingplannerfree.com/wedding-checklist",
-                "https://weddingplannerfree.com/wedding-checklist-pdf"
+                "https://weddingplannerfree.com/wedding-checklist-pdf",
+                "https://weddingplannerfree.com/printable-wedding-checklist",
+                "https://weddingplannerfree.com/wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner charges",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 7,
+          "position": 90.4,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 7,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 90.4,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "destination wedding checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 53.3,
+          "pages": [
+            "https://weddingplannerfree.com/guides",
+            "https://weddingplannerfree.com/guides/destination-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 53.3,
+              "pages": [
+                "https://weddingplannerfree.com/guides",
+                "https://weddingplannerfree.com/guides/destination-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding planning template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 89.2,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 89.2,
+              "pages": [
+                "https://weddingplannerfree.com/"
               ]
             }
           ]
@@ -1455,8 +1809,170 @@
           "query": "how much is a wedding planner",
           "source": "google_search_console",
           "metric": "impressions_28d",
+          "number": 6,
+          "position": 92.3,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 92.3,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much wedding planner cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 89.5,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 89.5,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "micro wedding checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 79,
+          "pages": [
+            "https://weddingplannerfree.com/micro-wedding-planning"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 79,
+              "pages": [
+                "https://weddingplannerfree.com/micro-wedding-planning"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning guide free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 6,
+          "position": 77.2,
+          "pages": [
+            "https://weddingplannerfree.com/guides",
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/printable-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 6,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 77.2,
+              "pages": [
+                "https://weddingplannerfree.com/guides",
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/printable-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "average wedding planner cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 5,
+          "position": 79.8,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 5,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 79.8,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "cost of wedding for 100 people",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 5,
+          "position": 92.4,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 5,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 92.4,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "average price for wedding planner",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
           "number": 4,
-          "position": 89,
+          "position": 91.8,
           "pages": [
             "https://weddingplannerfree.com/wedding-planner-cost"
           ],
@@ -1467,10 +1983,10 @@
               "metric": "impressions_28d",
               "number": 4,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 89,
+              "position": 91.8,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
               ]
@@ -1478,13 +1994,13 @@
           ]
         },
         {
-          "query": "wedding list",
+          "query": "how much do wedding planners cost",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 4,
-          "position": 81.3,
+          "position": 86.5,
           "pages": [
-            "https://weddingplannerfree.com/wedding-to-do-list"
+            "https://weddingplannerfree.com/wedding-planner-cost"
           ],
           "route": null,
           "measurements": [
@@ -1493,12 +2009,228 @@
               "metric": "impressions_28d",
               "number": 4,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 81.3,
+              "position": 86.5,
               "pages": [
-                "https://weddingplannerfree.com/wedding-to-do-list"
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is a courthouse wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 85.5,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 85.5,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is a wedding for 100 people",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 90.3,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 90.3,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinator wedding day checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 73.3,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 73.3,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding guest list checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 60.5,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-guest-list-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 60.5,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-guest-list-template"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 85.3,
+          "pages": [
+            "https://weddingplannerfree.com/guides",
+            "https://weddingplannerfree.com/printable-wedding-checklist",
+            "https://weddingplannerfree.com/wedding-checklist",
+            "https://weddingplannerfree.com/wedding-checklist-pdf"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 85.3,
+              "pages": [
+                "https://weddingplannerfree.com/guides",
+                "https://weddingplannerfree.com/printable-wedding-checklist",
+                "https://weddingplannerfree.com/wedding-checklist",
+                "https://weddingplannerfree.com/wedding-checklist-pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner template free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 79.5,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 79.5,
+              "pages": [
+                "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning checklist free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 85.3,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 85.3,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "what does a wedding planner cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 4,
+          "position": 86.5,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 4,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 86.5,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
               ]
             }
           ]
@@ -1519,8 +2251,8 @@
               "metric": "impressions_28d",
               "number": 3,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 72,
               "pages": [
@@ -1530,11 +2262,347 @@
           ]
         },
         {
-          "query": "cost of wedding for 100 people",
+          "query": "courthouse wedding checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 3,
-          "position": 89.7,
+          "position": 80.3,
+          "pages": [
+            "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
+            "https://weddingplannerfree.com/courthouse-wedding",
+            "https://weddingplannerfree.com/guides/courthouse-wedding-checklist"
+          ],
+          "route": "/guides/courthouse-wedding-checklist",
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 80.3,
+              "pages": [
+                "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
+                "https://weddingplannerfree.com/courthouse-wedding",
+                "https://weddingplannerfree.com/guides/courthouse-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free printable wedding planning checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 62,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/printable-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 62,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/printable-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 57.3,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 57.3,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding planning guide",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 91,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/guides",
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 91,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/guides",
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much does it cost to.get married at the courthouse",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 38.3,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 38.3,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "printable wedding checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 67,
+          "pages": [
+            "https://weddingplannerfree.com/printable-wedding-checklist",
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": "/products/checklist-pdf",
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 67,
+              "pages": [
+                "https://weddingplannerfree.com/printable-wedding-checklist",
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            },
+            {
+              "source": "semrush_keyword_magic",
+              "metric": "monthly_search_volume",
+              "number": 480,
+              "file": "data/authority_scale/query_atlas.json"
+            }
+          ]
+        },
+        {
+          "query": "small wedding checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 66,
+          "pages": [
+            "https://weddingplannerfree.com/printable-wedding-checklist",
+            "https://weddingplannerfree.com/wedding-checklist",
+            "https://weddingplannerfree.com/wedding-checklist-pdf"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 66,
+              "pages": [
+                "https://weddingplannerfree.com/printable-wedding-checklist",
+                "https://weddingplannerfree.com/wedding-checklist",
+                "https://weddingplannerfree.com/wedding-checklist-pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinator guide",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 72.7,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 72.7,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 89.3,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 89.3,
+              "pages": [
+                "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner free template",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 81.3,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 81.3,
+              "pages": [
+                "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner how much",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 98.7,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 98.7,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding reception planning checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 3,
+          "position": 68.7,
+          "pages": [
+            "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 3,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 68.7,
+              "pages": [
+                "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "average cost of 150 person wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 82.5,
           "pages": [
             "https://weddingplannerfree.com/wedding-cost-per-guest"
           ],
@@ -1543,66 +2611,14 @@
             {
               "source": "google_search_console",
               "metric": "impressions_28d",
-              "number": 3,
+              "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 89.7,
+              "position": 82.5,
               "pages": [
                 "https://weddingplannerfree.com/wedding-cost-per-guest"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "how much wedding planner cost",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 3,
-          "position": 91.7,
-          "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 3,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 91.7,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding planner rates",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 3,
-          "position": 93.7,
-          "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 3,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 93.7,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
               ]
             }
           ]
@@ -1623,8 +2639,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 59.5,
               "pages": [
@@ -1634,11 +2650,11 @@
           ]
         },
         {
-          "query": "average price for wedding planner",
+          "query": "cost for wedding planner",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 87.5,
+          "position": 87,
           "pages": [
             "https://weddingplannerfree.com/wedding-planner-cost"
           ],
@@ -1649,10 +2665,10 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 87.5,
+              "position": 87,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
               ]
@@ -1675,8 +2691,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 39,
               "pages": [
@@ -1686,13 +2702,13 @@
           ]
         },
         {
-          "query": "free wedding checklist",
+          "query": "destination wedding planning checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 72,
+          "position": 76.5,
           "pages": [
-            "https://weddingplannerfree.com/"
+            "https://weddingplannerfree.com/guides/destination-wedding-checklist"
           ],
           "route": null,
           "measurements": [
@@ -1701,22 +2717,50 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 72,
+              "position": 76.5,
               "pages": [
-                "https://weddingplannerfree.com/"
+                "https://weddingplannerfree.com/guides/destination-wedding-checklist"
               ]
             }
           ]
         },
         {
-          "query": "free wedding planner",
+          "query": "free wedding plan",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 94.5,
+          "position": 58,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/free-wedding-planner"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 58,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/free-wedding-planner"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "hochzeitsplanung checkliste kostenlos",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 9,
           "pages": [
             "https://weddingplannerfree.com/"
           ],
@@ -1727,10 +2771,10 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 94.5,
+              "position": 9,
               "pages": [
                 "https://weddingplannerfree.com/"
               ]
@@ -1753,12 +2797,64 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 44.5,
               "pages": [
                 "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much are courthouse weddings",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 86,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 86,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much do a wedding planner cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 88,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 88,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
               ]
             }
           ]
@@ -1779,10 +2875,62 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 74,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is it to get married at a courthouse",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 62.5,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 62.5,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is it to get married at the courthouse",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 66,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 66,
               "pages": [
                 "https://weddingplannerfree.com/courthouse-wedding"
               ]
@@ -1805,8 +2953,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 62,
               "pages": [
@@ -1816,11 +2964,11 @@
           ]
         },
         {
-          "query": "micro wedding checklist",
+          "query": "micro wedding checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 81,
+          "position": 61.5,
           "pages": [
             "https://weddingplannerfree.com/micro-wedding-planning"
           ],
@@ -1831,10 +2979,10 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 81,
+              "position": 61.5,
               "pages": [
                 "https://weddingplannerfree.com/micro-wedding-planning"
               ]
@@ -1857,12 +3005,120 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 74,
               "pages": [
                 "https://weddingplannerfree.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "printable wedding checklist free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 68.5,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/printable-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 68.5,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/printable-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "printable wedding planning checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 24,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 24,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "reception planning checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 80.5,
+          "pages": [
+            "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 80.5,
+              "pages": [
+                "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "typical wedding planner fee",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 93,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 93,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
               ]
             }
           ]
@@ -1883,8 +3139,8 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 86.5,
               "pages": [
@@ -1894,45 +3150,13 @@
           ]
         },
         {
-          "query": "wedding checklist pdf",
+          "query": "wedding destination checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 78,
+          "position": 69.5,
           "pages": [
-            "https://weddingplannerfree.com/wedding-checklist-pdf"
-          ],
-          "route": "/products/checklist-pdf",
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 2,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 78,
-              "pages": [
-                "https://weddingplannerfree.com/wedding-checklist-pdf"
-              ]
-            },
-            {
-              "source": "semrush_keyword_magic",
-              "metric": "monthly_search_volume",
-              "number": 1300,
-              "file": "data/authority_scale/query_atlas.json"
-            }
-          ]
-        },
-        {
-          "query": "wedding coordinator wedding day checklist",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 2,
-          "position": 76,
-          "pages": [
-            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+            "https://weddingplannerfree.com/guides/destination-wedding-checklist"
           ],
           "route": null,
           "measurements": [
@@ -1941,24 +3165,24 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 76,
+              "position": 69.5,
               "pages": [
-                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+                "https://weddingplannerfree.com/guides/destination-wedding-checklist"
               ]
             }
           ]
         },
         {
-          "query": "wedding guest list checklist",
+          "query": "wedding emergency kit list pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 60.5,
+          "position": 55,
           "pages": [
-            "https://weddingplannerfree.com/wedding-guest-list-template"
+            "https://weddingplannerfree.com/guides/wedding-emergency-kit"
           ],
           "route": null,
           "measurements": [
@@ -1967,24 +3191,24 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 60.5,
+              "position": 55,
               "pages": [
-                "https://weddingplannerfree.com/wedding-guest-list-template"
+                "https://weddingplannerfree.com/guides/wedding-emergency-kit"
               ]
             }
           ]
         },
         {
-          "query": "wedding planner charge",
+          "query": "wedding emergency kit list pdf free download",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
-          "position": 92,
+          "position": 66,
           "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
+            "https://weddingplannerfree.com/guides/wedding-emergency-kit"
           ],
           "route": null,
           "measurements": [
@@ -1993,70 +3217,18 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 92,
+              "position": 66,
               "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
+                "https://weddingplannerfree.com/guides/wedding-emergency-kit"
               ]
             }
           ]
         },
         {
-          "query": "wedding planner free",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 2,
-          "position": 84.5,
-          "pages": [
-            "https://weddingplannerfree.com/"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 2,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 84.5,
-              "pages": [
-                "https://weddingplannerfree.com/"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "wedding planning checklist free",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 2,
-          "position": 90.5,
-          "pages": [
-            "https://weddingplannerfree.com/"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 2,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 90.5,
-              "pages": [
-                "https://weddingplannerfree.com/"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "what does a wedding planner cost",
+          "query": "wedding planner how much does it cost",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 2,
@@ -2071,10 +3243,172 @@
               "metric": "impressions_28d",
               "number": 2,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 90,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner list of things to do printable",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 74.5,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-to-do-list"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 74.5,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-to-do-list"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 76.5,
+          "pages": [
+            "https://weddingplannerfree.com/",
+            "https://weddingplannerfree.com/free-wedding-planner"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 76.5,
+              "pages": [
+                "https://weddingplannerfree.com/",
+                "https://weddingplannerfree.com/free-wedding-planner"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding reception checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 77.5,
+          "pages": [
+            "https://weddingplannerfree.com/guides",
+            "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 77.5,
+              "pages": [
+                "https://weddingplannerfree.com/guides",
+                "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding to do list free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 97,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 97,
+              "pages": [
+                "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "what do i need for a courthouse wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 88,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding",
+            "https://weddingplannerfree.com/guides/courthouse-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 88,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding",
+                "https://weddingplannerfree.com/guides/courthouse-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "what is a wedding planner fee",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 2,
+          "position": 86,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 2,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 86,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
               ]
@@ -2097,8 +3431,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 66,
               "pages": [
@@ -2123,10 +3457,88 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 92,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "110",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 5,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 5,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "50 person wedding cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 80,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 80,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "average cost of a 150 person wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 100,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 100,
               "pages": [
                 "https://weddingplannerfree.com/wedding-cost-per-guest"
               ]
@@ -2149,10 +3561,36 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 70,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "average wedding cost for 50 guests",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 84,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 84,
               "pages": [
                 "https://weddingplannerfree.com/wedding-cost-per-guest"
               ]
@@ -2175,8 +3613,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 94,
               "pages": [
@@ -2186,13 +3624,13 @@
           ]
         },
         {
-          "query": "average wedding planner cost",
+          "query": "best free wedding planning checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 87,
+          "position": 78,
           "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
+            "https://weddingplannerfree.com/"
           ],
           "route": null,
           "measurements": [
@@ -2201,24 +3639,24 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 87,
+              "position": 78,
               "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
+                "https://weddingplannerfree.com/"
               ]
             }
           ]
         },
         {
-          "query": "cost for wedding planner",
+          "query": "bridesmaid duties checklist pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 96,
+          "position": 65,
           "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
+            "https://weddingplannerfree.com/maid-of-honor-duties"
           ],
           "route": null,
           "measurements": [
@@ -2227,12 +3665,12 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 96,
+              "position": 65,
               "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
+                "https://weddingplannerfree.com/maid-of-honor-duties"
               ]
             }
           ]
@@ -2253,12 +3691,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 87,
               "pages": [
                 "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "cost of courthouse wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 76,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 76,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
               ]
             }
           ]
@@ -2279,8 +3743,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 99,
               "pages": [
@@ -2305,8 +3769,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 99,
               "pages": [
@@ -2331,8 +3795,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 88,
               "pages": [
@@ -2342,13 +3806,13 @@
           ]
         },
         {
-          "query": "destination wedding checklist pdf",
+          "query": "cost wedding coordinator",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 38,
+          "position": 100,
           "pages": [
-            "https://weddingplannerfree.com/guides"
+            "https://weddingplannerfree.com/wedding-planner-cost"
           ],
           "route": null,
           "measurements": [
@@ -2357,12 +3821,64 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 38,
+              "position": 100,
               "pages": [
-                "https://weddingplannerfree.com/guides"
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "day of wedding checklist for coordinator",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 56,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 56,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "day of wedding coordinator duties list",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 72,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 72,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
               ]
             }
           ]
@@ -2383,12 +3899,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 32,
               "pages": [
                 "https://weddingplannerfree.com/zola-vs-the-knot"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "elopement planning checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 60,
+          "pages": [
+            "https://weddingplannerfree.com/guides/elopement-planning-checklist"
+          ],
+          "route": "/guides/elopement-planning-checklist",
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 60,
+              "pages": [
+                "https://weddingplannerfree.com/guides/elopement-planning-checklist"
               ]
             }
           ]
@@ -2409,12 +3951,116 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 67,
               "pages": [
                 "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding checklist printable",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 65,
+          "pages": [
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 65,
+              "pages": [
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding checklist printable pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 65,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 65,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding coordinator checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 62,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 62,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding list",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 65,
+          "pages": [
+            "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 65,
+              "pages": [
+                "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline"
               ]
             }
           ]
@@ -2435,8 +4081,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 91,
               "pages": [
@@ -2446,37 +4092,11 @@
           ]
         },
         {
-          "query": "free wedding planning guide",
+          "query": "free wedding planner template",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 89,
-          "pages": [
-            "https://weddingplannerfree.com/guides"
-          ],
-          "route": null,
-          "measurements": [
-            {
-              "source": "google_search_console",
-              "metric": "impressions_28d",
-              "number": 1,
-              "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
-              },
-              "position": 89,
-              "pages": [
-                "https://weddingplannerfree.com/guides"
-              ]
-            }
-          ]
-        },
-        {
-          "query": "hochzeitsplanung checkliste kostenlos",
-          "source": "google_search_console",
-          "metric": "impressions_28d",
-          "number": 1,
-          "position": 8,
+          "position": 80,
           "pages": [
             "https://weddingplannerfree.com/"
           ],
@@ -2487,12 +4107,116 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 8,
+              "position": 80,
               "pages": [
                 "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding planner templates",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 83,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 83,
+              "pages": [
+                "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding planning guides",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 48,
+          "pages": [
+            "https://weddingplannerfree.com/guides"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 48,
+              "pages": [
+                "https://weddingplannerfree.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "free wedding planning templates",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 58,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 58,
+              "pages": [
+                "https://weddingplannerfree.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how expensive are wedding planners",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 91,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 91,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
               ]
             }
           ]
@@ -2513,8 +4237,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 91,
               "pages": [
@@ -2539,8 +4263,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 10,
               "pages": [
@@ -2565,8 +4289,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 93,
               "pages": [
@@ -2591,8 +4315,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 93,
               "pages": [
@@ -2617,8 +4341,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 95,
               "pages": [
@@ -2628,13 +4352,13 @@
           ]
         },
         {
-          "query": "how much do a wedding planner cost",
+          "query": "how much does a 150 person wedding cost",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 90,
+          "position": 81,
           "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
           ],
           "route": null,
           "measurements": [
@@ -2643,24 +4367,24 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 90,
+              "position": 81,
               "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
               ]
             }
           ]
         },
         {
-          "query": "how much do wedding planners cost",
+          "query": "how much does a courthouse marriage cost",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 85,
+          "position": 67,
           "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
+            "https://weddingplannerfree.com/courthouse-wedding"
           ],
           "route": null,
           "measurements": [
@@ -2669,12 +4393,12 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 85,
+              "position": 67,
               "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
+                "https://weddingplannerfree.com/courthouse-wedding"
               ]
             }
           ]
@@ -2695,8 +4419,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 88,
               "pages": [
@@ -2721,8 +4445,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 47,
               "pages": [
@@ -2732,11 +4456,11 @@
           ]
         },
         {
-          "query": "how much does it cost to get married at the courthouse",
+          "query": "how much does it cost for a courthouse wedding",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 20,
+          "position": 79,
           "pages": [
             "https://weddingplannerfree.com/courthouse-wedding"
           ],
@@ -2747,12 +4471,116 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 20,
+              "position": 79,
               "pages": [
                 "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much does it cost to have a courthouse wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 76,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 76,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much does it cost to marry in court",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 65,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 65,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much does wedding planner cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 100,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 100,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is a wedding for 100 guests",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 83,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 83,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
               ]
             }
           ]
@@ -2773,12 +4601,64 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 89,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is a wedding with 100 guests",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 70,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 70,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much is courthouse marriage",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 72,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 72,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
               ]
             }
           ]
@@ -2799,12 +4679,116 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 59,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much should a wedding planner cost",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 73,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 73,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much to get married at the courthouse",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 68,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 68,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much to get married in court",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 71,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 71,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how much to get married in courthouse",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 57,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 57,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
               ]
             }
           ]
@@ -2825,8 +4809,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 86,
               "pages": [
@@ -2851,8 +4835,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 72,
               "pages": [
@@ -2877,12 +4861,116 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 9,
               "pages": [
                 "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "how to plan a wedding step by step pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 80,
+          "pages": [
+            "https://weddingplannerfree.com/guides"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 80,
+              "pages": [
+                "https://weddingplannerfree.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "kevin the wedding planner prices",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 15,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 15,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "knot or zola",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 63,
+          "pages": [
+            "https://weddingplannerfree.com/zola-vs-the-knot"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 63,
+              "pages": [
+                "https://weddingplannerfree.com/zola-vs-the-knot"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "kosten weddingplanner",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 94,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 94,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
               ]
             }
           ]
@@ -2903,8 +4991,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 86,
               "pages": [
@@ -2914,13 +5002,13 @@
           ]
         },
         {
-          "query": "printable wedding checklist free",
+          "query": "micro wedding planning checklist",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 66,
+          "position": 81,
           "pages": [
-            "https://weddingplannerfree.com/"
+            "https://weddingplannerfree.com/micro-wedding-planning"
           ],
           "route": null,
           "measurements": [
@@ -2929,12 +5017,142 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 66,
+              "position": 81,
               "pages": [
-                "https://weddingplannerfree.com/"
+                "https://weddingplannerfree.com/micro-wedding-planning"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "planning a reception",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 68,
+          "pages": [
+            "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 68,
+              "pages": [
+                "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "planning a wedding reception",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 71,
+          "pages": [
+            "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 71,
+              "pages": [
+                "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "printable elopement checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 67,
+          "pages": [
+            "https://weddingplannerfree.com/guides/elopement-planning-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 67,
+              "pages": [
+                "https://weddingplannerfree.com/guides/elopement-planning-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "rehearsal dinner itinerary",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 98,
+          "pages": [
+            "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 98,
+              "pages": [
+                "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "rehearsal dinner schedule",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 85,
+          "pages": [
+            "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 85,
+              "pages": [
+                "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
               ]
             }
           ]
@@ -2955,12 +5173,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 41,
               "pages": [
                 "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "sample guest list for wedding",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 71,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-guest-list-template"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 71,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-guest-list-template"
               ]
             }
           ]
@@ -2981,12 +5225,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 100,
               "pages": [
                 "https://weddingplannerfree.com/wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "starting a wedding venue checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 54,
+          "pages": [
+            "https://weddingplannerfree.com/questions/wedding-venue-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 54,
+              "pages": [
+                "https://weddingplannerfree.com/questions/wedding-venue-checklist"
               ]
             }
           ]
@@ -3007,8 +5277,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 50,
               "pages": [
@@ -3033,12 +5303,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 10,
               "pages": [
                 "https://weddingplannerfree.com/zola-vs-the-knot"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "the wedding planner free",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 8,
+          "pages": [
+            "https://weddingplannerfree.com/shop"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 8,
+              "pages": [
+                "https://weddingplannerfree.com/shop"
               ]
             }
           ]
@@ -3059,12 +5355,64 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 91,
               "pages": [
                 "https://weddingplannerfree.com/guides/destination-wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding budget checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 63,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 63,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding ceremony checklist printable",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 63,
+          "pages": [
+            "https://weddingplannerfree.com/printable-wedding-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 63,
+              "pages": [
+                "https://weddingplannerfree.com/printable-wedding-checklist"
               ]
             }
           ]
@@ -3085,10 +5433,36 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 46,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinator checklist printable",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 42,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 42,
               "pages": [
                 "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
               ]
@@ -3111,8 +5485,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 55,
               "pages": [
@@ -3137,12 +5511,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 80,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding coordinator duties checklist",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 54,
+          "pages": [
+            "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 54,
+              "pages": [
+                "https://weddingplannerfree.com/guides/day-of-coordinator-checklist"
               ]
             }
           ]
@@ -3163,10 +5563,88 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 72,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding cost for 150 guests",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 70,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 70,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding cost per guest",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 98,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 98,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding for 100 people budget",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 8,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 8,
               "pages": [
                 "https://weddingplannerfree.com/wedding-cost-per-guest"
               ]
@@ -3189,8 +5667,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 51,
               "pages": [
@@ -3215,8 +5693,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 77,
               "pages": [
@@ -3226,11 +5704,63 @@
           ]
         },
         {
-          "query": "wedding planner charges",
+          "query": "wedding planner book pdf free download",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 98,
+          "position": 68,
+          "pages": [
+            "https://weddingplannerfree.com/guides"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 68,
+              "pages": [
+                "https://weddingplannerfree.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner checklist pdf free download",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 74,
+          "pages": [
+            "https://weddingplannerfree.com/guides"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 74,
+              "pages": [
+                "https://weddingplannerfree.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner cost average",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 82,
           "pages": [
             "https://weddingplannerfree.com/wedding-planner-cost"
           ],
@@ -3241,10 +5771,10 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 98,
+              "position": 82,
               "pages": [
                 "https://weddingplannerfree.com/wedding-planner-cost"
               ]
@@ -3252,11 +5782,37 @@
           ]
         },
         {
-          "query": "wedding planner free template",
+          "query": "wedding planner costs",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 64,
+          "position": 96,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-planner-cost"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 96,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-planner-cost"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner free pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 19,
           "pages": [
             "https://weddingplannerfree.com/"
           ],
@@ -3267,10 +5823,10 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 64,
+              "position": 19,
               "pages": [
                 "https://weddingplannerfree.com/"
               ]
@@ -3278,13 +5834,13 @@
           ]
         },
         {
-          "query": "wedding planner how much does it cost",
+          "query": "wedding planner pdf",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 90,
+          "position": 84,
           "pages": [
-            "https://weddingplannerfree.com/wedding-planner-cost"
+            "https://weddingplannerfree.com/guides"
           ],
           "route": null,
           "measurements": [
@@ -3293,12 +5849,38 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 90,
+              "position": 84,
               "pages": [
-                "https://weddingplannerfree.com/wedding-planner-cost"
+                "https://weddingplannerfree.com/guides"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planner pdf free download",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 12,
+          "pages": [
+            "https://weddingplannerfree.com/"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 12,
+              "pages": [
+                "https://weddingplannerfree.com/"
               ]
             }
           ]
@@ -3319,8 +5901,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 76,
               "pages": [
@@ -3330,11 +5912,63 @@
           ]
         },
         {
-          "query": "wedding planner template free",
+          "query": "wedding planning 6 months",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 86,
+          "position": 64,
+          "pages": [
+            "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 64,
+              "pages": [
+                "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning for dummies pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 29,
+          "pages": [
+            "https://weddingplannerfree.com/shop"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 29,
+              "pages": [
+                "https://weddingplannerfree.com/shop"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning free templates",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 79,
           "pages": [
             "https://weddingplannerfree.com/"
           ],
@@ -3345,10 +5979,10 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 86,
+              "position": 79,
               "pages": [
                 "https://weddingplannerfree.com/"
               ]
@@ -3356,13 +5990,13 @@
           ]
         },
         {
-          "query": "wedding to do list free",
+          "query": "wedding planning questionnaire",
           "source": "google_search_console",
           "metric": "impressions_28d",
           "number": 1,
-          "position": 95,
+          "position": 50,
           "pages": [
-            "https://weddingplannerfree.com/"
+            "https://weddingplannerfree.com/questions"
           ],
           "route": null,
           "measurements": [
@@ -3371,12 +6005,194 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
-              "position": 95,
+              "position": 50,
               "pages": [
-                "https://weddingplannerfree.com/"
+                "https://weddingplannerfree.com/questions"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding planning todo list",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 65,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-to-do-list"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 65,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-to-do-list"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding price quote",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 71,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-cost-per-guest"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 71,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-cost-per-guest"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding to do list",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 47,
+          "pages": [
+            "https://weddingplannerfree.com/wedding-to-do-list"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 47,
+              "pages": [
+                "https://weddingplannerfree.com/wedding-to-do-list"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding venue questions checklist pdf",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 69,
+          "pages": [
+            "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 69,
+              "pages": [
+                "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "wedding venue questions checklist printable",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 58,
+          "pages": [
+            "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 58,
+              "pages": [
+                "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "what does it cost to get married at the courthouse",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 57,
+          "pages": [
+            "https://weddingplannerfree.com/courthouse-wedding"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 57,
+              "pages": [
+                "https://weddingplannerfree.com/courthouse-wedding"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "which is better the knot or zola",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 57,
+          "pages": [
+            "https://weddingplannerfree.com/zola-vs-the-knot"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 57,
+              "pages": [
+                "https://weddingplannerfree.com/zola-vs-the-knot"
               ]
             }
           ]
@@ -3397,8 +6213,8 @@
               "metric": "impressions_28d",
               "number": 1,
               "period": {
-                "start": "2026-11-09",
-                "end": "2026-12-06"
+                "start": "2026-11-17",
+                "end": "2026-12-14"
               },
               "position": 75,
               "pages": [
@@ -3408,38 +6224,61 @@
           ]
         },
         {
-          "query": "printable wedding checklist",
-          "source": "semrush_keyword_magic",
-          "metric": "monthly_search_volume",
-          "number": 480,
-          "route": "/products/checklist-pdf",
+          "query": "zola the knot",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 48,
+          "pages": [
+            "https://weddingplannerfree.com/zola-vs-the-knot"
+          ],
+          "route": null,
           "measurements": [
             {
-              "source": "semrush_keyword_magic",
-              "metric": "monthly_search_volume",
-              "number": 480,
-              "file": "data/authority_scale/query_atlas.json"
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 48,
+              "pages": [
+                "https://weddingplannerfree.com/zola-vs-the-knot"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "zola versus the knot",
+          "source": "google_search_console",
+          "metric": "impressions_28d",
+          "number": 1,
+          "position": 42,
+          "pages": [
+            "https://weddingplannerfree.com/zola-vs-the-knot"
+          ],
+          "route": null,
+          "measurements": [
+            {
+              "source": "google_search_console",
+              "metric": "impressions_28d",
+              "number": 1,
+              "period": {
+                "start": "2026-11-17",
+                "end": "2026-12-14"
+              },
+              "position": 42,
+              "pages": [
+                "https://weddingplannerfree.com/zola-vs-the-knot"
+              ]
             }
           ]
         }
       ],
       "dropped": [
         {
-          "query": "courthouse wedding checklist",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
           "query": "courthouse wedding planner book: free next steps",
-          "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
-          "origins": [
-            "targets.json:authority_atlas"
-          ]
-        },
-        {
-          "query": "elopement planning checklist",
           "reason": "UNMEASURED: no Search Console impressions in the window and no keyword-volume figure in the repo",
           "origins": [
             "targets.json:authority_atlas"

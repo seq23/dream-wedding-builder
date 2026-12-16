@@ -45900,6 +45900,4722 @@
       "ctr": 0,
       "average_position": 75,
       "target_match": false
+    },
+    {
+      "observation_id": "6425ee088b5a769a9145",
+      "observed_at": "2026-12-16T06:07:02.089Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding budget spreadsheet",
+      "page": "https://weddingbudgetspreadsheet.com/",
+      "host": "weddingbudgetspreadsheet.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 86.5,
+      "target_match": true
+    },
+    {
+      "observation_id": "3605caa456e4af54badd",
+      "observed_at": "2026-12-16T06:07:02.089Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding budget tracker",
+      "page": "https://weddingbudgetspreadsheet.com/",
+      "host": "weddingbudgetspreadsheet.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 96,
+      "target_match": false
+    },
+    {
+      "observation_id": "ad5de39234acb8dfc999",
+      "observed_at": "2026-12-16T06:07:02.089Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding budget tracker",
+      "page": "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
+      "host": "weddingbudgetspreadsheet.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 84,
+      "target_match": false
+    },
+    {
+      "observation_id": "978ecef4b42bc5a96c9c",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "anime style wedding schedule template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 66,
+      "target_match": false
+    },
+    {
+      "observation_id": "19ef448cf0688f2df186",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "bridal party timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 54.666666666666664,
+      "target_match": false
+    },
+    {
+      "observation_id": "9e40253a346afd2b7815",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "destination wedding timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "299bd251c198f7cb6440",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 87,
+      "target_match": false
+    },
+    {
+      "observation_id": "8950832a330f3b743e86",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "sample wedding day timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 69.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "36dbafeb0aea409195f9",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding ceremony timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 71.25,
+      "target_match": false
+    },
+    {
+      "observation_id": "94b02bb079b88d4c09ee",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 58,
+      "target_match": false
+    },
+    {
+      "observation_id": "eda006055e351ccb18c6",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding day itinerary template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 75,
+      "target_match": false
+    },
+    {
+      "observation_id": "7cdf689974eec781994a",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding day of schedule template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 8,
+      "target_match": false
+    },
+    {
+      "observation_id": "26e035c329fa7ac093b5",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding day of timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 68,
+      "target_match": false
+    },
+    {
+      "observation_id": "cf6c5a4787b93b5d24a0",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding day schedule template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "average_position": 62.285714285714285,
+      "target_match": false
+    },
+    {
+      "observation_id": "f106537a188d5e2081fd",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding day timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "average_position": 67,
+      "target_match": true
+    },
+    {
+      "observation_id": "935ab03385b0ef78d259",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding event timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 46,
+      "target_match": false
+    },
+    {
+      "observation_id": "2a1680a5aff3815ec030",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding itinerary template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 51.666666666666664,
+      "target_match": true
+    },
+    {
+      "observation_id": "d4cfd0582d1fc52b4f2c",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding party itinerary template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 46,
+      "target_match": false
+    },
+    {
+      "observation_id": "e1d090287315999aa10e",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding party timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 55.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "6a086baf58fdb8f1f5e3",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 57,
+      "target_match": false
+    },
+    {
+      "observation_id": "c1710770b0a8e9f06075",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 65.75,
+      "target_match": false
+    },
+    {
+      "observation_id": "b0161867614be17eb626",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding schedule template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "average_position": 59.69230769230769,
+      "target_match": false
+    },
+    {
+      "observation_id": "06452e029a642e66ad08",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding timeline creation",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 86,
+      "target_match": false
+    },
+    {
+      "observation_id": "1843719c5882e1ac2c2e",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding timeline planner",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 74,
+      "target_match": false
+    },
+    {
+      "observation_id": "ae20f4361449592ec630",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding timeline template",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": 0,
+      "average_position": 51.42857142857143,
+      "target_match": true
+    },
+    {
+      "observation_id": "269c3d66312708f52b38",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding timeline templates",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 49.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "f5c7adf4e6e6640ee2d5",
+      "observed_at": "2026-12-16T06:07:03.398Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding timelines templates",
+      "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 67,
+      "target_match": false
+    },
+    {
+      "observation_id": "dcab330e19a27edcf1fe",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "100 people wedding cost",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 66,
+      "target_match": false
+    },
+    {
+      "observation_id": "92334e323817cc13298d",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "100 person wedding cost",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 92,
+      "target_match": false
+    },
+    {
+      "observation_id": "c6d91c3ee537e47be439",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "110",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 5,
+      "target_match": false
+    },
+    {
+      "observation_id": "dadcc35d38a2fef698ad",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "50 person wedding cost",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 80,
+      "target_match": false
+    },
+    {
+      "observation_id": "a0b75586568e502e44db",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average cost of 150 person wedding",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 82.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "aba1e7e2a5d474ec7434",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average cost of a 150 person wedding",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 100,
+      "target_match": false
+    },
+    {
+      "observation_id": "dda05ae9a8580becaca6",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average cost of day of wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 59.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "6da62074e28aa1d37de8",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average cost of wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "average_position": 90.44117647058823,
+      "target_match": false
+    },
+    {
+      "observation_id": "2867676dd273e2af3ccc",
+      "observed_at": "2026-12-16T06:07:04.179Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average price for wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 91.75,
+      "target_match": false
+    },
+    {
+      "observation_id": "4824ecfda1208aaff877",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average wedding cost for 150 guests",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 70,
+      "target_match": false
+    },
+    {
+      "observation_id": "ad1df5d1432004e08423",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average wedding cost for 50 guests",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 84,
+      "target_match": false
+    },
+    {
+      "observation_id": "d414e50c74fdf6cf476d",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average wedding guest cost",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 94,
+      "target_match": false
+    },
+    {
+      "observation_id": "b09971faeb5f155b97e5",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "average wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "average_position": 79.8,
+      "target_match": false
+    },
+    {
+      "observation_id": "1fefda1a92e4ca813e02",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "best free wedding planning checklist",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 78,
+      "target_match": false
+    },
+    {
+      "observation_id": "29645efeb39063ae94c1",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "bridal shower checklist",
+      "page": "https://weddingplannerfree.com/guides/bridal-shower-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "average_position": 60.61538461538461,
+      "target_match": true
+    },
+    {
+      "observation_id": "de317d14f929f86244e2",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "bridesmaid duties checklist pdf",
+      "page": "https://weddingplannerfree.com/maid-of-honor-duties",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "fd9365166900220e753b",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "budget of wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "average_position": 79.72727272727273,
+      "target_match": false
+    },
+    {
+      "observation_id": "74809d39e5bf1ccd3220",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "contents of wedding emergency kit",
+      "page": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 72,
+      "target_match": false
+    },
+    {
+      "observation_id": "343f8015c0ee61251ebe",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost for wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 87,
+      "target_match": false
+    },
+    {
+      "observation_id": "66844c3f90eb45e9ee81",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost of 100 person wedding",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 87,
+      "target_match": false
+    },
+    {
+      "observation_id": "4dc36418580610148178",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost of a 100 person wedding",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "average_position": 84.54545454545455,
+      "target_match": false
+    },
+    {
+      "observation_id": "3d7fdbd606fc58b3606d",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost of courthouse wedding",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 76,
+      "target_match": false
+    },
+    {
+      "observation_id": "06a047277eaf5ead3683",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost of planning a wedding",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 99,
+      "target_match": false
+    },
+    {
+      "observation_id": "1f0a71ae70ed1f04321a",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost of wedding for 100 people",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "average_position": 92.4,
+      "target_match": false
+    },
+    {
+      "observation_id": "ac023848ad129411d712",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost of wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "average_position": 89.26666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "e2a297c74e4cc3b73727",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost per guest",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 99,
+      "target_match": false
+    },
+    {
+      "observation_id": "0e16e481efb2bcd3fa08",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost per guest wedding",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 88,
+      "target_match": false
+    },
+    {
+      "observation_id": "f1f484a6d9f9e414cfb9",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "cost wedding coordinator",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 100,
+      "target_match": false
+    },
+    {
+      "observation_id": "85e2171d7e5d83ba4220",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "courthouse wedding checklist",
+      "page": "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 68,
+      "target_match": true
+    },
+    {
+      "observation_id": "25f72d7f8a12fc523da8",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "courthouse wedding checklist",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 89,
+      "target_match": true
+    },
+    {
+      "observation_id": "7d0f5ff386289f72bba7",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "courthouse wedding checklist",
+      "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 84,
+      "target_match": true
+    },
+    {
+      "observation_id": "45ebb3630ca07421430a",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "courtroom marriage cost",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 39,
+      "target_match": false
+    },
+    {
+      "observation_id": "9c6a59cf1dbf6de2765f",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "day of wedding checklist for coordinator",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 56,
+      "target_match": false
+    },
+    {
+      "observation_id": "ec344b1bde36a1f63777",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "day of wedding coordinator checklist",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "average_position": 64.72222222222223,
+      "target_match": false
+    },
+    {
+      "observation_id": "a68d380b08c428b5bdf7",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "day of wedding coordinator duties list",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 72,
+      "target_match": false
+    },
+    {
+      "observation_id": "47dc970de0ceea5c7688",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "destination wedding checklist",
+      "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 31,
+      "ctr": 0,
+      "average_position": 86.87096774193549,
+      "target_match": true
+    },
+    {
+      "observation_id": "d13efd2cf9fc4e1ca784",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "destination wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 48.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "8a291fbaeca4069512dc",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "destination wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 63,
+      "target_match": false
+    },
+    {
+      "observation_id": "0aba77dd4e4464bcbaf6",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "destination wedding planning checklist",
+      "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 76.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "d5dd600776101ea8f1b7",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "does the knot or zola offer better protection if a booked wedding vendor cancels",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 32,
+      "target_match": false
+    },
+    {
+      "observation_id": "c2a7092e19f906701fb3",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "elopement planning checklist",
+      "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 60,
+      "target_match": true
+    },
+    {
+      "observation_id": "0eea7f035351d67bee40",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free printable wedding checklist",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 67,
+      "target_match": false
+    },
+    {
+      "observation_id": "818429f1b5944dab5949",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free printable wedding planning checklist",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 49,
+      "target_match": false
+    },
+    {
+      "observation_id": "5a193ddacf4e0fc424bb",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free printable wedding planning checklist",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 88,
+      "target_match": false
+    },
+    {
+      "observation_id": "0837396aeeab16dbb7f8",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding checklist",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 72,
+      "target_match": false
+    },
+    {
+      "observation_id": "6445b98923f6d07f79e8",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding checklist",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 28,
+      "target_match": false
+    },
+    {
+      "observation_id": "e425d01159f149f2fcaf",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding checklist printable",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "5b78d8d5a1c7d0f95e83",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding checklist printable pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "2a8d35f1c1fb7dba5551",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding coordinator checklist",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 62,
+      "target_match": false
+    },
+    {
+      "observation_id": "ef685a9440a393f117e8",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding list",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "95d79a4293af47c0ec3e",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding plan",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 61,
+      "target_match": false
+    },
+    {
+      "observation_id": "55728bbec73c81325881",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding plan",
+      "page": "https://weddingplannerfree.com/free-wedding-planner",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 55,
+      "target_match": false
+    },
+    {
+      "observation_id": "9d94380224c4bc780497",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planner",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "average_position": 86.83333333333333,
+      "target_match": false
+    },
+    {
+      "observation_id": "4305c4aceb0cb25de4e8",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planner",
+      "page": "https://weddingplannerfree.com/free-wedding-planner",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 85.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "63561b46a29169115b33",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planner checklist",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 91,
+      "target_match": false
+    },
+    {
+      "observation_id": "842ee88102b2d83db0ab",
+      "observed_at": "2026-12-16T06:07:04.180Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planner template",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 80,
+      "target_match": false
+    },
+    {
+      "observation_id": "8125f3afd619df18f693",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planner templates",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 83,
+      "target_match": false
+    },
+    {
+      "observation_id": "38056eee2c8ea5287454",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning checklist",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "average_position": 80.46666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "093b637f18589379c27f",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning checklist",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 86.66666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "33124ca358d97f331620",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning checklist",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "average_position": 63.666666666666664,
+      "target_match": false
+    },
+    {
+      "observation_id": "a33256cf79e691b8c048",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning checklist",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 95,
+      "target_match": false
+    },
+    {
+      "observation_id": "c5e6320e37e2e613c4cd",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning guide",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 95,
+      "target_match": false
+    },
+    {
+      "observation_id": "a0a30acf43b84cd15677",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning guide",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 89,
+      "target_match": false
+    },
+    {
+      "observation_id": "05aef468046660a3a899",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning guide",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 89,
+      "target_match": false
+    },
+    {
+      "observation_id": "57d60b3863dffb5937ba",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning guides",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 48,
+      "target_match": false
+    },
+    {
+      "observation_id": "b90f9a5d034d793993b2",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning template",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "average_position": 89.16666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "ab6440e4d671bd7f559f",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "free wedding planning templates",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 58,
+      "target_match": false
+    },
+    {
+      "observation_id": "d21251313747b7decd08",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "hochzeitsplanung checkliste kostenlos",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 9,
+      "target_match": false
+    },
+    {
+      "observation_id": "7b99915635819d9a51db",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how expensive are wedding planners",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 91,
+      "target_match": false
+    },
+    {
+      "observation_id": "ac5e1a644ca8aab9d393",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how long do rehearsal dinners last",
+      "page": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 91,
+      "target_match": false
+    },
+    {
+      "observation_id": "eb0727f6125419952fda",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how long does a rehearsal for a wedding take",
+      "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 10,
+      "target_match": false
+    },
+    {
+      "observation_id": "f490c19ee814666f10e6",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how long does a wedding rehearsal take",
+      "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 44.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "d78b764945709b2d5c2c",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much a wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 93,
+      "target_match": false
+    },
+    {
+      "observation_id": "bc04ddfdf542e4667b1a",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much are courthouse weddings",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 86,
+      "target_match": false
+    },
+    {
+      "observation_id": "64faedf631d0b6c6ae8e",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much cost a wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 93,
+      "target_match": false
+    },
+    {
+      "observation_id": "6b467a3dde378af75392",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much cost for wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 95,
+      "target_match": false
+    },
+    {
+      "observation_id": "e19d8acd632843d43aaa",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much do a wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 88,
+      "target_match": false
+    },
+    {
+      "observation_id": "0a8197ef5a56d9ecf45f",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much do wedding planners cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 86.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "fd30aabf63ae909f566f",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does a 100 person wedding cost",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "average_position": 87.86666666666666,
+      "target_match": false
+    },
+    {
+      "observation_id": "0a4f1fe2a10a93ae9cff",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does a 150 person wedding cost",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 81,
+      "target_match": false
+    },
+    {
+      "observation_id": "b6d4c9079325840cbf38",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does a courthouse marriage cost",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 67,
+      "target_match": false
+    },
+    {
+      "observation_id": "519a67f75f0e84da7924",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does a courthouse wedding cost in california",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 74,
+      "target_match": false
+    },
+    {
+      "observation_id": "91f07cf0f3d826c9487a",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does a wedding for 100 people cost",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 88,
+      "target_match": false
+    },
+    {
+      "observation_id": "d7a0238970468baefbd4",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does a wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "average_position": 91.23684210526316,
+      "target_match": false
+    },
+    {
+      "observation_id": "ad03c5e1b84a196db2f5",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does getting married at the courthouse cost",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 47,
+      "target_match": false
+    },
+    {
+      "observation_id": "b37ab5d227b244373d30",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does it cost for a courthouse wedding",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 79,
+      "target_match": false
+    },
+    {
+      "observation_id": "b92e03dd4f7e85f05fd0",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does it cost to get married at the courthouse",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 20,
+      "target_match": false
+    },
+    {
+      "observation_id": "560e60a6815cd24e4740",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does it cost to have a courthouse wedding",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 76,
+      "target_match": false
+    },
+    {
+      "observation_id": "77be3d88e19a7dbc552d",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does it cost to marry in court",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "1cb3db0a0d30ea1525c7",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does it cost to.get married at the courthouse",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 47.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "dabfdfa3ea3634651090",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much does wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 100,
+      "target_match": false
+    },
+    {
+      "observation_id": "341158ec858da46420d1",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is a 100 person wedding",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "average_position": 82.25,
+      "target_match": false
+    },
+    {
+      "observation_id": "ef87ae40fa63e8f60393",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is a courthouse wedding",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 85.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "62624f1a923bb043dc80",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is a wedding for 100 guests",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 83,
+      "target_match": false
+    },
+    {
+      "observation_id": "d8b6fbf15ae8c1ccbf9c",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is a wedding for 100 people",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 90.25,
+      "target_match": false
+    },
+    {
+      "observation_id": "c11c1887af539e03769f",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is a wedding planner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "average_position": 92.33333333333333,
+      "target_match": false
+    },
+    {
+      "observation_id": "e191a87d20a914ef5ff7",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is a wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 89,
+      "target_match": false
+    },
+    {
+      "observation_id": "736f8025fd5829fbf625",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is a wedding with 100 guests",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 70,
+      "target_match": false
+    },
+    {
+      "observation_id": "c293e0a54396c10c4342",
+      "observed_at": "2026-12-16T06:07:04.181Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is courthouse marriage",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 72,
+      "target_match": false
+    },
+    {
+      "observation_id": "b76b7da57e386f7ba1b2",
+      "observed_at": "2026-12-16T06:07:04.182Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is it to get married at a courthouse",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 62.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "4b25ae12c73d1af4c7b8",
+      "observed_at": "2026-12-16T06:07:04.182Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is it to get married at the courthouse",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 66,
+      "target_match": false
+    },
+    {
+      "observation_id": "a859dea3cae31dd85a3c",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much is wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 59,
+      "target_match": false
+    },
+    {
+      "observation_id": "99de7ac20c768aff5de2",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much should a wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 73,
+      "target_match": false
+    },
+    {
+      "observation_id": "1d4e46b157c9ef0c0df1",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much to get married at the courthouse",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 68,
+      "target_match": false
+    },
+    {
+      "observation_id": "5e7afa59719149283e7f",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much to get married in court",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 71,
+      "target_match": false
+    },
+    {
+      "observation_id": "9711682be0d80bc9ceca",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much to get married in courthouse",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 57,
+      "target_match": false
+    },
+    {
+      "observation_id": "497a71a77d394a2136f6",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much wedding planner charge",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 86,
+      "target_match": false
+    },
+    {
+      "observation_id": "3cfe9a26e3e97621e206",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "average_position": 89.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "d599f370d865b09b4304",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how much wedding planners charge",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 72,
+      "target_match": false
+    },
+    {
+      "observation_id": "4ec9030905085286bf76",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how to organize a wedding rehearsal",
+      "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 9,
+      "target_match": false
+    },
+    {
+      "observation_id": "80a0d0be5c2845a70131",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how to plan a wedding step by step pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 80,
+      "target_match": false
+    },
+    {
+      "observation_id": "985da6d99ad1cdf7cddf",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "how to prepare for a wedding reception",
+      "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "average_position": 86.0909090909091,
+      "target_match": false
+    },
+    {
+      "observation_id": "0266c9cdaf49dd93ec86",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "kevin the wedding planner prices",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 15,
+      "target_match": false
+    },
+    {
+      "observation_id": "5b571859bf0389a4b815",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "knot or zola",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 63,
+      "target_match": false
+    },
+    {
+      "observation_id": "2a7c40265f2eff7b890a",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "kosten weddingplanner",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 94,
+      "target_match": false
+    },
+    {
+      "observation_id": "e63cd6d49d341cf50899",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "list of wedding to dos",
+      "page": "https://weddingplannerfree.com/wedding-to-do-list",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 86,
+      "target_match": false
+    },
+    {
+      "observation_id": "9930491c4e750741061c",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "maid of honor duties",
+      "page": "https://weddingplannerfree.com/maid-of-honor-duties",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 62,
+      "target_match": false
+    },
+    {
+      "observation_id": "e8884cc0379513197d34",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "micro wedding checklist",
+      "page": "https://weddingplannerfree.com/micro-wedding-planning",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "average_position": 79,
+      "target_match": false
+    },
+    {
+      "observation_id": "88c2241fe921c4da144d",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "micro wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/micro-wedding-planning",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 61.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "3e95e6bcf14f2d50e69e",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "micro wedding planning checklist",
+      "page": "https://weddingplannerfree.com/micro-wedding-planning",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 81,
+      "target_match": false
+    },
+    {
+      "observation_id": "88a433476e8857138135",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "planning a reception",
+      "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 68,
+      "target_match": false
+    },
+    {
+      "observation_id": "0c3984dbc9029cdc6683",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "planning a wedding for dummies pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 74,
+      "target_match": false
+    },
+    {
+      "observation_id": "3062cd3ce1f31f5b06a8",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "planning a wedding reception",
+      "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 71,
+      "target_match": false
+    },
+    {
+      "observation_id": "2082b97fef1cfdd90110",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "printable elopement checklist",
+      "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 67,
+      "target_match": false
+    },
+    {
+      "observation_id": "9cbcea7b85bbe570761a",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "printable wedding checklist",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 60.5,
+      "target_match": true
+    },
+    {
+      "observation_id": "cec64916dfa042ca5414",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "printable wedding checklist",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 80,
+      "target_match": true
+    },
+    {
+      "observation_id": "bcc2aba0051f28285635",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "printable wedding checklist free",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 66,
+      "target_match": false
+    },
+    {
+      "observation_id": "d9145e3fd89335bdff5e",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "printable wedding checklist free",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 71,
+      "target_match": false
+    },
+    {
+      "observation_id": "67e3f02cf6290bb44829",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "printable wedding planning checklist",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 30,
+      "target_match": false
+    },
+    {
+      "observation_id": "dba8c0486d9da7df40cf",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "printable wedding planning checklist",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 18,
+      "target_match": false
+    },
+    {
+      "observation_id": "61b427473f2a126f6dbc",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "reception planning checklist",
+      "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 80.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "5bcda5da45bd9c006e36",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "rehearsal dinner itinerary",
+      "page": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 98,
+      "target_match": false
+    },
+    {
+      "observation_id": "ee1088bd1be0d9fdc1a4",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "rehearsal dinner schedule",
+      "page": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 85,
+      "target_match": false
+    },
+    {
+      "observation_id": "118c20b7d18469eaeebe",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "rehearsal dinner timeline",
+      "page": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 41,
+      "target_match": true
+    },
+    {
+      "observation_id": "902590ba84571c8d0e4e",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "sample guest list for wedding",
+      "page": "https://weddingplannerfree.com/wedding-guest-list-template",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 71,
+      "target_match": false
+    },
+    {
+      "observation_id": "595a62df27aebe5d2396",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "simple wedding checklist",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 100,
+      "target_match": false
+    },
+    {
+      "observation_id": "1f6624a080651c39ca6b",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "small wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 55,
+      "target_match": false
+    },
+    {
+      "observation_id": "441f9fbd69c8e2220120",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "small wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 78,
+      "target_match": false
+    },
+    {
+      "observation_id": "d744b17e2ef379b45fd4",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "small wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "d080cfc8ecca8a28b2d5",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "starting a wedding venue checklist",
+      "page": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 54,
+      "target_match": false
+    },
+    {
+      "observation_id": "74ac9fd64eaae28b3c2b",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "the knot acquired zola",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 50,
+      "target_match": false
+    },
+    {
+      "observation_id": "ef4a2b2081786ea55c80",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "the knot merger",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 10,
+      "target_match": false
+    },
+    {
+      "observation_id": "f01f2f8c54a3f4933fb7",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "the wedding planner free",
+      "page": "https://weddingplannerfree.com/shop",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 8,
+      "target_match": false
+    },
+    {
+      "observation_id": "789dc7f4fd3a6966928d",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "typical wedding planner fee",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 93,
+      "target_match": false
+    },
+    {
+      "observation_id": "e2440f51e20574bce120",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding abroad checklist",
+      "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 91,
+      "target_match": false
+    },
+    {
+      "observation_id": "079b5c55dd3d62976fc8",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding budget checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 63,
+      "target_match": false
+    },
+    {
+      "observation_id": "c7457007f3fea7eb77fc",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding budget for 100 guests",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 86.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "d05d5ad1cdd43e554869",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding ceremony checklist printable",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 63,
+      "target_match": false
+    },
+    {
+      "observation_id": "2ccedb88e138269e3db1",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 80.5,
+      "target_match": true
+    },
+    {
+      "observation_id": "99452654c6bbd6dd6247",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 70,
+      "target_match": true
+    },
+    {
+      "observation_id": "92ab16e0eac6a46c4353",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 78.66666666666667,
+      "target_match": true
+    },
+    {
+      "observation_id": "3a9c5e04efad8c4fca8c",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 72.33333333333333,
+      "target_match": true
+    },
+    {
+      "observation_id": "9af420e6a53ba8250897",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordination checklist",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 46,
+      "target_match": false
+    },
+    {
+      "observation_id": "9d5cc408ece3cc8d80cb",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator checklist",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "average_position": 60.2,
+      "target_match": false
+    },
+    {
+      "observation_id": "46fca1342eb5e1f74f4c",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator checklist printable",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 42,
+      "target_match": false
+    },
+    {
+      "observation_id": "e80da9f64353932f3387",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator checklist template",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 55,
+      "target_match": false
+    },
+    {
+      "observation_id": "5d1650b14d1e599f4a47",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 80,
+      "target_match": false
+    },
+    {
+      "observation_id": "c78c597eb69b74a1d57c",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator duties checklist",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 54,
+      "target_match": false
+    },
+    {
+      "observation_id": "5864193f16ef91bd44bc",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator guide",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 72.66666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "867b13ad58552d677b01",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinator wedding day checklist",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 73.25,
+      "target_match": false
+    },
+    {
+      "observation_id": "998a6178948a32f8427d",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding coordinators checklist",
+      "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "average_position": 66.71428571428571,
+      "target_match": false
+    },
+    {
+      "observation_id": "83564aa7d56593eb516d",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding cost for 100 guests",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 72,
+      "target_match": false
+    },
+    {
+      "observation_id": "ef519ead19b2942b16b0",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding cost for 150 guests",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 70,
+      "target_match": false
+    },
+    {
+      "observation_id": "f02e3b4369fe92494a3c",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding cost per guest",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 98,
+      "target_match": false
+    },
+    {
+      "observation_id": "bbc0412d27d8a3a06353",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding destination checklist",
+      "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 69.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "32759d95658ab91acbbd",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding emergency kit list pdf",
+      "page": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 55,
+      "target_match": false
+    },
+    {
+      "observation_id": "a59c04e3616965aceddb",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding emergency kit list pdf free download",
+      "page": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 66,
+      "target_match": false
+    },
+    {
+      "observation_id": "1ecbc0c323cd290b3e70",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding for 100 people budget",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 8,
+      "target_match": false
+    },
+    {
+      "observation_id": "370a45b8eb17d2a70d1c",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding guest list checklist",
+      "page": "https://weddingplannerfree.com/wedding-guest-list-template",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 60.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "df73c039f1382f4b4446",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding guest list sample",
+      "page": "https://weddingplannerfree.com/wedding-guest-list-template",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 51,
+      "target_match": false
+    },
+    {
+      "observation_id": "1dd7eb8ea0de5a6cd1c9",
+      "observed_at": "2026-12-16T06:07:04.183Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding list",
+      "page": "https://weddingplannerfree.com/wedding-to-do-list",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "average_position": 73.66666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "74dc29ad21b2aff69699",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding plan to do list",
+      "page": "https://weddingplannerfree.com/wedding-to-do-list",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 77,
+      "target_match": false
+    },
+    {
+      "observation_id": "96de2fcffb4ba1a3c2a1",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner book pdf free download",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 68,
+      "target_match": false
+    },
+    {
+      "observation_id": "f9ce0983818849402a0e",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner charge",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "average_position": 88.625,
+      "target_match": false
+    },
+    {
+      "observation_id": "814e74ee0e5e73bd1475",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner charges",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "average_position": 90.42857142857143,
+      "target_match": false
+    },
+    {
+      "observation_id": "41b4247fce52f0d02d52",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner checklist pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 85,
+      "target_match": false
+    },
+    {
+      "observation_id": "3b5631f4e326b6761b43",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner checklist pdf",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 97,
+      "target_match": false
+    },
+    {
+      "observation_id": "66468627f9671e67978a",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 66,
+      "target_match": false
+    },
+    {
+      "observation_id": "ea594d52dbba21033dbb",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 93,
+      "target_match": false
+    },
+    {
+      "observation_id": "e70374cef5e67433dd50",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner checklist pdf free download",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 74,
+      "target_match": false
+    },
+    {
+      "observation_id": "159545b0b062dc07a780",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 55,
+      "ctr": 0,
+      "average_position": 88.96363636363637,
+      "target_match": false
+    },
+    {
+      "observation_id": "6453e72b97800c0c44f3",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner cost average",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 82,
+      "target_match": false
+    },
+    {
+      "observation_id": "5b2aa071b13d9b82599e",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner costs",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 96,
+      "target_match": false
+    },
+    {
+      "observation_id": "3f6af08704e411e31964",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner fees",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "average_position": 85.58333333333333,
+      "target_match": false
+    },
+    {
+      "observation_id": "b7a35412689cc195295f",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner free",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 89.33333333333333,
+      "target_match": false
+    },
+    {
+      "observation_id": "66c19d3a62db3e66a87b",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner free pdf",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 19,
+      "target_match": false
+    },
+    {
+      "observation_id": "8a0c98916e31ef2f43ba",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner free template",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 81.33333333333333,
+      "target_match": false
+    },
+    {
+      "observation_id": "83cc25ec2c70d3d10dfb",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner how much",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 98.66666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "28d6109c636e21f73ab2",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner how much does it cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 90,
+      "target_match": false
+    },
+    {
+      "observation_id": "5990e40b1e6c58a31d97",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner list of things to do printable",
+      "page": "https://weddingplannerfree.com/wedding-to-do-list",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 74.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "fb89cc434bdc53e7c791",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 84,
+      "target_match": false
+    },
+    {
+      "observation_id": "a3df45406db1f0a7106a",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner pdf free download",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 12,
+      "target_match": false
+    },
+    {
+      "observation_id": "20e99cd3fb4c9bd91051",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner prices",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 54,
+      "ctr": 0,
+      "average_position": 94.79629629629629,
+      "target_match": false
+    },
+    {
+      "observation_id": "ce292bbcbb5794aeda7f",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner questionnaire",
+      "page": "https://weddingplannerfree.com/questions",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 76,
+      "target_match": false
+    },
+    {
+      "observation_id": "cbaa20af63a6111698d7",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner rates",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "average_position": 93.33333333333333,
+      "target_match": false
+    },
+    {
+      "observation_id": "4f03c25c304543aeafda",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planner template free",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 79.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "10c27deeed3ae2c08b39",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning 6 months",
+      "page": "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 64,
+      "target_match": false
+    },
+    {
+      "observation_id": "f6648e73c4794f799897",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning checklist free",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 90.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "3d9dd4849beb8e8dbf7a",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning checklist free",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 80,
+      "target_match": false
+    },
+    {
+      "observation_id": "567b2f47ce6e83715fbe",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning checklist pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 80,
+      "target_match": false
+    },
+    {
+      "observation_id": "d9f0cfb4aeb8643c8464",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning checklist pdf",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 83,
+      "target_match": false
+    },
+    {
+      "observation_id": "fe06238853cb97dc9c3a",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 62,
+      "target_match": false
+    },
+    {
+      "observation_id": "ae4b99de5be73c34c047",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning checklist pdf",
+      "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 69,
+      "target_match": false
+    },
+    {
+      "observation_id": "54b438c2e042aa212591",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning for dummies pdf",
+      "page": "https://weddingplannerfree.com/shop",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 29,
+      "target_match": false
+    },
+    {
+      "observation_id": "4d5d90e343c6d1789c70",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning free",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "3f65a2771c50355e559b",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning free",
+      "page": "https://weddingplannerfree.com/free-wedding-planner",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 88,
+      "target_match": false
+    },
+    {
+      "observation_id": "1eee2c49d22d5cdab806",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning free templates",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 79,
+      "target_match": false
+    },
+    {
+      "observation_id": "153443588ad4206f2e96",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning guide free",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 68,
+      "target_match": false
+    },
+    {
+      "observation_id": "2f4d3ecd60a38d13afce",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning guide free",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 79,
+      "target_match": false
+    },
+    {
+      "observation_id": "943b6619a831692b766e",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning guide free",
+      "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 69,
+      "target_match": false
+    },
+    {
+      "observation_id": "c142343f929805e8d867",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning guide free",
+      "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 84,
+      "target_match": false
+    },
+    {
+      "observation_id": "46ea18e311bca7f59948",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning questionnaire",
+      "page": "https://weddingplannerfree.com/questions",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 50,
+      "target_match": false
+    },
+    {
+      "observation_id": "18710085e7dd5c4a54f6",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning timeline",
+      "page": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "average_position": 76.63636363636364,
+      "target_match": true
+    },
+    {
+      "observation_id": "498c3167252a4f344abc",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding planning todo list",
+      "page": "https://weddingplannerfree.com/wedding-to-do-list",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "98ef7f7105bf0bba7c6a",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding price quote",
+      "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 71,
+      "target_match": false
+    },
+    {
+      "observation_id": "3cf7c167dc514f70da4d",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding reception checklist",
+      "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "average_position": 90.11764705882354,
+      "target_match": false
+    },
+    {
+      "observation_id": "72502a9361e905c8d3be",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding reception checklist pdf",
+      "page": "https://weddingplannerfree.com/guides",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 86,
+      "target_match": false
+    },
+    {
+      "observation_id": "1c068147c40470d28213",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding reception checklist pdf",
+      "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 69,
+      "target_match": false
+    },
+    {
+      "observation_id": "181e2bfc74906a83cb4c",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding reception planning checklist",
+      "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 68.66666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "d1ec02343472d3fc41a3",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding rehearsal timeline",
+      "page": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "average_position": 97.66666666666667,
+      "target_match": false
+    },
+    {
+      "observation_id": "2e61e80be08b01b86a24",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding rehearsal timeline",
+      "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "average_position": 65,
+      "target_match": false
+    },
+    {
+      "observation_id": "5ef835062b4178ac0cfd",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding to do list",
+      "page": "https://weddingplannerfree.com/wedding-to-do-list",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 47,
+      "target_match": false
+    },
+    {
+      "observation_id": "f8e7faa4c28ba1edf716",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding to do list free",
+      "page": "https://weddingplannerfree.com/",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 97,
+      "target_match": false
+    },
+    {
+      "observation_id": "fdcd5e3d30e405cbea43",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding venue questions checklist pdf",
+      "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 69,
+      "target_match": false
+    },
+    {
+      "observation_id": "cd0d55da6f4347b0b6aa",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "wedding venue questions checklist printable",
+      "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 58,
+      "target_match": false
+    },
+    {
+      "observation_id": "7b50858df4873419ee4c",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "what do i need for a courthouse wedding",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 83,
+      "target_match": false
+    },
+    {
+      "observation_id": "fdca07890a7e1bb69182",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "what do i need for a courthouse wedding",
+      "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 93,
+      "target_match": false
+    },
+    {
+      "observation_id": "ae2e058c179bc0eb485f",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "what does a wedding planner cost",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "average_position": 86.5,
+      "target_match": false
+    },
+    {
+      "observation_id": "c8a65b3384f66f90c2bf",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "what does it cost to get married at the courthouse",
+      "page": "https://weddingplannerfree.com/courthouse-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 57,
+      "target_match": false
+    },
+    {
+      "observation_id": "99f9cefe1a8e53ad885c",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "what is a wedding planner fee",
+      "page": "https://weddingplannerfree.com/wedding-planner-cost",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "average_position": 86,
+      "target_match": false
+    },
+    {
+      "observation_id": "f3ee29e26fe4706e3aa7",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "which is better the knot or zola",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 57,
+      "target_match": false
+    },
+    {
+      "observation_id": "fe799ab3477d69a6ff76",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "who pays for wedding rehearsal dinner",
+      "page": "https://weddingplannerfree.com/who-pays-for-what-wedding",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 75,
+      "target_match": false
+    },
+    {
+      "observation_id": "18016171e3cbb16e254b",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "zola the knot",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 48,
+      "target_match": false
+    },
+    {
+      "observation_id": "0bba974b7a72f83d247a",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "zola versus the knot",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "average_position": 42,
+      "target_match": false
+    },
+    {
+      "observation_id": "ef9cb209a521ef48bb50",
+      "observed_at": "2026-12-16T06:07:04.184Z",
+      "period": {
+        "start": "2026-11-17",
+        "end": "2026-12-14"
+      },
+      "provider": "google_search_console",
+      "evidence_class": "OWN_SITE_PERFORMANCE",
+      "query": "zola vs the knot",
+      "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+      "host": "weddingplannerfree.com",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "average_position": 59.111111111111114,
+      "target_match": false
     }
   ]
 }

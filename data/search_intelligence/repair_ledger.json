@@ -14,6 +14,20 @@
       "source_rule": "derived only from existing direct_answer/description/h1",
       "evidence_observation_id": null,
       "retest_after_days": 14
+    },
+    {
+      "repair_id": "3d7d5062cac1f3682141",
+      "diagnostic_id": "1ca1fa75dbabd609e3c5",
+      "kind": "high_impression_low_ctr_hub_meta_description",
+      "route": "/wedding-timeline-template",
+      "host": "weddingtimelinetemplate.com",
+      "status": "APPLIED",
+      "applied_at": "2026-12-16T06:07:04.762Z",
+      "before": "Build a coordinated wedding-day schedule, with watermarked previews of the paid master timeline, vendor arrivals, role handoffs, and printable pages.",
+      "after": "A usable wedding timeline needs a master schedule plus vendor arrivals, role-specific handoffs, locations, dependencies, buffers, and confirmations.",
+      "source_rule": "derived only from existing direct_answer/description/h1",
+      "evidence_observation_id": "ae20f4361449592ec630",
+      "retest_after_days": 14
     }
   ]
 }

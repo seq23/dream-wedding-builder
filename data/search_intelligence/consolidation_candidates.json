@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-08T23:46:26.039Z",
+  "generated_at": "2026-12-16T06:07:04.498Z",
   "rule": "candidate = sitemap page with 0 Search Console impressions in the rolling window (gsc_truth.json pages) AND rendered word count below the library lower quartile for its page type. No redirects are made from this file.",
   "thin_thresholds_words": {
     "guide": 503,
-    "hub": 383
+    "hub": 464
   },
   "hosts": {
     "weddingseatingchartmaker.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-09",
-        "end": "2026-12-06"
+        "start": "2026-11-17",
+        "end": "2026-12-14"
       },
       "content_pages_examined": 2,
       "candidate_count": 0,
@@ -23,21 +23,12 @@
     "weddingbudgetspreadsheet.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-09",
-        "end": "2026-12-06"
+        "start": "2026-11-17",
+        "end": "2026-12-14"
       },
       "content_pages_examined": 4,
-      "candidate_count": 1,
-      "candidates": [
-        {
-          "url": "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
-          "type": "hub",
-          "impressions_28d": 0,
-          "words": 373,
-          "thin_threshold": 383,
-          "action": "REVIEW_FOR_CONSOLIDATION"
-        }
-      ],
+      "candidate_count": 0,
+      "candidates": [],
       "excluded_utility_paths": [
         "/products/budget-spreadsheet"
       ]
@@ -45,8 +36,8 @@
     "weddingtimelinetemplate.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-09",
-        "end": "2026-12-06"
+        "start": "2026-11-17",
+        "end": "2026-12-14"
       },
       "content_pages_examined": 2,
       "candidate_count": 0,
@@ -58,18 +49,18 @@
     "weddingplannerfree.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-09",
-        "end": "2026-12-06"
+        "start": "2026-11-17",
+        "end": "2026-12-14"
       },
       "content_pages_examined": 24,
-      "candidate_count": 3,
+      "candidate_count": 2,
       "candidates": [
         {
-          "url": "https://weddingplannerfree.com/printable-wedding-checklist",
+          "url": "https://weddingplannerfree.com/wedding-planning-checklist",
           "type": "hub",
           "impressions_28d": 0,
-          "words": 351,
-          "thin_threshold": 383,
+          "words": 427,
+          "thin_threshold": 464,
           "action": "REVIEW_FOR_CONSOLIDATION"
         },
         {
@@ -79,20 +70,12 @@
           "words": 468,
           "thin_threshold": 503,
           "action": "REVIEW_FOR_CONSOLIDATION"
-        },
-        {
-          "url": "https://weddingplannerfree.com/guides/wedding-seating-chart-accessibility",
-          "type": "guide",
-          "impressions_28d": 0,
-          "words": 469,
-          "thin_threshold": 503,
-          "action": "REVIEW_FOR_CONSOLIDATION"
         }
       ],
       "excluded_utility_paths": [
         "/",
         "/about",
-        "/backyard-wedding-planning",
+        "/app",
         "/courthouse-wedding",
         "/disclaimer",
         "/editorial-policy",
@@ -116,7 +99,6 @@
         "/wedding-planning-reality-check",
         "/wedding-to-do-list",
         "/wedding-without-a-coordinator",
-        "/what-to-do-6-months-before-the-wedding",
         "/who-pays-for-what-wedding",
         "/zola-vs-the-knot"
       ]
