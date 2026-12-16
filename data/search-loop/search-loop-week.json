@@ -2,7 +2,7 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-15T09:58:43.911Z",
+  "generated_at": "2026-12-16T05:52:12.489Z",
   "state": "slow",
   "published": 4,
   "indexed": 12,
@@ -193,13 +193,8 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "cap: up from 39 to 43: Google impressions 792 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)",
-    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 8 page(s) due, 1 checked, 0 changed",
-    "CHECK learning: can-be-#1 weight \"unanswered\" 27 -> 24.3 (0% of 7 can-be-#1 pages picked on it reached the top 3)",
-    "CHECK learning: can-be-#1 weight \"weak_top10\" 32.4 -> 29.2 (0% of 7 can-be-#1 pages picked on it reached the top 3)"
+    "BUILD: today's limit (1) already published",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-15"
   ],
   "lanes": {
     "ratio": {
@@ -271,7 +266,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 7
   },
   "comparison": {
     "pulled": "ok: 2 row(s)",
@@ -350,5 +345,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49513422680"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49729903234"
 }
