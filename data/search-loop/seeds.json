@@ -84,8 +84,8 @@
     "deposit each gave much paid parent set track wedd": {
       "query": "track wedding deposits paid and how much each set of parents gave",
       "status": "queued",
-      "reason": "on this week's list for BUILD",
-      "at": "2026-12-15"
+      "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled",
+      "at": "2026-12-17"
     }
   }
 }

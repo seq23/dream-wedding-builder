@@ -1,29 +1,4 @@
 {
   "last_check": "2026-12-15",
-  "history": [],
-  "zero_published": {
-    "since": "2026-12-16T20:59:03.558Z",
-    "runs": 1,
-    "last_at": "2026-12-16T20:59:03.558Z",
-    "quota": 1,
-    "drop_reasons": {
-      "the answer was not the JSON object asked for, with every key filled": 1,
-      "invented: unsourced price \"…\"": 3,
-      "rivals: nothing the page says about \"…\" is a verified fact; put it in \"…\" with a source that states": 1
-    },
-    "reasons": [
-      {
-        "reason": "invented: unsourced price \"…\"",
-        "count": 3
-      },
-      {
-        "reason": "rivals: nothing the page says about \"…\" is a verified fact; put it in \"…\" with a source that states",
-        "count": 1
-      },
-      {
-        "reason": "the answer was not the JSON object asked for, with every key filled",
-        "count": 1
-      }
-    ]
-  }
+  "history": []
 }

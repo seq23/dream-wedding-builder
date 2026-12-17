@@ -2231,7 +2231,10 @@
       ],
       "indexnow_at": "2026-11-23",
       "inspected_at": "2026-12-15",
-      "indexed": false
+      "indexed": false,
+      "extra_queries": [
+        "backyard wedding planning checklist"
+      ]
     },
     {
       "slug": "wedding-venue-checklist",
@@ -2546,7 +2549,6 @@
         "b4 direct answer does not define: \"X is ...\""
       ],
       "extra_queries": [
-        "wedding planner prices packages",
         "wedding planner prices",
         "how much does a wedding planner cost for a small wedding",
         "how much does a wedding planner cost in chicago",
@@ -2555,7 +2557,8 @@
         "how much does a wedding planner cost in texas",
         "how much does a wedding planner cost in italy",
         "how much does wedding planner cost in singapore",
-        "how much does wedding planner cost in nigeria"
+        "how much does wedding planner cost in nigeria",
+        "kevin the wedding planner prices"
       ],
       "indexnow_at": "2026-12-10"
     },
@@ -2718,6 +2721,76 @@
         "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
       ],
       "indexnow_at": "2026-12-15"
+    },
+    {
+      "slug": "wedding-planning-checklist-template",
+      "query": "wedding planning checklist template",
+      "lane": "can_be_one",
+      "priority": "wedding planner cost",
+      "score": 44.5,
+      "scores": {
+        "striking": 40,
+        "can_be_one": 44.5
+      },
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "weak top 10 (0.23): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 8,
+          "parts_rows": 1
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.23,
+          "counts": {
+            "results": 10,
+            "directories": 1,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 1
+          },
+          "reasons": [
+            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
+          ]
+        }
+      },
+      "rel": "public/questions/wedding-planning-checklist-template.html",
+      "route": "/questions/wedding-planning-checklist-template",
+      "url": "https://weddingplannerfree.com/questions/wedding-planning-checklist-template",
+      "published_at": "2026-12-17",
+      "status": "live",
+      "hash": "47b03c1949ca3a3c6882966e56488bdd7f2aae9dcd0341826e32489b6f8622a0",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/complete-checklist-for-wedding-planning.html",
+          "route": "/questions/complete-checklist-for-wedding-planning",
+          "before_hash": "75c281c8afe09f21d6c0438728a8f29d980a8df6349550676db10246879be62d",
+          "after_hash": "1bf7490a332c86815a34e90d6100c5f132248f5cdeba0026005b398288e697c0"
+        },
+        {
+          "rel": "public/questions/destination-wedding-planning-checklist-pdf.html",
+          "route": "/questions/destination-wedding-planning-checklist-pdf",
+          "before_hash": "7f6a07c56d9e5b12425016782abb4f4375a7b4501f90ad231b244e34c529b2ed",
+          "after_hash": "59e8d2e2e8d570a0d761bf424bb2acd6c7238468842891506c1444eb34b1e1a0"
+        }
+      ],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -3407,6 +3480,14 @@
         "rivals: nothing the page says about \"The Knot\" is a verified fact; put it in \"facts\" with a source that states it, or leave The Knot out",
         "rivals: nothing the page says about \"Zola\" is a verified fact; put it in \"facts\" with a source that states it, or leave Zola out",
         "rivals: nothing the page says about \"WeddingWire\" is a verified fact; put it in \"facts\" with a source that states it, or leave WeddingWire out"
+      ]
+    },
+    {
+      "query": "track wedding deposits paid and how much each set of parents gave",
+      "at": "2026-12-17",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
       ]
     }
   ],
@@ -4629,6 +4710,46 @@
       "kind": "sitemap",
       "matched_by": "same wording",
       "matched_text": "zola vs the knot",
+      "stage": "search"
+    },
+    {
+      "query": "kevin the wedding planner prices",
+      "at": "2026-12-17",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "how much does a wedding planner cost in india",
+      "stage": "draft"
+    },
+    {
+      "query": "micro wedding planning checklist",
+      "at": "2026-12-17",
+      "url": "https://weddingplannerfree.com/micro-wedding-planning",
+      "route": "/micro-wedding-planning",
+      "kind": "sitemap",
+      "matched_by": "same wording",
+      "matched_text": "micro wedding planning",
+      "stage": "search"
+    },
+    {
+      "query": "backyard wedding planning checklist",
+      "at": "2026-12-17",
+      "url": "https://weddingplannerfree.com/questions/diy-backyard-wedding-checklist",
+      "route": "/questions/diy-backyard-wedding-checklist",
+      "kind": "page",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "How to plan a DIY backyard wedding step by step",
+      "stage": "draft"
+    },
+    {
+      "query": "free wedding planning checklist excel",
+      "at": "2026-12-17",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "route": "/free-wedding-planner",
+      "kind": "sitemap",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "free wedding planner",
       "stage": "search"
     }
   ]

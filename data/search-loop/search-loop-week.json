@@ -2,49 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-16T20:59:03.558Z",
+  "generated_at": "2026-12-17T17:52:46.284Z",
   "state": "slow",
-  "published": 3,
+  "published": 4,
   "indexed": 12,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 425,
+  "ai_bot_hits": 373,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding planning checklist pdf",
-      "strengthen": "https://weddingplannerfree.com/wedding-planning-checklist",
-      "matched_by": "same wording",
-      "at": "2026-12-10"
-    },
-    {
-      "query": "wedding checklist by month",
-      "strengthen": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
-      "matched_by": "same wording",
-      "at": "2026-12-10"
-    },
-    {
-      "query": "printable wedding checklist pdf",
-      "strengthen": "https://weddingplannerfree.com/printable-wedding-checklist",
-      "matched_by": "same wording",
-      "at": "2026-12-10"
-    },
-    {
-      "query": "wedding planner prices near me",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-10"
-    },
-    {
-      "query": "wedding planner prices packages",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-10"
-    },
     {
       "query": "wedding planning timeline template",
       "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
@@ -176,19 +146,44 @@
       "strengthen": "https://weddingplannerfree.com/zola-vs-the-knot",
       "matched_by": "same wording",
       "at": "2026-12-15"
+    },
+    {
+      "query": "kevin the wedding planner prices",
+      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-17"
+    },
+    {
+      "query": "micro wedding planning checklist",
+      "strengthen": "https://weddingplannerfree.com/micro-wedding-planning",
+      "matched_by": "same wording",
+      "at": "2026-12-17"
+    },
+    {
+      "query": "backyard wedding planning checklist",
+      "strengthen": "https://weddingplannerfree.com/questions/diy-backyard-wedding-checklist",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-17"
+    },
+    {
+      "query": "free wedding planning checklist excel",
+      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-17"
     }
   ],
   "cap": {
     "max_live_pages": 43,
-    "live": 25,
-    "room": 18,
+    "live": 26,
+    "room": 17,
     "why": "up from 39 to 43: Google impressions 792 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD published 0 of quota 1: 4 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-15"
+    "BUILD distinct gate: 4 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-15",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -196,7 +191,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 14,
+      "pages": 15,
       "measured": 11,
       "top3": 0,
       "hit_rate": 0
@@ -271,26 +266,6 @@
       "zola vs the knot"
     ]
   },
-  "zero_published": {
-    "runs": 1,
-    "since": "2026-12-16T20:59:03.558Z",
-    "quota": 1,
-    "reasons": [
-      {
-        "reason": "invented: unsourced price \"…\"",
-        "count": 3
-      },
-      {
-        "reason": "rivals: nothing the page says about \"…\" is a verified fact; put it in \"…\" with a source that states",
-        "count": 1
-      },
-      {
-        "reason": "the answer was not the JSON object asked for, with every key filled",
-        "count": 1
-      }
-    ],
-    "red": false
-  },
   "seeds": {
     "configured": 13,
     "built": [
@@ -347,7 +322,7 @@
       },
       {
         "query": "track wedding deposits paid and how much each set of parents gave",
-        "reason": "on this week's list for BUILD"
+        "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled"
       },
       {
         "query": "arrange seating for 100 wedding guests and print table list and place cards",
@@ -359,5 +334,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/49903318398"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50119008032"
 }

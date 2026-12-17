@@ -3343,6 +3343,42 @@
   ],
   "strengthen": [
     {
+      "query": "free wedding planning checklist excel",
+      "page": "/free-wedding-planner",
+      "url": "https://weddingplannerfree.com/free-wedding-planner",
+      "score": 47,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-17"
+    },
+    {
+      "query": "backyard wedding planning checklist",
+      "page": "/questions/diy-backyard-wedding-checklist",
+      "url": "https://weddingplannerfree.com/questions/diy-backyard-wedding-checklist",
+      "score": 47,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-17"
+    },
+    {
+      "query": "micro wedding planning checklist",
+      "page": "/micro-wedding-planning",
+      "url": "https://weddingplannerfree.com/micro-wedding-planning",
+      "score": 47,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-17"
+    },
+    {
+      "query": "kevin the wedding planner prices",
+      "page": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
+      "score": 54.5,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-17"
+    },
+    {
       "query": "zola vs the knot",
       "page": "/zola-vs-the-knot",
       "url": "https://weddingplannerfree.com/zola-vs-the-knot",
