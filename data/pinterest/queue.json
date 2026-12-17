@@ -12614,6 +12614,71 @@
         }
       },
       "release_date": "2026-12-12"
+    },
+    {
+      "id": "q-wedding-planning-checklist-template",
+      "seq": 0,
+      "path": "/questions/wedding-planning-checklist-template",
+      "eyebrow": "WEDDING PLANNING Q&A",
+      "headline": "Wedding planning\nchecklist template",
+      "subline": "The short answer + next steps",
+      "title": "Wedding planning checklist template",
+      "description": "Use a clear wedding planning checklist template to track tasks, timelines, and seating. Get organized with our free tools and downloadable PDF options.",
+      "layout": "band-low",
+      "palette": "ivory",
+      "topic": "checklist",
+      "search": [
+        "wedding planning checklist template"
+      ],
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "generation": "dw-v3",
+      "image": {
+        "path": "/pinterest/drip/q-wedding-planning-checklist-template.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 235515,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding planning",
+              "checklist template"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F5F3ED"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The short answer + next steps"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F5F3ED"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F5F3ED"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      },
+      "release_date": "2026-12-17"
     }
   ],
   "pending": [],
