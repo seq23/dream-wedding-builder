@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { runtimeEnv } from '@/lib/cloudflare-runtime';
 import { isExpiredDownloadToken, verifyDownloadToken } from '@/lib/fulfillment';
-import { FULL_PLAN_PRODUCT_IDS, FULL_PLAN_STOP, loadFullPlan } from '@/lib/full-plan';
+import { FULL_PLAN_PRODUCT_IDS, FULL_PLAN_STOP, loadFullPlan, loadTraditionPacks } from '@/lib/full-plan';
 import { productBySku } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
@@ -27,5 +27,7 @@ export async function GET(_req: NextRequest, context: { params: Promise<{ token:
   if (!product || !FULL_PLAN_PRODUCT_IDS.includes(product.id)) return NextResponse.json({ ok: false, error: 'The dated plan comes with the Wedding Checklist PDF.' }, { status: 403, headers: PRIVATE });
   const list = await loadFullPlan(env.PRODUCT_RELEASES as never, 'api/full-plan');
   if (!list) return NextResponse.json({ ok: false, stop: FULL_PLAN_STOP, error: 'Your dated plan is not available right now. Try again in a few minutes; your download link is separate and is not affected.', download_url: `/api/download/${token}` }, { status: 503, headers: PRIVATE });
-  return NextResponse.json({ ok: true, windows: list.windows, tasks: list.tasks, download_url: `/api/download/${token}` }, { headers: PRIVATE });
+  // Every tradition pack comes with the plan. A missing pack is flagged (and logged), never an empty promise.
+  const { packs, missing } = await loadTraditionPacks(env.PRODUCT_RELEASES as never, 'api/full-plan', new Set(list.windows.map(w => w.id)));
+  return NextResponse.json({ ok: true, windows: list.windows, tasks: list.tasks, traditions: packs, traditions_missing: missing, download_url: `/api/download/${token}` }, { headers: PRIVATE });
 }

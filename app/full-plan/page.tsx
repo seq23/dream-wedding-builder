@@ -7,7 +7,7 @@ import { FreshLinkForm } from '@/components/FreshLinkForm';
 import { PrintButton } from '@/components/PrintButton';
 import { emptyPlan, type WeddingPlan } from '@/data/planning';
 import { localToday, parseDay, plainDate } from '@/lib/dated-plan';
-import { fullPlanView, parseFullPlan, paymentCalendar, type FullPlanList } from '@/lib/full-plan';
+import { fullPlanView, mergeTraditions, parseFullPlan, paymentCalendar, type FullPlanList } from '@/lib/full-plan';
 import { emptyProgress, loadProgress, saveProgress, taskKey, toggleDone, type PlanProgress } from '@/lib/plan-progress';
 import { loadSavedPlan, savePlan } from '@/lib/saved-plan';
 
@@ -17,6 +17,8 @@ import { loadSavedPlan, savePlan } from '@/lib/saved-plan';
 // print again without the link. Her date and ticks are the same ones the free planner
 // uses, so nothing she already did is lost.
 const LIST_KEY = 'dwb-full-plan';
+// Every tradition's steps are in the plan; she can hide the ones that are not hers. Only the hidden ids are kept.
+const HIDDEN_KEY = 'dwb-full-plan-hidden-traditions';
 
 export default function FullPlanPage() {
   const [list, setList] = useState<FullPlanList | null>(null);
@@ -27,20 +29,24 @@ export default function FullPlanPage() {
   const [progress, setProgress] = useState<PlanProgress>(emptyProgress());
   const [today, setToday] = useState('');
   const [linkToken, setLinkToken] = useState('');
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [packsMissing, setPacksMissing] = useState(false);
 
   useEffect(() => {
     setPlan(loadSavedPlan(localStorage));
     setProgress(loadProgress(localStorage));
     setToday(localToday());
+    try { const h = JSON.parse(localStorage.getItem(HIDDEN_KEY) ?? '[]'); if (Array.isArray(h)) setHidden(h.filter((x): x is string => typeof x === 'string')); } catch { /* none hidden */ }
     const stored = (() => { try { return parseFullPlan(JSON.parse(localStorage.getItem(LIST_KEY) ?? 'null')); } catch { return null; } })();
     const token = new URLSearchParams(window.location.search).get('t') ?? '';
     setLinkToken(token);
     if (!token) { if (stored) { setList(stored); setState('ready'); } else setState('no-link'); return; }
     fetch(`/api/full-plan/${encodeURIComponent(token)}`, { cache: 'no-store' }).then(async res => {
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; expired?: boolean; error?: string; download_url?: string };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; expired?: boolean; error?: string; download_url?: string; traditions_missing?: unknown };
       if (data.download_url) setDownload(data.download_url);
-      const fresh = res.ok && data.ok ? parseFullPlan(data) : null;
-      if (fresh) { try { localStorage.setItem(LIST_KEY, JSON.stringify(fresh)); } catch { /* shown for this visit */ } setList(fresh); setState('ready'); return; }
+      const parsed = res.ok && data.ok ? parseFullPlan(data) : null;
+      const fresh = parsed ? { ...parsed, traditions: mergeTraditions(parsed.traditions, stored?.traditions) } : null;
+      if (fresh) { setPacksMissing(Array.isArray(data.traditions_missing) && data.traditions_missing.length > 0 && (fresh.traditions?.length ?? 0) < 7); try { localStorage.setItem(LIST_KEY, JSON.stringify(fresh)); } catch { /* shown for this visit */ } setList(fresh); setState('ready'); return; }
       if (stored) { setList(stored); setState('ready'); return; }
       if (data.expired) { setState('expired'); return; }
       setMessage(data.error ?? 'We could not open your plan just now.'); setState('stopped');
@@ -48,6 +54,7 @@ export default function FullPlanPage() {
   }, []);
 
   const update = (patch: Partial<WeddingPlan>) => setPlan(current => { const next = { ...current, ...patch }; savePlan(localStorage, next); return next; });
+  const toggleTradition = (id: string) => setHidden(current => { const next = current.includes(id) ? current.filter(x => x !== id) : [...current, id]; try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(next)); } catch { /* applies to this visit */ } return next; });
   const tick = (key: string) => setProgress(current => { const next = toggleDone(current, key, new Date().toISOString()); saveProgress(localStorage, next); return next; });
 
   if (state === 'loading') return <p className="mx-auto max-w-3xl text-charcoal/70" data-testid="full-plan-loading">Opening your plan…</p>;
@@ -56,7 +63,7 @@ export default function FullPlanPage() {
   if (state === 'stopped' || !list) return <div className="mx-auto max-w-3xl" data-testid="full-plan-stopped"><h1 className="font-serif text-4xl">Your full wedding plan</h1><p role="alert" className="mt-3 leading-7">{message}</p>{download ? <a href={download} data-testid="full-plan-download" className="mt-5 inline-flex min-h-12 items-center rounded-2xl bg-charcoal px-6 py-3 font-bold text-linen">Download your checklist files ↓</a> : null}<p className="mt-5"><Link href="/order/link" className="inline-flex min-h-11 items-center font-bold text-blue underline underline-offset-4">Already bought? Get your link again. ›</Link></p></div>;
 
   const validDate = Boolean(plan.weddingDate && parseDay(plan.weddingDate));
-  const { sections, total, done } = fullPlanView(list, plan.weddingDate, today, progress);
+  const { sections, total, done } = fullPlanView(list, plan.weddingDate, today, progress, hidden);
 
   return <div className="mx-auto max-w-3xl space-y-6" data-testid="full-plan-page">
     <section className="no-print">
@@ -71,6 +78,12 @@ export default function FullPlanPage() {
         </label>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-3">{validDate ? <PrintButton /> : null}{download ? <a href={download} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Download the checklist files ↓</a> : null}</div>
+      {list.traditions?.length ? <fieldset data-testid="full-plan-traditions" className="mt-5 rounded-2xl border border-charcoal/20 bg-white p-4">
+        <legend className="px-1 text-sm font-semibold">Traditions in your plan</legend>
+        <p className="text-sm leading-6 text-charcoal/70">Every tradition's steps are here, each in the planning window where it belongs. Untick the ones that are not yours; they leave the list and the printout.</p>
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">{list.traditions.map(pack => <label key={pack.id} className="inline-flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" data-testid={`full-plan-tradition-${pack.id}`} checked={!hidden.includes(pack.id)} onChange={() => toggleTradition(pack.id)} className="h-5 w-5" />{pack.name}</label>)}</div>
+      </fieldset> : null}
+      {packsMissing ? <p data-testid="full-plan-traditions-missing" role="status" className="mt-3 text-sm leading-6 text-charcoal/70">Some tradition checklists are not available right now. Open your link again in a few minutes to see them; the rest of your plan is not affected.</p> : null}
       {linkToken ? <AppCodeOffer token={linkToken} /> : null}
     </section>
 
@@ -98,7 +111,7 @@ export default function FullPlanPage() {
             </button>
             <div className="min-w-0 flex-1">
               <p className={`text-sm leading-6 ${ticked ? 'text-midnight-muted line-through' : ''}`}>{task.text}</p>
-              <p className="text-xs leading-5 text-charcoal/70"><span data-testid="full-plan-task-date" className="font-semibold">{task.overdue && !ticked ? `Now (usually done by ${plainDate(task.date)})` : plainDate(task.date)}</span>{task.kind === 'payment' ? ' · payment' : ''}{task.owner ? ` · suggested: ${task.owner.toLowerCase()}` : ''}</p>
+              <p className="text-xs leading-5 text-charcoal/70"><span data-testid="full-plan-task-date" className="font-semibold">{task.overdue && !ticked ? `Now (usually done by ${plainDate(task.date)})` : plainDate(task.date)}</span>{task.kind === 'payment' ? ' · payment' : ''}{task.owner ? ` · suggested: ${task.owner.toLowerCase()}` : ''}{task.tradition ? <>{' · '}<span data-testid="full-plan-tradition-tag" className="font-semibold">{task.tradition.name}</span>{' · '}<a href={task.tradition.source} target="_blank" rel="noopener noreferrer" className="underline">source</a></> : null}</p>
             </div>
             <span className="hidden shrink-0 whitespace-nowrap pt-0.5 text-xs print:inline">Who: <span aria-hidden="true" className="inline-block w-20 border-b border-charcoal/60">&nbsp;</span></span>
           </li>;

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "7cbc40e615fa78370d6eec01fd61b4b8ca25df76",
+  "generated_from_commit": "7eec7e726d805741fbd685a557384a93ae27af75",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
-      "lastmod": "2026-12-13",
+      "lastmod": "2026-12-18",
       "source": "app/page.tsx"
     },
     "/about": {
@@ -52,6 +52,10 @@
     "/courthouse-wedding": {
       "lastmod": "2026-11-21",
       "source": "app/courthouse-wedding/page.tsx"
+    },
+    "/day-of-coordinator": {
+      "lastmod": "2026-12-18",
+      "source": "app/day-of-coordinator/page.tsx"
     },
     "/disclaimer": {
       "lastmod": "2026-11-29",
@@ -145,6 +149,10 @@
       "lastmod": "2026-09-02",
       "source": "app/micro-wedding-planning/page.tsx"
     },
+    "/name-change-after-marriage": {
+      "lastmod": "2026-12-18",
+      "source": "app/name-change-after-marriage/page.tsx"
+    },
     "/nigerian-traditional-and-white-wedding": {
       "lastmod": "2026-11-21",
       "source": "app/nigerian-traditional-and-white-wedding/page.tsx"
@@ -158,20 +166,32 @@
       "source": "data/seo/editorial_page_shape.json#printable-wedding-checklist"
     },
     "/privacy": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-18",
       "source": "app/privacy/page.tsx"
     },
     "/products/budget-spreadsheet": {
-      "lastmod": "2026-11-27",
+      "lastmod": "2026-12-18",
       "source": "data/seo/budget_page_shape.json#wedding-budget-spreadsheet + product record"
     },
     "/products/checklist-pdf": {
       "lastmod": "2026-12-13",
       "source": "data/products/product_catalog.json#products[id=checklist-pdf]"
     },
+    "/products/closeout-kit": {
+      "lastmod": "2026-12-18",
+      "source": "data/products/product_catalog.json#products[id=closeout-kit]"
+    },
+    "/products/contract-red-flag-pack": {
+      "lastmod": "2026-12-18",
+      "source": "data/products/product_catalog.json#products[id=contract-red-flag-pack]"
+    },
     "/products/courthouse-wedding-kit": {
       "lastmod": "2026-11-29",
       "source": "data/products/product_catalog.json#products[id=courthouse-wedding-kit]"
+    },
+    "/products/day-of-handoff-pack": {
+      "lastmod": "2026-12-18",
+      "source": "data/products/product_catalog.json#products[id=day-of-handoff-pack]"
     },
     "/products/maid-of-honor-kit": {
       "lastmod": "2026-11-29",
@@ -182,7 +202,7 @@
       "source": "app/products/operations-suite/page.tsx"
     },
     "/products/seating-chart-maker": {
-      "lastmod": "2026-12-13",
+      "lastmod": "2026-12-18",
       "source": "data/products/product_catalog.json#products[id=seating-chart-maker]"
     },
     "/products/timeline-template": {
@@ -217,8 +237,12 @@
       "lastmod": "2026-11-29",
       "source": "app/terms/page.tsx"
     },
+    "/wedding-alcohol-calculator": {
+      "lastmod": "2026-12-18",
+      "source": "app/wedding-alcohol-calculator/page.tsx"
+    },
     "/wedding-budget-spreadsheet": {
-      "lastmod": "2026-11-02",
+      "lastmod": "2026-12-18",
       "source": "data/seo/budget_page_shape.json#wedding-budget-spreadsheet"
     },
     "/wedding-budget-tradeoffs": {
@@ -233,6 +257,10 @@
       "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#wedding-checklist-pdf"
     },
+    "/wedding-contract-checklist": {
+      "lastmod": "2026-12-18",
+      "source": "app/wedding-contract-checklist/page.tsx"
+    },
     "/wedding-cost-per-guest": {
       "lastmod": "2026-11-02",
       "source": "data/seo/budget_page_shape.json#wedding-cost-per-guest"
@@ -240,6 +268,10 @@
     "/wedding-guest-list-template": {
       "lastmod": "2026-11-29",
       "source": "data/seo/consolidated_decisions.json#/wedding-guest-list-template"
+    },
+    "/wedding-mc-script": {
+      "lastmod": "2026-12-18",
+      "source": "app/wedding-mc-script/page.tsx"
     },
     "/wedding-planner-cost": {
       "lastmod": "2026-11-21",
@@ -254,7 +286,7 @@
       "source": "app/wedding-planning-reality-check/page.tsx"
     },
     "/wedding-seating-chart": {
-      "lastmod": "2026-12-13",
+      "lastmod": "2026-12-18",
       "source": "data/seo/editorial_page_shape.json#wedding-seating-chart"
     },
     "/wedding-timeline-template": {
@@ -264,6 +296,10 @@
     "/wedding-to-do-list": {
       "lastmod": "2026-11-27",
       "source": "app/wedding-to-do-list/page.tsx"
+    },
+    "/wedding-vendor-tipping-guide": {
+      "lastmod": "2026-12-18",
+      "source": "app/wedding-vendor-tipping-guide/page.tsx"
     },
     "/wedding-without-a-coordinator": {
       "lastmod": "2026-11-21",

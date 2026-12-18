@@ -19,6 +19,8 @@ import { anglesFor, derivedAngles, eligiblePaths, guideFacts, metaDescription, p
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { BRAND, LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
 import angles from '@/data/pinterest/angles.json';
+import topicArt from '@/data/pinterest/topic_art.json';
+const topicArtPages = topicArt.pages as Record<string, unknown>;
 import { auditQueue, copyIssue, gateQueue, isFrozen, layoutIssue, photoIssue, salesIssue } from '../../scripts/pinterest/quality.mjs';
 
 const HOST = 'weddingplannerfree.com';
@@ -68,6 +70,14 @@ describe('pin queue schema', () => {
     const queued = new Set(queue.pages.map((p) => p.path));
     for (const path of eligiblePaths()) expect(queued.has(path), path).toBe(true);
     for (const path of eligiblePaths()) expect(stock.some((v) => v.path === path), path).toBe(true);
+  });
+
+  it('a product page with no topic art mapped never joins the drip, so a new product page cannot turn the daily run red', () => {
+    const mapped = Object.keys(topicArtPages);
+    const paths = eligiblePaths();
+    expect(paths.some((p) => p.startsWith('/products/'))).toBe(true);
+    for (const path of paths.filter((p) => p.startsWith('/products/'))) expect(mapped, path).toContain(path);
+    expect(paths).not.toContain('/products/closeout-kit');
   });
 
   it('queues 6-8 variants for every launch page and at least 20 dated variants in all', () => {

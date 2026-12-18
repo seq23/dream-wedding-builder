@@ -457,6 +457,78 @@
       "host": "weddingplannerfree.com",
       "type": "parent",
       "indexable": true
+    },
+    {
+      "path": "/day-of-coordinator",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/wedding-mc-script",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/wedding-alcohol-calculator",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/wedding-vendor-tipping-guide",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/wedding-contract-checklist",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/name-change-after-marriage",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/products/courthouse-wedding-kit",
+      "host": "weddingplannerfree.com",
+      "type": "product",
+      "indexable": true
+    },
+    {
+      "path": "/products/wedding-vows-workbook",
+      "host": "weddingplannerfree.com",
+      "type": "product",
+      "indexable": true
+    },
+    {
+      "path": "/products/maid-of-honor-kit",
+      "host": "weddingplannerfree.com",
+      "type": "product",
+      "indexable": true
+    },
+    {
+      "path": "/products/day-of-handoff-pack",
+      "host": "weddingplannerfree.com",
+      "type": "product",
+      "indexable": true
+    },
+    {
+      "path": "/products/contract-red-flag-pack",
+      "host": "weddingplannerfree.com",
+      "type": "product",
+      "indexable": true
+    },
+    {
+      "path": "/products/closeout-kit",
+      "host": "weddingplannerfree.com",
+      "type": "product",
+      "indexable": true
     }
   ],
   "shared_host_routes": [

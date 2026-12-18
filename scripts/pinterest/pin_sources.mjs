@@ -42,8 +42,10 @@ function sources() {
 }
 
 /**
- * Pages this host serves that may join the drip: every product and guide page, and each
+ * Pages this host serves that may join the drip: every guide page, and each product page or
  * planner landing page whose photos and searches are recorded in topic_art.json `pages`
+ * (an unmapped product page would be held by the quality gate with no pin planned, and the
+ * daily drip would stop red with PINTEREST_QUEUE_EXHAUSTED)
  * (the budget landings carry the vendors-budget board, which no guide feeds since the
  * vendor guides were consolidated).
  */
@@ -51,7 +53,7 @@ export function eligiblePaths() {
   const { ownership, landings } = sources();
   const mapped = topicArt().pages;
   return ownership.routes
-    .filter((r) => r.host === HOST && r.indexable !== false && (/^\/(products|guides)\/[a-z0-9-]+$/.test(r.path) || (r.type === 'landing' && landings[r.path] && mapped[r.path])))
+    .filter((r) => r.host === HOST && r.indexable !== false && (/^\/guides\/[a-z0-9-]+$/.test(r.path) || (/^\/products\/[a-z0-9-]+$/.test(r.path) && mapped[r.path]) || (r.type === 'landing' && landings[r.path] && mapped[r.path])))
     .map((r) => r.path)
     .sort();
 }

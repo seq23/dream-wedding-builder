@@ -1,6 +1,6 @@
 import { callerKey, takeSlot, type LimitDB } from './abuse-limits';
 import { createDownloadToken, verifyDownloadToken } from './fulfillment';
-import { FULL_PLAN_KEY } from './full-plan';
+import { FULL_PLAN_KEY, TRADITION_PACKS, traditionPackKey } from './full-plan';
 import { metricHash, metricsEnabled, recordAppUnlock } from './app-metrics';
 import { REVENUECAT_PROJECT } from './revenuecat-project';
 import { reviewEntitlements, reviewEventToken, type ReviewEnv } from './review-unlock';
@@ -12,10 +12,9 @@ const grants: Record<string, Entitlement[]> = {
   dw_printables_topup: ['printables'], dw_day_of_kit: ['day_of_kit'],
   // dw_new_event is a consumable: it never grants a global entitlement (see confirmedNewEvents).
 };
-const traditions = ['catholic', 'chinese-tea', 'hindu', 'jewish', 'mexican', 'muslim-nikah', 'nigerian'];
 export const APP_ASSETS = [
   { id: 'full-plan', entitlement: 'full_plan', key: FULL_PLAN_KEY },
-  ...traditions.map(id => ({ id: `tradition-${id}`, entitlement: 'full_plan', key: `packs/traditions/${id}-v1.json` })),
+  ...TRADITION_PACKS.map(({ id }) => ({ id: `tradition-${id}`, entitlement: 'full_plan', key: traditionPackKey(id) })),
   { id: 'printables', entitlement: 'printables', key: 'app/printables-v1.zip' },
   { id: 'day-of-kit', entitlement: 'day_of_kit', key: 'app/day-of-kit-v1.zip' },
 ] as const;
