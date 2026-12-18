@@ -74,9 +74,9 @@ test('finding 7: the windows are contiguous, named like the binder tabs, and a p
 test('finding 8: dates are US style, and a tick on a respelled task is kept', () => {
   assert.equal(plainDate('2027-11-06'), 'Sat, Nov 6, 2027');
   assert.equal(buildDatedPlan('2027-11-06', '2026-11-14').headline, 'Your wedding: Sat, Nov 6, 2027 · about 12 months away.');
-  const oldKey = taskKey('wedding-week', 'Put final payments and tips in labelled envelopes');
+  const oldKey = taskKey('wedding-week', 'Sort the thank-you cards into labelled envelopes');
   const progress = parseProgress(JSON.stringify({ done: { [oldKey]: '2026-11-01T10:00:00Z' }, custom: [] }));
-  assert.equal(progress.done[taskKey('wedding-week', 'Put final payments and tips in labeled envelopes')], '2026-11-01T10:00:00Z');
+  assert.equal(progress.done[taskKey('wedding-week', 'Sort the thank-you cards into labeled envelopes')], '2026-11-01T10:00:00Z');
 });
 
 test('finding 5: the PDF is shared as "Wedding plan – <names or date>.pdf", never the print engine\'s id', async () => {

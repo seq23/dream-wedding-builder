@@ -57,7 +57,7 @@ paper she can hand to her mother or the friend running the day. The app is built
   the reminder scheduler reads one flag (`remindersNeedFullPlan`), and nothing else about `full_plan`
   moves. Prices and paid-once-per-event do not change in either version.
 - **Counts are never typed.** The full task list is one private file (the same one the website's $9
-  plan reads: R2 `plans/checklist-full-plan-v1.json`, 100 tasks on 10 Nov 2026, 10 of them payment
+  plan reads: R2 `plans/checklist-full-plan-v2.json`, 100 tasks on 10 Nov 2026 and 116 from 18 Dec 2026 (v1 kept, unused), 10 of them payment
   tasks). Screens and store text read the list's real length; "104" was the row count of an empty
   workbook and is retired everywhere.
 
@@ -70,13 +70,13 @@ only after a confirmed purchase:
 - **Delivered after purchase:** the rest of the full task list (every task beyond the free ones, with
   its date offset, suggested owner and payment marker), the full tradition packs, the day-of handover
   pack and the printables. Their sources live outside the repo (`~/.boss-os/dream-wedding/`; the task
-  list is `full-plan-tasks.json`, uploaded as `plans/checklist-full-plan-v1.json` to the existing R2
+  list is `full-plan-tasks.json`, uploaded as `plans/checklist-full-plan-v2.json` to the existing R2
   bucket `dream-wedding-builder-products`, the same object the website reads), never committed.
   The only paid task names in the repo are the two per window the free plan shows locked
   (`lib/full-plan-teaser.ts`, on main).
   - Tradition packs: one private object each, `packs/traditions/<id>-v1.json`, in the same bucket.
   - Printables: `app/printables-v1.zip` = the files of the website's `products/operations-suite/current.zip` (four PDFs, four spreadsheets); nothing new is written (coordinator, 13 Nov 2026).
-  - Day-of kit: `app/day-of-kit-v1.zip` = the files of the website's `products/timeline-template/current.zip` (PDF, spreadsheet, starter CSV); same decision.
+  - Day-of kit: `app/day-of-kit-v2.zip` (v1 plus the handoff PDF) = the files of the website's `products/timeline-template/current.zip` (PDF, spreadsheet, starter CSV); same decision.
 - **The door:** a Worker route `/api/app-unlock` checks the purchase with RevenueCat's server API
   (secret on the Worker only) and returns short-lived signed links; the phone downloads once, keeps
   it, and works offline after. No RevenueCat secret yet = NAMED STOP [REVENUECAT_SECRET_MISSING]

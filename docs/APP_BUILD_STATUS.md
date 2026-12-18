@@ -57,8 +57,8 @@ the full route map. No new screen patterns are needed in this documentation PR.
   is off by default; no flags or live records were changed in this reconciliation.
 - Private delivery files to supply: `~/.boss-os/dream-wedding/printables-v1.zip`
   → `dream-wedding-builder-products/app/printables-v1.zip`, and
-  `~/.boss-os/dream-wedding/day-of-kit-v1.zip` →
-  `dream-wedding-builder-products/app/day-of-kit-v1.zip`. Each ZIP may be up to
+  `~/.boss-os/dream-wedding/day-of-kit-v2.zip` →
+  `dream-wedding-builder-products/app/day-of-kit-v2.zip`. Each ZIP may be up to
   25 MiB and is stored as a separate phone file. Code and tests use fictional
   fixtures; live private archive delivery and archive-text leak comparison are
   NOT RUN until those files are supplied. No private text belongs in this repo.
@@ -92,7 +92,7 @@ Still open before the store is switched on:
   anonymous id after Restore on a second phone. The phone has one plan at a time: a new
   event takes over the name and date, ticks and own tasks carry over, and an earlier
   event cannot be reopened.
-- `app/printables-v1.zip` (73,513 bytes) and `app/day-of-kit-v1.zip` (18,451 bytes) are
-  in the private bucket since 13 Nov 2026, built from files the website already sells.
+- `app/printables-v1.zip` (73,513 bytes) and `app/day-of-kit-v1.zip` (18,451 bytes, now unused) are
+  in the private bucket since 13 Nov 2026; the live day-of kit is `app/day-of-kit-v2.zip` (6 files, with the handoff PDF) since 18 Dec 2026, built from files the website already sells.
 - The RevenueCat reply shape (`non_subscriptions`, matching purchase dates) is
   taken from its documentation and has not been checked against a real purchase.

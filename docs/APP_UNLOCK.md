@@ -93,7 +93,7 @@ No configuration or product is created by code. Set on the live Worker on 14 Nov
 - Missing private objects give `NAMED STOP [APP_PAID_ASSET_MISSING]`, never an
   empty successful download.
 
-Existing objects: `plans/checklist-full-plan-v1.json` and
+Existing objects: `plans/checklist-full-plan-v2.json` (116 tasks, from 18 Dec 2026; the v1 object is kept, unused) and
 `packs/traditions/<id>-v1.json` in `dream-wedding-builder-products`.
 The full-plan entitlement authorizes those eight JSON assets.
 
@@ -104,7 +104,7 @@ bytes exercise delivery in tests; no paid text is committed):
 | Private source | Key in `dream-wedding-builder-products` | Entitlement |
 | --- | --- | --- |
 | `~/.boss-os/dream-wedding/printables-v1.zip` | `app/printables-v1.zip` | `printables` |
-| `~/.boss-os/dream-wedding/day-of-kit-v1.zip` | `app/day-of-kit-v1.zip` | `day_of_kit` |
+| `~/.boss-os/dream-wedding/day-of-kit-v2.zip` | `app/day-of-kit-v2.zip` | `day_of_kit` |
 
 Reference contract: [RevenueCat Customer Info](https://www.revenuecat.com/docs/api-v1/customer-info-model)
 and [customer lookup](https://www.revenuecat.com/docs/api-v1/customers).

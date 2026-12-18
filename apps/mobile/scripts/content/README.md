@@ -26,14 +26,14 @@ npm run check
 The generator fails when any of the eight source files is missing, empty or
 invalid. Source files are `full-plan-tasks.json` and
 `tradition-packs/<id>.json` in that private folder. R2 keys are
-`plans/checklist-full-plan-v1.json` and `packs/traditions/<id>-v1.json` in
+`plans/checklist-full-plan-v2.json` and `packs/traditions/<id>-v1.json` in
 `dream-wedding-builder-products`. Refresh fingerprints in the same release as
 private text changes; CI checks the committed snapshot without private access.
 
 Printable and day-of archive text is **NOT RUN** and is printed as such on every
 check. The coordinator must supply the private files
 `~/.boss-os/dream-wedding/app/printables-v1.zip` and
-`~/.boss-os/dream-wedding/app/day-of-kit-v1.zip`, for bucket keys
-`app/printables-v1.zip` and `app/day-of-kit-v1.zip`. Their extracted paid text
+`~/.boss-os/dream-wedding/app/day-of-kit-v2.zip`, for bucket keys
+`app/printables-v1.zip` and `app/day-of-kit-v2.zip`. Their extracted paid text
 still needs fingerprints when those products exist. This check does not claim
 coverage of those absent files, images, encrypted files, or compiled archives.

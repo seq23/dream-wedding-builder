@@ -10,7 +10,7 @@
 import { addDays, buildDatedPlan, isoDay, monthsBefore, parseDay } from '@/lib/dated-plan';
 import { taskKey, type PlanProgress } from '@/lib/plan-progress';
 
-export const FULL_PLAN_KEY = 'plans/checklist-full-plan-v1.json';
+export const FULL_PLAN_KEY = 'plans/checklist-full-plan-v2.json';
 /** Products whose buyers get the dated plan: the checklist, and the suite that contains it. */
 export const FULL_PLAN_PRODUCT_IDS = ['checklist-pdf', 'operations-suite'];
 export const FULL_PLAN_STOP = 'FULL_PLAN_LIST_MISSING';

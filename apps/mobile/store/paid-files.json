@@ -189,9 +189,9 @@
       ]
     },
     "day_of_kit": {
-      "key": "app/day-of-kit-v1.zip",
-      "bytes": 32722,
-      "sha256": "608c73d0ae6097c3482f9f23eb1cb4090353baea83e6fcda5c0bb839b2bf949b",
+      "key": "app/day-of-kit-v2.zip",
+      "bytes": 44435,
+      "sha256": "8c2cee6185410403fac360cb3a762e703177e5fb39d600d56592648d1656699c",
       "files": [
         {
           "name": "DWB-TIMELINE-001_starter_v2.0.0.csv",
@@ -217,6 +217,11 @@
           "name": "DWB-DAYOF-001_v1.0.0.xlsx",
           "bytes": 9254,
           "sha256": "0f91f9fd3120969164ed30fef8b4f37dad6aa24b1e323c39cd87a7cae65b6187"
+        },
+        {
+          "name": "DWB-HANDOFF-001_v1.0.0.pdf",
+          "bytes": 18089,
+          "sha256": "6685bce4320ecaf441a67dfe16c178adac08ef1d4dda47540fa78173ffcbde00"
         }
       ]
     }

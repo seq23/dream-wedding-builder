@@ -99,7 +99,7 @@ it('checks only the anonymous bearer identity server-side, then streams only its
   const download = await call(new Request('https://weddingplannerfree.com' + body.downloads[0].path), upstream);
   expect(download.status).toBe(200);
   expect(await download.text()).toBe('fictional paid fixture');
-  expect(env.PRODUCT_RELEASES!.get).toHaveBeenCalledExactlyOnceWith('plans/checklist-full-plan-v1.json');
+  expect(env.PRODUCT_RELEASES!.get).toHaveBeenCalledExactlyOnceWith('plans/checklist-full-plan-v2.json');
   expect(upstream).toHaveBeenCalledTimes(2);
 });
 it('a real confirmed printable purchase alone permits printables; full-plan buyers cannot download them', async () => {
@@ -260,4 +260,12 @@ it('a redirected RevenueCat reply is never followed and unlocks nothing', async 
   expect(response.status).toBe(503);
   expect(JSON.stringify(await response.json())).not.toContain('downloads');
   expect(upstream).toHaveBeenCalledTimes(2);
+});
+
+it('the day-of kit is served from the v2 object that holds the handoff PDF, and the paid-files manifest names the same key', () => {
+  const dayOf = APP_ASSETS.find(a => a.id === 'day-of-kit');
+  expect(dayOf?.key).toBe('app/day-of-kit-v2.zip');
+  const manifest = JSON.parse(readFileSync('apps/mobile/store/paid-files.json', 'utf8'));
+  expect(manifest.archives.day_of_kit.key).toBe(dayOf?.key);
+  expect(manifest.archives.day_of_kit.files).toHaveLength(6);
 });
