@@ -4,6 +4,7 @@ import { FULL_PLAN_KEY } from './full-plan';
 import { metricHash, metricsEnabled, recordAppUnlock } from './app-metrics';
 import { REVENUECAT_PROJECT } from './revenuecat-project';
 import { reviewEntitlements, reviewEventToken, type ReviewEnv } from './review-unlock';
+import { webEntitlements, type WebUnlockEnv } from './web-unlock';
 
 type Entitlement = 'full_plan' | 'printables' | 'day_of_kit';
 const grants: Record<string, Entitlement[]> = {
@@ -18,7 +19,7 @@ export const APP_ASSETS = [
   { id: 'printables', entitlement: 'printables', key: 'app/printables-v1.zip' },
   { id: 'day-of-kit', entitlement: 'day_of_kit', key: 'app/day-of-kit-v1.zip' },
 ] as const;
-export interface UnlockEnv extends Omit<ReviewEnv, 'DB'> {
+export interface UnlockEnv extends Omit<ReviewEnv, 'DB'>, Omit<WebUnlockEnv, 'DB' | 'REVENUECAT_SECRET' | 'APP_PURCHASES_ENABLED'> {
   APP_PURCHASES_ENABLED?: string;
   /** 'true' only while Apple or Google review the app, or for her own test purchase:
    * store reviewers buy in the sandbox, and a refused sandbox purchase fails review. */
@@ -151,7 +152,10 @@ export async function appUnlock(req: Request, env: UnlockEnv, upstream: typeof f
     // A Play review grant (lib/review-unlock.ts) adds entitlements only while its row, its window and RevenueCat all
     // still say so; it never removes or changes what a purchase gives.
     const review = await reviewEntitlements(id, env, upstream, now);
-    const active = (['full_plan', 'printables', 'day_of_kit'] as const).filter(name => bought.includes(name) || review.active.includes(name));
+    // A web purchase unlocked on this phone (lib/web-unlock.ts) adds full_plan only while its device row, the web
+    // purchase (not refunded) and RevenueCat's grant all still say so. Skipped when a store purchase already covers it.
+    const web = bought.includes('full_plan') ? [] : await webEntitlements(id, env, upstream, now);
+    const active = (['full_plan', 'printables', 'day_of_kit'] as const).filter(name => bought.includes(name) || review.active.includes(name) || (web as string[]).includes(name));
     if (!active.length) return refused();
     if (active.includes('full_plan') && metricsEnabled(req, env)) {
       // Use the exact qualifying production purchase; never accept a client sales event.

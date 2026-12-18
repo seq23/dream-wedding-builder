@@ -155,13 +155,21 @@ export default function Privacy() {
         The email carrying your download link is sent through Resend, an email delivery provider. Resend receives the
         recipient address and the message; its message identifier is stored with the delivery record.
       </p>
+      <p className="mt-4 leading-7 text-charcoal/70" data-testid="privacy-closeout">
+        If your order page offers an after-the-wedding checklist email and you type your wedding date and tick its box, we
+        store the email address on your order, your wedding date, the words of the box you ticked and when. We send one email,
+        through Resend, from 3 days after the date, with an unsubscribe link; it is not sent if the purchase was refunded. The
+        request is deleted about a month after the wedding date, whether or not the email went out.
+      </p>
 
       <h2 className="mt-12 font-serif text-4xl">The Dream Wedding app</h2>
       <p className="mt-4 leading-7 text-charcoal/70" data-testid="privacy-app">
         The app has no account. Your date, tasks, ticks, payments you note, planning details and reminders are kept on your
         phone, and reminders are made on your phone. &ldquo;Describe my wedding&rdquo; and the AI draft send what is
         described above, in the same way. Purchases are made through the App Store or Google Play and checked through
-        RevenueCat; we receive the purchase record, not your card. Partner sharing is not switched on in the app yet. When
+        RevenueCat; we receive the purchase record, not your card. If you bought the full plan on our website and type its app code in the
+        app (once that is offered), we keep a scrambled copy of the phone&rsquo;s random purchase number next to your order, so
+        the code works on up to 3 phones and stops if the order is refunded. Partner sharing is not switched on in the app yet. When
         it is, a shared plan is encrypted on your phone and only the encrypted copy is kept on our server; the key stays in
         the link you send, so we cannot read it. A shared copy expires after 90 days, and stopping sharing deletes it. A store build sends at
         most one signal, the first time a plan is reached, carrying a random installation number and nothing else.

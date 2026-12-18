@@ -10,8 +10,8 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
 - **In-app purchases:** attach all five to version 1.0: `dw_full_plan`, `dw_planner_printables`,
   `dw_printables_topup`, `dw_day_of_kit`, `dw_new_event`. Read from App Store Connect on 27 Nov 2026: all
   five are `READY_TO_SUBMIT`, so they are not in the current 1.0 submission, and a reviewer could not buy
-  what the notes describe. US prices read the same day: $14.99, $34.99, $19.99, $9.99, $14.99, the same
-  as `src/billing/offers.ts`.
+  what the notes describe. US prices to set in the store (18 Dec 2026, the full plan at $9.99 for good): $9.99, $29.99,
+  $19.99, $9.99, $9.99, the same as `src/billing/offers.ts`.
 - **IAP review screenshots:** replace the review screenshot on all five IAPs with
   `store/app-store/iap-review/` (the ones in App Store Connect on 27 Nov show 'A second phone for your
   partner', which this build does not have). Which file goes on which product is `reviewShot` in
@@ -36,7 +36,7 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
 Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan) and the Full plan screen with Apple's purchase sheet, where it ends. All options are In-App Purchases submitted with this version. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
 
 2. AI CONTENT AND REPORTING (Guideline 1.2)
-AI writes two things: the wedding description ("Your wedding, described", after step 1) and the optional draft (Plan > "Add my guests, place and budget ›" > "Fill it in from a sentence (free AI)"). Both are marked as AI. "Report this answer" under each opens a pre-filled email to info@weddingchecklistpdf.com quoting the AI text; the app stores nothing. No email app: the address is shown. Both ask first: nothing goes to AI without a tick (step 1: "Yes, send my answers to the free AI model", under a note naming the providers). Unticked, fixed lists are used.
+AI writes two things: the wedding description ("Your wedding, described", after step 1) and the optional draft (Plan > "Add my guests, place and budget ›" > "Fill it in from a sentence (free AI)"). Both are marked as AI. "Report this answer" under each opens a pre-filled email to info@weddingplannerfree.com quoting the AI text; the app stores nothing. No email app: the address is shown. Both ask first: nothing goes to AI without a tick (step 1: "Yes, send my answers to the free AI model", under a note naming the providers). Unticked, fixed lists are used.
 
 3. PURPOSE AND AUDIENCE
 Dream Wedding turns a wedding date into a checklist with a real date on every task. The dated plan, their own tasks and a printable copy are free, with no account and no email. The audience is engaged couples planning their own wedding.
@@ -61,3 +61,12 @@ Same in every region where it is offered. English only; amounts typed on the Pay
 
 7. REGULATED INDUSTRY
 Not regulated; no third-party protected material. The app gives general planning steps only and names no vendors, venues, brands or prices. Tradition packs are general information with a link to each public source, and say: "Customs differ by family, faith community and place; your officiant and families have the final word."
+
+## Full plan code from the website (switched off until the owner turns it on)
+
+The Full plan screen can show "Have a full plan code?" only while weddingplannerfree.com says the code screen is
+on (`GET /api/web-unlock`). It accepts a 10-character code that a person who bought the printable full plan on
+the website sees on their order page. The app sends only the typed code and RevenueCat's anonymous app user ID to
+weddingplannerfree.com, which grants the same full_plan entitlement for that phone. The app never names a web
+price, never links to the website to buy, and the in-app purchase stays on the same screen. Code:
+`src/billing/webUnlock.ts`. Before switching it on, re-read the store rules (Claude Code prompt E).

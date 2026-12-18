@@ -20,9 +20,12 @@ import { trends, standoutIdeaCategories } from '@/data/trends';
 const HOST = 'weddingplannerfree.com' as const;
 const home = siteHome(HOST);
 // 66 characters until 2026-10-25, which is past the band a desktop result shows
-// (Search Readiness item b1). "Planning" was the word carrying no query weight.
-const TITLE = 'Wedding Checklist PDF ($9): Printable, Editable Checklist';
-const DESCRIPTION = 'The $9 Wedding Checklist PDF: about 100 tasks dated from your wedding date, with final payments, plus an editable spreadsheet and a 13-page printable packet.';
+// (Search Readiness item b1). Until 2026-12-18 the title and description sold the
+// $9 PDF; the owner approved leading with the free planner (Phase 2 of the
+// implementation plan), so the PDF is named as the paper upgrade, not the offer.
+const TITLE = 'Free Wedding Planner: A Checklist Dated to Your Day';
+const DESCRIPTION = 'Plan your wedding free, with no account and no email: every task, payment and deadline dated from your wedding date. Want it on paper? The printable PDF is $9.';
+const SOCIAL_DESCRIPTION = 'A free wedding planner with no account and no email: every task and payment dated from your wedding date. The printable PDF is an optional $9.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,11 +33,12 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://weddingplannerfree.com/' },
   // Pinterest domain claim (owner-approved 16 Oct 2026); guarded by tests/unit/pinfeed.test.ts and validate:pinterest.
   other: { 'p:domain_verify': '0fcfdee391238788157a7120c048a945' },
-  openGraph: { title: 'Wedding Checklist PDF — $9', description: 'Every task dated from your wedding date: about 100 tasks, plus an editable spreadsheet and a 13-page printable packet. One-time $9.', url: 'https://weddingplannerfree.com/', siteName: 'Wedding Checklist PDF', type: 'website', images: ogImages(HOST, 'Wedding Checklist PDF') },
-  twitter: { card: 'summary_large_image', title: 'Wedding Checklist PDF — $9', description: 'Every task dated from your wedding date: about 100 tasks, plus an editable spreadsheet and a 13-page printable packet. One-time $9.', images: [ogImageUrl(HOST)] }
+  openGraph: { title: 'Free Wedding Planner, dated to your day', description: SOCIAL_DESCRIPTION, url: 'https://weddingplannerfree.com/', siteName: 'Wedding Planner Free', type: 'website', images: ogImages(HOST, 'Free Wedding Planner') },
+  twitter: { card: 'summary_large_image', title: 'Free Wedding Planner, dated to your day', description: SOCIAL_DESCRIPTION, images: [ogImageUrl(HOST)] }
 };
 
 const checklist = products.find((p) => p.id === 'checklist-pdf')!;
+const seating = products.find((p) => p.id === 'seating-chart-maker')!;
 const bundleSeparate = products.reduce((sum, p) => sum + p.price, 0);
 const bundleSavings = bundleSeparate - suite.price;
 
@@ -70,7 +74,7 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold"><Link href={checklist.route} className="underline underline-offset-4">Look inside the checklist first →</Link><Link href="/shop" className="underline underline-offset-4">{suite.name}: all four tools — ${suite.price}</Link></div>
         <p className="mt-6 text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">Or pick the tool you need</p>
         <div className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
-          <a href="https://weddingseatingchartmaker.com/products/seating-chart-maker" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Seating Chart Maker — $19</a>
+          <a href="https://weddingseatingchartmaker.com/products/seating-chart-maker" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Seating Chart Maker — ${seating.price}</a>
           <a href="https://weddingbudgetspreadsheet.com/products/budget-spreadsheet" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Budget Spreadsheet — $12</a>
           <a href="https://weddingtimelinetemplate.com/products/timeline-template" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Timeline Template — $12</a>
           <Link href="/products/operations-suite" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">{suite.name} — ${suite.price}</Link>

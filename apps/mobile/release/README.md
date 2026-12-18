@@ -106,5 +106,5 @@ deleted in an `always()` step; the AAB is never uploaded as an artifact.
 
 `src/reportAnswer.ts` adds "Report this answer" under the AI read (Your wedding, described) and
 the AI draft review, on iOS, Android and the web preview. It opens a pre-filled email to
-info@weddingchecklistpdf.com (no backend; nothing is stored by us). There is no switch:
+info@weddingplannerfree.com (no backend; nothing is stored by us). There is no switch:
 `test/reportAnswer.unit.ts` fails if a screen shows AI text without it.

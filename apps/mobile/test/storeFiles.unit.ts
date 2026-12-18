@@ -58,7 +58,7 @@ test('the prices the notes name are the app\'s own, product by product', () => {
   const head = store('review-notes.md').split('\n---\n')[0];
   const ids = [...head.matchAll(/`(dw_[a-z_]+)`/g)].map(m => m[1]);
   assert.deepEqual([...new Set(ids)].sort(), Object.keys(PRODUCTS).sort(), 'all five products are named');
-  const line = head.match(/US prices read the same\s+day: ([\s\S]+?), the same/)?.[1] ?? '';
+  const line = head.match(/US prices (?:read the same\s+day|to set in the store \([^)]*\)): ([\s\S]+?), the same/)?.[1] ?? '';
   const prices = [...line.matchAll(/\$(\d+\.\d\d)/g)].map(m => Number(m[1]));
   assert.deepEqual(prices, [...new Set(ids)].map(id => PRODUCTS[id as keyof typeof PRODUCTS].priceUsd));
 });

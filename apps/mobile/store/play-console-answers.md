@@ -21,7 +21,7 @@ on our server, `/app/privacy/page.tsx:153-155`) and the content rating question 
 | Personal info → Religious beliefs, and Race and ethnicity (the tradition she picks: Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican, Chinese tea ceremony) | Yes | **Yes**: same free AI model | Optional | App functionality | `src/journey.ts:89` (`tradition`), `src/traditionPacks.ts:8-14`; policy `/app/privacy/page.tsx:79` |
 | App activity → App interactions (the choices she tapped: season, setting, moods, colours read from photos on the phone) | Yes | **Yes**: same free AI model | Optional | App functionality | `src/journey.ts:89` |
 | App activity → App interactions (one "plan reached" signal per installation) | Yes, when the store build has `EXPO_PUBLIC_DW_METRICS=1` | No | Required in those builds | Analytics | `src/phoneMetrics.ts:7`, `src/planReach.ts:28-29`; `/docs/APP_MEASUREMENT.md` |
-| Device or other IDs (a random installation number for that signal; RevenueCat's anonymous app user ID, sent as the bearer to fetch paid files, and on Android with the Play review code only when one is typed) | Yes | No | Required | Analytics (installation number); App functionality (RevenueCat ID) | `src/planReach.ts:29`, `src/billing/downloadStore.ts:122`, `src/billing/review.ts`, `src/billing/revenuecat.ts:18` |
+| Device or other IDs (a random installation number for that signal; RevenueCat's anonymous app user ID, sent as the bearer to fetch paid files, on Android with the Play review code only when one is typed, and with a website full plan code only when one is typed and the code screen is switched on) | Yes | No | Required | Analytics (installation number); App functionality (RevenueCat ID) | `src/planReach.ts:29`, `src/billing/downloadStore.ts:122`, `src/billing/review.ts`, `src/billing/webUnlock.ts`, `src/billing/revenuecat.ts:18` |
 | Financial info → Purchase history | Yes, through Google Play Billing and RevenueCat (service provider) | No | Required to buy or restore | App functionality, Analytics | `src/billing/revenuecat.ts:18`; policy `/app/privacy/page.tsx:152-153` |
 
 Declaring tradition as religious beliefs and ethnicity is the cautious reading, and the AI provider receives it.
@@ -38,11 +38,11 @@ Location. No location permission exists (`app.config.ts:18`).
 - **Crash logs, diagnostics, advertising ID:** no analytics, crash or ad SDK; RevenueCat diagnostics and automatic device identifiers are off (`src/billing/revenuecat.ts:18`).
 - The server keeps a salted one-way hash of the connection's address to count three free AI answers a day (`/migrations/0011_wedding_reads.sql`, `ip_hash`); not used for location.
 
-**Is all user data collected by your app encrypted in transit?** Yes: every call goes to `https://weddingplannerfree.com` (`src/journey.ts:20`, `src/aiDraft.ts:1`, `src/planReach.ts:28`, `src/billing/downloadStore.ts:7`, `src/billing/review.ts:6`), plus RevenueCat and Google Play over HTTPS.
+**Is all user data collected by your app encrypted in transit?** Yes: every call goes to `https://weddingplannerfree.com` (`src/journey.ts:20`, `src/aiDraft.ts:1`, `src/planReach.ts:28`, `src/billing/downloadStore.ts:7`, `src/billing/review.ts:6`, `src/billing/webUnlock.ts`), plus RevenueCat and Google Play over HTTPS.
 
 **Do you provide a way for users to request that their data be deleted?** Yes.
 - On the phone: More › "Delete my plan from this phone" (`app/(tabs)/more/index.tsx:117`).
-- We do not store what she wrote (`/app/privacy/page.tsx:87`). For anything else (purchase record, hashes), email info@weddingchecklistpdf.com (`/data/products/product_catalog.json:4`), with the Google Play order number (GPA.…) for a purchase.
+- We do not store what she wrote (`/app/privacy/page.tsx:87`). For anything else (purchase record, hashes), email info@weddingplannerfree.com (`/data/products/product_catalog.json:4`), with the Google Play order number (GPA.…) for a purchase.
 - Deletion URL (Play requires one only for apps with accounts; this app has none): `https://weddingplannerfree.com/privacy`.
 
 **Account creation:** none. **Independent security review:** no. **Families policy:** not in the Families program.
@@ -87,7 +87,7 @@ Paywall entry: `app/(tabs)/more/index.tsx:102`; the code link: `app/(tabs)/more/
 ## AI-generated content declaration
 
 - **Does the app generate content with AI?** Yes: "Describe my wedding" (`app/feel.tsx`, via `src/journey.ts:85` → `/app/api/wedding-read/route.ts`) and the AI plan draft (`app/(tabs)/plan/ai-draft.tsx`, via `src/aiDraft.ts:18` → `/lib/ai-draft.ts`). Text only; no images, audio or video are generated.
-- **Users can report or flag offensive AI content in the app:** Yes, "Report this answer" under both AI answers (`app/feel.tsx:256`, `app/(tabs)/plan/ai-draft.tsx:57`), on for Android (`src/reportAnswer.ts:10-12`). It opens a pre-filled email to info@weddingchecklistpdf.com with the answer quoted (`src/reportAnswer.ts:8-13`); reports are read by a person at that address.
+- **Users can report or flag offensive AI content in the app:** Yes, "Report this answer" under both AI answers (`app/feel.tsx:256`, `app/(tabs)/plan/ai-draft.tsx:57`), on for Android (`src/reportAnswer.ts:10-12`). It opens a pre-filled email to info@weddingplannerfree.com with the answer quoted (`src/reportAnswer.ts:8-13`); reports are read by a person at that address.
 - **Labelled as AI in the app and listing:** the Play draft says "written by an AI planner, not a person" (`store/google-play.md`, Full description); the AI draft screen asks permission before sending (`app/(tabs)/plan/ai-draft.tsx:69`).
 - **Guardrails:** never names businesses, prices or availability; emails, phone numbers, street addresses and links are removed before sending (`/app/privacy/page.tsx:80-81`).
 

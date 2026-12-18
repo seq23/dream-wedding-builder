@@ -3,21 +3,21 @@
   "speakable_selector": "#site-definition",
   "hosts": {
     "weddingplannerfree.com": {
-      "name": "Wedding Checklist PDF",
+      "name": "Wedding Planner Free",
       "short_name": "Checklist PDF",
       "initial": "C",
       "background": "#27231F",
       "accent": "#D7B98E",
-      "tagline": "Every task dated from your wedding date",
-      "definition": "Wedding Checklist PDF is a $9 wedding planning checklist that dates every task from your wedding date: about 100 tasks from twelve months out through wedding week, with final payments and a suggested owner. It comes with an editable spreadsheet for your own tasks and a 13-page printable packet, so couples can see what is due and when.",
+      "tagline": "A free wedding planner, dated to your day",
+      "definition": "Wedding Planner Free is a free wedding planner with no account and no email: it turns your wedding date, guest count and budget into a dated plan, with every task, payment and deadline on a real day from twelve months out through wedding week. Couples who want it on paper can buy the $9 Wedding Checklist PDF: about 100 dated tasks, an editable spreadsheet and a 13-page printable packet.",
       "faqs": [
         {
-          "question": "What is included in the Wedding Checklist PDF?",
-          "answer": "A dated plan with about 100 tasks, each dated from your wedding date, from 12+ months out through wedding week, final payments included. Plus an editable XLSX spreadsheet with blank rows for your own tasks, wedding-week and final-payment trackers, a 13-page printable PDF and a setup CSV."
+          "question": "Is the wedding planner really free?",
+          "answer": "Yes. The planner runs in your browser with no account and no email, and your plan stays on your device. The $9 Wedding Checklist PDF is an optional paper copy: about 100 dated tasks, an editable XLSX spreadsheet, a 13-page printable PDF and a setup CSV."
         },
         {
           "question": "Is the Wedding Checklist PDF a subscription?",
-          "answer": "No. It is a one-time $9 purchase. Pay once and keep the current release for personal use."
+          "answer": "No. It is a one-time $9 purchase. Pay once and keep the current release for personal use. The planner itself stays free."
         },
         {
           "question": "How are the files delivered?",
@@ -59,7 +59,7 @@
       "background": "#5A3B38",
       "accent": "#CFA7A1",
       "tagline": "Guests, tables, meals and accessibility in one plan",
-      "definition": "Wedding Seating Chart Maker is a free seating guide and a $19 editable workbook for building a venue-ready seating plan. It tracks confirmed guests, households, table capacities, meals, allergies, accessibility needs and children, reconciles RSVPs against tables, and prints the sheets the venue, caterer and escort-card table need on the day."
+      "definition": "Wedding Seating Chart Maker is a free seating guide and a $14 editable workbook for building a venue-ready seating plan. It tracks confirmed guests, households, table capacities, meals, allergies, accessibility needs and children, reconciles RSVPs against tables, and prints the sheets the venue, caterer and escort-card table need on the day."
     },
     "weddingtimelinetemplate.com": {
       "name": "Wedding Timeline Template",

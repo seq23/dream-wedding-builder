@@ -1,5 +1,5 @@
 // Which products a couple is offered, from what they already own. Prices approved
-// 6 Nov 2026 (docs/APP_PLAN.md, task 8); every product stays switched off until the
+// 6 Nov 2026, full plan and bundle lowered 18 Dec 2026 (docs/APP_PLAN.md, task 8); every product stays switched off until the
 // store accounts and RevenueCat exist (NAMED STOP [DW_STORE_NOT_SET_UP]). The one rule
 // here: nobody is ever offered something that charges twice for what they already have.
 import { fullPlanSummary } from '../sharingSwitch';
@@ -7,21 +7,12 @@ export type Entitlement = 'full_plan' | 'printables' | 'day_of_kit';
 export type ProductId = 'dw_full_plan' | 'dw_planner_printables' | 'dw_printables_topup' | 'dw_day_of_kit' | 'dw_new_event';
 
 export const PRODUCTS: Record<ProductId, { priceUsd: number; grants: Entitlement[] }> = {
-  dw_full_plan: { priceUsd: 14.99, grants: ['full_plan'] }, // list price; $9.99 for the first 30 days is LAUNCH_OFFER
-  dw_planner_printables: { priceUsd: 34.99, grants: ['full_plan', 'printables', 'day_of_kit'] },
+  dw_full_plan: { priceUsd: 9.99, grants: ['full_plan'] }, // one price for good (plan Phase 9, 18 Dec 2026); the launch offer is gone
+  // The bundle follows the full plan down, so bought in steps (full plan, then the top-up) it still costs the same.
+  dw_planner_printables: { priceUsd: 29.99, grants: ['full_plan', 'printables', 'day_of_kit'] },
   dw_printables_topup: { priceUsd: 19.99, grants: ['printables'] },
-  dw_new_event: { priceUsd: 14.99, grants: ['full_plan'] },
+  dw_new_event: { priceUsd: 9.99, grants: ['full_plan'] }, // a new event is the same full plan, so the same price
   dw_day_of_kit: { priceUsd: 9.99, grants: ['day_of_kit'] },
-};
-
-/**
- * The launch price (approved 6 Nov 2026): the full plan at $9.99 for its first 30 days on sale, then $14.99.
- * On Google Play it is a discount offer on the product, made by ~/bin/play-products from this constant;
- * `startTime` is set (ISO date) when the Play listing goes live, and the window ends `days` later.
- * null = not launched yet, so nothing is created.
- */
-export const LAUNCH_OFFER: { product: ProductId; id: string; priceUsd: number; days: number; startTime: string | null } = {
-  product: 'dw_full_plan', id: 'launch', priceUsd: 9.99, days: 30, startTime: null,
 };
 
 /** Each product's name, on the buy screen and as its Google Play product title. */

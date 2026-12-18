@@ -79,7 +79,7 @@ test('every detail the app keeps is one the plan reads', () => {
 test('the paid part is named with a price only when one is known: the store price, or the list price in the preview', () => {
   assert.equal(fullPlanPrice('US$9.99', false), 'US$9.99');
   assert.equal(fullPlanPrice('US$9.99', true), 'US$9.99');
-  assert.equal(fullPlanPrice(undefined, true), '$14.99');
+  assert.equal(fullPlanPrice(undefined, true), '$9.99');
   assert.equal(fullPlanPrice(undefined, false), '', 'a store build never shows a guessed price');
   assert.match(partOfFullPlan('$14.99'), /full plan.*\$14\.99/);
   assert.doesNotMatch(partOfFullPlan(''), /\$/);

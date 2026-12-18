@@ -18,17 +18,18 @@ const passthroughPrefixes = ['/api/', '/_next/', '/google'];
 export const KINDLE_SLASH_PATHS = ['/amazon/courthouse-wedding-planner', '/amazon/wedding-vows', '/amazon/maid-of-honor-handbook'];
 
 export const ROUTE_SEGMENTS = [
-  'about', 'admin', 'amazon', 'api', 'app', 'apple-touch-icon.png',
-  'courthouse-wedding', 'dashboard', 'disclaimer', 'editorial-policy', 'favicon.ico', 'free-wedding-planner',
-  'full-plan', 'go', 'guides', 'icon-192.png', 'icon-512.png', 'llms.txt', 'maid-of-honor-duties', 'methodology',
-  'micro-wedding-planning', 'nigerian-traditional-and-white-wedding', 'og.png', 'order', 'pack', 'photos',
-  'pinfeed', 'pinfeed.xml', 'printable-wedding-checklist', 'privacy', 'products', 'questions',
-  'readiness-score', 'refund-policy', 'robots.txt', 'shop', 'site.webmanifest', 'sitemap.xml', 'terms',
-  'two-phones', 'wedding-budget-spreadsheet', 'wedding-budget-tradeoffs', 'wedding-checklist',
-  'wedding-checklist-pdf', 'wedding-cost-per-guest', 'wedding-guest-list-template', 'wedding-planner-cost',
+  'about', 'admin', 'amazon', 'api', 'app', 'apple-touch-icon.png', 'courthouse-wedding', 'dashboard',
+  'day-of-coordinator', 'day-of-handoff', 'disclaimer', 'editorial-policy', 'favicon.ico', 'free-wedding-planner', 'full-plan',
+  'go', 'guides', 'icon-192.png', 'icon-512.png', 'llms.txt', 'maid-of-honor-duties', 'methodology',
+  'micro-wedding-planning', 'name-change-after-marriage', 'nigerian-traditional-and-white-wedding', 'og.png',
+  'order', 'pack', 'photos', 'pinfeed', 'pinfeed.xml', 'printable-wedding-checklist', 'privacy', 'products',
+  'questions', 'readiness-score', 'refund-policy', 'robots.txt', 'shop', 'site.webmanifest', 'sitemap.xml',
+  'terms', 'two-phones', 'wedding-alcohol-calculator', 'wedding-budget-spreadsheet',
+  'wedding-budget-tradeoffs', 'wedding-checklist', 'wedding-checklist-pdf', 'wedding-contract-checklist',
+  'wedding-cost-per-guest', 'wedding-guest-list-template', 'wedding-mc-script', 'wedding-planner-cost',
   'wedding-planning-checklist', 'wedding-planning-reality-check', 'wedding-seating-chart',
-  'wedding-timeline-template', 'wedding-to-do-list', 'wedding-without-a-coordinator',
-  'who-pays-for-what-wedding', 'zola-vs-the-knot'
+  'wedding-timeline-template', 'wedding-to-do-list', 'wedding-vendor-tipping-guide',
+  'wedding-without-a-coordinator', 'who-pays-for-what-wedding', 'zola-vs-the-knot'
 ];
 // Per-host icons, manifest and share card (app/<file>/route.ts) answer on every host.
 const passthroughExact = ['/favicon.ico', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/og.png', '/site.webmanifest'];

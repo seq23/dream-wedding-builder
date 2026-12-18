@@ -7,6 +7,6 @@
   "day60Floor": 6,
   "versionB": "reminders free, payments + packet paid",
   "versionBFlag": "remindersNeedFullPlan",
-  "priceStep": "At about 20 real ratings, change full plan and dw_new_event from $14.99 to $19.99 in the stores. Never hardcode these prices in the app.",
+  "priceStep": "At about 20 real ratings, decide whether to raise the full plan and dw_new_event from $9.99 (set 18 Dec 2026) in the stores. Never hardcode these prices in the app.",
   "measurement": "Boss OS row dw-phone-app reads deduplicated confirmed unlocks and plan-screen reach. Exclude preview and test events; zero reach is unmeasured, never zero conversion."
 }

@@ -8,7 +8,7 @@ import type { DirectoryLink } from '@/lib/site-directory';
 import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
 
 const products = [
-  { label: 'Wedding Seating Chart Maker — $19', href: 'https://weddingseatingchartmaker.com/products/seating-chart-maker' },
+  { label: 'Wedding Seating Chart Maker — $14', href: 'https://weddingseatingchartmaker.com/products/seating-chart-maker' },
   { label: 'Wedding Budget Spreadsheet — $12', href: 'https://weddingbudgetspreadsheet.com/products/budget-spreadsheet' },
   { label: 'Wedding Timeline Template — $12', href: 'https://weddingtimelinetemplate.com/products/timeline-template' },
   { label: 'Wedding Checklist PDF — $9', href: 'https://weddingplannerfree.com/products/checklist-pdf' },

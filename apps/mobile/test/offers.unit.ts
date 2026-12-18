@@ -34,7 +34,7 @@ test('no offer ever sells an entitlement already owned, and the top-up route cos
   }
   const cents = (usd: number) => Math.round(usd * 100);
   const viaTopUp = cents(PRODUCTS.dw_full_plan.priceUsd) + cents(PRODUCTS.dw_printables_topup.priceUsd);
-  assert.ok(Math.abs(viaTopUp - cents(PRODUCTS.dw_planner_printables.priceUsd)) <= 1, '$34.98 by the top-up vs $34.99 bundle');
+  assert.ok(Math.abs(viaTopUp - cents(PRODUCTS.dw_planner_printables.priceUsd)) <= 1, '$29.98 by the top-up vs $29.99 bundle');
 });
 
 test('while the payment sheet is open the chosen offer shows busy, never "Choose one above"', () => {

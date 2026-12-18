@@ -110,3 +110,9 @@ Reference contract: [RevenueCat Customer Info](https://www.revenuecat.com/docs/a
 and [customer lookup](https://www.revenuecat.com/docs/api-v1/customers).
 Tests: `tests/unit/app-unlock.test.ts` use an in-memory database and fictional
 transactions/bytes; they do not contact a store or RevenueCat.
+
+## Web purchase code (`lib/web-unlock.ts`)
+
+A third, switched-off way in: a full-plan web buyer types the code from her order page in the app, and the door adds
+`full_plan` only while her device row, her web purchase (not refunded) and RevenueCat's dated grant all agree. See
+docs/WEB_TO_APP_UNLOCK.md.

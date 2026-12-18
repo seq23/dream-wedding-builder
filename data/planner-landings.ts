@@ -841,7 +841,7 @@ export const plannerLandings: PlannerLanding[] = [
     slug: 'wedding-planner-cost',
     host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
-    title: 'Wedding planner cost in 2026',
+    title: 'Wedding planner cost: $1,800 to $5,500',
     h1: 'What a wedding planner costs in 2026, and what you get for the money',
     directoryLabel: 'What a wedding planner costs',
     description: 'Wedding planner and day-of coordinator costs in 2026 from a dated published guide, what each level of service covers, and what to do if it is over budget.',
@@ -901,6 +901,349 @@ export const plannerLandings: PlannerLanding[] = [
     ],
     seeAlso: [{ label: 'Is a wedding planner worth it for you?', path: '/questions/is-a-wedding-planner-worth-it' }],
     relatedSlugs: ['wedding-without-a-coordinator', 'who-pays-for-what-wedding', 'zola-vs-the-knot']
+  }
+  ,
+  {
+    slug: 'day-of-coordinator',
+    host: 'weddingplannerfree.com',
+    productId: 'timeline-template',
+    title: 'Day-of wedding coordinator: what they do',
+    h1: 'What a day-of coordinator does, and how to cover the job yourself',
+    directoryLabel: 'Day-of coordinator',
+    description: 'What a day-of wedding coordinator does in the final weeks and on the day, what one costs, and how a friend can cover it with a written hand-over packet.',
+    question: 'What does a day-of wedding coordinator do?',
+    directAnswer: [
+      'A day-of coordinator takes over in the last few weeks, not just on the day. They confirm every vendor’s arrival time and contact, build the minute-by-minute run of show, walk the venue, and then run the day so the couple and their families do not have to answer questions.',
+      'Joy’s 2026 cost guide (updated 12 August 2026) puts a day-of coordinator at around $1,800, against about $5,500 for full-service planning.',
+      'If that is not in the budget, the job still has to be done by someone. A calm friend or relative can cover it if they get three things in writing: the timeline, every vendor’s name and phone number, and who decides what when something goes wrong.'
+    ],
+    steps: {
+      heading: 'What the job covers, in order',
+      items: [
+        'Four to six weeks out: collect every contract and confirm each vendor’s arrival time, contact on the day and final balance.',
+        'Three to four weeks out: write the run of show, from vendor load-in to the last song, with a name next to every moment.',
+        'Two weeks out: walk the venue, agree the rain plan, and share the run of show with every vendor.',
+        'Rehearsal: run the ceremony entrance and exit, and hand the officiant their timings.',
+        'The day: open the venue for vendors, keep the timeline, hand out final payments and tips, and deal with problems before the couple hears about them.',
+        'Close: make sure gifts, cards, rentals and personal items leave with the right person.'
+      ]
+    },
+    sections: [
+      {
+        heading: 'If a friend covers the day',
+        paragraphs: [
+          'Choose someone who is not in the wedding party and not hosting, because the job needs their full attention for the whole day.'
+        ],
+        bullets: [
+          'Give them the run of show and the vendor contact sheet a week ahead, not on the morning.',
+          'Tell them which decisions are theirs to make without asking you.',
+          'Put tips and final payments in labelled envelopes, one per vendor.',
+          'Make sure the venue and every vendor know their name and number.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'How much does a day-of coordinator cost?', answer: 'Joy’s 2026 cost guide, updated 12 August 2026, puts a day-of coordinator at around $1,800. Prices vary by region and by the hours included.' },
+      { question: 'When does a day-of coordinator start working?', answer: 'Usually four to six weeks before the wedding, when they collect contracts, confirm vendors and build the timeline. Very little of the job is truly only on the day.' },
+      { question: 'Does the venue coordinator do the same job?', answer: 'Usually not. A venue coordinator looks after the venue’s rules, staff and spaces. Your other vendors, your timeline and your family are normally outside their job, so ask the venue what they cover.' }
+    ],
+    plannerAdds: [
+      'A run of show dated and timed from your own wedding date and ceremony time.',
+      'A vendor contact sheet with arrival times, final balances and tips in one place.',
+      'A printable hand-over packet for the friend or relative running the day.'
+    ],
+    ctaLabel: 'Build the hand-over plan for your day →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'discovery', q: 'We do not have a coordinator. What does the person running our day need from us, and when?' },
+    verificationBoundary: 'The coordinator price is a published average from Joy’s 2026 cost guide, not a quote. Wedding Planner Free gives you a plan and printable files; no person runs your wedding for you.',
+    sources: [
+      { label: 'Joy: How much does a wedding planner cost in 2026? (updated 12 Aug 2026)', url: 'https://withjoy.com/blog/cost-of-wedding-planner/', read: '21 Nov 2026' }
+    ],
+    relatedSlugs: ['wedding-without-a-coordinator', 'wedding-planner-cost', 'wedding-to-do-list']
+  },
+  {
+    slug: 'wedding-mc-script',
+    host: 'weddingplannerfree.com',
+    productId: 'timeline-template',
+    title: 'Wedding MC script: a reception run of show',
+    h1: 'A wedding MC script you can adapt: every announcement, in order',
+    directoryLabel: 'Wedding MC script',
+    description: 'A wedding MC script in reception order: welcome, entrances, dinner, toasts, first dance, cake and last call, with sample lines and what to confirm first.',
+    question: 'What does a wedding MC say, and when?',
+    directAnswer: [
+      'An MC keeps the reception moving and tells guests what happens next. Most of the script is short announcements at fixed points: the welcome, the couple’s entrance, dinner, toasts, the first dance, cake, the bouquet or other traditions, and last call.',
+      'Each announcement should be under a minute. Say who is speaking or what is happening, where guests should look, and what comes next.',
+      'Before the day, the MC needs the timeline, the correct pronunciation of every name they will say, and a quiet word with the DJ or band about cues.'
+    ],
+    steps: {
+      heading: 'The script, in reception order',
+      items: [
+        'Welcome: “Good evening, everyone. I’m [name], and I’ll be your MC tonight. Please find your seats; the couple will be joining us in a few minutes.”',
+        'Entrance: “Please stand and welcome, for the first time as a married couple, [names]!” Cue the DJ or band.',
+        'Dinner: explain how dinner is served (by table or buffet order) and when the bar reopens.',
+        'Toasts: “It’s time for a few words from the people who know [names] best. First, [name and relationship].” Hand over the microphone and take it back after each toast.',
+        'First dance: “Please join us around the dance floor for [names]’ first dance.” Then invite parents or everyone, if planned.',
+        'Cake and traditions: give guests a one-minute warning so the photographer is in place.',
+        'Last call and send-off: announce last call 30 minutes before the end, then the send-off, and remind guests about transport and belongings.'
+      ]
+    },
+    sections: [
+      {
+        heading: 'What the MC should confirm first',
+        paragraphs: [
+          'A good script falls apart when the timeline changes and nobody tells the MC.'
+        ],
+        bullets: [
+          'The final timeline, with the toasts in order and how long each one is.',
+          'Every name, written out the way it is said.',
+          'Which traditions are happening and which are not.',
+          'Who gives the MC the go-ahead for each moment: the coordinator, the DJ or the couple.',
+          'Anything not to announce, such as a family member who should not be named.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'Who should be the MC at a wedding?', answer: 'Often the DJ or bandleader, or a confident friend or relative who is comfortable with a microphone and is not giving a long toast themselves.' },
+      { question: 'How long should MC announcements be?', answer: 'Under a minute each. The MC introduces moments; the speeches and the music are the moments.' },
+      { question: 'Does the MC give a toast?', answer: 'Not usually. If the MC is also a close friend giving a toast, keep the two roles separate in the timeline so the toast does not feel rushed.' }
+    ],
+    plannerAdds: [
+      'Your reception timeline, with each MC announcement at its real time.',
+      'The names and order of everyone giving a toast.',
+      'A printable cue sheet for the MC and the DJ or band.'
+    ],
+    ctaLabel: 'Build your reception run of show →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'discovery', q: 'We need an MC script and a reception timeline. What happens when, and who says what?' },
+    verificationBoundary: 'The script is a general template with sample lines to adapt; your venue, DJ or band may run the reception in a different order.',
+    relatedSlugs: ['day-of-coordinator', 'maid-of-honor-duties', 'wedding-to-do-list']
+  },
+  {
+    slug: 'wedding-alcohol-calculator',
+    host: 'weddingplannerfree.com',
+    productId: 'budget-spreadsheet',
+    title: 'Wedding alcohol calculator: bottles to buy',
+    h1: 'Wedding alcohol calculator: how many bottles of wine, beer and liquor',
+    directoryLabel: 'Wedding alcohol calculator',
+    description: 'Work out how much wine, beer, liquor and champagne to buy for your wedding from your guest count and hours, using a published rule of thumb.',
+    question: 'How much alcohol do I need for a wedding?',
+    directAnswer: [
+      'A common rule of thumb, from The Knot’s bar guide (updated 30 September 2025), is one drink per guest per hour, which comes to about five drinks a guest over a typical evening.',
+      'The same guide suggests a mix of about 50% liquor, 25% beer and 25% wine for a full bar, and counts a 750ml bottle of wine as about 5 glasses, a 750ml bottle of liquor as about 14 drinks, a 1-litre bottle as about 19 and a 750ml bottle of champagne as about 6 glasses.',
+      'Change the mix if your guests drink mostly wine or beer, and check whether your venue lets you return unopened bottles before you round up.'
+    ],
+    sections: [
+      {
+        heading: 'Things that change the numbers',
+        paragraphs: [
+          'The rule of thumb is a starting point, not a shopping list.'
+        ],
+        bullets: [
+          'Guests under drinking age and guests who do not drink: take them out of the count.',
+          'A champagne toast: add one glass per guest on top of the bar total.',
+          'A short reception: guests tend to drink a little more per hour when the event is under three hours.',
+          'Your venue’s rules: some require their own bar service, a licensed bartender or a corkage fee.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'How many drinks per person at a wedding?', answer: 'The Knot’s bar guide uses one drink per guest per hour, about five drinks per guest over an evening.' },
+      { question: 'How many glasses are in a bottle of wine?', answer: 'About five glasses in a 750ml bottle, according to the same guide.' },
+      { question: 'How many bottles of champagne for a toast?', answer: 'A 750ml bottle pours about six glasses, so divide the number of guests toasting by six and round up.' }
+    ],
+    plannerAdds: [
+      'The bar total next to your catering and venue costs, so you can see the trade-off.',
+      'When to buy, when the bar balance is due and when to confirm the final count.',
+      'Whether your venue’s bar package or buying your own fits your budget better.'
+    ],
+    ctaLabel: 'Put the bar in your wedding budget →',
+    seed: { focus: 'Budget + Tradeoffs', mode: 'flexible', budgetmode: 'hard', protect: 'Food + Bar', q: 'How much should we spend on the bar, and is the venue package or buying our own better?' },
+    verificationBoundary: 'Drink counts use a published rule of thumb from The Knot’s bar guide and are planning estimates only, not a guarantee of how much your guests will drink. Check local laws and your venue’s rules on serving alcohol.',
+    sources: [
+      { label: 'The Knot: How much alcohol to buy for your wedding (updated 30 Sep 2025)', url: 'https://www.theknot.com/content/how-to-stock-the-bar-at-your-wedding', read: '18 Dec 2026' }
+    ],
+    relatedSlugs: ['wedding-cost-per-guest', 'wedding-budget-tradeoffs', 'micro-wedding-planning']
+  },
+  {
+    slug: 'wedding-vendor-tipping-guide',
+    host: 'weddingplannerfree.com',
+    productId: 'budget-spreadsheet',
+    title: 'Wedding vendor tipping guide: who and how much',
+    h1: 'How much to tip wedding vendors, and when to hand it over',
+    directoryLabel: 'Wedding vendor tipping guide',
+    description: 'How much to tip each wedding vendor in 2026, from photographers and DJs to caterers and drivers, from a dated published guide, and how to hand the tips out.',
+    question: 'How much do you tip wedding vendors?',
+    directAnswer: [
+      'The Knot’s tipping guide (updated 26 January 2026) gives ranges by vendor. Tipping is a thank-you, not a requirement, and many couples tip the people who work on the day rather than business owners.',
+      'Check each contract first. If a caterer or venue already charges a gratuity or service charge, the guide says an extra tip is not necessary.',
+      'Put each tip in a labelled envelope and give them to one person, usually a parent or the person running the day, to hand out at the end of each vendor’s work.'
+    ],
+    table: {
+      caption: 'Published tipping ranges by vendor (The Knot, updated 26 January 2026)',
+      columns: ['Vendor', 'Published range'],
+      rows: [
+        ['Photographer or videographer', '$50 to $200 per team member, or 5% to 15%'],
+        ['DJ', '$50 to $150'],
+        ['Band', '$15 to $50 per member'],
+        ['Planner', '15% to 20%, or a gift'],
+        ['Day-of coordinator', '$50 to $150'],
+        ['Hair and makeup', '15% to 25%'],
+        ['Catering', '15% to 20%, unless gratuity is in the contract'],
+        ['Bartenders', '15% to 20% of the drinks fee'],
+        ['Officiant', '$50 to $100, or a $100 to $500 donation'],
+        ['Delivery and setup', '$10 to $50 per person']
+      ],
+      note: 'Published ranges from The Knot’s guide, not rules. Check your contracts for service charges before adding a tip.'
+    },
+    sections: [
+      {
+        heading: 'Others the same guide covers',
+        paragraphs: [
+          'These come up less often but are easy to forget on the day.'
+        ],
+        bullets: [
+          'Ceremony musicians: $15 to $50 each.',
+          'Drivers and transport: 15% to 20%, or $50 per driver.',
+          'Valet: $1 to $5 per car.',
+          'Photo booth attendant: $50 to $100.',
+          'Florist or baker: $50 to $200, or a gift.',
+          'Alterations: $20 to $30.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'Do you tip wedding vendors who own the business?', answer: 'It is optional. Many couples tip the staff who work on the day and send owners a thank-you note or review instead.' },
+      { question: 'Do I tip the caterer if there is a service charge?', answer: 'The Knot’s guide says an extra tip is not necessary if gratuity is already in the catering contract. Ask what the service charge covers, because it is not always paid to staff.' },
+      { question: 'When do you give wedding vendors their tips?', answer: 'At the end of each vendor’s work on the day, in a labelled envelope, usually handed out by a parent or the person running the day.' }
+    ],
+    plannerAdds: [
+      'A tip line for each of your own vendors, inside the budget.',
+      'Which of your contracts already include a service charge.',
+      'A list of envelopes for the person handing tips out on the day.'
+    ],
+    ctaLabel: 'Add tips to your wedding budget →',
+    seed: { focus: 'Budget + Tradeoffs', mode: 'flexible', budgetmode: 'hard', q: 'How much should we set aside for vendor tips, and who hands them out?' },
+    verificationBoundary: 'Tipping ranges are published guidance from The Knot’s 2026 guide, linked with its update date. They are not rules, and your contracts may already include gratuity.',
+    sources: [
+      { label: 'The Knot: How much to tip wedding vendors (updated 26 Jan 2026)', url: 'https://www.theknot.com/content/how-much-to-tip-wedding-vendors', read: '18 Dec 2026' }
+    ],
+    relatedSlugs: ['wedding-cost-per-guest', 'who-pays-for-what-wedding', 'wedding-budget-tradeoffs']
+  },
+  {
+    slug: 'wedding-contract-checklist',
+    host: 'weddingplannerfree.com',
+    productId: 'budget-spreadsheet',
+    title: 'Wedding vendor contract checklist',
+    h1: 'Wedding vendor contract checklist: what to look for before you sign',
+    directoryLabel: 'Wedding contract checklist',
+    description: 'What to check in a wedding vendor contract before you sign: payments, cancellation, service charges, overtime, substitutions and what happens if the date moves.',
+    question: 'What should I look for in a wedding vendor contract?',
+    directAnswer: [
+      'Read every contract for the money first: the total, what is included, the deposit, when each payment is due, and any service charge, tax or fee added on top.',
+      'Then read what happens if plans change: cancellation by you or by the vendor, moving the date, bad weather, and who replaces the vendor if they cannot come.',
+      'The fee check below turns a quote into its real total once the service charge, tax and any gratuity are added.',
+      'This is a checklist of questions, not legal advice. For a large contract, or anything you do not understand, ask the vendor in writing or have a lawyer look at it.'
+    ],
+    steps: {
+      heading: 'The checklist',
+      items: [
+        'Names, date, venue, start and end times are correct.',
+        'The total price, and exactly what is included (hours, people, items, travel).',
+        'Every added charge: service charge, gratuity, tax, delivery, setup, overtime and cake-cutting or corkage fees.',
+        'The deposit, whether it is refundable, and the date of every later payment.',
+        'Cancellation: what you get back if you cancel, and what you get if they cancel.',
+        'Date changes: whether you can move the date and what it costs.',
+        'Substitutions: who comes if the named person cannot, and whether you can approve them.',
+        'Weather and venue rules: a rain plan, and who pays if the venue changes its rules.',
+        'Insurance and permits the vendor needs, if your venue asks for them.',
+        'For photographers and videographers: delivery dates, the number of images or minutes, and how you can use them.'
+      ]
+    },
+    sections: [
+      {
+        heading: 'Red flags worth a question',
+        paragraphs: [
+          'None of these means you should walk away. Each means you should ask before signing.'
+        ],
+        bullets: [
+          'A service charge with no explanation of what it is or who receives it.',
+          'No end time, or overtime billed at an unstated rate.',
+          'A deposit that is not refundable even if the vendor cancels.',
+          'The right to substitute any person or item without telling you.',
+          'Prices described as “estimated” with no limit.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'Should a lawyer read my wedding contracts?', answer: 'For a large contract, such as a venue, or if anything is unclear, it can be worth it. This checklist helps you ask the right questions but is not legal advice.' },
+      { question: 'Is a wedding deposit refundable?', answer: 'It depends on the contract. Many deposits are non-refundable if you cancel, so check what happens if the vendor cancels too.' },
+      { question: 'What is a service charge on a wedding contract?', answer: 'An added percentage, often on catering or venue costs. It is not always paid to staff, so ask what it covers before deciding whether to tip as well.' }
+    ],
+    plannerAdds: [
+      'Every vendor’s real total, with service charges and tax, in your budget.',
+      'Each payment due date on your plan, so nothing is missed.',
+      'A list of the open questions for each contract before you sign.'
+    ],
+    ctaLabel: 'Track every contract and payment →',
+    seed: { focus: 'Budget + Tradeoffs', mode: 'hard', budgetmode: 'hard', q: 'We are signing vendor contracts. What should we check, and when is each payment due?' },
+    verificationBoundary: 'This is a general checklist of questions to ask, not legal advice. Laws and contract terms vary; for anything important or unclear, ask a qualified lawyer.',
+    relatedSlugs: ['wedding-budget-tradeoffs', 'who-pays-for-what-wedding', 'wedding-to-do-list']
+  },
+  {
+    slug: 'name-change-after-marriage',
+    host: 'weddingplannerfree.com',
+    productId: 'checklist-pdf',
+    title: 'Name change after marriage: the order',
+    h1: 'Changing your name after marriage: what to do, and in what order',
+    directoryLabel: 'Name change after marriage',
+    description: 'The order to change your name after marriage in the US: Social Security first, then ID, passport, bank and the rest, with what each needs, from official pages.',
+    question: 'How do I change my name after getting married?',
+    directAnswer: [
+      'Start with certified copies of your marriage certificate, because almost every step asks for one. Then change your name with Social Security first, since many other records check against it.',
+      'The Social Security Administration (8 August 2024) says you need your marriage certificate and identity documents, that you can apply online in participating states or otherwise at an office, and that you should wait at least 30 days after the marriage.',
+      'After Social Security, update your driver’s licence or state ID, then your passport, then banks, employer, insurance and everything else. This page is general information, not legal advice; rules for licences and IDs vary by state.'
+    ],
+    steps: {
+      heading: 'The usual order',
+      items: [
+        'Order several certified copies of your marriage certificate.',
+        'Social Security: apply with your marriage certificate and ID, online where your state allows it or at an office, at least 30 days after the marriage.',
+        'Driver’s licence or state ID: check your state’s own requirements and fees.',
+        'Passport: see the passport section below for which form applies.',
+        'Employer payroll and benefits, so your tax records match.',
+        'Banks, cards and loans.',
+        'Insurance, doctors, voter registration, utilities, subscriptions and travel loyalty accounts.'
+      ]
+    },
+    sections: [
+      {
+        heading: 'Passports',
+        paragraphs: [
+          'The U.S. State Department lists the form by how old your passport is.'
+        ],
+        bullets: [
+          'Issued less than a year ago: Form DS-5504, with no fee except $60 if you want it expedited. Send the passport, your marriage certificate and one photo.',
+          'Issued more than a year ago: renew with Form DS-82 if you qualify, including a certified copy of your marriage certificate.',
+          'If you do not qualify to renew by mail, apply in person with Form DS-11.'
+        ]
+      }
+    ],
+    faqs: [
+      { question: 'What should I change first after marriage?', answer: 'Social Security, because many other agencies and banks check names against it. Get certified copies of your marriage certificate before you start.' },
+      { question: 'How long do I wait to change my name with Social Security?', answer: 'The Social Security Administration says to wait at least 30 days after the marriage before applying.' },
+      { question: 'Do I need a new passport after changing my name?', answer: 'You can travel on a passport in your old name if your ticket matches it. To change it, the State Department lists Form DS-5504 if it was issued less than a year ago, or DS-82 or DS-11 otherwise.' }
+    ],
+    plannerAdds: [
+      'Name-change steps dated after your wedding, in the right order.',
+      'A reminder to order certified copies of your marriage certificate.',
+      'A printable checklist of every account to update.'
+    ],
+    ctaLabel: 'Add the name change to your plan →',
+    seed: { focus: 'Full concept', mode: 'discovery', q: 'After the wedding I want to change my name. What do I do, and in what order?' },
+    verificationBoundary: 'General information from official pages, linked with their dates, and not legal advice. Rules and fees can change; check each agency’s own page, and your state’s rules for licences and IDs.',
+    sources: [
+      { label: 'Social Security Administration: name change after marriage (8 Aug 2024)', url: 'https://www.ssa.gov/news/en/advocates/2024-08-08.html', read: '18 Dec 2026' },
+      { label: 'U.S. State Department: change or correct a passport', url: 'https://travel.state.gov/en/passports/renew-replace/change-correct-passport.html', read: '18 Dec 2026' }
+    ],
+    relatedSlugs: ['wedding-to-do-list', 'courthouse-wedding', 'wedding-planning-reality-check']
   }
 ];
 

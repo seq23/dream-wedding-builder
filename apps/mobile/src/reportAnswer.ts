@@ -2,7 +2,7 @@
 // Google Play's AI-generated content policy, Play Help 13985936: people can report AI content
 // in the app). No backend: it opens a pre-filled email to the address the site already uses
 // for questions, so nothing is stored by us; the person sees and edits the email before sending.
-export const REPORT_ADDRESS = 'info@weddingchecklistpdf.com';
+export const REPORT_ADDRESS = 'info@weddingplannerfree.com';
 const MAX_QUOTED = 1200;
 
 /** The mailto link: the answer is quoted so the report says what was wrong without a backend. */

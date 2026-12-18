@@ -165,6 +165,45 @@
           "delivery": "private-r2-required"
         }
       ]
+    },
+    {
+      "product_id": "day-of-handoff-pack",
+      "sku": "DWB-HANDOFF-001",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "DWB-HANDOFF-001_v1.0.0.pdf",
+          "sha256": "6685bce4320ecaf441a67dfe16c178adac08ef1d4dda47540fa78173ffcbde00",
+          "content_type": "application/pdf",
+          "delivery": "private-r2-required"
+        }
+      ]
+    },
+    {
+      "product_id": "contract-red-flag-pack",
+      "sku": "DWB-CONTRACT-001",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "DWB-CONTRACT-001_v1.0.0.pdf",
+          "sha256": "0630af9c68d959a7ce55e27de2d1a2b784af0829ca71a4f6214361997836d58a",
+          "content_type": "application/pdf",
+          "delivery": "private-r2-required"
+        }
+      ]
+    },
+    {
+      "product_id": "closeout-kit",
+      "sku": "DWB-CLOSEOUT-001",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "DWB-CLOSEOUT-001_v1.0.0.pdf",
+          "sha256": "e675590a256121670d69336d438e922ad5937317dd3f110aeb8580d128664378",
+          "content_type": "application/pdf",
+          "delivery": "private-r2-required"
+        }
+      ]
     }
   ]
 }

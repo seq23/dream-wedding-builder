@@ -24,7 +24,7 @@ A wedding checklist dated to your day. Free, no account, never a subscription.
 
 ## Other listing fields
 
-- App category: Lifestyle (suggested) · Contact email: info@weddingchecklistpdf.com
+- App category: Lifestyle (suggested) · Contact email: info@weddingplannerfree.com
 - Website: https://weddingplannerfree.com · Privacy policy: https://weddingplannerfree.com/privacy
 
 ## In-app products (the shared `~/bin/play-products` tool, catalog `scripts/store/play-products.mjs`)
@@ -59,10 +59,9 @@ Read back 27 Nov 2026 (RevenueCat v2, read-only): play_store `dw_full_plan`, `dw
 `is_consumable: true`; app_store and test_store hold the four as `non_consumable` and `dw_new_event` as
 `consumable`. `revenuecat-setup --dry-run` → "RevenueCat matches the code; nothing changed". They match.
 
-**Launch price.** `dw_full_plan` is $14.99; its $9.99 launch price for the first 30 days is a Play discount
-offer (`launch`) on the product, made by the same tool from `LAUNCH_OFFER` in `src/billing/offers.ts`. Until
-`LAUNCH_OFFER.startTime` holds the Play launch date, the tool prints `WAITING` and creates nothing; set the date
-in the code when the listing goes live and re-run with `--apply`. Each region gets the same share off.
+**Price.** `dw_full_plan` is $9.99 for good (18 Dec 2026). There is no launch offer any more, so the tool
+creates no discount offer. The bundle (`dw_planner_printables`) is $29.99 and `dw_new_event` is $9.99, so buying in steps
+or all at once costs the same.
 
 ```
 cd ~/GitHub/boss-os && npm run -s vault:run -- ~/bin/play-products ~/GitHub/dream-wedding-builder/apps/mobile/scripts/store/play-products.mjs           # dry run: the plan

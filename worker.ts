@@ -11,6 +11,8 @@ import { runNurture, type NurtureEnv } from './lib/nurture';
 import { purgeExpiredShares } from './lib/plan-share';
 import { serveWithEdgeCache } from './lib/edge-cache';
 import { purgeReviewRows } from './lib/review-unlock';
+import { purgeWebUnlockRows } from './lib/web-unlock';
+import { purgeCloseoutRows } from './lib/closeout-reminder';
 import { purgeExpiredReadCache } from './lib/wedding-read';
 import { stagingStop, stagingStopResponse, type StagingEnv } from './lib/staging-guard';
 
@@ -38,6 +40,15 @@ export default {
     // Play review code rows 7 days past expiry and old review try counters (lib/review-unlock.ts).
     ctx.waitUntil(purgeReviewRows(env.DB as never).catch(
       () => console.error(JSON.stringify({ event: 'REVIEW_PURGE_FAILED', stop: 'NAMED STOP [REVIEW_RETENTION_FAILED]' }))
+    ));
+    // Web-to-app unlock: device slots abandoned mid-grant and old try counters (lib/web-unlock.ts). Before migration
+    // 0018 there is no table and it skips quietly.
+    ctx.waitUntil(purgeWebUnlockRows(env.DB as never).catch(
+      () => console.error(JSON.stringify({ event: 'WEB_UNLOCK_PURGE_FAILED', stop: 'NAMED STOP [WEB_UNLOCK_RETENTION_FAILED]' }))
+    ));
+    // Closeout email requests whose sending window has passed, sent or not (lib/closeout-reminder.ts).
+    ctx.waitUntil(purgeCloseoutRows(env.DB as never).catch(
+      () => console.error(JSON.stringify({ event: 'CLOSEOUT_PURGE_FAILED', stop: 'NAMED STOP [CLOSEOUT_RETENTION_FAILED]' }))
     ));
     // Cached journey answers older than 7 days (the privacy page's promise; lib/wedding-read.ts).
     ctx.waitUntil(purgeExpiredReadCache(env.DB as never).then(

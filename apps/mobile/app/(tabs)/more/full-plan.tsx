@@ -24,6 +24,7 @@ import { PREVIEW, PREVIEW_NOTE, STORE_AWAY } from '../../../src/build';
 import { PRODUCTS, OFFER_NAME } from '../../../src/billing/offers';
 import { fullPlanLines } from '../../../src/sharingSwitch';
 import { REVIEW_BUTTON, REVIEW_LINK, REVIEW_MESSAGES, redeemReviewCode, reviewCodeAllowed, reviewWindowOpen } from '../../../src/billing/review';
+import { WEB_UNLOCK_BUTTON, WEB_UNLOCK_LINK, WEB_UNLOCK_MESSAGES, cleanWebCode, redeemWebCode, showWebCode, webCodeAllowed, webCodeOpen } from '../../../src/billing/webUnlock';
 const phoneCheckout = checkout(AsyncStorage, purchases, downloadStore(AsyncStorage), () => bytesToHex(getRandomBytes(16)));
 export default function FullPlan() {
   const { newEvent: requestedNewEvent, date: requestedDate } = useLocalSearchParams<{ newEvent?: string; date?: string }>();
@@ -45,9 +46,14 @@ export default function FullPlan() {
   const [reviewExpanded, setReviewExpanded] = useState(false);
   const [reviewNote, setReviewNote] = useState('');
   const [reviewCode, setReviewCode, reviewCodeNow] = useTypedState('');
+  // A full plan code from a web order: iOS and Android, store build, unpaid, door switched on (src/billing/webUnlock.ts).
+  const [webWindow, setWebWindow] = useState(false);
+  const [webExpanded, setWebExpanded] = useState(false);
+  const [webNote, setWebNote] = useState('');
+  const [webCode, setWebCode, webCodeNow] = useTypedState('');
   useFocusEffect(useCallback(() => {
     let active = true;
-    setLoaded(false); setProducts([]); setError(''); setMessage(''); setReviewWindow(false);
+    setLoaded(false); setProducts([]); setError(''); setMessage(''); setReviewWindow(false); setWebWindow(false); setWebNote('');
     const timeout = setTimeout(() => {
       active = false;
       setError('Your event took too long to load. Close this screen and try again.');
@@ -60,6 +66,7 @@ export default function FullPlan() {
         const next = offersFor(offerEntitlementsFor(ledger, event?.id ?? ''), newEvent && ledger.firstEventId !== null);
         setName(draft.name); setLocked(draft.locked); setOffers(next); setSelected(initialChoice(next)); setPaidUnused(unusedNewEvents(ledger).length); setLoaded(true);
         if (reviewCodeAllowed(Platform.OS, purchases.available, draft.locked, newEvent)) void reviewWindowOpen().then(open => { if (active) setReviewWindow(open); });
+        if (webCodeAllowed(Platform.OS, purchases.available, draft.locked, newEvent)) void webCodeOpen().then(open => { if (active) setWebWindow(open); });
         if (ledger.purchasedExtras?.some(extra => !ledger.extras.includes(extra))) setMessage(EXTRA_DOWNLOAD_MESSAGE);
         // Event details are ready: Restore does not depend on store prices.
         const catalog = await checkoutCatalog(purchases, next[0] === 'dw_new_event' ? 'new_event' : event?.fullPlan ? 'after_unlock' : 'default');
@@ -69,9 +76,9 @@ export default function FullPlan() {
       }).catch(() => { clearTimeout(timeout); if (active) setError('Could not read your event. Close this screen and try again.'); });
     return () => { active = false; clearTimeout(timeout); };
   }, [newEvent]));
-  async function transact(kind: 'buy' | 'restore' | 'review' = 'buy') {
+  async function transact(kind: 'buy' | 'restore' | 'review' | 'web' = 'buy') {
     const restore = kind !== 'buy';
-    setSaving(true); setBuying(!restore); setError(''); setMessage(''); setReviewNote('');
+    setSaving(true); setBuying(!restore); setError(''); setMessage(''); setReviewNote(''); setWebNote('');
     try {
       // The name box hands up its last letters before the store sheet reads it.
       await flushFields();
@@ -90,6 +97,12 @@ export default function FullPlan() {
         if (result !== 'unlocked') throw Error(REVIEW_MESSAGES[result]);
         await phoneCheckout.review(eventName, date);
         setReviewWindow(false);
+      } else if (kind === 'web') {
+        // Same path as the review code: the server checks the code, then the purchase door verifies and delivers.
+        const result = await redeemWebCode(webCodeNow(), await purchases.appUserId().catch(() => null));
+        if (result !== 'unlocked') throw Error(WEB_UNLOCK_MESSAGES[result]);
+        await phoneCheckout.review(eventName, date);
+        setWebWindow(false);
       } else if (restore) await phoneCheckout.restore(eventName, date);
       else {
         if (!selected) throw Error('Choose a product first.');
@@ -123,7 +136,7 @@ export default function FullPlan() {
     } catch (e) {
       const text = e instanceof Error ? e.message : 'Could not check your purchase. Restore and try again.';
       // A review-code message sits right under "Use this code", like a buying message under the buy button.
-      if (kind === 'review') setReviewNote(text); else setError(text);
+      if (kind === 'review') setReviewNote(text); else if (kind === 'web') setWebNote(text); else setError(text);
     }
     finally { setSaving(false); setBuying(false); }
   }
@@ -184,6 +197,18 @@ export default function FullPlan() {
       {reviewNote ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{reviewNote}</Text> : null}
     </View> : <Pressable accessibilityRole="button" onPress={() => setReviewExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
       <Text style={[type.sub, { color: color.midnightMuted }]}>{REVIEW_LINK}</Text>
+    </Pressable>) : null}
+    {webWindow && !locked ? (webExpanded ? <View style={{ gap: space[2] }}>
+      <Text style={type.subhead}>Full plan code</Text>
+      <TypingBox accessibilityLabel="Full plan code" placeholder="XXXXX-XXXXX" placeholderTextColor={color.midnightMuted} autoCapitalize="characters" autoCorrect={false} maxLength={11}
+        clean={raw => showWebCode(raw)} value={webCode} onChangeText={value => { setWebCode(value); setWebNote(''); }} editable={!saving}
+        style={[type.body, { borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, padding: space[3] }]} />
+      <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || cleanWebCode(webCode).length !== 10 }} disabled={saving || cleanWebCode(webCode).length !== 10} onPress={() => { void transact('web'); }} style={{ minHeight: 44, justifyContent: 'center' }}>
+        <Text style={[type.button, { color: color.blue }]}>{WEB_UNLOCK_BUTTON} ›</Text>
+      </Pressable>
+      {webNote ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{webNote}</Text> : null}
+    </View> : <Pressable accessibilityRole="button" onPress={() => setWebExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
+      <Text style={[type.sub, { color: color.midnightMuted }]}>{WEB_UNLOCK_LINK}</Text>
     </Pressable>) : null}
     <View style={{ flexDirection: 'row', gap: space[4] }}>
       <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/terms')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Terms</Text></Pressable>

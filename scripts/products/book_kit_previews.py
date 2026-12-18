@@ -1,10 +1,10 @@
-"""Flattened, watermarked previews of the three book kits (public/product-previews/<id>/).
+"""Flattened, watermarked previews of the printable kits (public/product-previews/<id>/).
 
 Manual: needs pdftoppm (poppler) and Pillow. Input: the private PDFs in
 $DW_PRODUCTS_DIR/product-builds/releases (default ~/.boss-os/dream-wedding/products; absent = [PRODUCTS_DIR_MISSING]).
-Usage: python scripts/products/book_kit_previews.py
+Usage: python scripts/products/book_kit_previews.py [kit-id ...]   (no ids = every kit)
 """
-import os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -13,7 +13,12 @@ KITS = {
     "courthouse-wedding-kit": ("DWB-COURTHOUSE-001_v1.0.0.pdf", "The Courthouse Wedding Kit", [(3, "License steps, in order"), (4, "Questions to call the clerk"), (6, "The courthouse day")]),
     "wedding-vows-workbook": ("DWB-VOWS-001_v1.0.0.pdf", "The Wedding Vows Workbook", [(6, "A five-part structure"), (7, "Fill-in template"), (10, "Length and timing guide")]),
     "maid-of-honor-kit": ("DWB-MOH-001_v1.0.0.pdf", "The Maid of Honor Kit", [(3, "Duties timeline"), (8, "Budget split sheet"), (9, "Speech builder")]),
+    "day-of-handoff-pack": ("DWB-HANDOFF-001_v1.0.0.pdf", "The Day-of Handoff and Cue Pack", [(3, "Run of show"), (8, "Cue sheet"), (10, "Say each name right")]),
+    "contract-red-flag-pack": ("DWB-CONTRACT-001_v1.0.0.pdf", "The Vendor Contract Red-Flag Pack", [(3, "The 20 checks for every contract"), (5, "Catering and bar"), (11, "Real total and payment tracker")]),
+    "closeout-kit": ("DWB-CLOSEOUT-001_v1.0.0.pdf", "The After-the-Wedding Closeout Kit", [(2, "The first 90 days, in order"), (3, "Thank-you note tracker"), (7, "Name change: the order that usually works")]),
 }
+PRICES = {k["id"]: k["price"] for k in json.loads((ROOT / "data/products/book_kits.json").read_text())["kits"]}
+WANTED = sys.argv[1:] or list(KITS)
 REL = Path(os.environ.get('DW_PRODUCTS_DIR') or Path.home() / '.boss-os/dream-wedding/products') / 'product-builds/releases'
 if not REL.is_dir():
     sys.exit(f'[PRODUCTS_DIR_MISSING] book_kit_previews: the paid product files are not at {REL}. They are private and never in this repo. Set DW_PRODUCTS_DIR, then run this again. Nothing was written.')
@@ -28,7 +33,7 @@ def font(size, bold=False):
                 pass
     return ImageFont.load_default()
 
-for pid, (pdf, name, pages) in KITS.items():
+for pid, (pdf, name, pages) in ((k, KITS[k]) for k in WANTED):
     out = ROOT / "public/product-previews" / pid
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -39,8 +44,9 @@ for pid, (pdf, name, pages) in KITS.items():
                 f.unlink()
             canvas = Image.new("RGB", (1600, 1080), IVORY)
             d = ImageDraw.Draw(canvas)
-            d.rounded_rectangle((80, 60, 470, 116), 28, fill=MID)
-            d.text((108, 74), "LOOK INSIDE · $9 PDF KIT", fill=(255, 255, 255), font=font(24, True))
+            label_text = f"LOOK INSIDE · ${PRICES.get(pid, 9)} PDF KIT"
+            d.rounded_rectangle((80, 60, 108 + int(d.textlength(label_text, font=font(24, True))) + 28, 116), 28, fill=MID)
+            d.text((108, 74), label_text, fill=(255, 255, 255), font=font(24, True))
             d.text((80, 150), name, fill=MID, font=font(56, True))
             d.text((80, 225), label, fill=BLUE, font=font(34))
             page = page.crop((0, 0, page.width, int(page.height * 0.62)))

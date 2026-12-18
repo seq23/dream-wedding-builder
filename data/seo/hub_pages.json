@@ -430,13 +430,13 @@
       "printable": true
     },
     "wedding-budget-spreadsheet": {
-      "title": "Wedding Budget Spreadsheet: What to Track + Paid Product Preview",
-      "description": "What a wedding budget spreadsheet should track, with watermarked previews of the paid Categories, Payments, Hidden Costs, summary, and cash-flow tabs.",
+      "title": "Wedding Budget Spreadsheet: Categories, Payments, Due Dates",
+      "description": "The columns a wedding budget spreadsheet needs: estimate, contract, paid, balance and due date for every vendor, plus the hidden costs and tips most budgets miss.",
       "host": "weddingbudgetspreadsheet.com",
-      "eyebrow": "Wedding budget method + real paid-product preview",
+      "eyebrow": "What to track, and two ways to start",
       "h1": "Wedding budget spreadsheet",
       "intro": "A wedding budget should show more than category targets. It should separate estimates from contracted amounts, track deposits and due dates, and show what cash is still required by month.",
-      "direct_answer": "A useful wedding budget spreadsheet must separate estimates, contracts, payments, remaining balances, due dates, hidden costs, and cash timing. The paid product preview below shows those actual working views without exposing the editable file.",
+      "direct_answer": "Give every vendor one row with five numbers: the estimate, the contracted amount, what is paid, what is left and the date the next payment is due. Add lines for tax, service charges, tips, delivery and alterations, because those are where budgets go over. You can start free in the Wedding Planner Free planner, which dates your payments from your wedding date, or use the editable $12 workbook previewed below.",
       "sections": [
         {
           "heading": "How should I track quotes and signed commitments?",

@@ -20,6 +20,11 @@ export type RuntimeEnv = {
   REVIEW_MAX_DEVICES?: string;
   REVIEW_HASH_SECRET?: string;
   BOSS_OPEN_LOOPS_TOKEN?: string;
+  CLOSEOUT_EMAIL_ENABLED?: string;
+  WEB_TO_APP_UNLOCK_ENABLED?: string;
+  WEB_UNLOCK_SECRET?: string;
+  WEB_UNLOCK_MAX_DEVICES?: string;
+  WEB_UNLOCK_GRANT_DAYS?: string;
 };
 
 export async function runtimeEnv(): Promise<RuntimeEnv> {

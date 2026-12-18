@@ -3,6 +3,8 @@ import { runtimeEnv } from '@/lib/cloudflare-runtime';
 import { createDownloadToken } from '@/lib/fulfillment';
 import { productBySku } from '@/lib/products';
 import { FULL_PLAN_PRODUCT_IDS, loadFullPlan } from '@/lib/full-plan';
+import { HANDOFF_PRODUCT_IDS } from '@/lib/day-of-handoff';
+import { closeoutEnabled } from '@/lib/closeout-reminder';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +38,12 @@ export async function GET(req: NextRequest) {
     email: row.customer_email.replace(/^(.{2}).+(@.+)$/, '$1•••$2'),
     download_url: asset ? `/api/download/${token}` : null,
     plan_url: planReady ? `/full-plan?t=${token}` : null,
+    // Handoff Pack and suite buyers also get the day-of handoff builder (it needs no stored list).
+    handoff_url: product && HANDOFF_PRODUCT_IDS.includes(product.id) ? `/day-of-handoff?t=${token}` : null,
+    // The after-the-wedding closeout email offer (switched off unless CLOSEOUT_EMAIL_ENABLED is 'true').
+    closeout_token: closeoutEnabled({ CLOSEOUT_EMAIL_ENABLED: env.CLOSEOUT_EMAIL_ENABLED }) ? token : null,
+    // The web-to-app code (lib/web-unlock.ts), only for full-plan products while WEB_TO_APP_UNLOCK_ENABLED is 'true'.
+    app_code_token: product && FULL_PLAN_PRODUCT_IDS.includes(product.id) && env.WEB_TO_APP_UNLOCK_ENABLED === 'true' ? token : null,
     message: asset ? 'Your purchase is ready.' : 'Your payment went through. Your files are not ready to download yet.'
   });
 }

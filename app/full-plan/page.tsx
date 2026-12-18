@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { AppCodeOffer } from '@/components/AppCodeOffer';
 import Link from 'next/link';
 import { FreshLinkForm } from '@/components/FreshLinkForm';
 import { PrintButton } from '@/components/PrintButton';
 import { emptyPlan, type WeddingPlan } from '@/data/planning';
 import { localToday, parseDay, plainDate } from '@/lib/dated-plan';
-import { fullPlanView, parseFullPlan, type FullPlanList } from '@/lib/full-plan';
+import { fullPlanView, parseFullPlan, paymentCalendar, type FullPlanList } from '@/lib/full-plan';
 import { emptyProgress, loadProgress, saveProgress, taskKey, toggleDone, type PlanProgress } from '@/lib/plan-progress';
 import { loadSavedPlan, savePlan } from '@/lib/saved-plan';
 
@@ -25,6 +26,7 @@ export default function FullPlanPage() {
   const [plan, setPlan] = useState<WeddingPlan>(emptyPlan);
   const [progress, setProgress] = useState<PlanProgress>(emptyProgress());
   const [today, setToday] = useState('');
+  const [linkToken, setLinkToken] = useState('');
 
   useEffect(() => {
     setPlan(loadSavedPlan(localStorage));
@@ -32,6 +34,7 @@ export default function FullPlanPage() {
     setToday(localToday());
     const stored = (() => { try { return parseFullPlan(JSON.parse(localStorage.getItem(LIST_KEY) ?? 'null')); } catch { return null; } })();
     const token = new URLSearchParams(window.location.search).get('t') ?? '';
+    setLinkToken(token);
     if (!token) { if (stored) { setList(stored); setState('ready'); } else setState('no-link'); return; }
     fetch(`/api/full-plan/${encodeURIComponent(token)}`, { cache: 'no-store' }).then(async res => {
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; expired?: boolean; error?: string; download_url?: string };
@@ -68,6 +71,7 @@ export default function FullPlanPage() {
         </label>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-3">{validDate ? <PrintButton /> : null}{download ? <a href={download} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Download the checklist files ↓</a> : null}</div>
+      {linkToken ? <AppCodeOffer token={linkToken} /> : null}
     </section>
 
     {!validDate ? <p data-testid="full-plan-need-date" className="rounded-2xl border-2 border-charcoal bg-white p-4 font-semibold">Add your wedding date above and every task gets its date.</p> : <>
@@ -76,6 +80,13 @@ export default function FullPlanPage() {
         <p className="mt-1 text-lg font-semibold">{plainDate(plan.weddingDate)}{plan.locations.trim() ? ` · ${plan.locations.trim()}` : ''}</p>
         <p className="mt-1 text-sm text-charcoal/70" data-testid="full-plan-progress">{done} of {total} done</p>
       </header>
+      {(() => { const months = paymentCalendar(sections); return months.length ? <section data-testid="full-plan-payment-calendar" className="print-card rounded-2xl border-2 border-charcoal bg-white p-4">
+        <h2 className="font-serif text-2xl">Payment calendar</h2>
+        <p className="mt-1 text-sm text-charcoal/70">Every payment task in your plan, by month. Your contracts set the real due dates and amounts.</p>
+        {months.map(month => <div key={month.month} className="mt-3"><h3 className="text-sm font-bold uppercase tracking-[.12em]">{month.label}</h3>
+          <ul className="mt-1">{month.payments.map(task => <li key={task.id} data-testid="full-plan-payment" className="flex justify-between gap-3 border-b border-charcoal/10 py-1 text-sm last:border-b-0"><span>{task.text}</span><span className="shrink-0 font-semibold">{plainDate(task.date)}</span></li>)}</ul>
+        </div>)}
+      </section> : null; })()}
       {sections.map(section => <section key={section.id} data-testid={`full-plan-section-${section.id}`} className="print-card rounded-2xl border border-charcoal/15 bg-white p-4">
         <h2 className="font-serif text-2xl">{section.label}</h2>
         <ul className="mt-2">{section.tasks.map(task => {

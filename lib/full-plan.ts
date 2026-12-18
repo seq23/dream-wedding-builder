@@ -98,3 +98,18 @@ export async function loadFullPlan(bucket: Bucket | undefined | null, where: str
     return stop(error instanceof Error ? error.message : String(error));
   }
 }
+
+export interface PaymentMonth { month: string; label: string; payments: DatedTask[] }
+/** Phase 4 (18 Dec 2026): the payment tasks of a dated plan, grouped by calendar month in date order. */
+export function paymentCalendar(sections: DatedSection[]): PaymentMonth[] {
+  const byMonth = new Map<string, DatedTask[]>();
+  for (const task of sections.flatMap(s => s.tasks).filter(t => t.kind === 'payment').sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) {
+    const month = task.date.slice(0, 7);
+    byMonth.set(month, [...(byMonth.get(month) ?? []), task]);
+  }
+  return [...byMonth].map(([month, payments]) => {
+    const [y, m] = month.split('-').map(Number);
+    const label = new Date(Date.UTC(y!, m! - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    return { month, label, payments };
+  });
+}

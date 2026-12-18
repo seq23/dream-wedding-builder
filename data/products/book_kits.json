@@ -167,6 +167,174 @@
         "zip_bytes": 12949,
         "uploaded": "2026-11-08"
       }
+    },
+    {
+      "id": "day-of-handoff-pack",
+      "sku": "DWB-HANDOFF-001",
+      "name": "The Day-of Handoff and Cue Pack",
+      "short": "the Day-of Handoff Pack",
+      "book_slug": "",
+      "pages": 12,
+      "headline": "Hand the day to your coordinator, MC and DJ.",
+      "promise": "A 12-page printable pack plus a read-only share link: the run of show, contact sheet, vendor arrivals, an MC script with a worked example, the DJ cue sheet, must-play and do-not-play lists, and how to say each name.",
+      "includes": [
+        "Run of show with a time, a lead and a cue for every moment",
+        "Contact sheet: one number per role",
+        "Vendor arrivals, setup spots and who hands each envelope",
+        "MC script: a worked example, then yours to fill in",
+        "DJ cue sheet with songs, start points and who signals",
+        "Must-play and do-not-play lists",
+        "Say each name right: a pronunciation guide",
+        "The day-of handoff builder: one read-only link for your coordinator, MC and DJ, no account needed"
+      ],
+      "limits": "It is a planning aid. It does not book or confirm any vendor, and every time on it is one you agree with that vendor. Anyone who has your share link can read everything on it, so send it only to the people who need it.",
+      "gallery": [
+        {
+          "src": "/product-previews/day-of-handoff-pack/day-of-handoff-pack-preview-1.png",
+          "title": "Run of show",
+          "caption": "Every moment in order, with the person who leads it and the cue that starts it.",
+          "alt": "Preview of the run of show from the paid PDF"
+        },
+        {
+          "src": "/product-previews/day-of-handoff-pack/day-of-handoff-pack-preview-2.png",
+          "title": "Cue sheet",
+          "caption": "Fourteen music moments with the song, where it starts and who gives the signal.",
+          "alt": "Preview of the cue sheet from the paid PDF"
+        },
+        {
+          "src": "/product-previews/day-of-handoff-pack/day-of-handoff-pack-preview-3.png",
+          "title": "Say each name right",
+          "caption": "Every name said into a microphone, spelled the way it sounds.",
+          "alt": "Preview of the name pronunciation guide from the paid PDF"
+        }
+      ],
+      "price": 15,
+      "domain": "weddingplannerfree.com",
+      "route": "/products/day-of-handoff-pack",
+      "on_sale": false,
+      "price_env_key": "STRIPE_DAY_OF_HANDOFF_PACK_PRICE_ID",
+      "release": {
+        "version": "1.0.0",
+        "pdf": "DWB-HANDOFF-001_v1.0.0.pdf",
+        "pdf_sha256": "6685bce4320ecaf441a67dfe16c178adac08ef1d4dda47540fa78173ffcbde00",
+        "r2_bucket": "dream-wedding-builder-products",
+        "r2_key": "products/day-of-handoff-pack/current.zip",
+        "zip_sha256": "0cfb5f0e87131154e5053dc5874a3223d0b54b9a1bfe3996b00da518c15646fe",
+        "zip_bytes": 11726,
+        "uploaded": ""
+      }
+    },
+    {
+      "id": "contract-red-flag-pack",
+      "sku": "DWB-CONTRACT-001",
+      "name": "The Vendor Contract Red-Flag Pack",
+      "short": "the Contract Red-Flag Pack",
+      "book_slug": "",
+      "pages": 12,
+      "headline": "Know what you are signing, and what it really costs.",
+      "promise": "A 12-page printable checklist: the 20 checks for every contract, a page for each kind of vendor with the red flags worth a question, email wording that gets answers in writing, and a tracker for each quote's real total and payment dates.",
+      "includes": [
+        "The 20 checks for every contract: money, dates, cancellation and paperwork",
+        "Venue, catering and bar, photo and video, DJ and band, officiant",
+        "Florist, rentals, hair and makeup, cake and transport",
+        "Red flags on each page, each one a question to ask before you sign",
+        "Email wording that gets clear answers in writing",
+        "Real total tracker: service charge, tax, gratuity and fees on every quote",
+        "Payment calendar and contract log with cancel-by dates",
+        "What to do after you sign each contract"
+      ],
+      "limits": "It is a checklist of questions to ask. It does not read or interpret your contract, it is not legal advice, and laws and contract terms vary by place. For a large contract, or anything you do not understand, ask a qualified lawyer.",
+      "gallery": [
+        {
+          "src": "/product-previews/contract-red-flag-pack/contract-red-flag-pack-preview-1.png",
+          "title": "The 20 checks",
+          "caption": "Twenty things to find in writing in every contract, before you sign.",
+          "alt": "Preview of the 20 checks for every contract from the paid PDF"
+        },
+        {
+          "src": "/product-previews/contract-red-flag-pack/contract-red-flag-pack-preview-2.png",
+          "title": "Catering and bar",
+          "caption": "What to confirm, and the red flags worth a question, for the contract with the most added costs.",
+          "alt": "Preview of the catering and bar checklist from the paid PDF"
+        },
+        {
+          "src": "/product-previews/contract-red-flag-pack/contract-red-flag-pack-preview-3.png",
+          "title": "Real total tracker",
+          "caption": "Every quote with its service charge, tax and fees added, and every payment date.",
+          "alt": "Preview of the real total and payment tracker from the paid PDF"
+        }
+      ],
+      "price": 12,
+      "domain": "weddingplannerfree.com",
+      "route": "/products/contract-red-flag-pack",
+      "on_sale": false,
+      "price_env_key": "STRIPE_CONTRACT_RED_FLAG_PACK_PRICE_ID",
+      "release": {
+        "version": "1.0.0",
+        "pdf": "DWB-CONTRACT-001_v1.0.0.pdf",
+        "pdf_sha256": "0630af9c68d959a7ce55e27de2d1a2b784af0829ca71a4f6214361997836d58a",
+        "r2_bucket": "dream-wedding-builder-products",
+        "r2_key": "products/contract-red-flag-pack/current.zip",
+        "zip_sha256": "dbe54585da1a9fdf760f3db17ae8b78e5851c38599fd958b153d0dd43191831d",
+        "zip_bytes": 14113,
+        "uploaded": ""
+      }
+    },
+    {
+      "id": "closeout-kit",
+      "sku": "DWB-CLOSEOUT-001",
+      "name": "The After-the-Wedding Closeout Kit",
+      "short": "the Closeout Kit",
+      "book_slug": "",
+      "pages": 10,
+      "headline": "Everything after the wedding, in the right order.",
+      "promise": "A 10-page printable kit for the first 90 days after the wedding: a thank-you note tracker, returns and final payments, a photo backup plan, the name-change steps in the order that usually works, and a budget closeout.",
+      "includes": [
+        "The first 90 days on one page, week by week",
+        "Thank-you note tracker with a simple note pattern",
+        "Returns, rentals and deposits due back",
+        "Final payments checked against the contract, tips and vendor reviews",
+        "Photo, video and keepsake backup in two places",
+        "Name change: the documents, the usual order, and the questions to ask each office",
+        "Name change: every account and record to update",
+        "Attire care, keepsakes, and a budget closeout"
+      ],
+      "limits": "It is a checklist. The name-change pages list offices to contact and questions to ask; they are not legal or tax advice, and the rules, fees and order differ by state and country. Check each office's own site before you go.",
+      "gallery": [
+        {
+          "src": "/product-previews/closeout-kit/closeout-kit-preview-1.png",
+          "title": "The first 90 days",
+          "caption": "Every after-the-wedding job on one page, in the order to do it.",
+          "alt": "Preview of the first 90 days page from the paid PDF"
+        },
+        {
+          "src": "/product-previews/closeout-kit/closeout-kit-preview-2.png",
+          "title": "Thank-you note tracker",
+          "caption": "One line per guest: the gift, the address, written and sent.",
+          "alt": "Preview of the thank-you note tracker from the paid PDF"
+        },
+        {
+          "src": "/product-previews/closeout-kit/closeout-kit-preview-3.png",
+          "title": "Name change, in order",
+          "caption": "The documents to gather, the usual order of offices, and what to ask each one.",
+          "alt": "Preview of the name-change order page from the paid PDF"
+        }
+      ],
+      "price": 9,
+      "domain": "weddingplannerfree.com",
+      "route": "/products/closeout-kit",
+      "on_sale": false,
+      "price_env_key": "STRIPE_CLOSEOUT_KIT_PRICE_ID",
+      "release": {
+        "version": "1.0.0",
+        "pdf": "DWB-CLOSEOUT-001_v1.0.0.pdf",
+        "pdf_sha256": "e675590a256121670d69336d438e922ad5937317dd3f110aeb8580d128664378",
+        "r2_bucket": "dream-wedding-builder-products",
+        "r2_key": "products/closeout-kit/current.zip",
+        "zip_sha256": "f5b248fa73175ba729dc80b73994e2d4b6b290426e3b65b3d5991a9396bf3b16",
+        "zip_bytes": 10999,
+        "uploaded": ""
+      }
     }
   ]
 }

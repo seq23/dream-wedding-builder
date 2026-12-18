@@ -16,10 +16,15 @@
 // - at most one email per 3 days per address; the sequence stops on purchase
 // - no fake urgency, no invented reviews; the review ask is never incentivised
 //
+// AFTER THE WEDDING (Phase 7, switched off): a paid buyer who asks on the order page gets one closeout
+// email 3 days after the wedding date (lib/closeout-reminder.ts, docs/CLOSEOUT_EMAIL.md).
+//
 // The Worker cron (worker.ts, hourly) calls runNurture(). Every send is recorded first-
 // time-only in email_sends (PRIMARY KEY (email_hash, kind)), so a re-run never resends.
 
 import { BUILDER_SIGNUPS_DDL, MARKETING_OK_SQL, ensureSignupTable } from './builder-signup';
+import { bookKitById, kitOnSale } from './book-kits';
+import { CLOSEOUT_KIND, CLOSEOUT_WINDOW_DAYS, closeoutDue, closeoutEnabled, ensureCloseoutTable } from './closeout-reminder';
 
 export const MAILING_ADDRESS = '2055 Lombard St #471024, San Francisco, CA 94147';
 export const SITE = 'https://weddingplannerfree.com';
@@ -66,7 +71,7 @@ export const NURTURE_DDL = [
   )`
 ];
 
-type Step = {
+export type Step = {
   kind: string; subject: string; heading: string; paragraphs: string[];
   /** A numbered list shown after the paragraphs (one item per line in the text version). */
   list?: string[];
@@ -162,6 +167,31 @@ export const REVIEW_ASK: Step = {
   ]
 };
 
+// After the wedding (Phase 7): only to a buyer who asked for it on the order page (lib/closeout-reminder.ts),
+// and only while CLOSEOUT_EMAIL_ENABLED is 'true'. The kit button appears only once the kit is on sale.
+export function closeoutStep(): Step {
+  const kit = bookKitById('closeout-kit');
+  return {
+    kind: CLOSEOUT_KIND, subject: 'Your after-the-wedding checklist',
+    heading: 'Congratulations. Here is what is left to close out.',
+    paragraphs: [
+      'You asked us for this on your order page. Here are the jobs most couples do in the first few weeks after the wedding, in the order that usually works.',
+      'None of it is urgent today. One small thing a day is plenty.'
+    ],
+    list: [
+      'Return rentals and attire, and note each deposit due back',
+      'Back up every photo and video in two places this week',
+      'Check each final bill against the contract before you pay it',
+      'Order certified copies of the marriage certificate',
+      'Write thank-you notes, ten a night at most',
+      'If one of you is changing a name, start with the documents and the order on our free guide'
+    ],
+    link: { label: 'How to change your name after marriage (free guide)', url: `${SITE}/name-change-after-marriage` },
+    cta: kit && kitOnSale(kit) ? { label: `Get the printable Closeout Kit, $${kit.price}`, url: `${SITE}${kit.route}` } : undefined,
+    reason: 'You are getting this one email because you asked for it on your Dream Wedding order page.'
+  };
+}
+
 export async function emailHash(email: string): Promise<string> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase()));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -220,7 +250,7 @@ type Row = Record<string, unknown>;
 export type NurtureDB = {
   prepare(sql: string): { bind(...v: unknown[]): { run(): Promise<unknown>; all(): Promise<{ results?: Row[] }>; first(): Promise<Row | null> }; run(): Promise<unknown> };
 };
-export type NurtureEnv = { DB?: NurtureDB; RESEND_API_KEY?: string; DOWNLOAD_SIGNING_SECRET?: string; MARKETING_FROM_EMAIL?: string };
+export type NurtureEnv = { DB?: NurtureDB; RESEND_API_KEY?: string; DOWNLOAD_SIGNING_SECRET?: string; MARKETING_FROM_EMAIL?: string; CLOSEOUT_EMAIL_ENABLED?: string };
 
 export async function ensureTables(db: NurtureDB) {
   for (const ddl of NURTURE_DDL) await db.prepare(ddl).run();
@@ -327,7 +357,7 @@ export function dueWelcome(source: string, sentKinds: Set<string>, lastSentAt: n
 /** The hourly run: due sequence steps and planner welcomes, then due review asks. */
 export async function runNurture(env: NurtureEnv, now = Date.now(), fetchImpl: typeof fetch = fetch) {
   const stop = nurtureStop(env);
-  if (stop) { console.error(JSON.stringify({ event: 'NURTURE_STOPPED', stop })); if (env.DB) await recordRun(env.DB, 0, 0, stop); return { stop, sent: 0, review_asks: 0, ceiling: false, failed: 0 }; }
+  if (stop) { console.error(JSON.stringify({ event: 'NURTURE_STOPPED', stop })); if (env.DB) await recordRun(env.DB, 0, 0, stop); return { stop, sent: 0, review_asks: 0, closeouts: 0, ceiling: false, failed: 0 }; }
   const db = env.DB!;
   await ensureTables(db);
   // Marketing email goes only to addresses whose owner ticked the box (or signed up when
@@ -340,7 +370,7 @@ export async function runNurture(env: NurtureEnv, now = Date.now(), fetchImpl: t
     const h = String(s.email_hash); const at = parseSql(s.sent_at);
     const e = byHash.get(h) ?? { kinds: new Set<string>(), last: null };
     e.kinds.add(String(s.kind));
-    if (SERIES_KINDS.has(String(s.kind)) || s.kind === 'review_ask' || s.kind === WELCOME.kind) e.last = Math.max(e.last ?? 0, at);
+    if (SERIES_KINDS.has(String(s.kind)) || s.kind === 'review_ask' || s.kind === WELCOME.kind || s.kind === CLOSEOUT_KIND) e.last = Math.max(e.last ?? 0, at);
     byHash.set(h, e);
   }
   const buyers = new Set<string>();
@@ -369,7 +399,7 @@ export async function runNurture(env: NurtureEnv, now = Date.now(), fetchImpl: t
     } else step = marketing ? dueWelcome(String(r.source ?? ''), e.kinds, e.last, parseSql(r.created_at), now) : null;
     if (!step) continue;
     const outcome = await sendOnce(env, email, hash, step, fetchImpl);
-    if (outcome === 'CEILING') return finish(sent, 0, true);
+    if (outcome === 'CEILING') return finish(sent, 0, 0, true);
     if (outcome === 'SENT') { sent++; e.kinds.add(step.kind); e.last = now; byHash.set(hash, e); }
     else if (outcome === 'FAILED') failed++;
   }
@@ -383,18 +413,44 @@ export async function runNurture(env: NurtureEnv, now = Date.now(), fetchImpl: t
     if (optouts.has(hash) || e?.kinds.has('review_ask')) continue;
     if (e?.last != null && now - e.last < DAYS_BETWEEN * DAY) continue; // one email per 3 days, review ask included
     const outcome = await sendOnce(env, email, hash, REVIEW_ASK, fetchImpl);
-    if (outcome === 'CEILING') return finish(sent, reviewAsks, true);
-    if (outcome === 'SENT') reviewAsks++;
+    if (outcome === 'CEILING') return finish(sent, reviewAsks, 0, true);
+    if (outcome === 'SENT') { reviewAsks++; const r = byHash.get(hash) ?? { kinds: new Set<string>(), last: null }; r.kinds.add('review_ask'); r.last = now; byHash.set(hash, r); }
     else if (outcome === 'FAILED') failed++;
   }
-  return finish(sent, reviewAsks, false);
+
+  // After-the-wedding closeout (switched off unless CLOSEOUT_EMAIL_ENABLED is 'true'): only rows a buyer
+  // asked for, only while the address still has a live entitlement on a paid order, once per address, inside the 3-day spacing.
+  let closeouts = 0;
+  if (closeoutEnabled(env)) {
+    await ensureCloseoutTable(db as never);
+    const step = closeoutStep();
+    // A refund leaves orders.status alone: it revokes the entitlement and marks payment_status
+    // 'refunded'. So the closeout goes only to an address with a live entitlement on a paid order.
+    const liveBuyers = new Set<string>();
+    for (const b of (await db.prepare("SELECT DISTINCT lower(e.customer_email) AS email FROM entitlements e JOIN orders o ON o.id = e.order_id WHERE e.status = 'ACTIVE' AND o.payment_status = 'paid'").bind().all()).results ?? []) liveBuyers.add(await emailHash(String(b.email)));
+    const rows = (await db.prepare('SELECT email, email_hash, wedding_date FROM closeout_reminders WHERE wedding_date >= ? ORDER BY wedding_date').bind(new Date(now - CLOSEOUT_WINDOW_DAYS * DAY).toISOString().slice(0, 10)).all()).results ?? [];
+    for (const r of rows) {
+      if (sent + reviewAsks + closeouts >= MAX_PER_RUN) break;
+      const email = String(r.email); const hash = await emailHash(email);
+      if (hash !== String(r.email_hash) || !liveBuyers.has(hash) || optouts.has(hash)) continue;
+      if (!closeoutDue(String(r.wedding_date), now)) continue;
+      const e = byHash.get(hash);
+      if (e?.kinds.has(CLOSEOUT_KIND)) continue;
+      if (e?.last != null && now - e.last < DAYS_BETWEEN * DAY) continue; // the next run sends it once the 3 days pass
+      const outcome = await sendOnce(env, email, hash, step, fetchImpl);
+      if (outcome === 'CEILING') return finish(sent, reviewAsks, closeouts, true);
+      if (outcome === 'SENT') closeouts++;
+      else if (outcome === 'FAILED') failed++;
+    }
+  }
+  return finish(sent, reviewAsks, closeouts, false);
 
   // One exit: a run where any due email was refused is a named stop, recorded for the health check.
-  async function finish(s: number, r: number, ceiling: boolean) {
+  async function finish(s: number, r: number, c: number, ceiling: boolean) {
     const runStop = failed ? sendFailureStop(failed) : null;
     if (runStop) console.error(JSON.stringify({ event: 'NURTURE_STOPPED', stop: runStop }));
-    await recordRun(db, s + r, failed, runStop);
-    return { stop: runStop, sent: s, review_asks: r, ceiling, failed };
+    await recordRun(db, s + r + c, failed, runStop);
+    return { stop: runStop, sent: s, review_asks: r, closeouts: c, ceiling, failed };
   }
 }
 

@@ -7,6 +7,7 @@
 // (Workers observability) and is counted by undeliveredPaidOrders(), which the
 // admin page and /api/health/delivery surface.
 
+import { HANDOFF_PRODUCT_IDS, handoffUrlFor } from './day-of-handoff';
 import { FULL_PLAN_PRODUCT_IDS } from './full-plan';
 import { productById } from './products';
 
@@ -37,6 +38,9 @@ export function planUrlFor(productName: string, downloadUrl: string) {
   return entitled && downloadUrl.includes('/api/download/') ? downloadUrl.replace('/api/download/', '/full-plan?t=') : '';
 }
 
+/** The catalog id for a product name, or undefined. */
+const productIdByName = (productName: string) => (HANDOFF_PRODUCT_IDS.find(id => productById(id)?.name === productName));
+
 /** Where a buyer asks for her links again (app/order/link), on the same site as her download link. */
 export function freshLinkUrl(downloadUrl: string) {
   try { return `${new URL(downloadUrl).origin}/order/link`; } catch { return 'https://weddingplannerfree.com/order/link'; }
@@ -45,8 +49,10 @@ export function freshLinkUrl(downloadUrl: string) {
 export function deliveryEmailBody(productName: string, downloadUrl: string) {
   const name = escapeHtml(productName);
   const planUrl = planUrlFor(productName, downloadUrl);
+  const handoffUrl = handoffUrlFor(productIdByName(productName), downloadUrl);
+  const handoff = handoffUrl ? `<p><a href="${escapeHtml(handoffUrl)}" style="display:inline-block;background:#1f4fd8;color:#fff;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:700">Build my day-of handoff</a></p><p>Fill in your run of show, contacts, name guide and music lists, then send one read-only link to your coordinator, MC and DJ.</p>` : '';
   const plan = planUrl ? `<p><a href="${escapeHtml(planUrl)}" style="display:inline-block;background:#1f4fd8;color:#fff;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:700">Open my dated plan</a></p><p>Your Wedding Checklist, with every task dated from your wedding date, ready to print. Open it on the phone or computer you will plan on. It stays saved there.</p>` : '';
-  return `<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto"><h1>Your wedding planning tool is ready.</h1><p>Thank you for purchasing <strong>${name}</strong>.</p>${plan}<p><a href="${escapeHtml(downloadUrl)}" style="display:inline-block;background:#27231f;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700">Download my files</a></p><p>Link not working? <a href="${escapeHtml(freshLinkUrl(downloadUrl))}">Get a new one</a>.</p><p>Support: info@weddingplannerfree.com</p></div>`;
+  return `<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto"><h1>Your wedding planning tool is ready.</h1><p>Thank you for purchasing <strong>${name}</strong>.</p>${plan}${handoff}<p><a href="${escapeHtml(downloadUrl)}" style="display:inline-block;background:#27231f;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700">Download my files</a></p><p>Link not working? <a href="${escapeHtml(freshLinkUrl(downloadUrl))}">Get a new one</a>.</p><p>Support: info@weddingplannerfree.com</p></div>`;
 }
 
 function reportFailure(orderId: string, email: string, status: string, error: string) {
