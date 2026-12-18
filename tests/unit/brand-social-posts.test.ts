@@ -107,14 +107,14 @@ describe('the Buffer queue stays inside the free plan', () => {
 });
 
 describe('switched on with no token', () => {
-  it('reports the missing token as an expected hold without contacting Buffer', () => {
+  it('is the named stop BUFFER_TOKEN_MISSING and a red run, not a quiet pass', () => {
     const file = join(mkdtempSync(join(tmpdir(), 'bs-')), 'plan.json');
     writeFileSync(file, JSON.stringify({ ...plan, enabled: true }));
     const run = spawnSync('node', ['scripts/brand_social/queue_posts.mjs', '--queue'], {
       encoding: 'utf8',
       env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_BRANDS_ACCESS_TOKEN: '' },
     });
-    expect(run.status).toBe(0);
+    expect(run.status).toBe(1);
     expect(run.stderr).toMatch(/NAMED STOP: BUFFER_TOKEN_MISSING.*nothing queued/);
   });
 });

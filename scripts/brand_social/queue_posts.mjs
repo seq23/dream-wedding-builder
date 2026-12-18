@@ -54,7 +54,7 @@ async function main(mode, now = Date.now()) {
     return;
   }
   const token = process.env[TOKEN_ENV];
-  if (!token) throw new NamedStop('BUFFER_TOKEN_MISSING', `${TOKEN_ENV} is not set (repository secret); nothing queued`, 0);
+  if (!token) throw new NamedStop('BUFFER_TOKEN_MISSING', `${TOKEN_ENV} is not set (repository secret); nothing queued`);
   const call = bufferClient(token);
   const state = await readState(call, plan);
   const picks = planWeek({ plan, carousels, video, ledger, week, state, roomInQueue });
