@@ -300,6 +300,14 @@ if (hosts.some((h) => h === 'weddingplannerfree.com')) {
   assert('weddingplannerfree.com', res.status === 200 && total > 0, `NAMED STOP [FULL_PLAN_LIST_MISSING] /api/health/full-plan answered ${res.status} with ${total} tasks; upload the task list to plans/checklist-full-plan-v1.json in the product bucket`);
 }
 
+// Every product on sale must be able to open a checkout (18 Dec 2026: a deploy dropped STRIPE_MODE and every
+// price id, and every Buy button answered 503 for weeks while this check passed).
+if (hosts.some((h) => h === 'weddingplannerfree.com')) {
+  const res = await fetchOnce('https://weddingplannerfree.com/api/health/checkout');
+  let broken = []; try { broken = JSON.parse(res.body).broken ?? []; } catch { /* reported below */ }
+  assert('weddingplannerfree.com', res.status === 200, `NAMED STOP [CHECKOUT_NOT_CONFIGURED] /api/health/checkout answered ${res.status}: ${broken.map((b) => `${b.id} (${b.error})`).join('; ') || 'no body'}`);
+}
+
 if (assertions === 0) {
   console.error('live check: zero assertions ran. A run that checked nothing has not passed.');
   process.exit(1);

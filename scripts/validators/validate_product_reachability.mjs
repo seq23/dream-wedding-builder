@@ -26,8 +26,13 @@ const catalog = JSON.parse(read('data/products/product_catalog.json'));
 // checks those pages), so they are checked here against the hubs instead.
 const products = (catalog.products ?? []).filter((p) => p.kind !== 'book_kit');
 const hubsForKits = JSON.parse(read('data/seo/hub_pages.json')).pages;
+// A kit with no Kindle book (the Day-of Handoff, Contract Red-Flag and Closeout packs, 18 Dec 2026) is sold by the
+// free page it pairs with: a planner landing whose productId is the kit (data/planner-landings.ts).
+const landings = read('data/planner-landings.ts');
 for (const kit of (catalog.products ?? []).filter((p) => p.kind === 'book_kit')) {
-  if (!Object.values(hubsForKits).some((h) => h.product_id === kit.id && h.book_kit === kit.id)) fail(`book kit ${kit.id}: no companion page sells it (hub product_id and book_kit)`);
+  const hub = Object.values(hubsForKits).some((h) => h.product_id === kit.id && h.book_kit === kit.id);
+  const landing = landings.includes(`productId: '${kit.id}'`);
+  if (!hub && !landing) fail(`book kit ${kit.id}: no companion page sells it (hub product_id and book_kit, or a planner landing's productId)`);
 }
 if (products.length === 0) fail('product catalog: examined 0 products - nothing to check');
 

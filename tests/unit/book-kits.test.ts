@@ -1,6 +1,6 @@
 // The three $9 book kits went on sale once their Stripe prices existed (owner, 8 Nov 2026). The $15 Day-of
-// Handoff Pack, the $12 Vendor Contract Red-Flag Pack and the $9 After-the-Wedding Closeout Kit (18 Dec 2026)
-// are built and recorded the same way and stay off sale until their prices exist.
+// Handoff Pack, the $12 Vendor Contract Red-Flag Pack and the $9 After-the-Wedding Closeout Kit went on sale
+// on 18 Dec 2026 (owner: "i want all this for sale and live"), once their live Stripe prices existed.
 // While a kit is off sale it is unlisted (no page, no checkout, no companion button); the day on_sale flips,
 // its book's companion page leads with it and keeps the old product second.
 import fs from 'node:fs';
@@ -15,7 +15,6 @@ import releases from '@/product-builds/r2/release_manifest.json';
 
 const page = (hubs as any).pages['amazon/wedding-vows'];
 const PRICES: Record<string, number> = { 'day-of-handoff-pack': 15, 'contract-red-flag-pack': 12 };
-const PACKS = [...Object.keys(PRICES), 'closeout-kit']; // built, off sale until their Stripe prices exist
 
 describe('book kits and their price gate', () => {
   // The PDFs are private (never in this repo); the committed manifests record each one's name and SHA-256.
@@ -40,11 +39,11 @@ describe('book kits and their price gate', () => {
     const off = bookKits.map((k) => ({ ...k, on_sale: false }));
     expect(companionCtas(page, off as any)).toEqual([page.book_cta]);
   });
-  it('on sale today: checkout knows each book kit SKU at $9 and its price env key is the one the Worker holds', () => {
-    for (const kit of bookKits.filter((k) => !PACKS.includes(k.id))) {
+  it('on sale today: checkout knows every kit SKU at its price and its price env key is the one the Worker holds', () => {
+    for (const kit of bookKits) {
       expect(kitOnSale(kit), kit.id).toBe(true);
       const product = productBySku(kit.sku);
-      expect(product?.price, kit.sku).toBe(9);
+      expect(product?.price, kit.sku).toBe(PRICES[kit.id] ?? 9);
       expect(priceEnvKeyForProduct(kit.id)).toBe(kit.price_env_key);
     }
   });
@@ -55,27 +54,27 @@ describe('book kits and their price gate', () => {
       page.book_cta,
     ]);
   });
-  it('the Day-of Handoff Pack is off sale until its Stripe price exists: no catalog row, so checkout refuses its SKU', () => {
+  it('the Day-of Handoff Pack is on sale at $15 with its catalog row', () => {
     const pack = bookKits.find((k) => k.id === 'day-of-handoff-pack')!;
-    expect(kitOnSale(pack)).toBe(false);
-    expect(productBySku(pack.sku)).toBeUndefined();
+    expect(kitOnSale(pack)).toBe(true);
+    expect(productBySku(pack.sku)?.price).toBe(15);
     expect(pack.price_env_key).toBe('STRIPE_DAY_OF_HANDOFF_PACK_PRICE_ID');
     expect(priceEnvKeyForProduct(pack.id)).toBe(pack.price_env_key);
   });
-  it('the Vendor Contract Red-Flag Pack is off sale until its Stripe price exists: no catalog row, so checkout refuses its SKU', () => {
+  it('the Vendor Contract Red-Flag Pack is on sale at $12 with its catalog row', () => {
     const pack = bookKits.find((k) => k.id === 'contract-red-flag-pack')!;
-    expect(kitOnSale(pack)).toBe(false);
-    expect(productBySku(pack.sku)).toBeUndefined();
+    expect(kitOnSale(pack)).toBe(true);
+    expect(productBySku(pack.sku)?.price).toBe(12);
     expect(pack.sku).toBe('DWB-CONTRACT-001');
     expect(pack.pages).toBe(12);
     expect(pack.price_env_key).toBe('STRIPE_CONTRACT_RED_FLAG_PACK_PRICE_ID');
     expect(priceEnvKeyForProduct(pack.id)).toBe(pack.price_env_key);
     expect(pack.limits.toLowerCase()).toContain('not legal advice');
   });
-  it('the After-the-Wedding Closeout Kit is off sale until its Stripe price exists: no catalog row, so checkout refuses its SKU', () => {
+  it('the After-the-Wedding Closeout Kit is on sale at $9 with its catalog row', () => {
     const kit = bookKits.find((k) => k.id === 'closeout-kit')!;
-    expect(kitOnSale(kit)).toBe(false);
-    expect(productBySku(kit.sku)).toBeUndefined();
+    expect(kitOnSale(kit)).toBe(true);
+    expect(productBySku(kit.sku)?.price).toBe(9);
     expect(kit.sku).toBe('DWB-CLOSEOUT-001');
     expect(kit.pages).toBe(10);
     expect(kit.price).toBe(9);

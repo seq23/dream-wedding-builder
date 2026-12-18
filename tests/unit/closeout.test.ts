@@ -113,9 +113,9 @@ describe('the closeout email in the hourly run', () => {
     const rows = db.raw.prepare('SELECT kind FROM email_sends').all() as any[];
     expect(rows.map((r) => r.kind)).toEqual([CLOSEOUT_KIND]);
   });
-  it('names no price while the Closeout Kit is off sale', () => {
+  it('with the Closeout Kit on sale (18 Dec 2026), its button names the kit and its price; the body names none', () => {
     const step = closeoutStep();
-    expect(step.cta).toBeUndefined();
+    expect(step.cta).toEqual({ label: 'Get the printable Closeout Kit, $9', url: expect.stringMatching(/\/products\/closeout-kit$/) });
     expect(/\$\d/.test([step.subject, step.heading, ...step.paragraphs, ...(step.list ?? [])].join(' '))).toBe(false);
   });
   it('skips an opted-out address and an address with no paid order', async () => {

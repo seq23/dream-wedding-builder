@@ -58,7 +58,7 @@ export const suite = catalog.products.find(
   (product) => product.id === 'operations-suite'
 ) as unknown as SuiteProduct;
 
-const governedProducts: GovernedProduct[] = [...products, suite, ...bookKitProducts];
+export const governedProducts: GovernedProduct[] = [...products, suite, ...bookKitProducts];
 
 export function productById(id: string): GovernedProduct | undefined {
   return governedProducts.find((product) => product.id === id);

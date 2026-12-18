@@ -211,7 +211,7 @@
       "price": 15,
       "domain": "weddingplannerfree.com",
       "route": "/products/day-of-handoff-pack",
-      "on_sale": false,
+      "on_sale": true,
       "price_env_key": "STRIPE_DAY_OF_HANDOFF_PACK_PRICE_ID",
       "release": {
         "version": "1.0.0",
@@ -221,7 +221,7 @@
         "r2_key": "products/day-of-handoff-pack/current.zip",
         "zip_sha256": "0cfb5f0e87131154e5053dc5874a3223d0b54b9a1bfe3996b00da518c15646fe",
         "zip_bytes": 11726,
-        "uploaded": ""
+        "uploaded": "2026-12-18"
       }
     },
     {
@@ -267,7 +267,7 @@
       "price": 12,
       "domain": "weddingplannerfree.com",
       "route": "/products/contract-red-flag-pack",
-      "on_sale": false,
+      "on_sale": true,
       "price_env_key": "STRIPE_CONTRACT_RED_FLAG_PACK_PRICE_ID",
       "release": {
         "version": "1.0.0",
@@ -277,7 +277,7 @@
         "r2_key": "products/contract-red-flag-pack/current.zip",
         "zip_sha256": "dbe54585da1a9fdf760f3db17ae8b78e5851c38599fd958b153d0dd43191831d",
         "zip_bytes": 14113,
-        "uploaded": ""
+        "uploaded": "2026-12-18"
       }
     },
     {
@@ -323,7 +323,7 @@
       "price": 9,
       "domain": "weddingplannerfree.com",
       "route": "/products/closeout-kit",
-      "on_sale": false,
+      "on_sale": true,
       "price_env_key": "STRIPE_CLOSEOUT_KIT_PRICE_ID",
       "release": {
         "version": "1.0.0",
@@ -333,7 +333,7 @@
         "r2_key": "products/closeout-kit/current.zip",
         "zip_sha256": "f5b248fa73175ba729dc80b73994e2d4b6b290426e3b65b3d5991a9396bf3b16",
         "zip_bytes": 10999,
-        "uploaded": ""
+        "uploaded": "2026-12-18"
       }
     }
   ]

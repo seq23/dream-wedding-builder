@@ -77,3 +77,17 @@ export function isCheckoutContractFailure(
 ): result is CheckoutContractFailure {
   return 'error' in result;
 }
+
+/**
+ * Whether every product on sale can open a checkout with this environment (no Stripe call). Added 18 Dec 2026:
+ * production lost STRIPE_MODE and every price id in a deploy and every Buy button answered 503 for weeks, and no
+ * check noticed. Returns the product ids that cannot check out, with the reason (names only, never a value).
+ */
+export function checkoutHealth(items: CheckoutProduct[], env: CheckoutEnvironment) {
+  const broken: { id: string; error: string }[] = [];
+  for (const product of items) {
+    const result = buildCheckoutContract(product, env, 'https://health.invalid');
+    if (isCheckoutContractFailure(result)) broken.push({ id: product.id, error: result.error });
+  }
+  return { ok: items.length > 0 && broken.length === 0, checked: items.length, broken };
+}

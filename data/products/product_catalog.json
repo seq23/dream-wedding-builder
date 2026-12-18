@@ -546,6 +546,84 @@
       "canonical_url": "https://weddingplannerfree.com/products/maid-of-honor-kit",
       "parent_host": true,
       "cta": "Get the Maid of Honor Kit — $9"
+    },
+    {
+      "id": "day-of-handoff-pack",
+      "sku": "DWB-HANDOFF-001",
+      "name": "The Day-of Handoff and Cue Pack",
+      "domain": "weddingplannerfree.com",
+      "price": 15,
+      "route": "/products/day-of-handoff-pack",
+      "kind": "book_kit",
+      "headline": "Hand the day to your coordinator, MC and DJ.",
+      "sub": "A 12-page printable pack plus a read-only share link: the run of show, contact sheet, vendor arrivals, an MC script with a worked example, the DJ cue sheet, must-play and do-not-play lists, and how to say each name.",
+      "features": [
+        "Run of show with a time, a lead and a cue for every moment",
+        "Contact sheet: one number per role",
+        "Vendor arrivals, setup spots and who hands each envelope",
+        "MC script: a worked example, then yours to fill in",
+        "DJ cue sheet with songs, start points and who signals",
+        "Must-play and do-not-play lists",
+        "Say each name right: a pronunciation guide",
+        "The day-of handoff builder: one read-only link for your coordinator, MC and DJ, no account needed"
+      ],
+      "image": "/product-previews/day-of-handoff-pack/day-of-handoff-pack-preview-1.png",
+      "hero_image": "/product-previews/day-of-handoff-pack/day-of-handoff-pack-preview-1.png",
+      "canonical_url": "https://weddingplannerfree.com/products/day-of-handoff-pack",
+      "parent_host": true,
+      "cta": "Get the Day-of Handoff and Cue Pack — $15"
+    },
+    {
+      "id": "contract-red-flag-pack",
+      "sku": "DWB-CONTRACT-001",
+      "name": "The Vendor Contract Red-Flag Pack",
+      "domain": "weddingplannerfree.com",
+      "price": 12,
+      "route": "/products/contract-red-flag-pack",
+      "kind": "book_kit",
+      "headline": "Know what you are signing, and what it really costs.",
+      "sub": "A 12-page printable checklist: the 20 checks for every contract, a page for each kind of vendor with the red flags worth a question, email wording that gets answers in writing, and a tracker for each quote's real total and payment dates.",
+      "features": [
+        "The 20 checks for every contract: money, dates, cancellation and paperwork",
+        "Venue, catering and bar, photo and video, DJ and band, officiant",
+        "Florist, rentals, hair and makeup, cake and transport",
+        "Red flags on each page, each one a question to ask before you sign",
+        "Email wording that gets clear answers in writing",
+        "Real total tracker: service charge, tax, gratuity and fees on every quote",
+        "Payment calendar and contract log with cancel-by dates",
+        "What to do after you sign each contract"
+      ],
+      "image": "/product-previews/contract-red-flag-pack/contract-red-flag-pack-preview-1.png",
+      "hero_image": "/product-previews/contract-red-flag-pack/contract-red-flag-pack-preview-1.png",
+      "canonical_url": "https://weddingplannerfree.com/products/contract-red-flag-pack",
+      "parent_host": true,
+      "cta": "Get the Vendor Contract Red-Flag Pack — $12"
+    },
+    {
+      "id": "closeout-kit",
+      "sku": "DWB-CLOSEOUT-001",
+      "name": "The After-the-Wedding Closeout Kit",
+      "domain": "weddingplannerfree.com",
+      "price": 9,
+      "route": "/products/closeout-kit",
+      "kind": "book_kit",
+      "headline": "Everything after the wedding, in the right order.",
+      "sub": "A 10-page printable kit for the first 90 days after the wedding: a thank-you note tracker, returns and final payments, a photo backup plan, the name-change steps in the order that usually works, and a budget closeout.",
+      "features": [
+        "The first 90 days on one page, week by week",
+        "Thank-you note tracker with a simple note pattern",
+        "Returns, rentals and deposits due back",
+        "Final payments checked against the contract, tips and vendor reviews",
+        "Photo, video and keepsake backup in two places",
+        "Name change: the documents, the usual order, and the questions to ask each office",
+        "Name change: every account and record to update",
+        "Attire care, keepsakes, and a budget closeout"
+      ],
+      "image": "/product-previews/closeout-kit/closeout-kit-preview-1.png",
+      "hero_image": "/product-previews/closeout-kit/closeout-kit-preview-1.png",
+      "canonical_url": "https://weddingplannerfree.com/products/closeout-kit",
+      "parent_host": true,
+      "cta": "Get the After-the-Wedding Closeout Kit — $9"
     }
   ]
 }

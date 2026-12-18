@@ -906,7 +906,7 @@ export const plannerLandings: PlannerLanding[] = [
   {
     slug: 'day-of-coordinator',
     host: 'weddingplannerfree.com',
-    productId: 'timeline-template',
+    productId: 'day-of-handoff-pack',
     title: 'Day-of wedding coordinator: what they do',
     h1: 'What a day-of coordinator does, and how to cover the job yourself',
     directoryLabel: 'Day-of coordinator',
@@ -963,7 +963,7 @@ export const plannerLandings: PlannerLanding[] = [
   {
     slug: 'wedding-mc-script',
     host: 'weddingplannerfree.com',
-    productId: 'timeline-template',
+    productId: 'day-of-handoff-pack',
     title: 'Wedding MC script: a reception run of show',
     h1: 'A wedding MC script you can adapt: every announcement, in order',
     directoryLabel: 'Wedding MC script',
@@ -1130,7 +1130,7 @@ export const plannerLandings: PlannerLanding[] = [
   {
     slug: 'wedding-contract-checklist',
     host: 'weddingplannerfree.com',
-    productId: 'budget-spreadsheet',
+    productId: 'contract-red-flag-pack',
     title: 'Wedding vendor contract checklist',
     h1: 'Wedding vendor contract checklist: what to look for before you sign',
     directoryLabel: 'Wedding contract checklist',
@@ -1190,7 +1190,7 @@ export const plannerLandings: PlannerLanding[] = [
   {
     slug: 'name-change-after-marriage',
     host: 'weddingplannerfree.com',
-    productId: 'checklist-pdf',
+    productId: 'closeout-kit',
     title: 'Name change after marriage: the order',
     h1: 'Changing your name after marriage: what to do, and in what order',
     directoryLabel: 'Name change after marriage',
