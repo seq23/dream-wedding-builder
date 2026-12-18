@@ -3,9 +3,9 @@
 diff --git a/apps/mobile/app/(tabs)/more/full-plan.tsx b/apps/mobile/app/(tabs)/more/full-plan.tsx
 --- a/apps/mobile/app/(tabs)/more/full-plan.tsx
 +++ b/apps/mobile/app/(tabs)/more/full-plan.tsx
-@@ -185,9 +185,5 @@
-     </View> : <Pressable accessibilityRole="button" onPress={() => setReviewExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
-       <Text style={[type.sub, { color: color.midnightMuted }]}>{REVIEW_LINK}</Text>
+@@ -210,9 +210,5 @@ export default function FullPlan() {
+     </View> : <Pressable accessibilityRole="button" onPress={() => setWebExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
+       <Text style={[type.sub, { color: color.midnightMuted }]}>{WEB_UNLOCK_LINK}</Text>
      </Pressable>) : null}
 -    <View style={{ flexDirection: 'row', gap: space[4] }}>
 -      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/terms')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Terms</Text></Pressable>
