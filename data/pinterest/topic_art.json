@@ -1626,6 +1626,69 @@
         "wedding budget tradeoffs",
         "wedding budget planning"
       ]
+    },
+    "/day-of-coordinator": {
+      "topic": "coordinator",
+      "search": [
+        "day of wedding coordinator",
+        "day of coordinator"
+      ]
+    },
+    "/wedding-mc-script": {
+      "topic": "wedding-day",
+      "search": [
+        "wedding mc script",
+        "wedding emcee script"
+      ]
+    },
+    "/wedding-alcohol-calculator": {
+      "topic": "wedding-day",
+      "search": [
+        "wedding alcohol calculator",
+        "how much alcohol for a wedding"
+      ]
+    },
+    "/wedding-vendor-tipping-guide": {
+      "topic": "coordinator",
+      "search": [
+        "wedding vendor tipping guide",
+        "how much to tip wedding vendors"
+      ]
+    },
+    "/wedding-contract-checklist": {
+      "topic": "checklist",
+      "search": [
+        "wedding contract checklist",
+        "wedding vendor contract checklist"
+      ]
+    },
+    "/name-change-after-marriage": {
+      "topic": "courthouse",
+      "search": [
+        "name change after marriage",
+        "how to change your name after marriage"
+      ]
+    },
+    "/products/day-of-handoff-pack": {
+      "topic": "coordinator",
+      "search": [
+        "wedding day handoff",
+        "wedding day of coordinator packet"
+      ]
+    },
+    "/products/contract-red-flag-pack": {
+      "topic": "checklist",
+      "search": [
+        "wedding contract red flags",
+        "vendor contract red flags"
+      ]
+    },
+    "/products/closeout-kit": {
+      "topic": "courthouse",
+      "search": [
+        "after wedding checklist",
+        "things to do after the wedding"
+      ]
     }
   },
   "retired_images": [

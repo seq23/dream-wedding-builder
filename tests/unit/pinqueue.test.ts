@@ -77,7 +77,17 @@ describe('pin queue schema', () => {
     const paths = eligiblePaths();
     expect(paths.some((p) => p.startsWith('/products/'))).toBe(true);
     for (const path of paths.filter((p) => p.startsWith('/products/'))) expect(mapped, path).toContain(path);
-    expect(paths).not.toContain('/products/closeout-kit');
+  });
+
+  it('the six new guides and three new packs (18 Dec 2026) are in the drip, each with two pins, and the first one releases within a week of joining', () => {
+    const added = ['/day-of-coordinator', '/wedding-mc-script', '/wedding-alcohol-calculator', '/wedding-vendor-tipping-guide', '/wedding-contract-checklist', '/name-change-after-marriage', '/products/day-of-handoff-pack', '/products/contract-red-flag-pack', '/products/closeout-kit'];
+    expect(eligiblePaths()).toEqual(expect.arrayContaining(added));
+    for (const path of added) {
+      const mine = stock.filter((v) => v.path === path);
+      expect(mine.length, path).toBeGreaterThanOrEqual(2);
+      const first = mine.map((v) => v.release_date).filter(Boolean).sort()[0];
+      expect(first && first <= '2026-12-25', `${path} first pin ${first}`).toBe(true);
+    }
   });
 
   it('queues 6-8 variants for every launch page and at least 20 dated variants in all', () => {

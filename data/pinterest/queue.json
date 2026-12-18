@@ -69,6 +69,7 @@
     ]
   },
   "known_pages": [
+    "/day-of-coordinator",
     "/guides/1-month-wedding-checklist",
     "/guides/12-month-wedding-checklist",
     "/guides/18-month-wedding-checklist",
@@ -100,10 +101,18 @@
     "/guides/wedding-vendor-list",
     "/guides/wedding-venue-selection-checklist",
     "/guides/wedding-week-checklist",
+    "/name-change-after-marriage",
     "/products/checklist-pdf",
+    "/products/closeout-kit",
+    "/products/contract-red-flag-pack",
+    "/products/day-of-handoff-pack",
     "/products/operations-suite",
+    "/wedding-alcohol-calculator",
     "/wedding-budget-tradeoffs",
-    "/wedding-cost-per-guest"
+    "/wedding-contract-checklist",
+    "/wedding-cost-per-guest",
+    "/wedding-mc-script",
+    "/wedding-vendor-tipping-guide"
   ],
   "pages": [
     {
@@ -498,6 +507,118 @@
       ],
       "joined": "2026-11-07",
       "topic": "seating"
+    },
+    {
+      "path": "/day-of-coordinator",
+      "art": [
+        "/pinterest/topic-art/coordinator-v4-1.jpg",
+        "/pinterest/topic-art/coordinator-v4-2.jpg",
+        "/pinterest/topic-art/coordinator-v4-3.jpg",
+        "/pinterest/topic-art/coordinator-v4-4.jpg",
+        "/pinterest/topic-art/coordinator-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "coordinator"
+    },
+    {
+      "path": "/name-change-after-marriage",
+      "art": [
+        "/pinterest/topic-art/courthouse-v4-1.jpg",
+        "/pinterest/topic-art/courthouse-v4-2.jpg",
+        "/pinterest/topic-art/courthouse-v4-3.jpg",
+        "/pinterest/topic-art/courthouse-v3-1.jpg",
+        "/pinterest/topic-art/courthouse-v3-2.jpg",
+        "/pinterest/topic-art/courthouse-v2-1.jpg",
+        "/pinterest/topic-art/courthouse-v2-2.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "courthouse"
+    },
+    {
+      "path": "/products/closeout-kit",
+      "art": [
+        "/pinterest/topic-art/courthouse-v4-1.jpg",
+        "/pinterest/topic-art/courthouse-v4-2.jpg",
+        "/pinterest/topic-art/courthouse-v4-3.jpg",
+        "/pinterest/topic-art/courthouse-v3-1.jpg",
+        "/pinterest/topic-art/courthouse-v3-2.jpg",
+        "/pinterest/topic-art/courthouse-v2-1.jpg",
+        "/pinterest/topic-art/courthouse-v2-2.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "courthouse"
+    },
+    {
+      "path": "/products/contract-red-flag-pack",
+      "art": [
+        "/pinterest/topic-art/checklist-v4-1.jpg",
+        "/pinterest/topic-art/checklist-v4-2.jpg",
+        "/pinterest/topic-art/checklist-v4-3.jpg",
+        "/pinterest/topic-art/checklist-v4-4.jpg",
+        "/pinterest/topic-art/checklist-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "checklist"
+    },
+    {
+      "path": "/products/day-of-handoff-pack",
+      "art": [
+        "/pinterest/topic-art/coordinator-v4-1.jpg",
+        "/pinterest/topic-art/coordinator-v4-2.jpg",
+        "/pinterest/topic-art/coordinator-v4-3.jpg",
+        "/pinterest/topic-art/coordinator-v4-4.jpg",
+        "/pinterest/topic-art/coordinator-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "coordinator"
+    },
+    {
+      "path": "/wedding-alcohol-calculator",
+      "art": [
+        "/pinterest/topic-art/wedding-day-v4-1.jpg",
+        "/pinterest/topic-art/wedding-day-v4-2.jpg",
+        "/pinterest/topic-art/wedding-day-v4-3.jpg",
+        "/pinterest/topic-art/wedding-day-v4-4.jpg",
+        "/pinterest/topic-art/wedding-day-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "wedding-day"
+    },
+    {
+      "path": "/wedding-contract-checklist",
+      "art": [
+        "/pinterest/topic-art/checklist-v4-1.jpg",
+        "/pinterest/topic-art/checklist-v4-2.jpg",
+        "/pinterest/topic-art/checklist-v4-3.jpg",
+        "/pinterest/topic-art/checklist-v4-4.jpg",
+        "/pinterest/topic-art/checklist-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "checklist"
+    },
+    {
+      "path": "/wedding-mc-script",
+      "art": [
+        "/pinterest/topic-art/wedding-day-v4-1.jpg",
+        "/pinterest/topic-art/wedding-day-v4-2.jpg",
+        "/pinterest/topic-art/wedding-day-v4-3.jpg",
+        "/pinterest/topic-art/wedding-day-v4-4.jpg",
+        "/pinterest/topic-art/wedding-day-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "wedding-day"
+    },
+    {
+      "path": "/wedding-vendor-tipping-guide",
+      "art": [
+        "/pinterest/topic-art/coordinator-v4-1.jpg",
+        "/pinterest/topic-art/coordinator-v4-2.jpg",
+        "/pinterest/topic-art/coordinator-v4-3.jpg",
+        "/pinterest/topic-art/coordinator-v4-4.jpg",
+        "/pinterest/topic-art/coordinator-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "coordinator"
     }
   ],
   "variants": [
@@ -6397,7 +6518,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": "2027-01-20"
     },
     {
       "id": "wedding-cost-per-guest-01",
@@ -6524,7 +6645,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": "2027-01-14"
     },
     {
       "id": "wedding-cost-per-guest-03",
@@ -6586,7 +6707,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": "2027-01-20"
     },
     {
       "id": "guides-rehearsal-dinner-timeline-08",
@@ -7704,7 +7825,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-20"
+      "release_date": "2026-12-28"
     },
     {
       "id": "guides-wedding-day-timeline-17",
@@ -7717,7 +7838,7 @@
       "description": "A wedding-day timeline should coordinate people, places, vendors, dependencies, and buffers from venue access through breakdown.",
       "layout": "band-top",
       "palette": "sage",
-      "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
+      "art": "/pinterest/topic-art/wedding-day-v4-1.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
       "image": {
@@ -7725,7 +7846,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 299186,
+        "length": 203464,
         "text": [
           {
             "role": "headline",
@@ -7735,7 +7856,7 @@
             ],
             "fit": true,
             "ink": "#24302A",
-            "ground": "#EEF1EA"
+            "ground": "#DFE0D8"
           },
           {
             "role": "subline",
@@ -7745,7 +7866,7 @@
             ],
             "fit": true,
             "ink": "#46524A",
-            "ground": "#EEF1EA"
+            "ground": "#DFE0D8"
           },
           {
             "role": "brand",
@@ -7755,7 +7876,7 @@
             ],
             "fit": true,
             "ink": "#46524A",
-            "ground": "#EEF1EA"
+            "ground": "#DFE0D8"
           }
         ],
         "shape": {
@@ -7765,7 +7886,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-22"
+      "release_date": "2026-12-26"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-16",
@@ -7890,7 +8011,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-20"
+      "release_date": "2026-12-26"
     },
     {
       "id": "printable-wedding-checklist-18",
@@ -8264,7 +8385,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-20"
+      "release_date": "2026-12-26"
     },
     {
       "id": "guides-courthouse-wedding-checklist-19",
@@ -8513,7 +8634,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-19"
+      "release_date": "2026-12-25"
     },
     {
       "id": "guides-elopement-planning-checklist-19",
@@ -8575,7 +8696,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-22"
+      "release_date": "2026-12-28"
     },
     {
       "id": "guides-courthouse-wedding-checklist-20",
@@ -8637,7 +8758,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-19"
+      "release_date": "2026-12-25"
     },
     {
       "id": "guides-destination-wedding-checklist-20",
@@ -8700,7 +8821,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-19"
+      "release_date": "2026-12-25"
     },
     {
       "id": "printable-wedding-checklist-21",
@@ -8762,7 +8883,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-21"
+      "release_date": "2026-12-27"
     },
     {
       "id": "guides-courthouse-wedding-checklist-21",
@@ -8825,7 +8946,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-26"
+      "release_date": "2027-01-01"
     },
     {
       "id": "guides-destination-wedding-checklist-21",
@@ -8888,7 +9009,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-21"
+      "release_date": "2026-12-27"
     },
     {
       "id": "guides-bridal-shower-checklist-14",
@@ -9635,7 +9756,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": "2027-01-05"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-29",
@@ -9821,7 +9942,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-24"
+      "release_date": "2026-12-31"
     },
     {
       "id": "guides-day-of-coordinator-checklist-39",
@@ -9883,7 +10004,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": "2027-01-05"
     },
     {
       "id": "guides-rehearsal-dinner-timeline-31",
@@ -9945,7 +10066,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-05"
+      "release_date": "2027-01-11"
     },
     {
       "id": "guides-wedding-emergency-kit-32",
@@ -10008,7 +10129,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-23"
+      "release_date": "2026-12-30"
     },
     {
       "id": "guides-wedding-planning-timeline-27",
@@ -10131,7 +10252,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-23"
+      "release_date": "2026-12-29"
     },
     {
       "id": "products-operations-suite-37",
@@ -10194,7 +10315,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-24"
+      "release_date": "2026-12-30"
     },
     {
       "id": "guides-bridal-shower-checklist-18",
@@ -10256,7 +10377,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": "2027-01-07"
     },
     {
       "id": "guides-day-of-coordinator-checklist-40",
@@ -10319,7 +10440,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-03"
+      "release_date": "2027-01-09"
     },
     {
       "id": "guides-rehearsal-dinner-timeline-32",
@@ -10380,7 +10501,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-10"
+      "release_date": "2027-01-16"
     },
     {
       "id": "guides-wedding-emergency-kit-33",
@@ -10442,7 +10563,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": "2027-01-06"
     },
     {
       "id": "guides-wedding-planning-timeline-28",
@@ -10505,7 +10626,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-23"
+      "release_date": "2026-12-29"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-31",
@@ -10567,7 +10688,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-25"
+      "release_date": "2026-12-31"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-25",
@@ -10629,7 +10750,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": "2027-01-04"
     },
     {
       "id": "products-checklist-pdf-24",
@@ -10692,7 +10813,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-22"
+      "release_date": "2026-12-28"
     },
     {
       "id": "products-operations-suite-38",
@@ -10754,7 +10875,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": "2027-01-07"
     },
     {
       "id": "guides-bridal-shower-checklist-19",
@@ -10815,7 +10936,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": "2027-01-14"
     },
     {
       "id": "guides-day-of-coordinator-checklist-41",
@@ -10877,7 +10998,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": "2027-01-14"
     },
     {
       "id": "guides-wedding-emergency-kit-34",
@@ -10940,7 +11061,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-06"
+      "release_date": "2027-01-12"
     },
     {
       "id": "guides-wedding-planning-timeline-29",
@@ -11002,7 +11123,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-25"
+      "release_date": "2026-12-31"
     },
     {
       "id": "guides-wedding-day-timeline-22",
@@ -11064,7 +11185,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-29"
+      "release_date": "2027-01-02"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-32",
@@ -11125,7 +11246,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": "2027-01-06"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-26",
@@ -11187,7 +11308,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-25"
+      "release_date": "2026-12-30"
     },
     {
       "id": "products-checklist-pdf-25",
@@ -11250,7 +11371,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": "2027-01-02"
     },
     {
       "id": "products-operations-suite-39",
@@ -11313,7 +11434,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-07"
+      "release_date": "2027-01-13"
     },
     {
       "id": "guides-wedding-planning-timeline-30",
@@ -11376,7 +11497,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": "2027-01-06"
     },
     {
       "id": "guides-wedding-day-timeline-23",
@@ -11439,7 +11560,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-24"
+      "release_date": "2026-12-29"
     },
     {
       "id": "guides-wedding-emergency-kit-35",
@@ -11455,7 +11576,6 @@
       "art": "/pinterest/topic-art/emergency-kit-v4-5.jpg",
       "topic": "emergency-kit",
       "generation": "dw-v3",
-      "release_date": "2027-01-12",
       "image": {
         "path": "/pinterest/drip/guides-wedding-emergency-kit-35.jpg",
         "type": "image/jpeg",
@@ -11502,7 +11622,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-18"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-33",
@@ -11518,7 +11639,6 @@
       "art": "/pinterest/topic-art/rehearsal-v4-3.jpg",
       "topic": "rehearsal",
       "generation": "dw-v3",
-      "release_date": "2027-01-06",
       "image": {
         "path": "/pinterest/drip/guides-wedding-rehearsal-timeline-33.jpg",
         "type": "image/jpeg",
@@ -11565,7 +11685,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-12"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-27",
@@ -11581,7 +11702,6 @@
       "art": "/pinterest/topic-art/seating-v4-4.jpg",
       "topic": "seating",
       "generation": "dw-v3",
-      "release_date": "2027-01-01",
       "image": {
         "path": "/pinterest/drip/guides-wedding-seating-chart-accessibility-27.jpg",
         "type": "image/jpeg",
@@ -11626,7 +11746,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-07"
     },
     {
       "id": "products-checklist-pdf-26",
@@ -11642,7 +11763,6 @@
       "art": "/pinterest/topic-art/checklist-v4-5.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-29",
       "image": {
         "path": "/pinterest/drip/products-checklist-pdf-26.jpg",
         "type": "image/jpeg",
@@ -11689,7 +11809,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-04"
     },
     {
       "id": "products-operations-suite-40",
@@ -11705,7 +11826,6 @@
       "art": "/pinterest/topic-art/bundle-v4-4.jpg",
       "topic": "bundle",
       "generation": "dw-v3",
-      "release_date": "2027-01-14",
       "image": {
         "path": "/pinterest/drip/products-operations-suite-40.jpg",
         "type": "image/jpeg",
@@ -11751,7 +11871,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-20"
     },
     {
       "id": "guides-elopement-planning-checklist-22",
@@ -11767,7 +11888,6 @@
       "art": "/pinterest/topic-art/elopement-v4-1.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2026-12-27",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-22.jpg",
         "type": "image/jpeg",
@@ -11813,7 +11933,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-02"
     },
     {
       "id": "guides-wedding-planning-timeline-31",
@@ -11829,7 +11950,6 @@
       "art": "/pinterest/topic-art/planning-timeline-v4-5.jpg",
       "topic": "planning-timeline",
       "generation": "dw-v3",
-      "release_date": "2027-01-06",
       "image": {
         "path": "/pinterest/drip/guides-wedding-planning-timeline-31.jpg",
         "type": "image/jpeg",
@@ -11876,7 +11996,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-12"
     },
     {
       "id": "guides-wedding-day-timeline-24",
@@ -11892,7 +12013,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-1.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2026-12-31",
       "image": {
         "path": "/pinterest/drip/guides-wedding-day-timeline-24.jpg",
         "type": "image/jpeg",
@@ -11938,7 +12058,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-05"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-34",
@@ -11954,7 +12075,6 @@
       "art": "/pinterest/topic-art/rehearsal-v4-4.jpg",
       "topic": "rehearsal",
       "generation": "dw-v3",
-      "release_date": "2027-01-13",
       "image": {
         "path": "/pinterest/drip/guides-wedding-rehearsal-timeline-34.jpg",
         "type": "image/jpeg",
@@ -11999,7 +12119,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-19"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-28",
@@ -12015,7 +12136,6 @@
       "art": "/pinterest/topic-art/seating-v4-5.jpg",
       "topic": "seating",
       "generation": "dw-v3",
-      "release_date": "2027-01-07",
       "image": {
         "path": "/pinterest/drip/guides-wedding-seating-chart-accessibility-28.jpg",
         "type": "image/jpeg",
@@ -12061,7 +12181,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-13"
     },
     {
       "id": "products-checklist-pdf-27",
@@ -12077,7 +12198,6 @@
       "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2027-01-03",
       "image": {
         "path": "/pinterest/drip/products-checklist-pdf-27.jpg",
         "type": "image/jpeg",
@@ -12123,7 +12243,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-09"
     },
     {
       "id": "printable-wedding-checklist-22",
@@ -12139,7 +12260,6 @@
       "art": "/pinterest/topic-art/checklist-v4-5.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-26",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-22.jpg",
         "type": "image/jpeg",
@@ -12185,7 +12305,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-01"
     },
     {
       "id": "guides-elopement-planning-checklist-23",
@@ -12201,7 +12322,6 @@
       "art": "/pinterest/topic-art/elopement-v4-2.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2026-12-29",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-23.jpg",
         "type": "image/jpeg",
@@ -12246,7 +12366,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-04"
     },
     {
       "id": "guides-courthouse-wedding-checklist-22",
@@ -12262,7 +12383,6 @@
       "art": "/pinterest/topic-art/courthouse-v3-1.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-21",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-22.jpg",
         "type": "image/jpeg",
@@ -12308,7 +12428,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-27"
     },
     {
       "id": "guides-destination-wedding-checklist-22",
@@ -12324,7 +12445,6 @@
       "art": "/pinterest/topic-art/destination-v4-1.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": "2026-12-26",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-22.jpg",
         "type": "image/jpeg",
@@ -12370,7 +12490,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-01"
     },
     {
       "id": "guides-wedding-planning-timeline-32",
@@ -12386,7 +12507,6 @@
       "art": "/pinterest/topic-art/planning-timeline-v4-1.jpg",
       "topic": "planning-timeline",
       "generation": "dw-v3",
-      "release_date": "2027-01-12",
       "image": {
         "path": "/pinterest/drip/guides-wedding-planning-timeline-32.jpg",
         "type": "image/jpeg",
@@ -12433,7 +12553,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-18"
     },
     {
       "id": "guides-wedding-day-timeline-25",
@@ -12449,7 +12570,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-2.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2027-01-05",
       "image": {
         "path": "/pinterest/drip/guides-wedding-day-timeline-25.jpg",
         "type": "image/jpeg",
@@ -12496,7 +12616,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-11"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-29",
@@ -12512,7 +12633,6 @@
       "art": "/pinterest/topic-art/seating-v4-2.jpg",
       "topic": "seating",
       "generation": "dw-v3",
-      "release_date": "2027-01-13",
       "image": {
         "path": "/pinterest/drip/guides-wedding-seating-chart-accessibility-29.jpg",
         "type": "image/jpeg",
@@ -12558,7 +12678,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-19"
     },
     {
       "id": "products-checklist-pdf-28",
@@ -12574,7 +12695,6 @@
       "art": "/pinterest/topic-art/checklist-v4-5.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2027-01-07",
       "image": {
         "path": "/pinterest/drip/products-checklist-pdf-28.jpg",
         "type": "image/jpeg",
@@ -12620,7 +12740,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-13"
     },
     {
       "id": "printable-wedding-checklist-23",
@@ -12636,7 +12757,6 @@
       "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-28",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-23.jpg",
         "type": "image/jpeg",
@@ -12683,7 +12803,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-03"
     },
     {
       "id": "guides-elopement-planning-checklist-24",
@@ -12699,7 +12820,6 @@
       "art": "/pinterest/topic-art/elopement-v4-3.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2027-01-03",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-24.jpg",
         "type": "image/jpeg",
@@ -12744,7 +12864,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-09"
     },
     {
       "id": "guides-courthouse-wedding-checklist-23",
@@ -12760,7 +12881,6 @@
       "art": "/pinterest/topic-art/courthouse-v3-2.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-28",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-23.jpg",
         "type": "image/jpeg",
@@ -12805,7 +12925,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-03"
     },
     {
       "id": "guides-destination-wedding-checklist-23",
@@ -12821,7 +12942,6 @@
       "art": "/pinterest/topic-art/destination-v4-2.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": "2026-12-28",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-23.jpg",
         "type": "image/jpeg",
@@ -12866,7 +12986,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-03"
     },
     {
       "id": "guides-wedding-day-timeline-26",
@@ -12882,7 +13003,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-3.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2027-01-10",
       "image": {
         "path": "/pinterest/drip/guides-wedding-day-timeline-26.jpg",
         "type": "image/jpeg",
@@ -12927,7 +13047,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-16"
     },
     {
       "id": "products-checklist-pdf-29",
@@ -12943,7 +13064,6 @@
       "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2027-01-13",
       "image": {
         "path": "/pinterest/drip/products-checklist-pdf-29.jpg",
         "type": "image/jpeg",
@@ -12990,7 +13110,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-19"
     },
     {
       "id": "printable-wedding-checklist-24",
@@ -13006,7 +13127,6 @@
       "art": "/pinterest/topic-art/checklist-v4-2.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2027-01-02",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-24.jpg",
         "type": "image/jpeg",
@@ -13052,7 +13172,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-08"
     },
     {
       "id": "guides-elopement-planning-checklist-25",
@@ -13068,7 +13189,6 @@
       "art": "/pinterest/topic-art/elopement-v4-4.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2027-01-05",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-25.jpg",
         "type": "image/jpeg",
@@ -13114,7 +13234,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-11"
     },
     {
       "id": "guides-courthouse-wedding-checklist-24",
@@ -13130,7 +13251,6 @@
       "art": "/pinterest/topic-art/courthouse-v2-1.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2027-01-02",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-24.jpg",
         "type": "image/jpeg",
@@ -13175,7 +13295,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-08"
     },
     {
       "id": "guides-destination-wedding-checklist-24",
@@ -13191,7 +13312,6 @@
       "art": "/pinterest/topic-art/destination-v4-3.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": "2027-01-02",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-24.jpg",
         "type": "image/jpeg",
@@ -13237,7 +13357,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-08"
     },
     {
       "id": "printable-wedding-checklist-25",
@@ -13253,7 +13374,6 @@
       "art": "/pinterest/topic-art/checklist-v4-3.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2027-01-04",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-25.jpg",
         "type": "image/jpeg",
@@ -13299,7 +13419,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-10"
     },
     {
       "id": "guides-elopement-planning-checklist-26",
@@ -13315,7 +13436,6 @@
       "art": "/pinterest/topic-art/elopement-v4-5.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2027-01-10",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-26.jpg",
         "type": "image/jpeg",
@@ -13360,7 +13480,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-16"
     },
     {
       "id": "guides-courthouse-wedding-checklist-25",
@@ -13376,7 +13497,6 @@
       "art": "/pinterest/topic-art/courthouse-v2-2.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2027-01-04",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-25.jpg",
         "type": "image/jpeg",
@@ -13422,7 +13542,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-10"
     },
     {
       "id": "guides-destination-wedding-checklist-25",
@@ -13438,7 +13559,6 @@
       "art": "/pinterest/topic-art/destination-v3-1.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": "2027-01-04",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-25.jpg",
         "type": "image/jpeg",
@@ -13484,7 +13604,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-10"
     },
     {
       "id": "printable-wedding-checklist-26",
@@ -13500,7 +13621,6 @@
       "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2027-01-09",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-26.jpg",
         "type": "image/jpeg",
@@ -13546,7 +13666,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-15"
     },
     {
       "id": "guides-elopement-planning-checklist-27",
@@ -13562,7 +13683,6 @@
       "art": "/pinterest/topic-art/elopement-v4-1.jpg",
       "topic": "elopement",
       "generation": "dw-v3",
-      "release_date": "2027-01-12",
       "image": {
         "path": "/pinterest/drip/guides-elopement-planning-checklist-27.jpg",
         "type": "image/jpeg",
@@ -13607,7 +13727,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-18"
     },
     {
       "id": "guides-courthouse-wedding-checklist-26",
@@ -13623,7 +13744,6 @@
       "art": "/pinterest/topic-art/courthouse-v4-1.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2027-01-09",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-26.jpg",
         "type": "image/jpeg",
@@ -13668,7 +13788,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-15"
     },
     {
       "id": "guides-destination-wedding-checklist-26",
@@ -13684,7 +13805,6 @@
       "art": "/pinterest/topic-art/destination-v3-2.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": "2027-01-09",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-26.jpg",
         "type": "image/jpeg",
@@ -13730,7 +13850,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-15"
     },
     {
       "id": "printable-wedding-checklist-27",
@@ -13746,7 +13867,6 @@
       "art": "/pinterest/topic-art/checklist-v4-5.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2027-01-11",
       "image": {
         "path": "/pinterest/drip/printable-wedding-checklist-27.jpg",
         "type": "image/jpeg",
@@ -13793,7 +13913,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-17"
     },
     {
       "id": "guides-courthouse-wedding-checklist-27",
@@ -13809,7 +13930,6 @@
       "art": "/pinterest/topic-art/courthouse-v4-2.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2027-01-11",
       "image": {
         "path": "/pinterest/drip/guides-courthouse-wedding-checklist-27.jpg",
         "type": "image/jpeg",
@@ -13855,7 +13975,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-17"
     },
     {
       "id": "guides-destination-wedding-checklist-27",
@@ -13871,7 +13992,6 @@
       "art": "/pinterest/topic-art/destination-v2-1.jpg",
       "topic": "destination",
       "generation": "dw-v3",
-      "release_date": "2027-01-11",
       "image": {
         "path": "/pinterest/drip/guides-destination-wedding-checklist-27.jpg",
         "type": "image/jpeg",
@@ -13916,7 +14036,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2027-01-17"
     },
     {
       "id": "printable-wedding-checklist-28",
@@ -14037,6 +14158,1122 @@
         "shape": {
           "layout": "band-top",
           "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "day-of-coordinator-01",
+      "seq": 403,
+      "path": "/day-of-coordinator",
+      "eyebrow": "DAY-OF COORDINATOR",
+      "headline": "Day of wedding coordinator",
+      "subline": "What they do in the last weeks",
+      "title": "Day of Wedding Coordinator: What They Do Before and On the Day",
+      "description": "A day-of coordinator takes over in the last few weeks: they confirm every vendor arrival time and contact, build the minute-by-minute run of show, walk the venue and run the day.",
+      "layout": "band-top",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/coordinator-v4-5.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-19",
+      "image": {
+        "path": "/pinterest/drip/day-of-coordinator-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 228571,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Day of wedding",
+              "coordinator"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E5E7DE"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "What they do in the last weeks"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E5E7DE"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E5E7DE"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "day-of-coordinator-02",
+      "seq": 404,
+      "path": "/day-of-coordinator",
+      "eyebrow": "DAY-OF COORDINATOR",
+      "headline": "Day of coordinator",
+      "subline": "Hand over three things in writing",
+      "title": "Day of Coordinator: How a Friend Can Cover the Job",
+      "description": "If a day-of coordinator is not in the budget, a calm friend can cover it with the timeline, every vendor name and phone number, and who decides what when something goes wrong in writing.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/coordinator-v4-1.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-22",
+      "image": {
+        "path": "/pinterest/drip/day-of-coordinator-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 152465,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Day of coordinator"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F2EBDB"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Hand over three things in writing"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EBDB"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EBDB"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.788,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "name-change-after-marriage-01",
+      "seq": 405,
+      "path": "/name-change-after-marriage",
+      "eyebrow": "NAME CHANGE",
+      "headline": "Name change after marriage",
+      "subline": "Social Security first, then ID",
+      "title": "Name Change After Marriage: The Order That Usually Works",
+      "description": "Start with certified copies of your marriage certificate, change your name with Social Security first, then your licence or state ID, passport, bank and the rest. General information, not legal advice.",
+      "layout": "band-low",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/courthouse-v4-3.jpg",
+      "topic": "courthouse",
+      "generation": "dw-v3",
+      "release_date": "2026-12-19",
+      "image": {
+        "path": "/pinterest/drip/name-change-after-marriage-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 221612,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Name change",
+              "after marriage"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F3F1EC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Social Security first, then ID"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F3F1EC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F3F1EC"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "name-change-after-marriage-02",
+      "seq": 406,
+      "path": "/name-change-after-marriage",
+      "eyebrow": "NAME CHANGE",
+      "headline": "How to change your name after marriage",
+      "subline": "Certified copies of the certificate first",
+      "title": "How to Change Your Name After Marriage: Start With Certified Copies",
+      "description": "Almost every step asks for a certified copy of your marriage certificate. Social Security asks you to wait at least 30 days after the marriage; licence and ID rules vary by state.",
+      "layout": "band-frame",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/courthouse-v4-1.jpg",
+      "topic": "courthouse",
+      "generation": "dw-v3",
+      "release_date": "2026-12-22",
+      "image": {
+        "path": "/pinterest/drip/name-change-after-marriage-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 236465,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "How to change your",
+              "name after marriage"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#EDE0DA"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Certified copies of",
+              "the certificate first"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#EDE0DA"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#EDE0DA"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.61,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-closeout-kit-01",
+      "seq": 407,
+      "path": "/products/closeout-kit",
+      "eyebrow": "AFTER THE WEDDING",
+      "headline": "After wedding checklist",
+      "subline": "The first ninety days, week by week",
+      "title": "After Wedding Checklist: The First 90 Days in Order",
+      "description": "A 10-page printable kit for the first 90 days after the wedding: thank-you notes, returns and final payments, a photo backup plan, name-change steps and a budget closeout.",
+      "layout": "band-frame",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/courthouse-v3-1.jpg",
+      "topic": "courthouse",
+      "generation": "dw-v3",
+      "release_date": "2026-12-19",
+      "image": {
+        "path": "/pinterest/drip/products-closeout-kit-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 106466,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "After wedding",
+              "checklist"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F2EFEC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The first ninety days, week by week"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F2EFEC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F2EFEC"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-closeout-kit-02",
+      "seq": 408,
+      "path": "/products/closeout-kit",
+      "eyebrow": "AFTER THE WEDDING",
+      "headline": "Things to do after the wedding",
+      "subline": "Thank-yous, returns and photo backup",
+      "title": "Things to Do After the Wedding: Thank-yous, Returns, Backups",
+      "description": "A thank-you note tracker, returns and deposits due back, final payments checked against the contract, vendor reviews, and photo and video backup in two places.",
+      "layout": "band-top",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/courthouse-v3-2.jpg",
+      "topic": "courthouse",
+      "generation": "dw-v3",
+      "release_date": "2026-12-22",
+      "image": {
+        "path": "/pinterest/drip/products-closeout-kit-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 137895,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Things to do",
+              "after the wedding"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F6EBE5"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Thank-yous, returns",
+              "and photo backup"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F6EBE5"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F6EBE5"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-contract-red-flag-pack-01",
+      "seq": 409,
+      "path": "/products/contract-red-flag-pack",
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Wedding contract red flags",
+      "subline": "Twenty checks before you sign",
+      "title": "Wedding Contract Red Flags: 20 Checks Before You Sign",
+      "description": "A 12-page printable checklist: 20 checks for every vendor contract, a page for each kind of vendor with the red flags worth a question, and email wording that gets answers in writing.",
+      "layout": "band-top",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/products-contract-red-flag-pack-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 236240,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "contract red flags"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F7F5F0"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Twenty checks before you sign"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7F5F0"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7F5F0"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-contract-red-flag-pack-02",
+      "seq": 410,
+      "path": "/products/contract-red-flag-pack",
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Vendor contract red flags",
+      "subline": "Find the real total of each quote",
+      "title": "Vendor Contract Red Flags: Find the Real Total of Every Quote",
+      "description": "A tracker for each quote real total with service charge, tax, gratuity and fees, plus payment dates, so you know what a vendor contract costs before you sign.",
+      "layout": "band-low",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/checklist-v4-3.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-23",
+      "image": {
+        "path": "/pinterest/drip/products-contract-red-flag-pack-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 177550,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Vendor contract",
+              "red flags"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F3E8E4"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Find the real total of each quote"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F3E8E4"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F3E8E4"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-day-of-handoff-pack-01",
+      "seq": 411,
+      "path": "/products/day-of-handoff-pack",
+      "eyebrow": "WEDDING DAY",
+      "headline": "Wedding day handoff",
+      "subline": "Run of show, contacts, MC, DJ",
+      "title": "Wedding Day Handoff: Run of Show, Contacts and Cue Sheets",
+      "description": "A 12-page printable pack for handing the day to your coordinator, MC and DJ: run of show, contact sheet, vendor arrivals, MC script and DJ cue sheet.",
+      "layout": "band-top",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/coordinator-v4-2.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/products-day-of-handoff-pack-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 350836,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding day handoff"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F2F0E9"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Run of show, contacts, MC, DJ"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F2F0E9"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F2F0E9"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.788,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "products-day-of-handoff-pack-02",
+      "seq": 412,
+      "path": "/products/day-of-handoff-pack",
+      "eyebrow": "WEDDING DAY",
+      "headline": "Wedding day of coordinator packet",
+      "subline": "One number per role, one cue each",
+      "title": "Wedding Day of Coordinator Packet: A Printable Handoff",
+      "description": "The run of show gives every moment a time, a lead and a cue, the contact sheet gives one number per role, and the DJ sheet lists must-play and do-not-play songs.",
+      "layout": "band-low",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/coordinator-v4-3.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-23",
+      "image": {
+        "path": "/pinterest/drip/products-day-of-handoff-pack-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 384457,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding day of",
+              "coordinator packet"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F6EBE6"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "One number per role, one cue each"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F6EBE6"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F6EBE6"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-alcohol-calculator-01",
+      "seq": 413,
+      "path": "/wedding-alcohol-calculator",
+      "eyebrow": "WEDDING BAR",
+      "headline": "Wedding alcohol calculator",
+      "subline": "Guests times hours, then the mix",
+      "title": "Wedding Alcohol Calculator: Bottles of Wine, Beer and Liquor",
+      "description": "A common rule of thumb is one drink per guest per hour. Work out wine, beer, liquor and champagne from your guest count and hours, then check whether the venue takes returns.",
+      "layout": "band-low",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/wedding-day-v4-3.jpg",
+      "topic": "wedding-day",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/wedding-alcohol-calculator-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 231343,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding alcohol",
+              "calculator"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#EFECE4"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Guests times hours, then the mix"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#EFECE4"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#EFECE4"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-alcohol-calculator-02",
+      "seq": 414,
+      "path": "/wedding-alcohol-calculator",
+      "eyebrow": "WEDDING BAR",
+      "headline": "How much alcohol for a wedding",
+      "subline": "About five drinks a guest",
+      "title": "How Much Alcohol for a Wedding: A Rule of Thumb You Can Check",
+      "description": "The rule of thumb in The Knot bar guide is about five drinks a guest over a typical evening, with a bottle of wine counted as about 5 glasses. Adjust it for your guests.",
+      "layout": "band-frame",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
+      "topic": "wedding-day",
+      "generation": "dw-v3",
+      "release_date": "2026-12-23",
+      "image": {
+        "path": "/pinterest/drip/wedding-alcohol-calculator-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 276612,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "How much alcohol",
+              "for a wedding"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F7ECE6"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "About five drinks a guest"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F7ECE6"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F7ECE6"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-contract-checklist-01",
+      "seq": 415,
+      "path": "/wedding-contract-checklist",
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Wedding contract checklist",
+      "subline": "Money first, then what if plans change",
+      "title": "Wedding Contract Checklist: What to Check Before You Sign",
+      "description": "Check the total, the deposit, when each payment is due and any service charge or tax, then cancellation, a moved date, bad weather and who replaces a vendor who cannot come.",
+      "layout": "band-low",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/checklist-v4-5.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-21",
+      "image": {
+        "path": "/pinterest/drip/wedding-contract-checklist-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 179172,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding",
+              "contract checklist"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F3EFEA"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Money first, then what if plans change"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F3EFEA"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F3EFEA"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-contract-checklist-02",
+      "seq": 416,
+      "path": "/wedding-contract-checklist",
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Wedding vendor contract checklist",
+      "subline": "Ask in writing before you sign",
+      "title": "Wedding Vendor Contract Checklist: Questions to Ask in Writing",
+      "description": "A checklist of questions, not legal advice. For a large contract or anything you do not understand, ask the vendor in writing or have a lawyer look at it.",
+      "layout": "band-frame",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/checklist-v4-1.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/wedding-contract-checklist-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 133069,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding vendor",
+              "contract checklist"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F5EBE5"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Ask in writing before you sign"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F5EBE5"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F5EBE5"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-mc-script-01",
+      "seq": 417,
+      "path": "/wedding-mc-script",
+      "eyebrow": "WEDDING MC",
+      "headline": "Wedding MC script",
+      "subline": "Welcome to last call, in order",
+      "title": "Wedding MC Script: Reception Announcements in Order",
+      "description": "An MC script in reception order: welcome, entrances, dinner, toasts, first dance, cake and last call, with sample lines and what to confirm first.",
+      "layout": "band-frame",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/wedding-day-v4-3.jpg",
+      "topic": "wedding-day",
+      "generation": "dw-v3",
+      "release_date": "2026-12-21",
+      "image": {
+        "path": "/pinterest/drip/wedding-mc-script-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 243605,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding MC script"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E0E2DA"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Welcome to last call, in order"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E0E2DA"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E0E2DA"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.703,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-mc-script-02",
+      "seq": 418,
+      "path": "/wedding-mc-script",
+      "eyebrow": "WEDDING MC",
+      "headline": "Wedding emcee script",
+      "subline": "Keep each announcement under a minute",
+      "title": "Wedding Emcee Script: Keep Each Announcement Under a Minute",
+      "description": "Say who is speaking or what is happening, where guests should look and what comes next. Get the timeline and every name pronounced correctly before the day.",
+      "layout": "band-top",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
+      "topic": "wedding-day",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/wedding-mc-script-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 296131,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding emcee script"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F6EFE2"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Keep each announcement",
+              "under a minute"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F6EFE2"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F6EFE2"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.754,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-vendor-tipping-guide-01",
+      "seq": 419,
+      "path": "/wedding-vendor-tipping-guide",
+      "eyebrow": "VENDOR TIPS",
+      "headline": "Wedding vendor tipping guide",
+      "subline": "Check the contract before you tip",
+      "title": "Wedding Vendor Tipping Guide: Who to Tip and How Much",
+      "description": "Ranges for each wedding vendor from a dated published guide. Tipping is a thank-you, not a requirement, and a contract that already adds a service charge may not need an extra tip.",
+      "layout": "band-frame",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/coordinator-v4-2.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-21",
+      "image": {
+        "path": "/pinterest/drip/wedding-vendor-tipping-guide-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 307048,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding vendor",
+              "tipping guide"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F1EEE7"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Check the contract before you tip"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F1EEE7"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F1EEE7"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "wedding-vendor-tipping-guide-02",
+      "seq": 420,
+      "path": "/wedding-vendor-tipping-guide",
+      "eyebrow": "VENDOR TIPS",
+      "headline": "How much to tip wedding vendors",
+      "subline": "Labelled envelopes, one person to hand out",
+      "title": "How Much to Tip Wedding Vendors: Labelled Envelopes for the Day",
+      "description": "Put each tip in a labelled envelope and give them to one person, usually a parent or whoever runs the day, to hand out at the end of each vendor work.",
+      "layout": "band-top",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/coordinator-v4-3.jpg",
+      "topic": "coordinator",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/wedding-vendor-tipping-guide-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 339925,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "How much to tip",
+              "wedding vendors"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F3E9E4"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Labelled envelopes,",
+              "one person to hand out"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F3E9E4"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F3E9E4"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
           "bands": 1,
           "brand": "Dream Wedding"
         }

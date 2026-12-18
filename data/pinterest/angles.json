@@ -668,5 +668,149 @@
       "title": "Wedding Budget Tradeoffs: The Savings That Cost More",
       "description": "Several classic savings are net-negative once the replacement is priced: swapping a bar package for a self-supplied bar adds corkage, licensing, staffing, glassware, ice and insurance."
     }
+  ],
+  "/day-of-coordinator": [
+    {
+      "eyebrow": "DAY-OF COORDINATOR",
+      "headline": "Day of wedding coordinator",
+      "subline": "What they do in the last weeks",
+      "title": "Day of Wedding Coordinator: What They Do Before and On the Day",
+      "description": "A day-of coordinator takes over in the last few weeks: they confirm every vendor arrival time and contact, build the minute-by-minute run of show, walk the venue and run the day."
+    },
+    {
+      "eyebrow": "DAY-OF COORDINATOR",
+      "headline": "Day of coordinator",
+      "subline": "Hand over three things in writing",
+      "title": "Day of Coordinator: How a Friend Can Cover the Job",
+      "description": "If a day-of coordinator is not in the budget, a calm friend can cover it with the timeline, every vendor name and phone number, and who decides what when something goes wrong in writing."
+    }
+  ],
+  "/wedding-mc-script": [
+    {
+      "eyebrow": "WEDDING MC",
+      "headline": "Wedding MC script",
+      "subline": "Welcome to last call, in order",
+      "title": "Wedding MC Script: Reception Announcements in Order",
+      "description": "An MC script in reception order: welcome, entrances, dinner, toasts, first dance, cake and last call, with sample lines and what to confirm first."
+    },
+    {
+      "eyebrow": "WEDDING MC",
+      "headline": "Wedding emcee script",
+      "subline": "Keep each announcement under a minute",
+      "title": "Wedding Emcee Script: Keep Each Announcement Under a Minute",
+      "description": "Say who is speaking or what is happening, where guests should look and what comes next. Get the timeline and every name pronounced correctly before the day."
+    }
+  ],
+  "/wedding-alcohol-calculator": [
+    {
+      "eyebrow": "WEDDING BAR",
+      "headline": "Wedding alcohol calculator",
+      "subline": "Guests times hours, then the mix",
+      "title": "Wedding Alcohol Calculator: Bottles of Wine, Beer and Liquor",
+      "description": "A common rule of thumb is one drink per guest per hour. Work out wine, beer, liquor and champagne from your guest count and hours, then check whether the venue takes returns."
+    },
+    {
+      "eyebrow": "WEDDING BAR",
+      "headline": "How much alcohol for a wedding",
+      "subline": "About five drinks a guest",
+      "title": "How Much Alcohol for a Wedding: A Rule of Thumb You Can Check",
+      "description": "The rule of thumb in The Knot bar guide is about five drinks a guest over a typical evening, with a bottle of wine counted as about 5 glasses. Adjust it for your guests."
+    }
+  ],
+  "/wedding-vendor-tipping-guide": [
+    {
+      "eyebrow": "VENDOR TIPS",
+      "headline": "Wedding vendor tipping guide",
+      "subline": "Check the contract before you tip",
+      "title": "Wedding Vendor Tipping Guide: Who to Tip and How Much",
+      "description": "Ranges for each wedding vendor from a dated published guide. Tipping is a thank-you, not a requirement, and a contract that already adds a service charge may not need an extra tip."
+    },
+    {
+      "eyebrow": "VENDOR TIPS",
+      "headline": "How much to tip wedding vendors",
+      "subline": "Labelled envelopes, one person to hand out",
+      "title": "How Much to Tip Wedding Vendors: Labelled Envelopes for the Day",
+      "description": "Put each tip in a labelled envelope and give them to one person, usually a parent or whoever runs the day, to hand out at the end of each vendor work."
+    }
+  ],
+  "/wedding-contract-checklist": [
+    {
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Wedding contract checklist",
+      "subline": "Money first, then what if plans change",
+      "title": "Wedding Contract Checklist: What to Check Before You Sign",
+      "description": "Check the total, the deposit, when each payment is due and any service charge or tax, then cancellation, a moved date, bad weather and who replaces a vendor who cannot come."
+    },
+    {
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Wedding vendor contract checklist",
+      "subline": "Ask in writing before you sign",
+      "title": "Wedding Vendor Contract Checklist: Questions to Ask in Writing",
+      "description": "A checklist of questions, not legal advice. For a large contract or anything you do not understand, ask the vendor in writing or have a lawyer look at it."
+    }
+  ],
+  "/name-change-after-marriage": [
+    {
+      "eyebrow": "NAME CHANGE",
+      "headline": "Name change after marriage",
+      "subline": "Social Security first, then ID",
+      "title": "Name Change After Marriage: The Order That Usually Works",
+      "description": "Start with certified copies of your marriage certificate, change your name with Social Security first, then your licence or state ID, passport, bank and the rest. General information, not legal advice."
+    },
+    {
+      "eyebrow": "NAME CHANGE",
+      "headline": "How to change your name after marriage",
+      "subline": "Certified copies of the certificate first",
+      "title": "How to Change Your Name After Marriage: Start With Certified Copies",
+      "description": "Almost every step asks for a certified copy of your marriage certificate. Social Security asks you to wait at least 30 days after the marriage; licence and ID rules vary by state."
+    }
+  ],
+  "/products/day-of-handoff-pack": [
+    {
+      "eyebrow": "WEDDING DAY",
+      "headline": "Wedding day handoff",
+      "subline": "Run of show, contacts, MC, DJ",
+      "title": "Wedding Day Handoff: Run of Show, Contacts and Cue Sheets",
+      "description": "A 12-page printable pack for handing the day to your coordinator, MC and DJ: run of show, contact sheet, vendor arrivals, MC script and DJ cue sheet."
+    },
+    {
+      "eyebrow": "WEDDING DAY",
+      "headline": "Wedding day of coordinator packet",
+      "subline": "One number per role, one cue each",
+      "title": "Wedding Day of Coordinator Packet: A Printable Handoff",
+      "description": "The run of show gives every moment a time, a lead and a cue, the contact sheet gives one number per role, and the DJ sheet lists must-play and do-not-play songs."
+    }
+  ],
+  "/products/contract-red-flag-pack": [
+    {
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Wedding contract red flags",
+      "subline": "Twenty checks before you sign",
+      "title": "Wedding Contract Red Flags: 20 Checks Before You Sign",
+      "description": "A 12-page printable checklist: 20 checks for every vendor contract, a page for each kind of vendor with the red flags worth a question, and email wording that gets answers in writing."
+    },
+    {
+      "eyebrow": "VENDOR CONTRACTS",
+      "headline": "Vendor contract red flags",
+      "subline": "Find the real total of each quote",
+      "title": "Vendor Contract Red Flags: Find the Real Total of Every Quote",
+      "description": "A tracker for each quote real total with service charge, tax, gratuity and fees, plus payment dates, so you know what a vendor contract costs before you sign."
+    }
+  ],
+  "/products/closeout-kit": [
+    {
+      "eyebrow": "AFTER THE WEDDING",
+      "headline": "After wedding checklist",
+      "subline": "The first ninety days, week by week",
+      "title": "After Wedding Checklist: The First 90 Days in Order",
+      "description": "A 10-page printable kit for the first 90 days after the wedding: thank-you notes, returns and final payments, a photo backup plan, name-change steps and a budget closeout."
+    },
+    {
+      "eyebrow": "AFTER THE WEDDING",
+      "headline": "Things to do after the wedding",
+      "subline": "Thank-yous, returns and photo backup",
+      "title": "Things to Do After the Wedding: Thank-yous, Returns, Backups",
+      "description": "A thank-you note tracker, returns and deposits due back, final payments checked against the contract, vendor reviews, and photo and video backup in two places."
+    }
   ]
 }
