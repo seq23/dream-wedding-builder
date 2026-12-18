@@ -7,8 +7,8 @@
 // Brand-agnostic: the same file runs in dream-wedding-builder and approvalprep; each repo's
 // scripts/brand_social/queue_posts.mjs passes its plan, its posts and its site.
 //
-// Named stops (each prints `NAMED STOP: <CODE> - why` and exits 1, so the run is red and the
-// Boss OS run watcher shows it): BUFFER_TOKEN_MISSING, BUFFER_TOKEN_REFUSED (401/403),
+// Named stops print `NAMED STOP: <CODE> - why`; expected holds exit 0 and failures exit 1.
+// Codes include BUFFER_TOKEN_MISSING, BUFFER_TOKEN_REFUSED (401/403),
 // BUFFER_READ_FAILED, BUFFER_CHANNEL_MISSING, BUFFER_QUEUE_FULL (no room on any channel
 // at the weekly run: last week's posts did not go out), BRAND_SOCIAL_MEDIA_NOT_LIVE,
 // BUFFER_POST_REFUSED, BRAND_SOCIAL_EXHAUSTED (no unposted carousel left).
@@ -18,7 +18,7 @@ export const API = 'https://api.buffer.com';
 export const TOKEN_ENV = 'BUFFER_BRANDS_ACCESS_TOKEN';
 
 export class NamedStop extends Error {
-  constructor(code, why) { super(`${code} - ${why}`); this.code = code; }
+  constructor(code, why, exitCode = 1) { super(`${code} - ${why}`); this.code = code; this.exitCode = exitCode; }
 }
 
 export function bufferClient(token, fetchImpl = fetch) {
@@ -79,13 +79,19 @@ export async function createPost(call, input) {
 }
 
 /** Every media URL of a post answers 200, waiting at most `waitMs` for a deploy to land. */
-export async function waitLive(urls, { waitMs = 12 * 60_000, everyMs = 30_000, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+export async function waitLive(urls, { waitMs = 12 * 60_000, everyMs = 30_000, deferMissing = false, fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  if (!urls.length) throw new NamedStop('BRAND_SOCIAL_NO_MEDIA', 'the selected posts supplied zero media URLs');
   const until = Date.now() + waitMs;
   for (;;) {
     const codes = await Promise.all(urls.map((u) => fetchImpl(u, { method: 'HEAD' }).then((r) => r.status, () => 0)));
     const dead = urls.filter((_, i) => codes[i] !== 200);
     if (!dead.length) return;
-    if (Date.now() >= until) throw new NamedStop('BRAND_SOCIAL_MEDIA_NOT_LIVE', `${dead.length} file(s) not served yet, e.g. ${dead[0]}`);
+    if (Date.now() >= until) {
+      const awaitingDeploy = deferMissing && codes.every((code) => code === 200 || code === 404);
+      const observed = [...new Set(codes.filter((code) => code !== 200))].join(', ');
+      const next = awaitingDeploy ? '; the next scheduled queue pass will check again' : '';
+      throw new NamedStop('BRAND_SOCIAL_MEDIA_NOT_LIVE', `${dead.length} file(s) not served yet (statuses ${observed}), e.g. ${dead[0]}${next}`, awaitingDeploy ? 0 : 1);
+    }
     await sleep(everyMs);
   }
 }

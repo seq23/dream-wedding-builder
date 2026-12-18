@@ -6,11 +6,13 @@ name: Brand social posts (weekly)
 # `enabled`. Off, both steps print an OUTPUT ... OFF line and nothing is drawn or queued.
 # On: draw this week's posts into public/social, commit (Workers Builds deploys them),
 # then queue them in Buffer once the files are live (scripts/brand_social/queue_posts.mjs).
-# Every failure is a NAMED STOP and a red run (BUFFER_TOKEN_MISSING, BUFFER_TOKEN_REFUSED,
-# BUFFER_QUEUE_FULL, BRAND_SOCIAL_MEDIA_NOT_LIVE, BUFFER_POST_REFUSED, ...).
+# If the new public assets are still deploying, the first pass leaves Buffer alone.
+# The Wednesday queue-only pass checks the same weekly candidates after the deploy window.
 on:
   schedule:
     - cron: '30 7 * * 1'  # Mondays 07:30 America/Chicago
+      timezone: America/Chicago
+    - cron: '30 7 * * 3'  # Wednesday fallback after the media deploy window
       timezone: America/Chicago
   workflow_dispatch:
 
@@ -26,6 +28,9 @@ jobs:
     environment: reviewed-main
     timeout-minutes: 30  # ~3 min to draw, up to 12 min waiting for the deploy; fault detector
     runs-on: ubuntu-24.04
+    env:
+      QUEUE_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule == '30 7 * * 3' && '1' || '0' }}
+      BRAND_SOCIAL_DEFER_MEDIA: ${{ github.event_name == 'schedule' && github.event.schedule == '30 7 * * 1' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -37,7 +42,7 @@ jobs:
         id: on
         run: echo "enabled=$(node -p "require('./data/brand-social/plan.json').enabled === true")" >> "$GITHUB_OUTPUT"
       - name: Browser and ffmpeg for drawing
-        if: steps.on.outputs.enabled == 'true'
+        if: env.QUEUE_ONLY == '0' && steps.on.outputs.enabled == 'true'
         timeout-minutes: 8  # ~1 min normally; an apt stall is a fault, not a wait (18 Nov 2026 run sat 16 min)
         run: |
           # The runner image ships Chrome and its libraries, so only the headless shell is fetched;
@@ -48,10 +53,11 @@ jobs:
           command -v ffmpeg || { npm i --no-save --no-audit --no-fund ffmpeg-static@5.2.0 && echo "$PWD/node_modules/ffmpeg-static" >> "$GITHUB_PATH"; }
           PATH="$PWD/node_modules/ffmpeg-static:$PATH" ffmpeg -hide_banner -version | head -1
       - name: Draw this week's posts
+        if: env.QUEUE_ONLY == '0'
         timeout-minutes: 10
         run: node scripts/brand_social/queue_posts.mjs --render
       - name: Commit the drawn posts (deploys them)
-        if: steps.on.outputs.enabled == 'true'
+        if: env.QUEUE_ONLY == '0' && steps.on.outputs.enabled == 'true'
         run: |
           git config user.name 'dream-wedding-brand-social-bot'
           git config user.email 'actions@users.noreply.github.com'
