@@ -46,7 +46,7 @@
         },
         {
           "path": "DWB-BUDGET-001_v2.0.0.xlsx",
-          "sha256": "3ed621c4466ca3c8f9667a6fb4a794d9cd4c5c9db327ae222b406728b892d501",
+          "sha256": "9e6d21bb75415b53e036ce4474219bcb1654730accf851488d2307fe035c9df2",
           "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
           "delivery": "private-r2-required"
         }
@@ -121,8 +121,14 @@
         },
         {
           "path": "DWB-SUITE-001_complete_v2.0.0.zip",
-          "sha256": "49a1c6c82949bc482b4b232b9c9d3a89afbc80d7a129e297cd3b1288b4f6c3ef",
+          "sha256": "1f20f11880279041b724ebbef1f472595d6a1a393a951e24b037f8ada75cccb1",
           "content_type": "application/zip",
+          "delivery": "private-r2-required"
+        },
+        {
+          "path": "DWB-HANDOFF-001_v1.0.0.pdf",
+          "sha256": "6685bce4320ecaf441a67dfe16c178adac08ef1d4dda47540fa78173ffcbde00",
+          "content_type": "application/pdf",
           "delivery": "private-r2-required"
         }
       ]

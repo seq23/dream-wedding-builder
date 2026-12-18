@@ -27,8 +27,8 @@
       "r2_key": "products/budget-spreadsheet/current.zip",
       "bucket": "dream-wedding-builder-products",
       "local_path": "product-builds/r2/products/budget-spreadsheet/current.zip",
-      "bytes": 18574,
-      "sha256": "a92ac7f9205495fb08fae155f46a8fc28f50a9696b1f4902727f29391ff55208",
+      "bytes": 24076,
+      "sha256": "9b6078117e2eed4fee567cfc8f1da5de09e4a47a61ba691219a404a30f557393",
       "file_count": 3,
       "files": [
         "DWB-BUDGET-001_starter_v2.0.0.csv",
@@ -75,10 +75,11 @@
       "r2_key": "products/operations-suite/current.zip",
       "bucket": "dream-wedding-builder-products",
       "local_path": "product-builds/r2/products/operations-suite/current.zip",
-      "bytes": 83101,
-      "sha256": "722c4c7dece6738c005e94b70696bad6d0d7eab41058a13cf58f8b05c987c23f",
-      "file_count": 3,
+      "bytes": 100309,
+      "sha256": "ddfd12fb859256d4878f72e7d3956dac667f4d6ac3580560715cd8cb8dfedfd4",
+      "file_count": 4,
       "files": [
+        "DWB-HANDOFF-001_v1.0.0.pdf",
         "DWB-SUITE-001_complete_v2.0.0.zip",
         "DWB-SUITE-001_starter_v2.0.0.csv",
         "DWB-SUITE-001_v2.0.0.pdf"

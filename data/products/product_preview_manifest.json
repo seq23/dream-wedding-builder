@@ -100,11 +100,13 @@
         "pdf": "11-page printable PDF",
         "workbook": "Editable XLSX workbook",
         "sheets": [
-          "Categories \u2014 24 rows",
+          "Categories \u2014 27 rows",
           "Payments \u2014 34 rows",
-          "Hidden Costs \u2014 24 rows"
+          "Hidden Costs \u2014 24 rows",
+          "Bar and drinks \u2014 21 rows",
+          "Tips \u2014 20 rows"
         ],
-        "formula_count": 40,
+        "formula_count": 95,
         "extra": [
           "Setup CSV included with purchase",
           "Personal-use license and operating instructions"

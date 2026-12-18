@@ -127,6 +127,7 @@
         "Fields for estimated, contracted, paid, remaining, and variance amounts",
         "Deposit and final-payment tracking worksheet",
         "Taxes, service fees, gratuities, and hidden-cost prompts",
+        "Bar and drinks calculator and a vendor tip planner, both feeding the budget total",
         "Printable monthly cash-flow and scenario worksheets",
         "Editable XLSX workbook plus printable PDF packet"
       ],
@@ -212,11 +213,13 @@
         "pdf": "11-page printable PDF",
         "workbook": "Editable XLSX workbook",
         "sheets": [
-          "Categories — 24 rows",
+          "Categories — 27 rows",
           "Payments — 34 rows",
-          "Hidden Costs — 24 rows"
+          "Hidden Costs — 24 rows",
+          "Bar and drinks — 21 rows",
+          "Tips — 20 rows"
         ],
-        "formula_count": 40,
+        "formula_count": 95,
         "extra": [
           "Dated plan: every task dated from your wedding date, opened from your order email",
           "Setup CSV included with purchase",
@@ -462,7 +465,7 @@
         "Wedding Checklist PDF",
         "Venue comparison worksheet",
         "Vendor contact and payment trackers",
-        "Wedding-week handoff packet",
+        "The Day-of Handoff and Cue Pack (the wedding-week handoff packet)",
         "Emergency contacts and responsibility matrix"
       ],
       "image": "/product-images/merch/operations-suite-hero.png",
