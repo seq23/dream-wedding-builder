@@ -498,19 +498,19 @@
       "path": "/products/courthouse-wedding-kit",
       "host": "weddingplannerfree.com",
       "type": "product",
-      "indexable": true
+      "indexable": false
     },
     {
       "path": "/products/wedding-vows-workbook",
       "host": "weddingplannerfree.com",
       "type": "product",
-      "indexable": true
+      "indexable": false
     },
     {
       "path": "/products/maid-of-honor-kit",
       "host": "weddingplannerfree.com",
       "type": "product",
-      "indexable": true
+      "indexable": false
     },
     {
       "path": "/products/day-of-handoff-pack",

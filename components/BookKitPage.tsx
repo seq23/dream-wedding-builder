@@ -4,6 +4,7 @@ import type { BookKit } from '@/lib/book-kits';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import { hrefFrom } from '@/lib/site-config';
 import { ProductDelivery } from '@/components/ProductDelivery';
+import { JsonLd } from '@/components/seo/JsonLd';
 
 // The product page of a printable kit (most pair with a Kindle book; a kit with no book_slug pairs with the free guide named in FREE_GUIDES). The route renders it only while the kit is on sale
 // (app/products/[slug]/page.tsx); an off-sale kit is unlisted and answers 404.
@@ -16,7 +17,10 @@ export const FREE_GUIDES: Record<string, { href: string; label: string }> = {
 
 export function BookKitPage({ kit }: { kit: BookKit }) {
   const buy = () => <CheckoutButton sku={kit.sku} price={kit.price} label={`Get ${kit.short} — $${kit.price}`} />;
+  const url = `https://${kit.domain}${kit.route}`;
+  const productSchema = { '@context': 'https://schema.org', '@type': 'Product', name: kit.name, description: kit.promise, image: kit.gallery.map((preview) => `https://${kit.domain}${preview.src}`), sku: kit.sku, offers: { '@type': 'Offer', price: String(kit.price), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url }, brand: { '@type': 'Brand', name: 'Dream Wedding Builder' } };
   return <div className="space-y-14 pb-24">
+    <JsonLd data={productSchema} />
     <section className="rounded-[12px] border border-charcoal/10 bg-white p-6 shadow-soft md:p-10">
       <p className="text-xs font-bold uppercase tracking-[.28em] text-midnight-muted">A Dream Wedding printable kit</p>
       <h1 className="mt-4 font-serif text-5xl leading-[1.02] md:text-6xl">{kit.name}</h1>

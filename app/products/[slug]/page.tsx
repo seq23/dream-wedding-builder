@@ -12,7 +12,7 @@ import registry from '@/data/authority/content_registry.json';
 import { productRecommendation, seoMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { PageByline, bylineWebPageNode } from '@/components/seo/PageByline';
-import { bookKits, bookKitById, kitOnSale } from '@/lib/book-kits';
+import { bookKits, bookKitById, kitOnSale, kitIndexable } from '@/lib/book-kits';
 import { BookKitPage } from '@/components/BookKitPage';
 import { RecommendationSummary } from '@/components/seo/RecommendationSummary';
 
@@ -23,9 +23,9 @@ export function generateStaticParams(){ return [...products.map(product => ({ sl
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
  const { slug } = await params; const product = products.find(item => item.id === slug);
  const kit = product ? undefined : bookKitById(slug);
- // Kit pages are reached from their books' companion pages, not search: noindex keeps them out of the
- // sitemap, the cadence cap and the pin drip (8 Nov 2026). Drop the robots line to index them.
- if (kit && kitOnSale(kit)) return { ...seoMetadata({ title: `${kit.name}: $${kit.price} Printable Wedding Kit`, description: kit.promise, host: kit.domain, path: kit.route }), robots: { index: false, follow: true } };
+ // A Kindle book's companion kit is reached from the book's page, not search: noindex keeps it out of the
+ // sitemap, the cadence cap and the pin drip (8 Nov 2026). A kit with no book (kitIndexable) is a search page.
+ if (kit && kitOnSale(kit)) { const meta = seoMetadata({ title: `${kit.name}: $${kit.price} Printable Wedding Kit`, description: kit.promise, host: kit.domain, path: kit.route }); return kitIndexable(kit) ? meta : { ...meta, robots: { index: false, follow: true } }; }
  if (!product) return {};
  return seoMetadata({ title: `${product.name} - Editable Wedding Planning Tool`, description: product.promise, host: product.domain, path: product.route, type: 'website' });
 }
