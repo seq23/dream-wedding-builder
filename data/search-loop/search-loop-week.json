@@ -2,37 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-17T17:52:46.284Z",
+  "generated_at": "2026-12-18T17:39:18.665Z",
   "state": "slow",
   "published": 4,
   "indexed": 12,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 373,
+  "ai_bot_hits": 393,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding planning timeline template",
-      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-11"
-    },
-    {
-      "query": "wedding planning timeline 1 year",
-      "strengthen": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-11"
-    },
-    {
-      "query": "wedding planning timeline 6 months",
-      "strengthen": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-11"
-    },
     {
       "query": "wedding planner cost",
       "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
@@ -170,20 +152,25 @@
       "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-17"
+    },
+    {
+      "query": "printable wedding checklist free pdf",
+      "strengthen": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-18"
     }
   ],
   "cap": {
     "max_live_pages": 43,
-    "live": 26,
-    "room": 17,
+    "live": 27,
+    "room": 16,
     "why": "up from 39 to 43: Google impressions 792 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 4 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-15",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-15"
   ],
   "lanes": {
     "ratio": {
@@ -191,7 +178,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 15,
+      "pages": 16,
       "measured": 11,
       "top3": 0,
       "hit_rate": 0
@@ -334,5 +321,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50119008032"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50351685329"
 }
