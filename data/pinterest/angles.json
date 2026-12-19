@@ -812,5 +812,101 @@
       "title": "Things to Do After the Wedding: Thank-yous, Returns, Backups",
       "description": "A thank-you note tracker, returns and deposits due back, final payments checked against the contract, vendor reviews, and photo and video backup in two places."
     }
+  ],
+  "/catholic-wedding-planning-checklist": [
+    {
+      "eyebrow": "CATHOLIC WEDDING",
+      "headline": "Catholic wedding checklist",
+      "subline": "Call the parish before the venue",
+      "title": "Catholic Wedding Checklist: Call the Parish Six to Nine Months Out",
+      "description": "The US bishops’ conference advises contacting the parish priest six to nine months before the wedding to begin marriage preparation. Start with the parish, before the venue, then gather the paperwork your diocese asks for."
+    },
+    {
+      "eyebrow": "CATHOLIC WEDDING",
+      "headline": "Catholic wedding planning checklist",
+      "subline": "Certificates, affidavits and the county license",
+      "title": "Catholic Wedding Planning Checklist: Certificates and the County License",
+      "description": "One diocese lists a recent baptism certificate with the church seal, confirmation and First Communion certificates, a freedom-to-marry affidavit from each of you, a marriage preparation class and the county’s civil license. Your diocese’s list will differ, so ask your parish for its own."
+    }
+  ],
+  "/jewish-wedding-planning-checklist": [
+    {
+      "eyebrow": "JEWISH WEDDING",
+      "headline": "Jewish wedding checklist",
+      "subline": "Choose officiant and date together",
+      "title": "Jewish Wedding Checklist: Choose the Officiant and Date Together",
+      "description": "Contact your officiant early because clergy schedules fill and some dates are unavailable: weddings are traditionally not held on Shabbat, festivals or High Holy Days, or on days of mourning such as Tishah B’Av."
+    },
+    {
+      "eyebrow": "JEWISH WEDDING",
+      "headline": "Jewish wedding planning checklist",
+      "subline": "Ketubah, witnesses and the county license",
+      "title": "Jewish Wedding Planning Checklist: Ketubah, Witnesses and the County License",
+      "description": "Plan the ketubah (the marriage document) and who will witness it, the optional aufruf blessing in the synagogue, and what goes under the chuppah, the canopy. A civil license from the county where you marry is separate and has to be arranged too."
+    }
+  ],
+  "/hindu-wedding-timeline-and-checklist": [
+    {
+      "eyebrow": "HINDU WEDDING",
+      "headline": "Hindu wedding timeline",
+      "subline": "Ask families which events they hold",
+      "title": "Hindu Wedding Timeline: Plan the Events Around the Ceremony",
+      "description": "Pre-wedding rituals, colors and accessories vary by region, language, community and family, so ask your families which events they hold. Mehndi, henna on the bride’s hands and feet, comes a day or two before the wedding, and haldi, a turmeric mixture, before it."
+    },
+    {
+      "eyebrow": "HINDU WEDDING",
+      "headline": "Hindu wedding checklist",
+      "subline": "Book the priest first",
+      "title": "Hindu Wedding Checklist: Book the Priest First",
+      "description": "Temples that publish their priest services say to book well ahead. The ceremony can run several hours, arrive 45 to 60 minutes early, and the priest gives you a list of puja items to arrange before the muhurtham, the auspicious time."
+    }
+  ],
+  "/nikah-wedding-planning-checklist": [
+    {
+      "eyebrow": "NIKAH",
+      "headline": "Nikah wedding checklist",
+      "subline": "Ask the imam what they require",
+      "title": "Nikah Wedding Checklist: Ask the Imam or Center What They Require",
+      "description": "Requirements differ. One US Islamic center asks for at least two weeks’ notice; another sets a minimum of one week from first contact to booking and requires premarital counseling with an imam."
+    },
+    {
+      "eyebrow": "NIKAH",
+      "headline": "Nikah checklist",
+      "subline": "Mahr, witnesses, photo ID and license",
+      "title": "Nikah Checklist: Mahr, Two Witnesses, Photo ID and the License",
+      "description": "The sources we read agree on the core: the mahr is agreed before the ceremony and written into the paperwork, both partners freely consent, each brings valid photo ID, and two Muslim witnesses are present. The civil license comes from the county or city clerk."
+    }
+  ],
+  "/mexican-wedding-traditions-checklist": [
+    {
+      "eyebrow": "MEXICAN WEDDING",
+      "headline": "Mexican wedding traditions",
+      "subline": "Ask your padrinos early",
+      "title": "Mexican Wedding Traditions: Ask Your Padrinos Early and Give Each a Role",
+      "description": "Padrinos and madrinas are sponsors who take on a symbol, such as the ring, the lazo, the arras, a veil or a Bible, or who help pay for something like the hall, the mariachi or the food, which varies by family. Choose them before you finalize the budget."
+    },
+    {
+      "eyebrow": "MEXICAN WEDDING",
+      "headline": "Mexican wedding checklist",
+      "subline": "Agree lazo and arras with your priest",
+      "title": "Mexican Wedding Checklist: Agree the Lazo and Arras With Your Priest",
+      "description": "The lazo is a cord placed over the couple as a symbol of unity, and the arras are blessed coins. The revised English wedding rite adds optional blessings for both, and describes them as not part of the rite but not contrary to it."
+    }
+  ],
+  "/chinese-tea-ceremony-wedding-checklist": [
+    {
+      "eyebrow": "CHINESE WEDDING",
+      "headline": "Chinese wedding checklist",
+      "subline": "Ask both families which steps",
+      "title": "Chinese Wedding Checklist: Ask Both Families Which Steps They Keep",
+      "description": "Customs differ a great deal by dialect group, region and family, so the first task is to ask both families which steps they keep and who must be there."
+    },
+    {
+      "eyebrow": "CHINESE WEDDING",
+      "headline": "Chinese tea ceremony checklist",
+      "subline": "Betrothal gifts through the banquet",
+      "title": "Chinese Tea Ceremony Checklist: From Betrothal Gifts to the Banquet",
+      "description": "Roots.gov.sg describes betrothal gifts (guo da li) two to four weeks before the wedding, the bride’s hair-combing the night before, then on the day the door games, tea for the elders and an evening banquet."
+    }
   ]
 }

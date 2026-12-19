@@ -69,6 +69,8 @@
     ]
   },
   "known_pages": [
+    "/catholic-wedding-planning-checklist",
+    "/chinese-tea-ceremony-wedding-checklist",
     "/day-of-coordinator",
     "/guides/1-month-wedding-checklist",
     "/guides/12-month-wedding-checklist",
@@ -101,7 +103,11 @@
     "/guides/wedding-vendor-list",
     "/guides/wedding-venue-selection-checklist",
     "/guides/wedding-week-checklist",
+    "/hindu-wedding-timeline-and-checklist",
+    "/jewish-wedding-planning-checklist",
+    "/mexican-wedding-traditions-checklist",
     "/name-change-after-marriage",
+    "/nikah-wedding-planning-checklist",
     "/products/checklist-pdf",
     "/products/closeout-kit",
     "/products/contract-red-flag-pack",
@@ -619,6 +625,78 @@
       ],
       "joined": "2026-12-18",
       "topic": "coordinator"
+    },
+    {
+      "path": "/catholic-wedding-planning-checklist",
+      "art": [
+        "/pinterest/topic-art/planning-timeline-v4-1.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-2.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-3.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-4.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "planning-timeline"
+    },
+    {
+      "path": "/chinese-tea-ceremony-wedding-checklist",
+      "art": [
+        "/pinterest/topic-art/checklist-v4-1.jpg",
+        "/pinterest/topic-art/checklist-v4-2.jpg",
+        "/pinterest/topic-art/checklist-v4-3.jpg",
+        "/pinterest/topic-art/checklist-v4-4.jpg",
+        "/pinterest/topic-art/checklist-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "checklist"
+    },
+    {
+      "path": "/hindu-wedding-timeline-and-checklist",
+      "art": [
+        "/pinterest/topic-art/planning-timeline-v4-1.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-2.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-3.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-4.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "planning-timeline"
+    },
+    {
+      "path": "/jewish-wedding-planning-checklist",
+      "art": [
+        "/pinterest/topic-art/checklist-v4-1.jpg",
+        "/pinterest/topic-art/checklist-v4-2.jpg",
+        "/pinterest/topic-art/checklist-v4-3.jpg",
+        "/pinterest/topic-art/checklist-v4-4.jpg",
+        "/pinterest/topic-art/checklist-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "checklist"
+    },
+    {
+      "path": "/mexican-wedding-traditions-checklist",
+      "art": [
+        "/pinterest/topic-art/planning-timeline-v4-1.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-2.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-3.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-4.jpg",
+        "/pinterest/topic-art/planning-timeline-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "planning-timeline"
+    },
+    {
+      "path": "/nikah-wedding-planning-checklist",
+      "art": [
+        "/pinterest/topic-art/checklist-v4-1.jpg",
+        "/pinterest/topic-art/checklist-v4-2.jpg",
+        "/pinterest/topic-art/checklist-v4-3.jpg",
+        "/pinterest/topic-art/checklist-v4-4.jpg",
+        "/pinterest/topic-art/checklist-v4-5.jpg"
+      ],
+      "joined": "2026-12-18",
+      "topic": "checklist"
     }
   ],
   "variants": [
@@ -6518,7 +6596,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-20"
+      "release_date": "2027-01-24"
     },
     {
       "id": "wedding-cost-per-guest-01",
@@ -6645,7 +6723,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": "2027-01-18"
     },
     {
       "id": "wedding-cost-per-guest-03",
@@ -6707,7 +6785,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-20"
+      "release_date": "2027-01-24"
     },
     {
       "id": "guides-rehearsal-dinner-timeline-08",
@@ -7825,7 +7903,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-28"
+      "release_date": "2027-01-01"
     },
     {
       "id": "guides-wedding-day-timeline-17",
@@ -7886,7 +7964,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-26"
+      "release_date": "2026-12-30"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-16",
@@ -8011,7 +8089,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-26"
+      "release_date": "2026-12-30"
     },
     {
       "id": "printable-wedding-checklist-18",
@@ -8385,7 +8463,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-26"
+      "release_date": "2026-12-30"
     },
     {
       "id": "guides-courthouse-wedding-checklist-19",
@@ -8634,7 +8712,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-25"
+      "release_date": "2026-12-29"
     },
     {
       "id": "guides-elopement-planning-checklist-19",
@@ -8696,7 +8774,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-28"
+      "release_date": "2027-01-01"
     },
     {
       "id": "guides-courthouse-wedding-checklist-20",
@@ -8758,7 +8836,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-25"
+      "release_date": "2026-12-29"
     },
     {
       "id": "guides-destination-wedding-checklist-20",
@@ -8821,7 +8899,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-25"
+      "release_date": "2026-12-29"
     },
     {
       "id": "printable-wedding-checklist-21",
@@ -8883,7 +8961,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": "2026-12-31"
     },
     {
       "id": "guides-courthouse-wedding-checklist-21",
@@ -8946,7 +9024,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": "2027-01-05"
     },
     {
       "id": "guides-destination-wedding-checklist-21",
@@ -9009,7 +9087,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": "2026-12-31"
     },
     {
       "id": "guides-bridal-shower-checklist-14",
@@ -9756,7 +9834,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-05"
+      "release_date": "2027-01-09"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-29",
@@ -9942,7 +10020,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": "2027-01-04"
     },
     {
       "id": "guides-day-of-coordinator-checklist-39",
@@ -10004,7 +10082,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-05"
+      "release_date": "2027-01-09"
     },
     {
       "id": "guides-rehearsal-dinner-timeline-31",
@@ -10066,7 +10144,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-11"
+      "release_date": "2027-01-15"
     },
     {
       "id": "guides-wedding-emergency-kit-32",
@@ -10129,7 +10207,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": "2027-01-03"
     },
     {
       "id": "guides-wedding-planning-timeline-27",
@@ -10252,7 +10330,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-29"
+      "release_date": "2027-01-02"
     },
     {
       "id": "products-operations-suite-37",
@@ -10315,7 +10393,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": "2027-01-03"
     },
     {
       "id": "guides-bridal-shower-checklist-18",
@@ -10377,7 +10455,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-07"
+      "release_date": "2027-01-11"
     },
     {
       "id": "guides-day-of-coordinator-checklist-40",
@@ -10440,7 +10518,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-09"
+      "release_date": "2027-01-13"
     },
     {
       "id": "guides-rehearsal-dinner-timeline-32",
@@ -10501,7 +10579,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-16"
+      "release_date": "2027-01-20"
     },
     {
       "id": "guides-wedding-emergency-kit-33",
@@ -10563,7 +10641,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-06"
+      "release_date": "2027-01-10"
     },
     {
       "id": "guides-wedding-planning-timeline-28",
@@ -10626,7 +10704,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-29"
+      "release_date": "2027-01-02"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-31",
@@ -10688,7 +10766,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": "2027-01-04"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-25",
@@ -10750,7 +10828,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-04"
+      "release_date": "2027-01-08"
     },
     {
       "id": "products-checklist-pdf-24",
@@ -10813,7 +10891,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-28"
+      "release_date": "2027-01-01"
     },
     {
       "id": "products-operations-suite-38",
@@ -10875,7 +10953,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-07"
+      "release_date": "2027-01-11"
     },
     {
       "id": "guides-bridal-shower-checklist-19",
@@ -10936,7 +11014,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": "2027-01-18"
     },
     {
       "id": "guides-day-of-coordinator-checklist-41",
@@ -10998,7 +11076,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": "2027-01-18"
     },
     {
       "id": "guides-wedding-emergency-kit-34",
@@ -11061,7 +11139,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-12"
+      "release_date": "2027-01-16"
     },
     {
       "id": "guides-wedding-planning-timeline-29",
@@ -11123,7 +11201,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": "2027-01-04"
     },
     {
       "id": "guides-wedding-day-timeline-22",
@@ -11246,7 +11324,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-06"
+      "release_date": "2027-01-10"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-26",
@@ -11308,7 +11386,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": "2027-01-03"
     },
     {
       "id": "products-checklist-pdf-25",
@@ -11371,7 +11449,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-02"
+      "release_date": "2027-01-06"
     },
     {
       "id": "products-operations-suite-39",
@@ -11434,7 +11512,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-13"
+      "release_date": "2027-01-17"
     },
     {
       "id": "guides-wedding-planning-timeline-30",
@@ -11497,7 +11575,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-06"
+      "release_date": "2027-01-10"
     },
     {
       "id": "guides-wedding-day-timeline-23",
@@ -11560,7 +11638,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-29"
+      "release_date": "2027-01-06"
     },
     {
       "id": "guides-wedding-emergency-kit-35",
@@ -11623,7 +11701,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-18"
+      "release_date": "2027-01-22"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-33",
@@ -11686,7 +11764,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-12"
+      "release_date": "2027-01-16"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-27",
@@ -11747,7 +11825,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-07"
+      "release_date": "2027-01-11"
     },
     {
       "id": "products-checklist-pdf-26",
@@ -11810,7 +11888,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-04"
+      "release_date": "2027-01-08"
     },
     {
       "id": "products-operations-suite-40",
@@ -11872,7 +11950,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-20"
+      "release_date": "2027-01-24"
     },
     {
       "id": "guides-elopement-planning-checklist-22",
@@ -11934,7 +12012,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-02"
+      "release_date": "2027-01-06"
     },
     {
       "id": "guides-wedding-planning-timeline-31",
@@ -11997,7 +12075,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-12"
+      "release_date": "2027-01-16"
     },
     {
       "id": "guides-wedding-day-timeline-24",
@@ -12059,7 +12137,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-05"
+      "release_date": "2027-01-09"
     },
     {
       "id": "guides-wedding-rehearsal-timeline-34",
@@ -12120,7 +12198,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-19"
+      "release_date": "2027-01-23"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-28",
@@ -12182,7 +12260,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-13"
+      "release_date": "2027-01-17"
     },
     {
       "id": "products-checklist-pdf-27",
@@ -12244,7 +12322,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-09"
+      "release_date": "2027-01-13"
     },
     {
       "id": "printable-wedding-checklist-22",
@@ -12306,7 +12384,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": "2027-01-05"
     },
     {
       "id": "guides-elopement-planning-checklist-23",
@@ -12367,7 +12445,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-04"
+      "release_date": "2027-01-08"
     },
     {
       "id": "guides-courthouse-wedding-checklist-22",
@@ -12429,7 +12507,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": "2026-12-31"
     },
     {
       "id": "guides-destination-wedding-checklist-22",
@@ -12491,7 +12569,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": "2027-01-05"
     },
     {
       "id": "guides-wedding-planning-timeline-32",
@@ -12554,7 +12632,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-18"
+      "release_date": "2027-01-22"
     },
     {
       "id": "guides-wedding-day-timeline-25",
@@ -12617,7 +12695,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-11"
+      "release_date": "2027-01-15"
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-29",
@@ -12679,7 +12757,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-19"
+      "release_date": "2027-01-23"
     },
     {
       "id": "products-checklist-pdf-28",
@@ -12741,7 +12819,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-13"
+      "release_date": "2027-01-17"
     },
     {
       "id": "printable-wedding-checklist-23",
@@ -12804,7 +12882,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-03"
+      "release_date": "2027-01-07"
     },
     {
       "id": "guides-elopement-planning-checklist-24",
@@ -12865,7 +12943,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-09"
+      "release_date": "2027-01-13"
     },
     {
       "id": "guides-courthouse-wedding-checklist-23",
@@ -12926,7 +13004,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-03"
+      "release_date": "2027-01-07"
     },
     {
       "id": "guides-destination-wedding-checklist-23",
@@ -12987,7 +13065,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-03"
+      "release_date": "2027-01-07"
     },
     {
       "id": "guides-wedding-day-timeline-26",
@@ -13048,7 +13126,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-16"
+      "release_date": "2027-01-20"
     },
     {
       "id": "products-checklist-pdf-29",
@@ -13111,7 +13189,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-19"
+      "release_date": "2027-01-23"
     },
     {
       "id": "printable-wedding-checklist-24",
@@ -13173,7 +13251,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": "2027-01-12"
     },
     {
       "id": "guides-elopement-planning-checklist-25",
@@ -13235,7 +13313,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-11"
+      "release_date": "2027-01-15"
     },
     {
       "id": "guides-courthouse-wedding-checklist-24",
@@ -13296,7 +13374,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": "2027-01-12"
     },
     {
       "id": "guides-destination-wedding-checklist-24",
@@ -13358,7 +13436,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": "2027-01-12"
     },
     {
       "id": "printable-wedding-checklist-25",
@@ -13371,7 +13449,7 @@
       "description": "After the foundations, the printable checklist moves to venue and ceremony access, then catering, photography, entertainment and the other key vendors.",
       "layout": "band-low",
       "palette": "sage",
-      "art": "/pinterest/topic-art/checklist-v4-3.jpg",
+      "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
       "image": {
@@ -13379,7 +13457,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 181461,
+        "length": 128936,
         "text": [
           {
             "role": "headline",
@@ -13390,7 +13468,7 @@
             ],
             "fit": true,
             "ink": "#24302A",
-            "ground": "#EAEDE6"
+            "ground": "#ECEFE8"
           },
           {
             "role": "subline",
@@ -13400,7 +13478,7 @@
             ],
             "fit": true,
             "ink": "#46524A",
-            "ground": "#EAEDE6"
+            "ground": "#ECEFE8"
           },
           {
             "role": "brand",
@@ -13410,7 +13488,7 @@
             ],
             "fit": true,
             "ink": "#46524A",
-            "ground": "#EAEDE6"
+            "ground": "#ECEFE8"
           }
         ],
         "shape": {
@@ -13420,7 +13498,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-10"
+      "release_date": "2027-01-14"
     },
     {
       "id": "guides-elopement-planning-checklist-26",
@@ -13481,7 +13559,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-16"
+      "release_date": "2027-01-20"
     },
     {
       "id": "guides-courthouse-wedding-checklist-25",
@@ -13543,7 +13621,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-10"
+      "release_date": "2027-01-14"
     },
     {
       "id": "guides-destination-wedding-checklist-25",
@@ -13605,7 +13683,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-10"
+      "release_date": "2027-01-14"
     },
     {
       "id": "printable-wedding-checklist-26",
@@ -13667,7 +13745,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-15"
+      "release_date": "2027-01-19"
     },
     {
       "id": "guides-elopement-planning-checklist-27",
@@ -13728,7 +13806,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-18"
+      "release_date": "2027-01-22"
     },
     {
       "id": "guides-courthouse-wedding-checklist-26",
@@ -13789,7 +13867,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-15"
+      "release_date": "2027-01-19"
     },
     {
       "id": "guides-destination-wedding-checklist-26",
@@ -13851,7 +13929,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-15"
+      "release_date": "2027-01-19"
     },
     {
       "id": "printable-wedding-checklist-27",
@@ -13914,7 +13992,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-17"
+      "release_date": "2027-01-21"
     },
     {
       "id": "guides-courthouse-wedding-checklist-27",
@@ -13976,7 +14054,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-17"
+      "release_date": "2027-01-21"
     },
     {
       "id": "guides-destination-wedding-checklist-27",
@@ -14037,7 +14115,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-17"
+      "release_date": "2027-01-21"
     },
     {
       "id": "printable-wedding-checklist-28",
@@ -14177,7 +14255,6 @@
       "art": "/pinterest/topic-art/coordinator-v4-5.jpg",
       "topic": "coordinator",
       "generation": "dw-v3",
-      "release_date": "2026-12-19",
       "image": {
         "path": "/pinterest/drip/day-of-coordinator-01.jpg",
         "type": "image/jpeg",
@@ -14223,7 +14300,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-19"
     },
     {
       "id": "day-of-coordinator-02",
@@ -14239,7 +14317,6 @@
       "art": "/pinterest/topic-art/coordinator-v4-1.jpg",
       "topic": "coordinator",
       "generation": "dw-v3",
-      "release_date": "2026-12-22",
       "image": {
         "path": "/pinterest/drip/day-of-coordinator-02.jpg",
         "type": "image/jpeg",
@@ -14284,7 +14361,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-24"
     },
     {
       "id": "name-change-after-marriage-01",
@@ -14300,7 +14378,6 @@
       "art": "/pinterest/topic-art/courthouse-v4-3.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-19",
       "image": {
         "path": "/pinterest/drip/name-change-after-marriage-01.jpg",
         "type": "image/jpeg",
@@ -14346,7 +14423,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-21"
     },
     {
       "id": "name-change-after-marriage-02",
@@ -14362,7 +14440,6 @@
       "art": "/pinterest/topic-art/courthouse-v4-1.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-22",
       "image": {
         "path": "/pinterest/drip/name-change-after-marriage-02.jpg",
         "type": "image/jpeg",
@@ -14409,7 +14486,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-26"
     },
     {
       "id": "products-closeout-kit-01",
@@ -14425,7 +14503,6 @@
       "art": "/pinterest/topic-art/courthouse-v3-1.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-19",
       "image": {
         "path": "/pinterest/drip/products-closeout-kit-01.jpg",
         "type": "image/jpeg",
@@ -14471,7 +14548,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-21"
     },
     {
       "id": "products-closeout-kit-02",
@@ -14487,7 +14565,6 @@
       "art": "/pinterest/topic-art/courthouse-v3-2.jpg",
       "topic": "courthouse",
       "generation": "dw-v3",
-      "release_date": "2026-12-22",
       "image": {
         "path": "/pinterest/drip/products-closeout-kit-02.jpg",
         "type": "image/jpeg",
@@ -14534,7 +14611,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-26"
     },
     {
       "id": "products-contract-red-flag-pack-01",
@@ -14550,7 +14628,6 @@
       "art": "/pinterest/topic-art/checklist-v4-2.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-20",
       "image": {
         "path": "/pinterest/drip/products-contract-red-flag-pack-01.jpg",
         "type": "image/jpeg",
@@ -14596,7 +14673,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-22"
     },
     {
       "id": "products-contract-red-flag-pack-02",
@@ -14612,7 +14690,6 @@
       "art": "/pinterest/topic-art/checklist-v4-3.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-23",
       "image": {
         "path": "/pinterest/drip/products-contract-red-flag-pack-02.jpg",
         "type": "image/jpeg",
@@ -14658,7 +14735,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-27"
     },
     {
       "id": "products-day-of-handoff-pack-01",
@@ -14674,7 +14752,6 @@
       "art": "/pinterest/topic-art/coordinator-v4-2.jpg",
       "topic": "coordinator",
       "generation": "dw-v3",
-      "release_date": "2026-12-20",
       "image": {
         "path": "/pinterest/drip/products-day-of-handoff-pack-01.jpg",
         "type": "image/jpeg",
@@ -14719,7 +14796,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-22"
     },
     {
       "id": "products-day-of-handoff-pack-02",
@@ -14735,7 +14813,6 @@
       "art": "/pinterest/topic-art/coordinator-v4-3.jpg",
       "topic": "coordinator",
       "generation": "dw-v3",
-      "release_date": "2026-12-23",
       "image": {
         "path": "/pinterest/drip/products-day-of-handoff-pack-02.jpg",
         "type": "image/jpeg",
@@ -14781,7 +14858,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-27"
     },
     {
       "id": "wedding-alcohol-calculator-01",
@@ -14797,7 +14875,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-3.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2026-12-20",
       "image": {
         "path": "/pinterest/drip/wedding-alcohol-calculator-01.jpg",
         "type": "image/jpeg",
@@ -14843,7 +14920,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-22"
     },
     {
       "id": "wedding-alcohol-calculator-02",
@@ -14859,7 +14937,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2026-12-23",
       "image": {
         "path": "/pinterest/drip/wedding-alcohol-calculator-02.jpg",
         "type": "image/jpeg",
@@ -14905,7 +14982,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-27"
     },
     {
       "id": "wedding-contract-checklist-01",
@@ -14918,16 +14996,15 @@
       "description": "Check the total, the deposit, when each payment is due and any service charge or tax, then cancellation, a moved date, bad weather and who replaces a vendor who cannot come.",
       "layout": "band-low",
       "palette": "ivory",
-      "art": "/pinterest/topic-art/checklist-v4-5.jpg",
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-21",
       "image": {
         "path": "/pinterest/drip/wedding-contract-checklist-01.jpg",
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 179172,
+        "length": 231433,
         "text": [
           {
             "role": "headline",
@@ -14938,7 +15015,7 @@
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#F3EFEA"
+            "ground": "#F5F3ED"
           },
           {
             "role": "subline",
@@ -14948,7 +15025,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F3EFEA"
+            "ground": "#F5F3ED"
           },
           {
             "role": "brand",
@@ -14958,7 +15035,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F3EFEA"
+            "ground": "#F5F3ED"
           }
         ],
         "shape": {
@@ -14967,7 +15044,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-23"
     },
     {
       "id": "wedding-contract-checklist-02",
@@ -14983,7 +15061,6 @@
       "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-24",
       "image": {
         "path": "/pinterest/drip/wedding-contract-checklist-02.jpg",
         "type": "image/jpeg",
@@ -15029,7 +15106,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-28"
     },
     {
       "id": "wedding-mc-script-01",
@@ -15045,7 +15123,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-3.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2026-12-21",
       "image": {
         "path": "/pinterest/drip/wedding-mc-script-01.jpg",
         "type": "image/jpeg",
@@ -15090,7 +15167,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-23"
     },
     {
       "id": "wedding-mc-script-02",
@@ -15106,7 +15184,6 @@
       "art": "/pinterest/topic-art/wedding-day-v4-4.jpg",
       "topic": "wedding-day",
       "generation": "dw-v3",
-      "release_date": "2026-12-24",
       "image": {
         "path": "/pinterest/drip/wedding-mc-script-02.jpg",
         "type": "image/jpeg",
@@ -15152,7 +15229,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-28"
     },
     {
       "id": "wedding-vendor-tipping-guide-01",
@@ -15168,7 +15246,6 @@
       "art": "/pinterest/topic-art/coordinator-v4-2.jpg",
       "topic": "coordinator",
       "generation": "dw-v3",
-      "release_date": "2026-12-21",
       "image": {
         "path": "/pinterest/drip/wedding-vendor-tipping-guide-01.jpg",
         "type": "image/jpeg",
@@ -15214,7 +15291,8 @@
           "bands": 1,
           "brand": "Dream Wedding"
         }
-      }
+      },
+      "release_date": "2026-12-23"
     },
     {
       "id": "wedding-vendor-tipping-guide-02",
@@ -15230,7 +15308,6 @@
       "art": "/pinterest/topic-art/coordinator-v4-3.jpg",
       "topic": "coordinator",
       "generation": "dw-v3",
-      "release_date": "2026-12-24",
       "image": {
         "path": "/pinterest/drip/wedding-vendor-tipping-guide-02.jpg",
         "type": "image/jpeg",
@@ -15274,6 +15351,754 @@
         "shape": {
           "layout": "band-top",
           "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      },
+      "release_date": "2026-12-28"
+    },
+    {
+      "id": "catholic-wedding-planning-checklist-01",
+      "seq": 421,
+      "path": "/catholic-wedding-planning-checklist",
+      "eyebrow": "CATHOLIC WEDDING",
+      "headline": "Catholic wedding checklist",
+      "subline": "Call the parish before the venue",
+      "title": "Catholic Wedding Checklist: Call the Parish Six to Nine Months Out",
+      "description": "The US bishops’ conference advises contacting the parish priest six to nine months before the wedding to begin marriage preparation. Start with the parish, before the venue, then gather the paperwork your diocese asks for.",
+      "layout": "band-frame",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/planning-timeline-v4-1.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-19",
+      "image": {
+        "path": "/pinterest/drip/catholic-wedding-planning-checklist-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 198504,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Catholic wedding",
+              "checklist"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#ECEFE9"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Call the parish before the venue"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE9"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE9"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "catholic-wedding-planning-checklist-02",
+      "seq": 422,
+      "path": "/catholic-wedding-planning-checklist",
+      "eyebrow": "CATHOLIC WEDDING",
+      "headline": "Catholic wedding planning checklist",
+      "subline": "Certificates, affidavits and the county license",
+      "title": "Catholic Wedding Planning Checklist: Certificates and the County License",
+      "description": "One diocese lists a recent baptism certificate with the church seal, confirmation and First Communion certificates, a freedom-to-marry affidavit from each of you, a marriage preparation class and the county’s civil license. Your diocese’s list will differ, so ask your parish for its own.",
+      "layout": "band-top",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/planning-timeline-v4-2.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/catholic-wedding-planning-checklist-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 226091,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Catholic wedding",
+              "planning checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F3EDE1"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Certificates, affidavits",
+              "and the county license"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3EDE1"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3EDE1"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "chinese-tea-ceremony-wedding-checklist-01",
+      "seq": 423,
+      "path": "/chinese-tea-ceremony-wedding-checklist",
+      "eyebrow": "CHINESE WEDDING",
+      "headline": "Chinese wedding checklist",
+      "subline": "Ask both families which steps",
+      "title": "Chinese Wedding Checklist: Ask Both Families Which Steps They Keep",
+      "description": "Customs differ a great deal by dialect group, region and family, so the first task is to ask both families which steps they keep and who must be there.",
+      "layout": "band-low",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/checklist-v4-3.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-19",
+      "image": {
+        "path": "/pinterest/drip/chinese-tea-ceremony-wedding-checklist-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 178976,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Chinese wedding",
+              "checklist"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#EAEDE6"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Ask both families which steps"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EAEDE6"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#EAEDE6"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "chinese-tea-ceremony-wedding-checklist-02",
+      "seq": 424,
+      "path": "/chinese-tea-ceremony-wedding-checklist",
+      "eyebrow": "CHINESE WEDDING",
+      "headline": "Chinese tea ceremony checklist",
+      "subline": "Betrothal gifts through the banquet",
+      "title": "Chinese Tea Ceremony Checklist: From Betrothal Gifts to the Banquet",
+      "description": "Roots.gov.sg describes betrothal gifts (guo da li) two to four weeks before the wedding, the bride’s hair-combing the night before, then on the day the door games, tea for the elders and an evening banquet.",
+      "layout": "band-frame",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/checklist-v4-4.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-24",
+      "image": {
+        "path": "/pinterest/drip/chinese-tea-ceremony-wedding-checklist-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 193971,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Chinese tea",
+              "ceremony checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F1EADC"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Betrothal gifts",
+              "through the banquet"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F1EADC"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F1EADC"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.61,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "hindu-wedding-timeline-and-checklist-01",
+      "seq": 425,
+      "path": "/hindu-wedding-timeline-and-checklist",
+      "eyebrow": "HINDU WEDDING",
+      "headline": "Hindu wedding timeline",
+      "subline": "Ask families which events they hold",
+      "title": "Hindu Wedding Timeline: Plan the Events Around the Ceremony",
+      "description": "Pre-wedding rituals, colors and accessories vary by region, language, community and family, so ask your families which events they hold. Mehndi, henna on the bride’s hands and feet, comes a day or two before the wedding, and haldi, a turmeric mixture, before it.",
+      "layout": "band-top",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/planning-timeline-v4-1.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/hindu-wedding-timeline-and-checklist-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 206792,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Hindu wedding",
+              "timeline"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F7F6F1"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Ask families which events they hold"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7F6F1"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F7F6F1"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "hindu-wedding-timeline-and-checklist-02",
+      "seq": 426,
+      "path": "/hindu-wedding-timeline-and-checklist",
+      "eyebrow": "HINDU WEDDING",
+      "headline": "Hindu wedding checklist",
+      "subline": "Book the priest first",
+      "title": "Hindu Wedding Checklist: Book the Priest First",
+      "description": "Temples that publish their priest services say to book well ahead. The ceremony can run several hours, arrive 45 to 60 minutes early, and the priest gives you a list of puja items to arrange before the muhurtham, the auspicious time.",
+      "layout": "band-low",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/planning-timeline-v4-2.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-25",
+      "image": {
+        "path": "/pinterest/drip/hindu-wedding-timeline-and-checklist-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 220063,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Hindu wedding",
+              "checklist"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F4E8E2"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Book the priest first"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4E8E2"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F4E8E2"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "jewish-wedding-planning-checklist-01",
+      "seq": 427,
+      "path": "/jewish-wedding-planning-checklist",
+      "eyebrow": "JEWISH WEDDING",
+      "headline": "Jewish wedding checklist",
+      "subline": "Choose officiant and date together",
+      "title": "Jewish Wedding Checklist: Choose the Officiant and Date Together",
+      "description": "Contact your officiant early because clergy schedules fill and some dates are unavailable: weddings are traditionally not held on Shabbat, festivals or High Holy Days, or on days of mourning such as Tishah B’Av.",
+      "layout": "band-frame",
+      "palette": "ivory",
+      "art": "/pinterest/topic-art/checklist-v4-3.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/jewish-wedding-planning-checklist-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 175286,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Jewish wedding",
+              "checklist"
+            ],
+            "fit": true,
+            "ink": "#2B2622",
+            "ground": "#F6F2ED"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Choose officiant and date together"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F6F2ED"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C43",
+            "ground": "#F6F2ED"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.643,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "jewish-wedding-planning-checklist-02",
+      "seq": 428,
+      "path": "/jewish-wedding-planning-checklist",
+      "eyebrow": "JEWISH WEDDING",
+      "headline": "Jewish wedding planning checklist",
+      "subline": "Ketubah, witnesses and the county license",
+      "title": "Jewish Wedding Planning Checklist: Ketubah, Witnesses and the County License",
+      "description": "Plan the ketubah (the marriage document) and who will witness it, the optional aufruf blessing in the synagogue, and what goes under the chuppah, the canopy. A civil license from the county where you marry is separate and has to be arranged too.",
+      "layout": "band-top",
+      "palette": "blush",
+      "art": "/pinterest/topic-art/checklist-v4-4.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-25",
+      "image": {
+        "path": "/pinterest/drip/jewish-wedding-planning-checklist-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 203324,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Jewish wedding",
+              "planning checklist"
+            ],
+            "fit": true,
+            "ink": "#3A2828",
+            "ground": "#F2E7E1"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Ketubah, witnesses",
+              "and the county license"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F2E7E1"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#5E4844",
+            "ground": "#F2E7E1"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.69,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "mexican-wedding-traditions-checklist-01",
+      "seq": 429,
+      "path": "/mexican-wedding-traditions-checklist",
+      "eyebrow": "MEXICAN WEDDING",
+      "headline": "Mexican wedding traditions",
+      "subline": "Ask your padrinos early",
+      "title": "Mexican Wedding Traditions: Ask Your Padrinos Early and Give Each a Role",
+      "description": "Padrinos and madrinas are sponsors who take on a symbol, such as the ring, the lazo, the arras, a veil or a Bible, or who help pay for something like the hall, the mariachi or the food, which varies by family. Choose them before you finalize the budget.",
+      "layout": "band-top",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/planning-timeline-v4-3.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-20",
+      "image": {
+        "path": "/pinterest/drip/mexican-wedding-traditions-checklist-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 235397,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Mexican wedding",
+              "traditions"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E0E2DB"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Ask your padrinos early"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E0E2DB"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E0E2DB"
+          }
+        ],
+        "shape": {
+          "layout": "band-top",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "mexican-wedding-traditions-checklist-02",
+      "seq": 430,
+      "path": "/mexican-wedding-traditions-checklist",
+      "eyebrow": "MEXICAN WEDDING",
+      "headline": "Mexican wedding checklist",
+      "subline": "Agree lazo and arras with your priest",
+      "title": "Mexican Wedding Checklist: Agree the Lazo and Arras With Your Priest",
+      "description": "The lazo is a cord placed over the couple as a symbol of unity, and the arras are blessed coins. The revised English wedding rite adds optional blessings for both, and describes them as not part of the rite but not contrary to it.",
+      "layout": "band-low",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/planning-timeline-v4-4.jpg",
+      "topic": "planning-timeline",
+      "generation": "dw-v3",
+      "release_date": "2026-12-25",
+      "image": {
+        "path": "/pinterest/drip/mexican-wedding-traditions-checklist-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 260045,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Mexican wedding",
+              "checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F3EDE2"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Agree lazo and arras with your priest"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3EDE2"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F3EDE2"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "nikah-wedding-planning-checklist-01",
+      "seq": 431,
+      "path": "/nikah-wedding-planning-checklist",
+      "eyebrow": "NIKAH",
+      "headline": "Nikah wedding checklist",
+      "subline": "Ask the imam what they require",
+      "title": "Nikah Wedding Checklist: Ask the Imam or Center What They Require",
+      "description": "Requirements differ. One US Islamic center asks for at least two weeks’ notice; another sets a minimum of one week from first contact to booking and requires premarital counseling with an imam.",
+      "layout": "band-low",
+      "palette": "sage",
+      "art": "/pinterest/topic-art/checklist-v4-1.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-21",
+      "image": {
+        "path": "/pinterest/drip/nikah-wedding-planning-checklist-01.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 125452,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Nikah wedding",
+              "checklist"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#ECEFE8"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Ask the imam what they require"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE8"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#ECEFE8"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      }
+    },
+    {
+      "id": "nikah-wedding-planning-checklist-02",
+      "seq": 432,
+      "path": "/nikah-wedding-planning-checklist",
+      "eyebrow": "NIKAH",
+      "headline": "Nikah checklist",
+      "subline": "Mahr, witnesses, photo ID and license",
+      "title": "Nikah Checklist: Mahr, Two Witnesses, Photo ID and the License",
+      "description": "The sources we read agree on the core: the mahr is agreed before the ceremony and written into the paperwork, both partners freely consent, each brings valid photo ID, and two Muslim witnesses are present. The civil license comes from the county or city clerk.",
+      "layout": "band-frame",
+      "palette": "champagne",
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "topic": "checklist",
+      "generation": "dw-v3",
+      "release_date": "2026-12-26",
+      "image": {
+        "path": "/pinterest/drip/nikah-wedding-planning-checklist-02.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 218237,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Nikah checklist"
+            ],
+            "fit": true,
+            "ink": "#2E2A22",
+            "ground": "#F2EDE0"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "Mahr, witnesses,",
+              "photo ID and license"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EDE0"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#564C3C",
+            "ground": "#F2EDE0"
+          }
+        ],
+        "shape": {
+          "layout": "band-frame",
+          "photo_fraction": 0.67,
           "bands": 1,
           "brand": "Dream Wedding"
         }

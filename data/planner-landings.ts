@@ -91,6 +91,520 @@ export interface PlannerLanding {
   seeAlso?: { label: string; path: string }[];
 }
 
+
+// The six tradition pages (18 Dec 2026; the Nigerian page is above). Their tables are worked back from
+// one example wedding day. Kept in this file because the Pinterest scripts load it with plain Node,
+// which cannot follow an alias or a relative import without an extension.
+/** The one example wedding day every tradition table is worked back from (a Sunday: no Shabbat, no festival). */
+export const EXAMPLE_WEDDING_DAY = '2027-06-27';
+
+/** "Sun, Jun 27, 2027" for the example day minus `daysBefore`, in UTC so a clock change cannot move it. */
+export function exampleDate(daysBefore: number, weddingDay = EXAMPLE_WEDDING_DAY): string {
+  const [y, m, d] = weddingDay.split('-').map(Number);
+  return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d - daysBefore)));
+}
+
+const READ = '18 Dec 2026';
+const HOST = 'weddingplannerfree.com';
+const dated = (daysBefore: number) => exampleDate(daysBefore);
+const OURS = 'The day counts are our planning suggestions worked back from an example wedding day, except where the source is named in the row; your parish, temple, mosque, family or venue sets the real ones.';
+
+const traditionLandings: PlannerLanding[] = [
+  {
+    slug: 'catholic-wedding-planning-checklist',
+    host: HOST,
+    productId: 'timeline-template',
+    title: 'Catholic wedding planning checklist and timeline',
+    h1: 'Catholic wedding planning checklist: from the parish call to the wedding Mass',
+    directoryLabel: 'Catholic wedding planning checklist',
+    description: 'A Catholic wedding checklist dated back from your day: when to call the parish, marriage preparation, documents, readers and the Mass, with sources linked.',
+    question: 'What do we need to do, and by when, to plan a Catholic wedding?',
+    directAnswer: [
+      'Start with the parish, before the venue. The US bishops’ conference advises contacting the parish priest six to nine months before the wedding to begin marriage preparation, and another Catholic planning guide says to get your date on the parish calendar early. Preparation can be a weekend retreat, time with a sponsor couple or a series of classes, depending on the diocese.',
+      'Then gather the paperwork. One diocese lists a recent baptism certificate with the church seal, confirmation and First Communion certificates, a freedom-to-marry affidavit from each of you, a marriage preparation class and the county’s civil license. Your diocese’s list will differ, so ask your parish for its own.',
+      'The table below works back from an example wedding day so you can see the order. Treat it as a shape, not a rule: your parish sets the real dates.'
+    ],
+    table: {
+      caption: `An example plan, worked back from ${dated(0)}`,
+      columns: ['When', 'Example date', 'What to do'],
+      rows: [
+        ['9 months before', dated(270), 'Call the parish priest to begin marriage preparation and ask which dates are open (the US bishops’ conference suggests six to nine months ahead).'],
+        ['8 months before', dated(240), 'Ask what preparation the parish requires (retreat, sponsor couple or classes) and whether it uses a premarital inventory; most dioceses use one.'],
+        ['6 months before', dated(180), 'Preparation should be under way. Request baptism certificates now: one diocese wants one issued within six months of the wedding, with the church seal.'],
+        ['3 months before', dated(90), 'Choose your readers and ask the priest which readings and options your parish allows.'],
+        ['4 weeks before', dated(28), 'Ask the county clerk when you can apply for your civil license, how long it stays valid and what ID to bring, then apply.'],
+        ['1 week before', dated(7), 'Give your readers their texts and the rehearsal time, and confirm any document the parish still needs.'],
+        ['The day before', dated(1), 'Rehearsal. A Eucharistic Holy Hour the evening before is suggested by one Catholic ceremony guide; it is a suggestion, not a requirement.'],
+        ['Wedding day', dated(0), 'Two Catholics normally marry within a Mass; the exchange of consent is the center of the rite.']
+      ],
+      note: OURS
+    },
+    sections: [
+      {
+        heading: 'What the sources say',
+        paragraphs: ['Each line names its source; the full list with links is under Sources.'],
+        bullets: [
+          'Timing: the US Conference of Catholic Bishops says to contact your parish priest six to nine months before the wedding; a Catholic planning guide says US dioceses ask for a preparation period of six months to a year.',
+          'Preparation: it may be a weekend retreat, work with a sponsor couple or a class series (USCCB). Most dioceses also use a premarital inventory such as FOCCUS, PMI or PREPARE (For Your Marriage).',
+          'The rite: two Catholics normally marry within a Mass; a Catholic marrying a baptized non-Catholic Christian or a non-Christian uses the form without Mass (For Your Marriage). A deacon may preside at a wedding that is not within a Mass (Hawaii Catholic Herald).',
+          'Dates: weddings are prohibited on Good Friday and Holy Saturday, and pastors counsel couples about Lent and other penitential days (Hawaii Catholic Herald).',
+          'Readers: couples choose people for the first reading, the psalm, the second reading and the Prayers of the Faithful, and readers should get their text well ahead and come to the rehearsal (For Your Marriage).',
+          'Mixed marriages: a marriage to a non-baptized person or someone of another religion needs extra forms, such as a dispensation, approved by the diocese’s Chancery (Diocese of Charlotte).'
+        ]
+      },
+      {
+        heading: 'What varies, and who decides',
+        paragraphs: [
+          'Dioceses and parishes set their own preparation, forms and deadlines, and the examples above come from named dioceses and national sites rather than from yours. Your priest or deacon decides which readings, music and options your parish allows. This page is planning help, not church law or a ruling on your case.'
+        ]
+      }
+    ],
+    steps: {
+      heading: 'Three tasks you can do tonight',
+      intro: 'None needs an account or the app.',
+      items: [
+        'Write the date you are aiming for and two backups, and check that none falls on Good Friday or Holy Saturday.',
+        'Find your parish’s marriage page or phone its office, and ask how far ahead it books weddings and what preparation it asks for.',
+        'Each of you write down the church and city where you were baptized, so you know whom to ask for certificates.'
+      ]
+    },
+    faqs: [
+      { question: 'How far ahead should we contact the parish?', answer: 'The US bishops’ conference advises six to nine months before the wedding. A Catholic planning guide says US dioceses ask for a preparation period of six months to a year, so earlier is safer. Your diocese sets its own rule.' },
+      { question: 'Do we have to marry inside a Mass?', answer: 'Two Catholics normally do. A Catholic marrying a baptized non-Catholic Christian or a non-Christian uses a form of the rite without Mass. Ask your priest which applies to you.' },
+      { question: 'What documents does the parish ask for?', answer: 'It depends on the diocese. One diocese lists a recent baptism certificate with the church seal, confirmation and First Communion certificates, a freedom-to-marry affidavit from each partner, an information form, preparation classes and the county’s civil license. Ask your parish for its list.' },
+      { question: 'Can we marry on any date?', answer: 'No. Weddings are prohibited on Good Friday and Holy Saturday, and pastors counsel couples about Lent and other penitential days. Your parish’s calendar decides the rest.' },
+      { question: 'Do customs differ between parishes?', answer: 'Yes. Preparation, deadlines, music and the readings you may choose vary by diocese and parish. Confirm everything with your priest or deacon.' }
+    ],
+    plannerAdds: [
+      'Adds the Catholic tradition steps to your plan, each with its source, dated from your wedding day.',
+      'Puts them beside your venue, payments and guest tasks, so nothing sits in a separate list.',
+      'Prints the plan for the family members who help.'
+    ],
+    ctaLabel: 'Date my Catholic wedding plan →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'hard', protect: 'Cultural Traditions,Family Ease', q: 'We are planning a Catholic wedding. What do we do, and by when?' },
+    verificationBoundary: 'General planning information from the pages linked below, read on the date shown. It is not church law, a ruling on your case or legal advice: confirm every step with your priest or deacon, and the civil license with the county clerk.',
+    sources: [
+      { label: 'US Conference of Catholic Bishops: marriage preparation', url: 'https://www.usccb.org/topics/marriage-and-family-life-ministries/marriage-preparation', read: READ },
+      { label: 'For Your Marriage: getting married in the Catholic Church', url: 'https://www.foryourmarriage.org/getting-married-catholic/', read: READ },
+      { label: 'For Your Marriage: planning a Catholic wedding', url: 'https://www.foryourmarriage.org/planning-catholic-wedding/', read: READ },
+      { label: 'For Your Marriage: ceremony options', url: 'https://www.foryourmarriage.org/ceremony-options/', read: READ },
+      { label: 'Diocese of Charlotte: documents required for marriage', url: 'https://charlottediocese.org/faith-life/sacraments/marriage/documents-required', read: READ },
+      { label: 'Hawaii Catholic Herald: the new matrimony rite (2016)', url: 'https://hawaiicatholicherald.com/2016/09/21/new-matrimony-rite-welcomes-certain-cultural-traditions/', read: READ }
+    ],
+    relatedSlugs: ['wedding-to-do-list', 'wedding-without-a-coordinator', 'who-pays-for-what-wedding']
+  },
+  {
+    slug: 'chinese-tea-ceremony-wedding-checklist',
+    host: HOST,
+    productId: 'timeline-template',
+    title: 'Chinese tea ceremony wedding checklist and timeline',
+    h1: 'Chinese tea ceremony wedding checklist: from betrothal gifts to the banquet',
+    directoryLabel: 'Chinese tea ceremony wedding checklist',
+    description: 'A Chinese wedding checklist dated back from your day: betrothal gifts, door games, the tea ceremony for each family and the banquet, with sources linked.',
+    question: 'How do we plan a Chinese tea ceremony wedding, and what happens when?',
+    directAnswer: [
+      'Plan it as several days around one wedding day. Roots.gov.sg, Singapore’s heritage site, describes betrothal gifts (guo da li) two to four weeks before the wedding, preparing the marriage bed three days to a week before, the bride’s hair-combing the night before, then on the day the door games, tea for the elders and an evening banquet.',
+      'Customs differ a great deal by dialect group, region and family, so the first task is to ask both families which steps they keep and who must be there. The Chinese Historical and Cultural Project’s account describes the groom’s family proposing dates and the bride’s family choosing one, often with an almanac or a fortune teller’s advice.',
+      'The table works back from an example wedding day so you can see the order. Your families’ own order always wins.'
+    ],
+    table: {
+      caption: `An example plan, worked back from ${dated(0)}`,
+      columns: ['When', 'Example date', 'What to do'],
+      rows: [
+        ['4 months before', dated(120), 'Ask both families which customs they keep and agree the date together; one account has the groom’s family propose dates and the bride’s family choose.'],
+        ['6 weeks before', dated(42), 'Ask each family which elders you will serve tea, and who needs to travel for it.'],
+        ['4 weeks before', dated(28), 'Agree the betrothal gifts (guo da li), which the groom’s side brings two to four weeks before the wedding, and what the bride’s family will return.'],
+        ['2 weeks before', dated(14), 'Some families hold rituals at their homes about now. Ask yours, and book the photographer for the home ceremonies as well as the banquet.'],
+        ['1 week before', dated(7), 'Prepare the marriage bed if your family keeps that custom: it is dated three days to a week before the wedding.'],
+        ['The night before', dated(1), 'Hair-combing (shang tou) for the bride, if your family keeps it.'],
+        ['Wedding day', dated(0), 'Door games, then tea for the groom’s elders and a separate tea at the bride’s home, then the evening banquet with a toast.'],
+        ['Days after', dated(-3), 'One historical account has the couple visit the bride’s family three days after the wedding; ask whether yours does.']
+      ],
+      note: OURS
+    },
+    sections: [
+      {
+        heading: 'What the sources describe',
+        paragraphs: ['Each line names its source; the full list with links is under Sources.'],
+        bullets: [
+          'Door games: the groom and his groomsmen complete tasks set by the bridesmaids before they may see the bride (Roots.gov.sg).',
+          'The tea ceremony: the couple serves tea to elders in order of seniority, by their formal family titles. In the Chinese Historical and Cultural Project’s account the groom’s parents are served first, then the grandparents, then the older uncles and aunts, and the couple kneels while the elders sit. Lotus seeds and red dates go in the tea, and elders give red envelopes (lai see).',
+          'The banquet: held on the wedding evening, with a toast on stage (“yam seng”, said three times) and the couple visiting the tables (Roots.gov.sg).',
+          'Choosing the date: the almanac, and a fortune teller or feng shui expert, are used in the Chinese Historical and Cultural Project’s account, which also notes that the 15th to 30th days of the seventh lunar month are regarded as inauspicious.',
+          'Variation: dialect groups differ. Roots.gov.sg notes that Cantonese brides often wear the qun kua, and that Teochew brides leave their home before sunrise, so the door games come very early.'
+        ]
+      },
+      {
+        heading: 'What varies, and who decides',
+        paragraphs: [
+          'Families decide which elders are served, in what order, who hosts and how the gifts are returned. Some accounts describe older customs, such as each family hosting its own feast, that many families no longer keep. This page is planning help, not a ruling on what is correct for your family.'
+        ]
+      }
+    ],
+    steps: {
+      heading: 'Three tasks you can do tonight',
+      intro: 'None needs an account or the app.',
+      items: [
+        'Write down which relatives you expect to serve tea, with their names in the form your family uses, and send the list to a parent to correct.',
+        'Ask each family whether they hold the betrothal gifts, the door games and a separate tea at each home, and who leads each.',
+        'Put two or three candidate dates beside each other and ask a parent whether the family consults an almanac before choosing.'
+      ]
+    },
+    faqs: [
+      { question: 'When are the betrothal gifts given?', answer: 'Roots.gov.sg describes guo da li two to four weeks before the wedding, on an auspicious day, with the bride’s family returning some of the gifts. Families differ, so ask yours.' },
+      { question: 'Who do we serve tea to, and in what order?', answer: 'In the Chinese Historical and Cultural Project’s account, the groom’s parents come first, then grandparents, then older uncles and aunts, and the bride serves her own parents at home. Your family may order it differently; ask a parent.' },
+      { question: 'What are the door games?', answer: 'Before the groom may see the bride, he and his groomsmen complete tasks set by the bridesmaids (Roots.gov.sg). Whether and how they are played is up to the families.' },
+      { question: 'How do families pick the date?', answer: 'One account has the groom’s family propose dates and the bride’s family choose, often using an almanac or a fortune teller. Many couples simply agree a date that suits both families and the venue.' },
+      { question: 'Are these customs the same for every Chinese family?', answer: 'No. They differ by dialect group, region and family, and some have changed over time. Treat this page as a starting list to check with your families.' }
+    ],
+    plannerAdds: [
+      'Adds the Chinese tea ceremony steps to your plan, each with its source, dated from your wedding day.',
+      'Keeps the home ceremonies, the tea and the banquet on one calendar with your vendor payments.',
+      'Prints the plan for the elders and relatives who help.'
+    ],
+    ctaLabel: 'Date my Chinese tea ceremony plan →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'hard', protect: 'Cultural Traditions,Family Ease', q: 'We are having a Chinese tea ceremony wedding. How do we plan the days around it?' },
+    verificationBoundary: 'General planning information from the pages linked below, read on the date shown. Customs differ by dialect group, region and family, so this page does not say what is correct for yours; your elders are the authority, and your venue and county clerk for their own rules.',
+    sources: [
+      { label: 'Roots.gov.sg (National Heritage Board, Singapore): Chinese weddings', url: 'https://www.roots.gov.sg/ich-landing/ich/chinese-weddings', read: READ },
+      { label: 'Chinese Historical and Cultural Project: Q&A on the Chinese wedding tea ceremony', url: 'https://archive.chcp.org/virtual-museum-library/qa-chinese-wedding-tea-ceremony/', read: READ },
+      { label: 'Chinese Historical and Cultural Project: wedding traditions', url: 'https://chcp.org/Wedding-Traditions', read: READ }
+    ],
+    relatedSlugs: ['wedding-to-do-list', 'wedding-without-a-coordinator', 'who-pays-for-what-wedding']
+  },
+  {
+    slug: 'jewish-wedding-planning-checklist',
+    host: HOST,
+    productId: 'timeline-template',
+    title: 'Jewish wedding planning checklist and timeline',
+    h1: 'Jewish wedding planning checklist: from the officiant call to the chuppah',
+    directoryLabel: 'Jewish wedding planning checklist',
+    description: 'A Jewish wedding checklist dated back from your day: officiant, date, ketubah, witnesses, aufruf, chuppah and what to bring, with sources linked.',
+    question: 'What do we need to do, and by when, to plan a Jewish wedding?',
+    directAnswer: [
+      'Start with the officiant and the date together. Reform Judaism’s planning guide says to contact your officiant early because clergy schedules fill and some dates are unavailable: weddings are traditionally not held on Shabbat, festivals or High Holy Days, or on days of mourning such as Tishah B’Av. Many couples marry on a Saturday after sundown, beginning with havdalah, and some choose another day of the week.',
+      'Then the Jewish parts: the ketubah (the marriage document) and who will witness it, the aufruf (an optional blessing in the synagogue before the wedding) and what goes under the chuppah, the canopy. A civil license from the county where you marry is separate from the ketubah and has to be arranged too.',
+      'The table works back from an example wedding day. Most clergy meet couples several times, so your officiant’s own schedule will set the real one.'
+    ],
+    table: {
+      caption: `An example plan, worked back from ${dated(0)}`,
+      columns: ['When', 'Example date', 'What to do'],
+      rows: [
+        ['9 months before', dated(270), 'Contact your rabbi, cantor or other officiant and ask which dates are open. Check the date against Shabbat, festivals, High Holy Days and days of mourning.'],
+        ['4 months before', dated(120), 'Start meeting your officiant. Most clergy meet the couple several times before the wedding.'],
+        ['8 weeks before', dated(56), 'Choose the ketubah text and ask your officiant who may witness it; practice differs between denominations.'],
+        ['6 weeks before', dated(42), 'Ask the county clerk what your state requires for the civil license and when to apply; the Reform checklist says to apply well before.'],
+        ['The week before', dated(7), 'Some couples keep optional customs, such as immersion in a mikveh, in the week before; many choose altered versions. Ask your rabbi.'],
+        ['The Shabbat before', dated(1), 'The aufruf, if you want one: the couple is called to the Torah for an aliyah and receives a blessing, and a kiddush lunch often follows.'],
+        ['Wedding day', dated(0), 'Ketubah signing, then the chuppah. Bring the rings, kiddush cups, wine or juice, a glass to break, the ketubah and a pen.'],
+        ['Straight after', dated(0), 'Yichud: a short time alone for the couple right after the ceremony, in the practice of many Ashkenazi families.']
+      ],
+      note: OURS
+    },
+    sections: [
+      {
+        heading: 'What the sources say',
+        paragraphs: ['Each line names its source; the full list with links is under Sources.'],
+        bullets: [
+          'Officiant: a rabbi, cantor or other educated Jewish professional can officiate, and most US states need a recognized clergy member (My Jewish Learning).',
+          'Ketubah: it is signed by witnesses before the ceremony and often read during it. Traditionally the witnesses are observant Jewish men who are not related to the couple; Reform, Reconstructionist and some Conservative rabbis accept women, and Reform says any gender, 13 or older, usually Jewish and often unrelated (Reform Judaism).',
+          'Aufruf: the groom is called up to the Torah on the Shabbat before the wedding, and in Reform, Reconstructionist and most Conservative synagogues the bride is usually called too (My Jewish Learning).',
+          'Chuppah: a canopy on four poles that can be raised anywhere, including outdoors; holding a pole is an honor (My Jewish Learning, Reform Judaism).',
+          'Tisch: the groom’s reception (the hoson’s tisch) is a gathering at a table with food and drink before the ceremony; historically men and women attended separately, and many couples now drop the split (My Jewish Learning, Reform Judaism).',
+          'Yichud: the couple’s time alone straight after the ceremony; some customs may not be observed by the liberal movements (My Jewish Learning, Reform Judaism).'
+        ]
+      },
+      {
+        heading: 'What varies, and who decides',
+        paragraphs: [
+          'Denomination, community and clergy all shape what is done and who may do it, from the witnesses to the tisch to the length of yichud. Your officiant is the authority on your ceremony. This page is planning help, not a ruling on Jewish law.'
+        ]
+      }
+    ],
+    steps: {
+      heading: 'Three tasks you can do tonight',
+      intro: 'None needs an account or the app.',
+      items: [
+        'Write down two or three possible dates and check each against the Jewish calendar, then send them to your officiant with a question about availability.',
+        'Ask each family whether you want an aufruf, and in which synagogue it would be.',
+        'Make a list of the people you would be glad to hold a chuppah pole and the people you might ask to witness the ketubah.'
+      ]
+    },
+    faqs: [
+      { question: 'Can we marry on a Saturday?', answer: 'Weddings are traditionally not held on Shabbat itself. Some clergy officiate on Saturday before sundown, and many couples marry on Saturday at sundown and begin with havdalah. Ask your officiant (Reform Judaism).' },
+      { question: 'Who can sign our ketubah?', answer: 'Traditionally the witnesses are observant Jewish men who are not related to the couple. Reform, Reconstructionist and some Conservative rabbis accept women as witnesses. Check with your rabbi or cantor (Reform Judaism).' },
+      { question: 'What is an aufruf?', answer: 'An optional celebration in the synagogue before the wedding, where the couple is called to the Torah for an aliyah and receives a blessing. A kiddush lunch often follows (My Jewish Learning).' },
+      { question: 'What is the difference between the ketubah and the marriage license?', answer: 'The ketubah is a Jewish marriage document signed by witnesses. The civil license comes from the county clerk where you marry; requirements vary by state, so apply well before the day (Reform Judaism checklist).' },
+      { question: 'Do all Jewish weddings follow the same order?', answer: 'No. Customs differ by denomination and community, and an officiant may add or leave out things like the tisch or the length of yichud. Treat this page as a list of questions to bring to yours.' }
+    ],
+    plannerAdds: [
+      'Adds the Jewish tradition steps to your plan, each with its source, dated from your wedding day.',
+      'Keeps the ketubah, aufruf and license beside your venue and payment dates.',
+      'Prints the plan for the family members who help.'
+    ],
+    ctaLabel: 'Date my Jewish wedding plan →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'hard', protect: 'Cultural Traditions,Family Ease', q: 'We are planning a Jewish wedding. What do we do, and by when?' },
+    verificationBoundary: 'General planning information from the pages linked below, read on the date shown. It is not a ruling on Jewish law or legal advice: your officiant decides what is done at your wedding, and the county clerk what the civil license needs.',
+    sources: [
+      { label: 'Reform Judaism: how to plan a Jewish wedding', url: 'https://reformjudaism.org/beliefs-practices/lifecycle-rituals/weddings/how-plan-jewish-wedding', read: READ },
+      { label: 'Reform Judaism: checklist for your wedding day', url: 'https://reformjudaism.org/beliefs-practices/lifecycle-rituals/weddings/checklists-your-wedding-day', read: READ },
+      { label: 'Reform Judaism: who can sign our ketubah', url: 'https://reformjudaism.org/learning/answers-jewish-questions/who-can-sign-our-ketubah-how-should-we-pick-our-witnesses', read: READ },
+      { label: 'Reform Judaism: 12 rituals you may see at a Jewish wedding', url: 'https://reformjudaism.org/practice/lifecycle-and-rituals/weddings/12-things-you-may-see-jewish-wedding', read: READ },
+      { label: 'My Jewish Learning: planning your Jewish wedding', url: 'https://www.myjewishlearning.com/article/planning-your-jewish-wedding/', read: READ },
+      { label: 'My Jewish Learning: the aufruf', url: 'https://www.myjewishlearning.com/article/aufruf-being-called-up-to-the-torah/', read: READ },
+      { label: 'My Jewish Learning: before the Jewish wedding ceremony', url: 'https://www.myjewishlearning.com/article/before-the-jewish-wedding-ceremony/', read: READ },
+      { label: 'My Jewish Learning: after the wedding ceremony', url: 'https://www.myjewishlearning.com/article/after-the-wedding-ceremony/', read: READ }
+    ],
+    relatedSlugs: ['wedding-to-do-list', 'wedding-without-a-coordinator', 'who-pays-for-what-wedding']
+  },
+  {
+    slug: 'hindu-wedding-timeline-and-checklist',
+    host: HOST,
+    productId: 'timeline-template',
+    title: 'Hindu wedding timeline and checklist, day by day',
+    h1: 'Hindu wedding timeline and checklist: mehndi, haldi, the ceremony and after',
+    directoryLabel: 'Hindu wedding timeline and checklist',
+    description: 'A Hindu wedding timeline worked back from your day: booking the priest, mehndi, haldi, sangeet, baraat and the ceremony, with sources linked and no assumptions.',
+    question: 'How do we plan a Hindu wedding that runs over several days?',
+    directAnswer: [
+      'Plan it as a run of events around the ceremony, and ask your families which ones they hold. The Hindu American Foundation’s wedding primer says pre-wedding rituals, the deity honored, colors and accessories vary by region, language, community and family. Where the events are named, it places mehndi, henna on the bride’s hands and feet, a day or two before the wedding, and haldi, a turmeric mixture applied to the couple, before it.',
+      'Book the priest first. Temples that publish their priest services say to book well ahead, that the ceremony itself can run several hours, and to arrive 45 to 60 minutes early, with the priest giving you a list of puja items to arrange before the muhurtham, the auspicious time.',
+      'The table works back from an example wedding day. Your priest and elders set the real order; this is a shape to check with them.'
+    ],
+    table: {
+      caption: `An example plan, worked back from ${dated(0)}`,
+      columns: ['When', 'Example date', 'What to do'],
+      rows: [
+        ['9 months before', dated(270), 'Ask your families which ceremonies and which language they follow, then contact the priest or temple. Ask how the day and the muhurtham are chosen.'],
+        ['3 months before', dated(90), 'Ask the priest for the list of puja items and who will buy each one. Ask where the ceremony can be held: temple, home or hall.'],
+        ['6 weeks before', dated(42), 'Agree with both families which pre-wedding events you will hold (some hold haldi, mehndi or a sangeet) and on which days.'],
+        ['2 weeks before', dated(14), 'Confirm the priest, the venue and the mandap. Arrange items such as coconuts, garlands, rice, a kalasam, fruit and flowers if the priest asks you to.'],
+        ['2 days before', dated(2), 'Mehndi, if your family holds it: the primer places it a day or two before the wedding.'],
+        ['The day before', dated(1), 'Haldi, if your family holds it. The primer places it before the wedding without naming the day, so confirm with your family.'],
+        ['Wedding day', dated(0), 'Arrive 45 to 60 minutes early. Where the families keep it, the groom’s procession (baraat) arrives first; the ceremony then follows the priest’s order.'],
+        ['After the ceremony', dated(0), 'Blessings, and any reception you have booked. Ask the priest how long the rites will run before you book the next event.']
+      ],
+      note: OURS
+    },
+    sections: [
+      {
+        heading: 'What the sources say',
+        paragraphs: ['Each line names its source; the full list with links is under Sources.'],
+        bullets: [
+          'The ceremony: the Hindu American Foundation’s primer describes welcoming the groom, the Ganesha and Kalash pujas, the bride escorted to the mandap, the exchange of garlands, kanya pratigrahan (the bride’s parents present her), the lighting of the sacred fire, the seven steps (saptapadi), sindoor and mangalsutra, and blessings, with vidai as an option.',
+          'Fire: some regions make seven rounds around the fire instead of four, and priests generally perform the rituals while elders and women take part in others (Hindu American Foundation).',
+          'Baraat and milni: the baraat is the groom’s wedding procession, and in Punjabi custom the milni is the meeting where relatives from each side greet each other as it arrives (Wikipedia, Baraat).',
+          'Pre-wedding events: sangeet, mehndi and haldi are listed among the pre-wedding ceremonies of Punjabi weddings (Wikipedia, Punjabi wedding traditions); other communities and regions differ.',
+          'Temple practice: a Telugu temple lists Kanyadanam, Mangalyadharanam, Talambralu, Saptapadi, Homam and the garland exchange (Balaji Temple). Priest services are offered at the temple, at home or at another venue; one temple’s fees differ between those places and one asks you to talk to the priest about the puja items list (DFW Hindu Temple Society).'
+        ]
+      },
+      {
+        heading: 'What varies, and who decides',
+        paragraphs: [
+          'Hindu weddings differ widely by region, language, community and family, and the names above are not used the same way everywhere. Your priest and elders decide the order and the auspicious time. The sources name no US marriage-license steps for Hindu weddings, so ask your county clerk what the license needs and your priest whether they can sign it. This page is planning help, not a ruling on ritual.'
+        ]
+      }
+    ],
+    steps: {
+      heading: 'Three tasks you can do tonight',
+      intro: 'None needs an account or the app.',
+      items: [
+        'Ask a parent which pre-wedding events your family holds, in the order they happen, and write the list down with a day beside each.',
+        'Find your local temple or priest’s page and note how they take bookings and how far ahead they ask you to call.',
+        'Make a two-column list of relatives who will travel and the nights they will need a room.'
+      ]
+    },
+    faqs: [
+      { question: 'How many days does a Hindu wedding last?', answer: 'It depends on the families. Some hold the ceremony alone; others add pre-wedding events such as mehndi, haldi and a sangeet over several days. Ask both families which they hold.' },
+      { question: 'When is the mehndi held?', answer: 'The Hindu American Foundation’s primer places mehndi, henna on the bride’s hands and feet, a day or two before the wedding. Families differ, so confirm yours.' },
+      { question: 'How early should we book the priest?', answer: 'Temples that publish their services say to book well ahead and to arrange the puja items with the priest before the day. Ask yours how far ahead it takes bookings.' },
+      { question: 'What is the baraat?', answer: 'The groom’s wedding procession, kept in various communities of the subcontinent. In Punjabi custom the milni, a meeting of the two families, takes place when it arrives. Not every family has one.' },
+      { question: 'Do we need a separate civil marriage?', answer: 'The sources we read name no US license steps. Ask your county clerk what a license needs and whether your priest can sign it.' }
+    ],
+    plannerAdds: [
+      'Adds the Hindu tradition steps to your plan, each with its source, dated from your wedding day.',
+      'Keeps the pre-wedding days, the ceremony and the reception on one calendar with your vendor payments.',
+      'Prints the plan for the families and whoever runs each day.'
+    ],
+    ctaLabel: 'Date my Hindu wedding plan →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'hard', protect: 'Cultural Traditions,Family Ease', q: 'We are planning a Hindu wedding with several days of events. How do we date them all?' },
+    verificationBoundary: 'General planning information from the pages linked below, read on the date shown. Hindu weddings differ by region, language, community and family, so this page does not say what is correct for yours. Your priest and elders are the authority, and your county clerk for the civil license.',
+    sources: [
+      { label: 'Hindu American Foundation: Hindu wedding primer', url: 'https://www.hinduamerican.org/hindu-wedding-primer/', read: READ },
+      { label: 'DFW Hindu Temple Society: priest services', url: 'https://www.dfwhindutemple.org/services/priest-services/', read: READ },
+      { label: 'Balaji Temple (htcsusa.org): wedding', url: 'https://htcsusa.org/?p=1677', read: READ },
+      { label: 'Sri Venkateswara Temple, New Jersey: services', url: 'https://venkateswaratemple.org/services_1.htm', read: READ },
+      { label: 'Wikipedia: Baraat (reference overview)', url: 'https://en.wikipedia.org/wiki/Baraat', read: READ },
+      { label: 'Wikipedia: Punjabi wedding traditions (reference overview)', url: 'https://en.wikipedia.org/wiki/Punjabi_wedding_traditions', read: READ }
+    ],
+    relatedSlugs: ['wedding-to-do-list', 'wedding-without-a-coordinator', 'who-pays-for-what-wedding']
+  },
+  {
+    slug: 'nikah-wedding-planning-checklist',
+    host: HOST,
+    productId: 'timeline-template',
+    title: 'Nikah wedding planning checklist and timeline',
+    h1: 'Nikah wedding planning checklist: mahr, witnesses, license and walima',
+    directoryLabel: 'Nikah wedding planning checklist',
+    description: 'A nikah checklist dated back from your day: contacting the imam, mahr, witnesses, the civil license, ID and the walima, with sources from US mosques linked.',
+    question: 'What do we need to do, and by when, to arrange a nikah?',
+    directAnswer: [
+      'Contact the imam or the center early and ask what they require, because it differs. One US Islamic center asks for at least two weeks’ notice; another sets a minimum of one week from first contact to booking and requires premarital counseling with an imam. The sources we read agree on the core: the mahr is agreed before the ceremony and written into the paperwork, both partners freely consent, each brings valid photo ID, and two Muslim witnesses are present.',
+      'Then the US paperwork. The civil license comes from the county or city clerk, and the original must reach the imam: one center asks for it by the nikah date, another on the day. One center notes a waiting period before you can collect the license, during which the nikah cannot be held, so apply with time to spare.',
+      'The table works back from an example wedding day. Your imam sets the real requirements.'
+    ],
+    table: {
+      caption: `An example plan, worked back from ${dated(0)}`,
+      columns: ['When', 'Example date', 'What to do'],
+      rows: [
+        ['8 weeks before', dated(56), 'Contact the imam or center. Ask their lead time, whether premarital counseling is required, and what ID and documents they need.'],
+        ['6 weeks before', dated(42), 'Agree the mahr with each other and your families. The sources say it is settled before the ceremony and stated in the paperwork.'],
+        ['5 weeks before', dated(35), 'Ask who may serve as witnesses (two Muslim witnesses; some centers specify male and some do not supply them) and whether your center requires a wali.'],
+        ['3 weeks before', dated(21), 'Apply for the civil license from the county or city clerk. Ask about any waiting period, and how long the license stays valid.'],
+        ['1 week before', dated(7), 'Send the ID your center asks for ahead (one asks for the wali’s and witnesses’ IDs by email). Confirm who brings the original license.'],
+        ['Wedding day', dated(0), 'The nikah: offer and acceptance in front of the witnesses, then the marriage agreement (nikah nama) is completed and the license handed to the imam.'],
+        ['After the nikah', dated(0), 'The walima, the feast that follows the nikah. Scholars differ on exactly when it is held, so ask your imam.']
+      ],
+      note: OURS
+    },
+    sections: [
+      {
+        heading: 'What the sources say',
+        paragraphs: ['Each line names its source; the full list with links is under Sources.'],
+        bullets: [
+          'Witnesses: two Muslim witnesses are required, and the Islamic Foundation and the Worcester Islamic Center specify male witnesses; some centers do not supply witnesses (Islamic Center of Orlando, Islamic Foundation, Worcester Islamic Center, Islamic Center of Riverside).',
+          'Mahr: it is agreed before the ceremony and stated in the paperwork; the Worcester Islamic Center asks for it by email as a monetary amount (all four centers).',
+          'Wali: the Islamic Foundation requires a wali if available, who cannot also be a witness; the Worcester center requires the wali’s ID and presence; Orlando says parents are preferred or their consent is obtained in advance.',
+          'Consent and ID: free and willing consent of both parties and valid government photo ID for each (Islamic Center of Riverside, Islamic Center of Orlando).',
+          'License: the civil license comes from the county or city clerk. In the Worcester center’s state there is a three-day wait to collect it, the nikah cannot be held during the wait, and the license is valid 60 days, which is state-specific.',
+          'Marriage agreement: the couple receives a marriage agreement, the nikah nama (Islamic Center of Orlando).',
+          'Walima: the feast that follows the nikah; scholars differ on the exact moment (Wikipedia, Walima).'
+        ]
+      },
+      {
+        heading: 'What varies, and who decides',
+        paragraphs: [
+          'Centers, schools of thought and families all set different requirements, from counseling to the number of days’ notice. Your imam is the authority on your nikah, and your county clerk on the license. This page is planning help, not a religious ruling or legal advice.'
+        ]
+      }
+    ],
+    steps: {
+      heading: 'Three tasks you can do tonight',
+      intro: 'None needs an account or the app.',
+      items: [
+        'Find your mosque or center’s nikah page and note its lead time, its fees if it lists any, and whether it asks for counseling.',
+        'Each of you write down the amount and kind of mahr you have in mind, then compare.',
+        'Ask your families who might stand as a witness or as the wali, so you can give the center their names early.'
+      ]
+    },
+    faqs: [
+      { question: 'How early should we contact the imam?', answer: 'It differs. The Islamic Foundation asks for at least two weeks before the nikah; the Worcester Islamic Center sets a minimum of one week between first contact and booking. Earlier is safer, and your center’s page is the authority.' },
+      { question: 'Who can be a witness?', answer: 'The sources require two Muslim witnesses, and two of them specify male witnesses. Some centers do not supply witnesses, so ask yours.' },
+      { question: 'What is the mahr and when is it agreed?', answer: 'The mahr is agreed before the ceremony and stated in the paperwork; one center asks for it by email as a monetary amount. The four centers we read agree on that much; what it is, is for the two of you and your imam.' },
+      { question: 'Do we need a civil marriage license too?', answer: 'Centers in the US ask for one from the county or city clerk, with the original going to the imam. Ask your clerk about waiting periods and your center when it needs the original.' },
+      { question: 'What is the walima?', answer: 'The feast after the nikah. Scholars differ on exactly when it is held, so ask your imam before you book a hall.' }
+    ],
+    plannerAdds: [
+      'Adds the nikah steps to your plan, each with its source, dated from your wedding day.',
+      'Keeps the license, the nikah and the walima on one calendar with your vendor payments.',
+      'Prints the plan for the family members who help.'
+    ],
+    ctaLabel: 'Date my nikah plan →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'hard', protect: 'Cultural Traditions,Family Ease', q: 'We are arranging a nikah and a walima. What do we do, and by when?' },
+    verificationBoundary: 'General planning information from the pages linked below, read on the date shown, from four US centers whose requirements differ from each other and from yours. It is not a religious ruling or legal advice: your imam decides what your nikah needs, and the county clerk what the license needs.',
+    sources: [
+      { label: 'Islamic Center of Orlando: marriage (nikah)', url: 'https://icorlando.org/service/marriage-nikah/', read: READ },
+      { label: 'Islamic Foundation: nikah services', url: 'https://www.islamicfoundation.org/services/nikah-services', read: READ },
+      { label: 'Worcester Islamic Center: nikah', url: 'https://www.wicmasjid.org/nikkah', read: READ },
+      { label: 'Islamic Center of Riverside: marriage services', url: 'https://www.islamiccenterofriverside.net/marriage-services', read: READ },
+      { label: 'Wikipedia: Walima (reference overview)', url: 'https://en.wikipedia.org/wiki/Walima', read: READ }
+    ],
+    relatedSlugs: ['wedding-to-do-list', 'wedding-without-a-coordinator', 'who-pays-for-what-wedding']
+  },
+  {
+    slug: 'mexican-wedding-traditions-checklist',
+    host: HOST,
+    productId: 'timeline-template',
+    title: 'Mexican wedding traditions checklist and timeline',
+    h1: 'Mexican wedding traditions checklist: padrinos, lazo, arras and the Mass',
+    directoryLabel: 'Mexican wedding traditions checklist',
+    description: 'A Mexican Catholic wedding checklist dated back from your day: padrinos and madrinas, the lazo and arras, the Mass and the reception, with sources linked.',
+    question: 'How do we plan the padrinos, lazo, arras and Mass of a Mexican wedding?',
+    directAnswer: [
+      'Ask your padrinos early and give each a clear role. Padrinos and madrinas are sponsors who take on a symbol, such as the ring, the lazo, the arras, a veil or a Bible, or who help pay for something like the hall, the mariachi or the food, which varies by family (Chicago Catholic, Cortland). Choose them before you finalize the budget, because what they pay for changes it.',
+      'Then agree with your priest which customs the Mass will include. The lazo is a cord placed over the couple as a symbol of unity, and the arras are blessed coins (the priest quoted in one folklore archive describes thirteen). The revised English wedding rite adds optional blessings for both, and describes them as not part of the rite but not contrary to it (Hawaii Catholic Herald).',
+      'The sources we read give no fixed planning timeline for a Mexican wedding, so the table below borrows the usual Catholic windows and adds the customs. It is a shape to check with your priest and your family.'
+    ],
+    table: {
+      caption: `An example plan, worked back from ${dated(0)}`,
+      columns: ['When', 'Example date', 'What to do'],
+      rows: [
+        ['9 months before', dated(270), 'Call the parish to begin marriage preparation (the US bishops’ conference suggests six to nine months ahead) and ask which dates are open.'],
+        ['6 months before', dated(180), 'Ask your padrinos and madrinas. Agree who carries which symbol and who, if anyone, is helping to pay for what.'],
+        ['3 months before', dated(90), 'Ask the priest whether the lazo and arras can be included, where they fall in your parish’s Mass, and what you provide.'],
+        ['6 weeks before', dated(42), 'Buy or order the lazo, the arras and any other items you want blessed, such as a Bible or rosary. Confirm any music and mariachi booking.'],
+        ['4 weeks before', dated(28), 'Ask the county clerk how and when to apply for your civil license, and what it needs.'],
+        ['1 week before', dated(7), 'Give each padrino the day’s order, where to stand and when to come forward.'],
+        ['Wedding day', dated(0), 'The Mass with your padrinos taking part, then the reception, which may include music, a bouquet toss and cake cutting.']
+      ],
+      note: OURS
+    },
+    sections: [
+      {
+        heading: 'What the sources say',
+        paragraphs: ['Each line names its source; the full list with links is under Sources.'],
+        bullets: [
+          'Padrinos: sponsors take on symbols such as the ring, lazo, cushions, veil, arras, Bible or bouquet, or help with costs such as the hall, mariachi or food (Chicago Catholic, Cortland).',
+          'Lazo: a cord or rope placed over the couple to represent unity, and blessed (Cortland, Chicago Catholic). Sources differ on when it is placed: one priest describes it before the vows, another account (Mexconnect) describes it dropped over the couple as they kneel for them, so ask your priest.',
+          'Arras: blessed coins, traditionally given by the groom to the bride and today possibly by either; one priest describes thirteen coins representing Jesus and the twelve apostles (Chicago Catholic, USC Digital Folklore Archives).',
+          'The rite: the revised English wedding rite, in use from 2016, adds optional blessings for the arras (after the rings) and for the lazo or veil (at the start of the Liturgy of the Eucharist). It describes them as not part of the rite but not contradictory to it (Hawaii Catholic Herald).',
+          'Civil marriage: Mexico recognizes only the civil ceremony (Cortland). That is a fact about Mexico, not the US.',
+          'The bouquet: the bride may offer her bouquet to the Virgin of Guadalupe (Cortland). Families differ.'
+        ]
+      },
+      {
+        heading: 'What varies, and who decides',
+        paragraphs: [
+          'Regions, families and parishes differ, and the customs above are also kept by Hispanic communities beyond Mexico. Your priest decides what the Mass includes and where. This page is planning help, not church law or a ruling on your case.'
+        ]
+      }
+    ],
+    steps: {
+      heading: 'Three tasks you can do tonight',
+      intro: 'None needs an account or the app.',
+      items: [
+        'List the roles you would like padrinos and madrinas to take and a person you could ask for each, in the order you would ask them.',
+        'Ask a parent which customs your family expects at the Mass and which at the reception.',
+        'Write down the questions you want to ask the priest about the lazo and the arras, and take them to your first call.'
+      ]
+    },
+    faqs: [
+      { question: 'What do padrinos and madrinas do?', answer: 'They are sponsors. Some take on a symbol such as the ring, lazo, arras, veil or Bible, and some help pay for costs such as the hall, mariachi or food. What your padrinos do is for your family to agree.' },
+      { question: 'What are the lazo and the arras?', answer: 'The lazo is a blessed cord or rope placed over the couple to represent unity. The arras are blessed coins, traditionally given by the groom to the bride and today possibly by either.' },
+      { question: 'Can we include them in a Catholic Mass?', answer: 'The revised English rite has optional blessings for both. Whether and where your parish includes them is for your priest to say.' },
+      { question: 'Is a civil ceremony needed?', answer: 'In Mexico only the civil ceremony is recognized. In the US a marriage needs a license from the county where you marry. Ask the clerk what applies.' },
+      { question: 'Are these customs the same in every Mexican family?', answer: 'No. They vary by region, family and parish. Treat this page as a list of questions to ask your family and your priest.' }
+    ],
+    plannerAdds: [
+      'Adds the Mexican tradition steps to your plan, each with its source, dated from your wedding day.',
+      'Keeps the padrinos, the Mass and the reception on one calendar with your vendor payments.',
+      'Prints the plan for your padrinos and the family members who help.'
+    ],
+    ctaLabel: 'Date my Mexican wedding plan →',
+    seed: { focus: 'Timeline / Weekend Flow', mode: 'hard', protect: 'Cultural Traditions,Family Ease', q: 'We are planning a Mexican Catholic wedding with padrinos, lazo and arras. What do we do, and by when?' },
+    verificationBoundary: 'General planning information from the pages linked below, read on the date shown. Customs vary by region, family and parish, so this page does not say what is correct for yours. Your priest decides what the Mass includes, your family what the day keeps, and the county clerk what the license needs.',
+    sources: [
+      { label: 'USC Digital Folklore Archives: the lazo and arras in Mexican wedding tradition', url: 'https://folklore.usc.edu/the-lazo-and-arras-in-mexican-wedding-tradition/', read: READ },
+      { label: 'Cortland (SUNY): Mexican wedding celebrations', url: 'https://web.cortland.edu/mansilla/celebraciones/p11.htm', read: READ },
+      { label: 'Chicago Catholic: parishes and couples embrace cultural wedding traditions (2017)', url: 'https://www.chicagocatholic.com/chicagoland/-/article/2017/05/14/parishes-and-couples-embrace-cultural-wedding-traditions', read: READ },
+      { label: 'Hawaii Catholic Herald: the new matrimony rite (2016)', url: 'https://hawaiicatholicherald.com/2016/09/21/new-matrimony-rite-welcomes-certain-cultural-traditions/', read: READ },
+      { label: 'Mexconnect: tying the knot, Mexican style', url: 'https://mexconnect.com/?p=3704', read: READ },
+      { label: 'US Conference of Catholic Bishops: marriage preparation', url: 'https://www.usccb.org/topics/marriage-and-family-life-ministries/marriage-preparation', read: READ }
+    ],
+    relatedSlugs: ['wedding-to-do-list', 'wedding-without-a-coordinator', 'who-pays-for-what-wedding']
+  }
+];
+
 export const plannerLandings: PlannerLanding[] = [
   {
     slug: 'wedding-cost-per-guest',
@@ -1244,7 +1758,8 @@ export const plannerLandings: PlannerLanding[] = [
       { label: 'U.S. State Department: change or correct a passport', url: 'https://travel.state.gov/en/passports/renew-replace/change-correct-passport.html', read: '18 Dec 2026' }
     ],
     relatedSlugs: ['wedding-to-do-list', 'courthouse-wedding', 'wedding-planning-reality-check']
-  }
+  },
+  ...traditionLandings
 ];
 
 export function landingBySlug(slug: string) {

@@ -1689,6 +1689,48 @@
         "after wedding checklist",
         "things to do after the wedding"
       ]
+    },
+    "/catholic-wedding-planning-checklist": {
+      "topic": "planning-timeline",
+      "search": [
+        "catholic wedding checklist",
+        "catholic wedding planning checklist"
+      ]
+    },
+    "/jewish-wedding-planning-checklist": {
+      "topic": "checklist",
+      "search": [
+        "jewish wedding checklist",
+        "jewish wedding planning checklist"
+      ]
+    },
+    "/hindu-wedding-timeline-and-checklist": {
+      "topic": "planning-timeline",
+      "search": [
+        "hindu wedding timeline",
+        "hindu wedding checklist"
+      ]
+    },
+    "/nikah-wedding-planning-checklist": {
+      "topic": "checklist",
+      "search": [
+        "nikah wedding checklist",
+        "nikah checklist"
+      ]
+    },
+    "/mexican-wedding-traditions-checklist": {
+      "topic": "planning-timeline",
+      "search": [
+        "mexican wedding traditions",
+        "mexican wedding checklist"
+      ]
+    },
+    "/chinese-tea-ceremony-wedding-checklist": {
+      "topic": "checklist",
+      "search": [
+        "chinese wedding checklist",
+        "chinese tea ceremony checklist"
+      ]
     }
   },
   "retired_images": [

@@ -495,6 +495,42 @@
       "indexable": true
     },
     {
+      "path": "/catholic-wedding-planning-checklist",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/jewish-wedding-planning-checklist",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/hindu-wedding-timeline-and-checklist",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/nikah-wedding-planning-checklist",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/mexican-wedding-traditions-checklist",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
+      "path": "/chinese-tea-ceremony-wedding-checklist",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
       "path": "/products/courthouse-wedding-kit",
       "host": "weddingplannerfree.com",
       "type": "product",
