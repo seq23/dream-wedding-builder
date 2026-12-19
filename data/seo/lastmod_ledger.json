@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "f019b706d4a98cc9de78085746fa559ef6f3e6ef",
+  "generated_from_commit": "cbf08fb490ed84d37a26a61620b89b561c71a67e",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
@@ -50,12 +50,12 @@
       "source": "app/app/page.tsx"
     },
     "/catholic-wedding-planning-checklist": {
-      "lastmod": "2026-12-19",
-      "source": "app/catholic-wedding-planning-checklist/page.tsx (uncommitted at generation; pinned to run date)"
+      "lastmod": "2026-12-18",
+      "source": "app/catholic-wedding-planning-checklist/page.tsx"
     },
     "/chinese-tea-ceremony-wedding-checklist": {
-      "lastmod": "2026-12-19",
-      "source": "app/chinese-tea-ceremony-wedding-checklist/page.tsx (uncommitted at generation; pinned to run date)"
+      "lastmod": "2026-12-18",
+      "source": "app/chinese-tea-ceremony-wedding-checklist/page.tsx"
     },
     "/courthouse-wedding": {
       "lastmod": "2026-11-21",
@@ -146,12 +146,12 @@
       "source": "data/seo/consolidated_decisions.json#/guides/wedding-seating-chart-template"
     },
     "/hindu-wedding-timeline-and-checklist": {
-      "lastmod": "2026-12-19",
-      "source": "app/hindu-wedding-timeline-and-checklist/page.tsx (uncommitted at generation; pinned to run date)"
+      "lastmod": "2026-12-18",
+      "source": "app/hindu-wedding-timeline-and-checklist/page.tsx"
     },
     "/jewish-wedding-planning-checklist": {
-      "lastmod": "2026-12-19",
-      "source": "app/jewish-wedding-planning-checklist/page.tsx (uncommitted at generation; pinned to run date)"
+      "lastmod": "2026-12-18",
+      "source": "app/jewish-wedding-planning-checklist/page.tsx"
     },
     "/maid-of-honor-duties": {
       "lastmod": "2026-11-21",
@@ -162,8 +162,8 @@
       "source": "app/methodology/page.tsx"
     },
     "/mexican-wedding-traditions-checklist": {
-      "lastmod": "2026-12-19",
-      "source": "app/mexican-wedding-traditions-checklist/page.tsx (uncommitted at generation; pinned to run date)"
+      "lastmod": "2026-12-18",
+      "source": "app/mexican-wedding-traditions-checklist/page.tsx"
     },
     "/micro-wedding-planning": {
       "lastmod": "2026-09-02",
@@ -178,8 +178,8 @@
       "source": "app/nigerian-traditional-and-white-wedding/page.tsx"
     },
     "/nikah-wedding-planning-checklist": {
-      "lastmod": "2026-12-19",
-      "source": "app/nikah-wedding-planning-checklist/page.tsx (uncommitted at generation; pinned to run date)"
+      "lastmod": "2026-12-18",
+      "source": "app/nikah-wedding-planning-checklist/page.tsx"
     },
     "/photos": {
       "lastmod": "2026-11-27",
