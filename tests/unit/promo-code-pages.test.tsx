@@ -2,6 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
+vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'weddingplannerfree.com' }) }));
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('notFound'); }, usePathname: () => '/', useRouter: () => ({ push() {} }), useSearchParams: () => new URLSearchParams() }));
 
 import { PromoCodePage } from '@/components/PromoCodePage';
@@ -130,5 +131,14 @@ describe('promo-code pages', () => {
       expect(paths[`/${slug}`]?.source, slug).toBe(`app/${slug}/page.tsx`);
       expect(labelFor(`/${slug}`), slug).toBeTruthy();
     }
+  });
+
+  it('the served sitemap.xml and llms.txt each list all four pages', async () => {
+    const llms = await import('@/app/llms.txt/route');
+    const sitemap = await import('@/app/sitemap.xml/route');
+    const req = (url: string) => new Request(url, { headers: { host: 'weddingplannerfree.com' } }) as never;
+    const a = await (await llms.GET(req('https://weddingplannerfree.com/llms.txt'))).text();
+    const b = await (await sitemap.GET(req('https://weddingplannerfree.com/sitemap.xml'))).text();
+    for (const slug of SLUGS) { expect(a, `llms.txt ${slug}`).toContain(`https://weddingplannerfree.com/${slug})`); expect(b, `sitemap ${slug}`).toContain(`https://weddingplannerfree.com/${slug}</loc>`); }
   });
 });
