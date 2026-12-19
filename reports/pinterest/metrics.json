@@ -1,14 +1,16 @@
 {
-  "generated_at": "2026-12-13T05:15:21.885Z",
+  "generated_at": "2026-12-19T17:40:36.066Z",
   "status": "MEASURED",
   "source": "D1 pinterest_visits (own edge page-view log, lib/pinterest-visits.ts)",
-  "window": "1 day(s), 2026-12-12 to 2026-12-12",
-  "window_from": "2026-12-12",
-  "window_to": "2026-12-12",
-  "total": 0,
-  "pins_released": 5,
+  "window": "6 day(s), 2026-12-13 to 2026-12-18",
+  "window_from": "2026-12-13",
+  "window_to": "2026-12-18",
+  "total": 1,
+  "pins_released": 20,
   "sales": 0,
   "signups": 0,
-  "by_variant": {},
+  "by_variant": {
+    "guides-courthouse-wedding-checklist-18": 1
+  },
   "unknown_variants": []
 }
