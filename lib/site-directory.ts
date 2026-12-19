@@ -1,5 +1,6 @@
 import ownership from '@/data/seo/route_ownership.json';
 import hubsJson from '@/data/seo/hub_pages.json';
+import { promoCodeBySlug } from '@/data/promo-code-pages';
 import { plannerLandings } from '@/data/planner-landings';
 import { PARENT_HOST, isCanonicalHost } from '@/lib/site-config';
 
@@ -82,6 +83,8 @@ export function labelFor(path: string): string | null {
   if (hub) return hub.title.split(':')[0].trim();
   const landing = landingBySlugMap.get(slug);
   if (landing) return landing.directoryLabel;
+  const promo = promoCodeBySlug(slug);
+  if (promo) return promo.directoryLabel;
   return PARENT_LABELS[path] ?? null;
 }
 

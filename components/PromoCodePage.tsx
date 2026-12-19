@@ -1,0 +1,102 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { promoCodeBySlug, disclosureLine, PROMO_BUTTON, PROMO_FIRST_LINE, PROMO_HEADLINE, type PromoCodePage as Promo } from '@/data/promo-code-pages';
+import { productById } from '@/lib/products';
+import { PARENT_HOST, canonicalUrl, hrefFrom } from '@/lib/site-config';
+import { seoMetadata } from '@/lib/seo';
+import { dateModifiedFor } from '@/lib/lastmod';
+import { PLANNER_ROUTE } from '@/lib/planner-seed';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { PageByline, bylineAuthorFields } from '@/components/seo/PageByline';
+import { ORGANIZATION_ID } from '@/lib/site-home';
+import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
+
+// One renderer for the four "<rival> promo code" pages. Order is the panel's (19 Dec 2026): the first screen
+// sells our own free planner and carries ONE small line saying we sell no codes and are not affiliated; the
+// rival's own dated facts come after; the paid PDF comes last, named for what it is.
+
+const HOST = PARENT_HOST;
+
+export function promoMetadata(slug: string): Metadata {
+  const page = promoCodeBySlug(slug);
+  if (!page) return {};
+  return seoMetadata({ title: page.title, description: page.description, host: HOST, path: `/${page.slug}`, type: 'article' });
+}
+
+export function PromoCodePage({ page }: { page: Promo }) {
+  const path = `/${page.slug}`;
+  const canonical = canonicalUrl(HOST, path);
+  const pdf = productById('checklist-pdf');
+  const plannerUrl = canonicalUrl(HOST, PLANNER_ROUTE);
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: PROMO_HEADLINE,
+    description: page.description,
+    mainEntityOfPage: canonical,
+    ...dateModifiedFor(path),
+    ...bylineAuthorFields(HOST, path),
+    publisher: { '@id': ORGANIZATION_ID }
+  };
+  const faq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } }))
+  };
+  // Offers for our own free planner and our own PDF only. Never a Coupon: we have no code to give.
+  const offers = [
+    { '@context': 'https://schema.org', '@type': 'Product', name: 'Dream Wedding free wedding planner', url: plannerUrl, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: plannerUrl } },
+    ...(pdf ? [{ '@context': 'https://schema.org', '@type': 'Product', name: pdf.name, url: canonicalUrl(HOST, pdf.route), offers: { '@type': 'Offer', price: String(pdf.price), priceCurrency: 'USD', url: canonicalUrl(HOST, pdf.route) } }] : [])
+  ];
+  const trademark = storeTrademarkLine();
+
+  return <article className="mx-auto max-w-3xl space-y-8 md:space-y-10" data-testid="promo-page" data-promo={page.slug}>
+    <Breadcrumbs items={[{ name: 'Free wedding planner', href: hrefFrom(HOST, PLANNER_ROUTE), canonical: plannerUrl }, { name: `${page.rival} promo code`, href: path, canonical }]} />
+
+    <header className="rounded-[12px] bg-white p-6 shadow-soft md:p-10" data-testid="promo-first-screen">
+      <p className="text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">{page.rival} promo code?</p>
+      <h1 className="mt-3 font-serif text-3xl leading-tight md:text-5xl" data-testid="promo-h1">{PROMO_HEADLINE}</h1>
+      <p className="mt-4 text-base leading-7 text-charcoal/80 md:text-lg" data-testid="promo-first-line">{PROMO_FIRST_LINE}</p>
+      <Link href={hrefFrom(HOST, `${PLANNER_ROUTE}#your-date`)} data-testid="promo-planner-link" className="mt-5 flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex">{PROMO_BUTTON}</Link>
+      <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-disclosure">{disclosureLine(page.rival)}</p>
+      <StoreBadges className="mt-4" testId="promo-store-badges" />
+    </header>
+
+    <section className="rounded-[12px] bg-linen p-6 md:p-8" data-testid="promo-discounts">
+      <h2 className="font-serif text-2xl md:text-3xl">Where {page.rival}’s own discounts are</h2>
+      <p className="mt-3 text-base leading-7 text-charcoal/80">{page.discountsLead}</p>
+      {page.rivalFacts.length > 0 && <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">
+        {page.rivalFacts.map((fact) => <li key={fact.text}>{fact.text} <span className="text-sm text-charcoal/65">(<a href={fact.sourceUrl} rel="noopener" className="underline underline-offset-4">{fact.sourceLabel}</a>, read {fact.read})</span></li>)}
+      </ul>}
+      {page.audienceLine && <p className="mt-3 text-base leading-7 text-charcoal/80" data-testid="promo-audience-line">{page.audienceLine}</p>}
+      <p className="mt-3 text-base leading-7 text-charcoal/80">We don’t sell invitations, a registry or a wedding website, so we have no discount on those. We do have a planner that costs nothing.</p>
+    </section>
+
+    <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-why">
+      <h2 className="font-serif text-2xl md:text-3xl">Why plan with Dream Wedding</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">
+        <li>It costs $0 and needs no account.</li>
+        <li>You give it your date, guests and budget, and it dates your tasks back from your wedding day.</li>
+        <li>Your plan opens as a printable packet, for whoever is helping you. Printing asks for your email once.</li>
+        <li>Prefer an app? The same planner is on the App Store and Google Play, with no account.</li>
+      </ul>
+    </section>
+
+    {pdf && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-pdf">
+      <h2 className="font-serif text-2xl md:text-3xl">Want it on paper? {pdf.name}, ${pdf.price}</h2>
+      <p className="mt-3 text-base leading-7 text-charcoal/80">A checklist, not invitations or a registry: about 100 tasks dated from your wedding date, an editable spreadsheet and a 13-page printable packet. It is a one-time purchase.</p>
+      <Link href={pdf.route} data-testid="promo-pdf-link" className="mt-4 inline-flex min-h-11 items-center rounded-2xl border-2 border-charcoal px-5 py-2 font-bold">See the {pdf.name} ›</Link>
+    </section>}
+
+    <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-faq">
+      <h2 className="font-serif text-2xl md:text-3xl">Questions</h2>
+      <dl className="mt-3 space-y-4">{page.faqs.map((item) => <div key={item.question}><dt className="font-bold">{item.question}</dt><dd className="mt-1 text-base leading-7 text-charcoal/80">{item.answer}</dd></div>)}</dl>
+      <p className="mt-5 text-sm leading-6 text-charcoal/75">More: <Link href="/zola-vs-the-knot" className="underline underline-offset-4">Zola and The Knot, dated facts</Link> · <Link href="/wedding-checklist" className="underline underline-offset-4">The wedding checklist</Link></p>
+    </section>
+
+    <PageByline path={path} />
+    {trademark && <p className="text-xs leading-5 text-charcoal/60" data-testid="promo-trademark">{trademark}</p>}
+    <JsonLd data={[article, faq, ...offers]} />
+  </article>;
+}
