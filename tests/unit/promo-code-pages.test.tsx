@@ -14,7 +14,20 @@ import ownership from '@/data/seo/route_ownership.json';
 import ledger from '@/data/seo/lastmod_ledger.json';
 
 const html = (slug: string) => renderToStaticMarkup(<PromoCodePage page={promoCodePages.find((p) => p.slug === slug)!} />);
-const text = (markup: string) => markup.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, '’').replace(/\s+/g, ' ');
+// Visible text: a small scanner (no tag-stripping regex): drops <script> bodies and every tag, decodes the apostrophe.
+function text(markup: string): string {
+  let out = '';
+  let i = 0;
+  while (i < markup.length) {
+    if (markup[i] !== '<') { out += markup[i++]; continue; }
+    const close = markup.indexOf('>', i);
+    const tag = markup.slice(i + 1, close < 0 ? undefined : close).toLowerCase();
+    if (tag.startsWith('script')) { const end = markup.toLowerCase().indexOf('</script', i); i = end < 0 ? markup.length : markup.indexOf('>', end) + 1; }
+    else i = close < 0 ? markup.length : close + 1;
+    out += ' ';
+  }
+  return out.split('&#x27;').join('’').split('&#39;').join('’').replace(/\s+/g, ' ');
+}
 const jsonLd = (markup: string) => [...markup.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => { const v = JSON.parse(m[1]); return Array.isArray(v) ? v : [v]; });
 const SLUGS = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
 
