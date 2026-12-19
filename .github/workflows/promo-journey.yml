@@ -18,8 +18,9 @@ on:
 permissions: { contents: read }
 jobs:
   journey:
+    # ubuntu-24.04, not -latest: Playwright does not support 26.04 yet (first run 19 Dec 2026 failed on it).
     timeout-minutes: 12
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
