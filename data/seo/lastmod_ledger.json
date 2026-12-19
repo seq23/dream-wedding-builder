@@ -336,6 +336,22 @@
     "/zola-vs-the-knot": {
       "lastmod": "2026-11-21",
       "source": "app/zola-vs-the-knot/page.tsx"
+    },
+    "/aisle-planner-promo-code": {
+      "lastmod": "2026-12-19",
+      "source": "app/aisle-planner-promo-code/page.tsx"
+    },
+    "/joy-wedding-promo-code": {
+      "lastmod": "2026-12-19",
+      "source": "app/joy-wedding-promo-code/page.tsx"
+    },
+    "/the-knot-promo-code": {
+      "lastmod": "2026-12-19",
+      "source": "app/the-knot-promo-code/page.tsx"
+    },
+    "/zola-promo-code": {
+      "lastmod": "2026-12-19",
+      "source": "app/zola-promo-code/page.tsx"
     }
   }
 }

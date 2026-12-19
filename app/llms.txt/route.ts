@@ -2,6 +2,7 @@ import hubs from '@/data/seo/hub_pages.json';
 import products from '@/data/products/product_catalog.json';
 
 import { apexHost, guidesForHost, isCanonicalHost, PARENT_HOST } from '@/lib/site-config';
+import { promoCodePages } from '@/data/promo-code-pages';
 import { plannerLandings } from '@/data/planner-landings';
 import { bookKits, kitIndexable } from '@/lib/book-kits';
 import { PLANNER_ABSOLUTE } from '@/lib/planner-seed';
@@ -17,6 +18,7 @@ export async function GET(request: Request) {
   // reader or an answer engine should be pointed at - they were absent from this
   // file entirely while it listed 24 guides.
   const ownedLandings = plannerLandings.filter((landing) => landing.host === host);
+  const promoPages = host === PARENT_HOST ? promoCodePages : [];
   // Printable kits with no Kindle book are search pages; a book's companion kit is noindex and not listed.
   const ownedKits = bookKits.filter((kit) => kitIndexable(kit) && kit.domain === host);
   const lines = [
@@ -29,6 +31,7 @@ export async function GET(request: Request) {
     `- [Constraint-first wedding planning: the method](https://${PARENT_HOST}/methodology)`,
     `- [The planning readiness score: inputs, weights, and what they mean](https://${PARENT_HOST}/readiness-score)`] : []),
     ...(ownedLandings.length ? ['', '## Questions answered in full on this domain', ...ownedLandings.map((landing) => `- [${landing.question}](https://${host}/${landing.slug})`)] : []),
+    ...(promoPages.length ? ['', '## Promo code searches, answered', ...promoPages.map((page) => `- [${page.title}](https://${host}/${page.slug})`)] : []),
     ...(ownedKits.length ? ['', '## Printable kits', ...ownedKits.map((kit) => `- [${kit.name}, $${kit.price}: ${kit.headline}](https://${host}${kit.route})`)] : []),
     '',
     '## Priority pages',

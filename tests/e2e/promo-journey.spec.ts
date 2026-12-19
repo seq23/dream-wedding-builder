@@ -1,0 +1,47 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// Panel 19 Dec 2026: the headline promises "a $0 wedding plan in 60 seconds, no account". A person who
+// searched "zola promo code" lands, taps the button and must see a dated plan inside that minute, without
+// signing in or giving an email. No unlockBuilder() here on purpose: a real visitor has not unlocked anything.
+const PAGES = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
+const iso = (daysAhead: number) => { const d = new Date(); d.setDate(d.getDate() + daysAhead); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+// The dev server compiles a route on first request; that is not the visitor's wait, so warm each route once.
+async function warm(page: Page, paths: string[]) { for (const path of paths) await page.goto(path); }
+
+test.describe('promo-code pages: the 60-second journey and the first screen', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  for (const slug of PAGES) {
+    test(`${slug}: landing to a dated plan in under 60 seconds, no account, no email`, async ({ page }) => {
+      await warm(page, [`/${slug}`, '/free-wedding-planner']);
+      await page.context().clearCookies();
+      await page.evaluate(() => { try { localStorage.clear(); } catch {} });
+      const started = Date.now();
+      await page.goto(`/${slug}`);
+      const h1 = (await page.getByTestId('promo-h1').innerText()).trim();
+      await page.getByTestId('promo-planner-link').click();
+      await page.waitForURL(/free-wedding-planner/);
+      await page.getByTestId('wedding-date').fill(iso(120));
+      await expect(page.getByTestId('dated-plan')).toHaveAttribute('data-state', 'future');
+      const seconds = (Date.now() - started) / 1000;
+      // No email field was needed to get here.
+      await expect(page.getByTestId('dated-plan-headline')).toBeVisible();
+      if (/60 seconds/.test(h1)) expect(seconds, `the H1 says 60 seconds, the journey took ${seconds}s`).toBeLessThanOrEqual(60);
+    });
+
+    test(`${slug}: the small disclosure is in the first screen and nothing scrolls sideways`, async ({ page }) => {
+      await page.goto(`/${slug}`);
+      const disclosure = page.getByTestId('promo-disclosure');
+      await expect(disclosure).toBeVisible();
+      await expect(disclosure).toContainText('We don’t sell');
+      const box = (await disclosure.boundingBox())!;
+      expect(box.y + box.height, 'disclosure ends inside the 844px first screen').toBeLessThanOrEqual(844);
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 844 });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(overflow, `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});
