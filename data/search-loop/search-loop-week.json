@@ -2,31 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-18T17:39:18.665Z",
+  "generated_at": "2026-12-19T16:55:20.760Z",
   "state": "slow",
-  "published": 4,
+  "published": 3,
   "indexed": 12,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 393,
+  "ai_bot_hits": 593,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding planner cost",
-      "strengthen": "https://weddingplannerfree.com/wedding-planner-cost",
-      "matched_by": "same wording",
-      "at": "2026-12-12"
-    },
-    {
-      "query": "diy wedding planning",
-      "strengthen": "https://weddingplannerfree.com/questions/diy-wedding-planning-checklist-printable",
-      "matched_by": "same wording",
-      "at": "2026-12-12"
-    },
     {
       "query": "wedding checklist printable",
       "strengthen": "https://weddingplannerfree.com/printable-wedding-checklist",
@@ -158,6 +146,18 @@
       "strengthen": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "at": "2026-12-18"
+    },
+    {
+      "query": "free wedding planning checklist template",
+      "strengthen": "https://weddingplannerfree.com/questions/wedding-planning-checklist-template",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-19"
+    },
+    {
+      "query": "wedding planning for dummies pdf",
+      "strengthen": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-19"
     }
   ],
   "cap": {
@@ -168,8 +168,8 @@
   },
   "notes": [
     "site config lowers the mode to slow",
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-12-15"
   ],
   "lanes": {
@@ -235,14 +235,35 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
-    "week": "2026-W49",
-    "misses": 0,
+    "read": "ok",
+    "week": "2026-W50",
+    "misses": 5,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [],
+    "skipped": [
+      {
+        "id": "63f50609db7d93c8703037f00c1759aae94de29e",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "75c8102ed91878b252b3e3ec1ff093663cf822a0",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "76e76c2d235ccf45d8ebf0c0e901d263acb1c032",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "9ebe25f3bbe3ba01b6b7d0acc96842cbf0cc6014",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "e08b7306e6443d77c2cd6eb3fe10d813bedf20f5",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      }
+    ],
     "rejected": [],
-    "could_not_tell": 7
+    "could_not_tell": 6
   },
   "comparison": {
     "pulled": "ok: 2 row(s)",
@@ -252,6 +273,26 @@
       "zola versus the knot",
       "zola vs the knot"
     ]
+  },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-19T16:55:20.760Z",
+    "quota": 1,
+    "reasons": [
+      {
+        "reason": "invented: unsourced price \"…\"",
+        "count": 2
+      },
+      {
+        "reason": "product claim: \"…\" is not in the site's product facts",
+        "count": 1
+      },
+      {
+        "reason": "same intent as an existing page, so no new page",
+        "count": 1
+      }
+    ],
+    "red": false
   },
   "seeds": {
     "configured": 13,
@@ -305,7 +346,7 @@
       },
       {
         "query": "what to book first with 6 months until the wedding",
-        "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled"
+        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you prefer a static document, the Wedding Checklist PDF costs nine dollars and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       },
       {
         "query": "track wedding deposits paid and how much each set of parents gave",
@@ -321,5 +362,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50351685329"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50513884274"
 }

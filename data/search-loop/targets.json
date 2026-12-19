@@ -3343,6 +3343,24 @@
   ],
   "strengthen": [
     {
+      "query": "wedding planning for dummies pdf",
+      "page": "/questions/wedding-checklist-pdf",
+      "url": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
+      "score": 37,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "at": "2026-12-19"
+    },
+    {
+      "query": "free wedding planning checklist template",
+      "page": "/questions/wedding-planning-checklist-template",
+      "url": "https://weddingplannerfree.com/questions/wedding-planning-checklist-template",
+      "score": 37,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-19"
+    },
+    {
       "query": "printable wedding checklist free pdf",
       "page": "/questions/free-printable-wedding-planning-checklist-and-timeline",
       "url": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",

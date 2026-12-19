@@ -2660,7 +2660,8 @@
         "b1 title does not put the search first"
       ],
       "extra_queries": [
-        "wedding checklist template"
+        "wedding checklist template",
+        "wedding planning for dummies pdf"
       ],
       "indexnow_at": "2026-12-13"
     },
@@ -2792,7 +2793,10 @@
         }
       ],
       "checks": {},
-      "indexnow_at": "2026-12-18"
+      "indexnow_at": "2026-12-18",
+      "extra_queries": [
+        "free wedding planning checklist template"
+      ]
     },
     {
       "slug": "backyard-wedding-planning-book",
@@ -2863,7 +2867,8 @@
           "after_hash": "9b372c0c2f11289760e65370507704ae19c584cbf25b90aa8585776c136ccf96"
         }
       ],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-19"
     }
   ],
   "dropped": [
@@ -3561,6 +3566,31 @@
       "gate": 2,
       "reason": [
         "the answer was not the JSON object asked for, with every key filled"
+      ]
+    },
+    {
+      "query": "what to book first with 6 months until the wedding",
+      "at": "2026-12-19",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"If you prefer a static document, the Wedding Checklist PDF costs nine dollars and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "wedding planner cost bay area",
+      "at": "2026-12-19",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"Full-service planning typically ranges from $5,000 to $15,000 or more, while month-of coordination o\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+      ]
+    },
+    {
+      "query": "wedding planner cost san diego",
+      "at": "2026-12-19",
+      "gate": 2,
+      "reason": [
+        "product claim: \"Open the free wedding planner (free with your email) to begin organizing your tasks today.\" is not in the site's product facts (Fact 2 states it is free with no email required to start.); say only what product.facts says about Dream Wedding Builder",
+        "product claim: \"To access your planning resources, simply visit our website at weddingplannerfree.com/free-wedding-planner and log in to your account there.\" is not in the site's product facts (Fact 2 states you start with no account.); say only what product.facts says about Dream Wedding Builder"
       ]
     }
   ],
@@ -4834,6 +4864,26 @@
       "matched_by": "high token overlap (0.67 >= 0.6)",
       "matched_text": "Free Printable Wedding Planning Checklist — Wedding Checklist PDF",
       "stage": "search"
+    },
+    {
+      "query": "free wedding planning checklist template",
+      "at": "2026-12-19",
+      "url": "https://weddingplannerfree.com/questions/wedding-planning-checklist-template",
+      "route": "/questions/wedding-planning-checklist-template",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "wedding planning checklist template",
+      "stage": "search"
+    },
+    {
+      "query": "wedding planning for dummies pdf",
+      "at": "2026-12-19",
+      "url": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
+      "route": "/questions/wedding-checklist-pdf",
+      "kind": "page",
+      "matched_by": "high token overlap (0.75 >= 0.6)",
+      "matched_text": "How to Use a Wedding Checklist PDF for Your Big Day",
+      "stage": "draft"
     }
   ]
 }
