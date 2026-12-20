@@ -1,29 +1,4 @@
 {
   "last_check": "2026-12-15",
-  "history": [],
-  "zero_published": {
-    "since": "2026-12-19T16:55:20.760Z",
-    "runs": 1,
-    "last_at": "2026-12-19T16:55:20.760Z",
-    "quota": 1,
-    "drop_reasons": {
-      "same intent as an existing page, so no new page": 1,
-      "invented: unsourced price \"…\"": 2,
-      "product claim: \"…\" is not in the site's product facts": 1
-    },
-    "reasons": [
-      {
-        "reason": "invented: unsourced price \"…\"",
-        "count": 2
-      },
-      {
-        "reason": "product claim: \"…\" is not in the site's product facts",
-        "count": 1
-      },
-      {
-        "reason": "same intent as an existing page, so no new page",
-        "count": 1
-      }
-    ]
-  }
+  "history": []
 }

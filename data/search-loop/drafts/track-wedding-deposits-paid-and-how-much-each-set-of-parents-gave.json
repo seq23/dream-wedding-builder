@@ -1,0 +1,110 @@
+{
+  "h1": "How to Track Wedding Deposits and Parent Contributions",
+  "title_lead": "Tracking Wedding Deposits and Payments",
+  "meta_description": "Learn how to track wedding deposits and parent contributions effectively. Compare manual spreadsheets, specialized software, and simple planning tools.",
+  "direct_answer": "Tracking wedding finances involves recording every deposit paid to vendors and every contribution received from family members. You need a clear system to monitor these figures against your total budget. Whether you use a spreadsheet or a dedicated planner, consistency in logging every transaction is the key to staying organized.",
+  "sections": [
+    {
+      "heading": "Why track deposits and contributions separately?",
+      "paragraphs": [
+        "Your wedding budget relies on two main pillars: what you spend and what you receive. Deposits are the initial payments you make to secure vendors like photographers or venues. Tracking these is vital because they are often non-refundable and represent the first step in your contract obligations. If you lose track of which deposits are paid, you risk double-booking or missing deadlines that could forfeit your date.",
+        "Parent contributions are the other side of the coin. When family members offer financial support, it is helpful to document these amounts clearly. This prevents confusion later in the planning process. By keeping a dedicated log, you ensure that you know exactly how much of your total budget is covered by gifts versus your own savings. Transparency here helps maintain good relationships with those supporting your day."
+      ],
+      "bullets": [
+        "List every vendor and their required deposit amount.",
+        "Record the date each deposit was sent and confirmed.",
+        "Create a separate column for family contributions.",
+        "Update your totals immediately after every transaction.",
+        "Check your records against bank statements monthly."
+      ]
+    },
+    {
+      "heading": "Choosing the right tool for your budget",
+      "paragraphs": [
+        "Many couples start with a simple spreadsheet. This allows for total customization but requires you to build every formula yourself. Others prefer dedicated planning software that automates some of these calculations. When deciding, consider how much time you want to spend maintaining your data versus how much guidance you need.",
+        "Some tools are designed to be simple and private, keeping your data on your own device. Others may store your information in the cloud. Think about whether you prefer to have your plan accessible from anywhere or if you value the security of keeping your financial details strictly on your personal computer. The best tool is one you will actually update every single week."
+      ],
+      "bullets": [],
+      "table": {
+        "columns": [
+          "Tool Type",
+          "Best For",
+          "Maintenance",
+          "Data Location"
+        ],
+        "rows": [
+          [
+            "Spreadsheets",
+            "Customization",
+            "Manual",
+            "Local"
+          ],
+          [
+            "Planning Apps",
+            "Automation",
+            "Automatic",
+            "Cloud"
+          ],
+          [
+            "Browser Planners",
+            "Privacy",
+            "Manual",
+            "Local"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "How Dream Wedding Builder fits your needs",
+      "paragraphs": [
+        "Dream Wedding Builder provides a free wedding planner that runs in your web browser at weddingplannerfree.com/free-wedding-planner. It helps you manage your timeline by turning your wedding date into specific tasks. While it serves as a central hub for your planning, it is not a vendor marketplace and does not book vendors or show vendor prices. It does not have an app in the App Store or Google Play today.",
+        "If you are looking for a structured way to manage your tasks, the Wedding Checklist PDF is available for a one-time payment. This document includes 100 written tasks and 10 payments to help you stay on track. For those needing more comprehensive support, the Dream Wedding Operations Suite is also available for a one-time payment. Your plan stays in your browser, and the service never sells your email or your plan."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Staying organized until the big day",
+      "paragraphs": [
+        "Regardless of the tool you choose, the most important habit is regular review. Set a recurring appointment on your calendar to sit down with your partner. During this time, reconcile your bank statements with your tracker. Ensure that every deposit you recorded as paid has actually cleared your account.",
+        "If you receive a contribution from a parent, log it immediately. Do not rely on memory. If you are using a digital tool, back up your data periodically if it is stored locally. By staying proactive, you avoid the stress of financial surprises as your wedding date approaches. Keep your focus on the celebration while your system handles the details."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should I use a separate bank account for wedding funds?",
+      "a": "Using a separate account is a common way to keep wedding deposits and parent contributions distinct from your daily spending. It makes tracking your budget much easier, as you can see exactly how much money is available for vendors without mixing it with your personal rent or grocery expenses."
+    },
+    {
+      "q": "Does Dream Wedding Builder track my total budget?",
+      "a": "Dream Wedding Builder is a free wedding planner that runs in your web browser, but it does not function as a full-scale accounting software. It focuses on organizing your planning tasks and timeline. You should use a separate spreadsheet or ledger to track specific dollar amounts for your budget."
+    },
+    {
+      "q": "How often should I update my payment tracker?",
+      "a": "You should update your tracker every time you make a payment or receive a contribution. Setting a weekly reminder ensures that no transaction is forgotten. Consistent updates prevent errors and help you see your remaining budget clearly, allowing you to make informed decisions about your wedding expenses throughout the process."
+    },
+    {
+      "q": "What if I need help planning the rest of the wedding?",
+      "a": "If you are looking for guidance without hiring a professional, you can use tools like the Wedding Checklist PDF or the Dream Wedding Operations Suite. These resources provide structure for your planning tasks. For general context on professional services, you can read How Much Does a Wedding Planner Cost in India?"
+    }
+  ],
+  "facts_heading": "Essential details for your financial planning",
+  "facts": [
+    {
+      "claim": "The Wedding Checklist PDF costs nine dollars, paid once.",
+      "source_url": "https://weddingplannerfree.com/products/checklist-pdf",
+      "source_name": "Dream Wedding",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "The Dream Wedding Operations Suite costs thirty-nine dollars, paid once.",
+      "source_url": "https://weddingplannerfree.com/products/operations-suite",
+      "source_name": "Dream Wedding",
+      "verified": true,
+      "checked_status": 200
+    }
+  ],
+  "rivals": []
+}

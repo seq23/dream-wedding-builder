@@ -2,109 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-19T16:55:20.760Z",
+  "generated_at": "2026-12-20T17:12:16.661Z",
   "state": "slow",
-  "published": 3,
+  "published": 4,
   "indexed": 12,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 593,
+  "ai_bot_hits": 619,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding checklist printable",
-      "strengthen": "https://weddingplannerfree.com/printable-wedding-checklist",
-      "matched_by": "same wording",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "wedding checklist template",
-      "strengthen": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "wedding checklist free",
-      "strengthen": "https://weddingplannerfree.com/questions/free-wedding-checklist-pdf",
-      "matched_by": "same wording",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "micro wedding planning",
-      "strengthen": "https://weddingplannerfree.com/micro-wedding-planning",
-      "matched_by": "same wording",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "wedding planner prices",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does a wedding planner cost for a small wedding",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does a wedding planner cost in chicago",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does a wedding planner cost in california",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does a wedding planner cost in nyc",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does a wedding planner cost in texas",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does a wedding planner cost in italy",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "wedding planner fees",
-      "strengthen": "https://weddingplannerfree.com/questions/wedding-planner-fees-structure",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "wedding coordinator checklist",
-      "strengthen": "https://weddingplannerfree.com/questions/wedding-coordinator-checklist-pdf",
-      "matched_by": "same wording",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does wedding planner cost in singapore",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
-    {
-      "query": "how much does wedding planner cost in nigeria",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-13"
-    },
     {
       "query": "zola versus the knot",
       "strengthen": "https://weddingplannerfree.com/zola-vs-the-knot",
@@ -162,15 +72,14 @@
   ],
   "cap": {
     "max_live_pages": 43,
-    "live": 27,
-    "room": 16,
+    "live": 28,
+    "room": 15,
     "why": "up from 39 to 43: Google impressions 792 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 2 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 3 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-15"
+    "CHECK runs weekly in mode=slow; last ran 2026-12-15",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -184,7 +93,7 @@
       "hit_rate": 0
     },
     "striking": {
-      "pages": 32,
+      "pages": 33,
       "measured": 6,
       "top3": 0,
       "hit_rate": 0
@@ -263,7 +172,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 5
   },
   "comparison": {
     "pulled": "ok: 2 row(s)",
@@ -274,28 +183,8 @@
       "zola vs the knot"
     ]
   },
-  "zero_published": {
-    "runs": 1,
-    "since": "2026-12-19T16:55:20.760Z",
-    "quota": 1,
-    "reasons": [
-      {
-        "reason": "invented: unsourced price \"…\"",
-        "count": 2
-      },
-      {
-        "reason": "product claim: \"…\" is not in the site's product facts",
-        "count": 1
-      },
-      {
-        "reason": "same intent as an existing page, so no new page",
-        "count": 1
-      }
-    ],
-    "red": false
-  },
   "seeds": {
-    "configured": 13,
+    "configured": 15,
     "built": [
       {
         "query": "how to plan a wedding in 3 months",
@@ -306,6 +195,11 @@
         "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
         "url": "https://weddingplannerfree.com/questions/free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
         "at": "2026-12-08"
+      },
+      {
+        "query": "track wedding deposits paid and how much each set of parents gave",
+        "url": "https://weddingplannerfree.com/questions/track-wedding-deposits-paid-and-how-much-each-set-of-parents-gave",
+        "at": "2026-12-20"
       },
       {
         "query": "what should a paid wedding planning kit include to be worth it",
@@ -349,18 +243,22 @@
         "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you prefer a static document, the Wedding Checklist PDF costs nine dollars and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       },
       {
-        "query": "track wedding deposits paid and how much each set of parents gave",
-        "reason": "dropped by the page gate, tried again later: the answer was not the JSON object asked for, with every key filled"
-      },
-      {
         "query": "arrange seating for 100 wedding guests and print table list and place cards",
         "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a structured way to track your overall progress, consider the Wedding Checklist PDF, whi\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       },
       {
         "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
         "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a printable guide, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
+      },
+      {
+        "query": "free wedding cost tracker split between couple and both sets of parents",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "how to make a wedding schedule to share with photographer and planner",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50513884274"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50655045322"
 }

@@ -2869,6 +2869,47 @@
       ],
       "checks": {},
       "indexnow_at": "2026-12-19"
+    },
+    {
+      "slug": "track-wedding-deposits-paid-and-how-much-each-set-of-parents-gave",
+      "query": "track wedding deposits paid and how much each set of parents gave",
+      "lane": "striking",
+      "seed": true,
+      "score": 10,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 12,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/track-wedding-deposits-paid-and-how-much-each-set-of-parents-gave.html",
+      "route": "/questions/track-wedding-deposits-paid-and-how-much-each-set-of-parents-gave",
+      "url": "https://weddingplannerfree.com/questions/track-wedding-deposits-paid-and-how-much-each-set-of-parents-gave",
+      "published_at": "2026-12-20",
+      "status": "live",
+      "hash": "ad81c8033122834c53725bd282fe0f4441ff132a2fcf8ba7e3ae779cef1770d0",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/how-much-does-a-wedding-planner-cost-in-india.html",
+          "route": "/questions/how-much-does-a-wedding-planner-cost-in-india",
+          "before_hash": "c262565b5c4f193f7ebba9252dea678d4c65f73d2768fd70ca1c729d59260338",
+          "after_hash": "52cd0124baca9582297c2ce04a94f6128f7c22e704f27caf9701b485032f9065"
+        }
+      ],
+      "checks": {}
     }
   ],
   "dropped": [
