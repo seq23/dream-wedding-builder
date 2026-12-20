@@ -233,6 +233,23 @@
         "kit",
         "templates"
       ]
+    },
+    {
+      "query": "free wedding cost tracker split between couple and both sets of parents",
+      "wants": [
+        "free",
+        "no account",
+        "cost split",
+        "remaining balance"
+      ]
+    },
+    {
+      "query": "how to make a wedding schedule to share with photographer and planner",
+      "wants": [
+        "shareable",
+        "printable",
+        "hour by hour"
+      ]
     }
   ],
   "product": {
