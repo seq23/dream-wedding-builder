@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-15T09:08:19.486Z",
+  "updatedAt": "2026-12-21T20:35:22.735Z",
   "headline_host": "weddingplannerfree.com",
   "window": {
     "days": 28,
-    "since": "2026-11-18",
-    "until": "2026-12-15",
-    "from": "2026-11-17T09:08:19.486Z",
-    "to": "2026-12-15T09:08:19.486Z"
+    "since": "2026-11-24",
+    "until": "2026-12-21",
+    "from": "2026-11-23T20:35:22.735Z",
+    "to": "2026-12-21T20:35:22.735Z"
   },
-  "posts_published_28d": 23,
+  "posts_published_28d": 18,
   "social_visits_28d": 0,
   "by_platform": {
     "posts": {
-      "instagram": 11,
-      "tiktok": 12
+      "instagram": 9,
+      "tiktok": 9
     },
     "visits": {
       "instagram": 0,
@@ -33,7 +33,7 @@
   "by_host": {
     "weddingplannerfree.com": {
       "site_tag": "bc982ef97b2644b085208c90e85fc58e",
-      "pageloads": 220,
+      "pageloads": 350,
       "first_pageload_date": "2026-12-05",
       "social_visits": 0,
       "by_platform": {
