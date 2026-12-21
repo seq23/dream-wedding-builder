@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "weddingplannerfree.com",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T09:58:43.911Z",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T21:00:31.677Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -14,8 +14,8 @@
     },
     "ssl.bing.com": {
       "calls": 1,
-      "ok": 0,
-      "failed": 1,
+      "ok": 1,
+      "failed": 0,
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
@@ -38,25 +38,25 @@
     }
   },
   "sources": {
-    "search_console": "ok: 189 rows",
+    "search_console": "ok: 295 rows",
     "comparison_pull": "ok: 2 row(s)",
     "bing_webmaster": "ok: 0 rows",
-    "easy_wins": "ok: 0 easy win(s) in Search Console",
+    "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 115 of 150 (free model)",
+    "relevance_screen": "ok: kept 120 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 165,
+    "planned": 178,
     "asked": 40,
     "topics": 16,
     "topics_asked": 16,
     "priority_topics": 7,
-    "priority_targets": 96
+    "priority_targets": 99
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 165 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (40 of 178 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
@@ -73,23 +73,23 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 49,
-    "striking": 66,
+    "can_be_one": 65,
+    "striking": 55,
     "weights": {
       "neighbour": 35,
-      "unanswered": 27,
-      "weak_top10": 32.4,
+      "unanswered": 24.3,
+      "weak_top10": 29.2,
       "demand": 10
     }
   },
   "counts": {
-    "candidates": 424,
-    "targets": 115,
+    "candidates": 423,
+    "targets": 120,
     "strengthen_candidates": 0,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 13,
-    "queued": 9
+    "configured": 15,
+    "queued": 7
   }
 }

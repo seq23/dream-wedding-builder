@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W51",
+  "week": "2026-W52",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-20T17:12:16.661Z",
+  "generated_at": "2026-12-21T21:00:31.677Z",
   "state": "slow",
-  "published": 4,
-  "indexed": 12,
+  "published": 5,
+  "indexed": 14,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 619,
+  "ai_bot_hits": 641,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -71,15 +71,19 @@
     }
   ],
   "cap": {
-    "max_live_pages": 43,
-    "live": 28,
-    "room": 15,
-    "why": "up from 39 to 43: Google impressions 792 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-18..2026-11-14: the site had no impressions before 2026-11-15)"
+    "max_live_pages": 48,
+    "live": 29,
+    "room": 19,
+    "why": "up from 43 to 48: Google impressions 1316 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-24..2026-11-20: the site had no impressions before 2026-11-21)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-15",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W50 (status not_read)); could not tell this run",
+    "cap: up from 43 to 48: Google impressions 1316 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-24..2026-11-20: the site had no impressions before 2026-11-21)",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 13 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 24.3 -> 21.9 (0% of 9 can-be-#1 pages picked on it reached the top 3)",
+    "CHECK learning: can-be-#1 weight \"weak_top10\" 29.2 -> 26.3 (0% of 7 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -87,21 +91,21 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 16,
-      "measured": 11,
+      "pages": 17,
+      "measured": 13,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
       "pages": 33,
-      "measured": 6,
+      "measured": 7,
       "top3": 0,
       "hit_rate": 0
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 24.3,
-      "weak_top10": 29.2,
+      "unanswered": 21.9,
+      "weak_top10": 26.3,
       "demand": 10
     },
     "weight_changes": [
@@ -139,40 +143,33 @@
         "from": 32.4,
         "to": 29.2,
         "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W52",
+        "signal": "unanswered",
+        "from": 24.3,
+        "to": 21.9,
+        "why": "0% of 9 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W52",
+        "signal": "weak_top10",
+        "from": 29.2,
+        "to": 26.3,
+        "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W50 (status not_read)",
     "week": "2026-W50",
-    "misses": 5,
+    "misses": 0,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [
-      {
-        "id": "63f50609db7d93c8703037f00c1759aae94de29e",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "75c8102ed91878b252b3e3ec1ff093663cf822a0",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "76e76c2d235ccf45d8ebf0c0e901d263acb1c032",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "9ebe25f3bbe3ba01b6b7d0acc96842cbf0cc6014",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      },
-      {
-        "id": "e08b7306e6443d77c2cd6eb3fe10d813bedf20f5",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
-      }
-    ],
+    "skipped": [],
     "rejected": [],
-    "could_not_tell": 5
+    "could_not_tell": 6
   },
   "comparison": {
     "pulled": "ok: 2 row(s)",
@@ -205,6 +202,11 @@
         "query": "what should a paid wedding planning kit include to be worth it",
         "url": "https://weddingplannerfree.com/questions/what-should-a-paid-wedding-planning-kit-include-to-be-worth-it",
         "at": "2026-12-15"
+      },
+      {
+        "query": "how to make a wedding schedule to share with photographer and planner",
+        "url": "https://weddingplannerfree.com/questions/how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner",
+        "at": "2026-12-21"
       }
     ],
     "strengthened": [],
@@ -219,16 +221,20 @@
       {
         "query": "free ai wedding planner that makes a full plan",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      },
+      {
+        "query": "wedding planning app with no account and no vendor spam",
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      },
+      {
+        "query": "free wedding cost tracker split between couple and both sets of parents",
+        "reason": "not a page-sized search (too short or long, a navigation search, or a find.exclude_words word)"
       }
     ],
     "queued": [
       {
         "query": "wedding checklist with a month by month timeline",
         "reason": "on this week's list for BUILD"
-      },
-      {
-        "query": "wedding planning app with no account and no vendor spam",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you need more structure, the Wedding Checklist PDF costs $9, paid once, and arrives dated from yo\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       },
       {
         "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
@@ -240,25 +246,17 @@
       },
       {
         "query": "what to book first with 6 months until the wedding",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you prefer a static document, the Wedding Checklist PDF costs nine dollars and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "arrange seating for 100 wedding guests and print table list and place cards",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a structured way to track your overall progress, consider the Wedding Checklist PDF, whi\" (drop the amount, or move it into \"facts\" with a dated source that stat"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"If you want a printable guide, the Wedding Checklist PDF costs $9, paid once, and arrives dated from\" (drop the amount, or move it into \"facts\" with a dated source that stat"
-      },
-      {
-        "query": "free wedding cost tracker split between couple and both sets of parents",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "how to make a wedding schedule to share with photographer and planner",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50655045322"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50897800212"
 }

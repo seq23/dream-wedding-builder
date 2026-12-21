@@ -1070,7 +1070,11 @@
       ],
       "inspected_at": "2026-11-27",
       "indexed": true,
-      "indexed_at": "2026-11-27"
+      "indexed_at": "2026-11-27",
+      "refreshed": {
+        "at": "2026-12-21",
+        "changes": []
+      }
     },
     {
       "slug": "is-it-necessary-to-hire-a-wedding-planner",
@@ -1255,7 +1259,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"How do I keep guests cool during an outdoor beach \""
       ],
       "indexnow_at": "2026-11-12",
-      "inspected_at": "2026-12-15",
+      "inspected_at": "2026-12-21",
       "indexed": false
     },
     {
@@ -1452,7 +1456,7 @@
         "do i need a wedding coordinator",
         "wedding coordinator checklist"
       ],
-      "inspected_at": "2026-12-15",
+      "inspected_at": "2026-12-21",
       "indexed": false
     },
     {
@@ -1630,7 +1634,7 @@
       "extra_queries": [
         "outdoor wedding planning checklist"
       ],
-      "inspected_at": "2026-12-15",
+      "inspected_at": "2026-12-21",
       "indexed": false
     },
     {
@@ -1839,7 +1843,7 @@
         }
       },
       "indexnow_at": "2026-11-18",
-      "inspected_at": "2026-12-15",
+      "inspected_at": "2026-12-21",
       "indexed": false
     },
     {
@@ -1904,6 +1908,18 @@
           "ai_visits_today": 0,
           "indexed": null,
           "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        },
+        "w4": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 36,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
           "lane": "can_be_one",
           "top3": false
         }
@@ -1981,6 +1997,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -2056,6 +2084,18 @@
           "ai_visits_today": 0,
           "indexed": false,
           "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        },
+        "w4": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
           "lane": "can_be_one",
           "top3": false
         }
@@ -2145,6 +2185,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -2223,6 +2275,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -2231,7 +2295,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"What should I do if it rains on my backyard weddin\""
       ],
       "indexnow_at": "2026-11-23",
-      "inspected_at": "2026-12-15",
+      "inspected_at": "2026-12-21",
       "indexed": false,
       "extra_queries": [
         "backyard wedding planning checklist"
@@ -2357,8 +2421,23 @@
           "after_hash": "d8e8bfdf4c39331196e9c8e5c6840627875bd1a55aa2ecc3e7ece0e0df2177dd"
         }
       ],
-      "checks": {},
-      "indexnow_at": "2026-12-06"
+      "checks": {
+        "w2": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-06",
+      "inspected_at": "2026-12-21",
+      "indexed": false
     },
     {
       "slug": "how-to-plan-a-wedding-reception-checklist",
@@ -2406,8 +2485,24 @@
           "after_hash": "fd4ea50d9fa8f53ba9f9476ec6e3a6caa721787f966e81354a3c234e373e31fa"
         }
       ],
-      "checks": {},
-      "indexnow_at": "2026-12-07"
+      "checks": {
+        "w2": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 42,
+          "position": 85.9,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-07",
+      "inspected_at": "2026-12-21",
+      "indexed": true,
+      "indexed_at": "2026-12-21"
     },
     {
       "slug": "how-to-plan-a-wedding-in-3-months",
@@ -2448,12 +2543,28 @@
           "after_hash": "f8d3a6a3d6357cc74b9e9cecb40417446c6a5c2435ccb1525b9c360b7354a067"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-21",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "indexnow_at": "2026-12-08",
       "extra_queries": [
         "wedding checklist by month",
         "wedding planning timeline 6 months"
-      ]
+      ],
+      "inspected_at": "2026-12-21",
+      "indexed": true,
+      "indexed_at": "2026-12-21"
     },
     {
       "slug": "free-reception-seating-chart-tool-keep-divorced-relatives-apart-120",
@@ -2909,7 +3020,61 @@
           "after_hash": "52cd0124baca9582297c2ce04a94f6128f7c22e704f27caf9701b485032f9065"
         }
       ],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-21"
+    },
+    {
+      "slug": "how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner",
+      "query": "how to make a wedding schedule to share with photographer and planner",
+      "lane": "can_be_one",
+      "priority": "wedding planner cost",
+      "seed": true,
+      "score": 24.3,
+      "scores": {
+        "striking": 15,
+        "can_be_one": 24.3
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 6-word question, and the site holds its parts at position 8"
+      ],
+      "signals": {
+        "words": 12,
+        "question": true,
+        "seed": true,
+        "unanswered": {
+          "words": 6,
+          "covered": 0.17,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "public/questions/how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner.html",
+      "route": "/questions/how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner",
+      "url": "https://weddingplannerfree.com/questions/how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner",
+      "published_at": "2026-12-21",
+      "status": "live",
+      "hash": "98a3b19cd8e8fbfc2006277f98dad797b74389e53eb66810d0639d9976376080",
+      "model": "free-route",
+      "facts": [
+        "https://www.timeanddate.com/sun/",
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/is-it-necessary-to-hire-a-wedding-planner.html",
+          "route": "/questions/is-it-necessary-to-hire-a-wedding-planner",
+          "before_hash": "e7c595fe4df4dfdb882950a3927bd80d74b2e69e602c1f3e0fee8eddb3cb24d3",
+          "after_hash": "1d9943996e12740b7548be04fef92a4224b24282244b151f1e4218072e02b211"
+        }
+      ],
+      "checks": {},
+      "gate_notes": [
+        "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
+      ]
     }
   ],
   "dropped": [

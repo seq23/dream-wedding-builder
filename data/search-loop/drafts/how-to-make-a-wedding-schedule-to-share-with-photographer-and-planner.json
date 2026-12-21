@@ -1,0 +1,91 @@
+{
+  "h1": "How to Make a Wedding Schedule to Share",
+  "title_lead": "How to make a wedding schedule",
+  "meta_description": "Learn how to make a wedding schedule to share with your photographer and helpers. Build an hour-by-hour timeline for your big day without hiring a planner.",
+  "direct_answer": "A wedding schedule is an hour-by-hour timeline of your wedding day that coordinates your photographer, family members, and vendors. It defines when hair and makeup start, when portraits happen, and when guests arrive. Building a clear plan helps everyone stay on time without paying for professional coordination.",
+  "sections": [
+    {
+      "heading": "Start with the Core Timings",
+      "paragraphs": [
+        "Every good wedding schedule begins with a few fixed times. Your ceremony start time is your primary anchor. Work backward from that exact moment to build your morning. If your ceremony begins at four in the afternoon, map out your photography coverage, makeup slots, and dressing times before that hour. Most photographers need a clear run of time for getting-ready photos before you put on your dress. Give yourself an extra fifteen minutes for every transition between rooms or venues.",
+        "Next, look at sunset times for your wedding date. If you want golden hour portraits, check when the sun dips below the horizon in your area. Schedule your couple portraits twenty minutes before that exact time. Photographers rely on this light for dramatic shots. Put these anchor points into a shared digital document or printout so your photo team sees them right away. Keep your formatting clean and readable on a single sheet of paper."
+      ],
+      "bullets": [
+        "Lock in your ceremony and reception start times first",
+        "Add buffer time between getting ready and walking down the aisle",
+        "Coordinate portrait blocks around local sunset timing"
+      ]
+    },
+    {
+      "heading": "Coordinate with Your Photographer",
+      "paragraphs": [
+        "Your photographer needs a detailed breakdown of family shot lists and portrait locations. Send your draft schedule to your photography team at least one month before the wedding. Ask them to review the portrait block lengths. Photographers often request thirty minutes for family groupings and twenty minutes for just the two of you. Do not squeeze family portraits into ten minutes if you have ten different group combinations.",
+        "List specific family members by name and role in your photography notes. Write down who needs to be in the first shot so your photographer can call names quickly. When you share this document, make sure it is easy to read on a mobile phone screen. Photographers check their phones constantly on wedding days to confirm the next shot location. A printable format also helps if cell service fails at your venue."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Managing Your Day Without a Professional Coordinator",
+      "paragraphs": [
+        "Many couples choose to plan their own events without hiring outside help. You can read more about this approach in Can You Plan a Wedding Without a Wedding Planner? on this site. When you run your own day, assign a trusted friend or family member to hold the master timeline. Give that person printed copies of the schedule to hand out to vendors as they arrive at the venue.",
+        "If you are wondering whether to hire professional help, check out Is It Necessary to Hire a Wedding Planner? to weigh your options. For couples working within strict regional budgets, reviewing resources like How Much Does a Wedding Planner Cost in India? offers perspective on market rates. Building your own schedule takes patience, but following a structured hour-by-hour checklist keeps every helper aligned and reduces stress on your wedding morning."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Choosing the Right Planning Tool",
+      "paragraphs": [
+        "Different couples prefer different methods for building and sharing their wedding timelines. Some rely on simple paper notes, while others use browser-based tools to generate tasks automatically. When evaluating your options, consider whether you want a system that runs entirely in your web browser or a physical document you can fill out by hand.",
+        "Dream Wedding Builder is a free wedding planner that runs in your web browser at weddingplannerfree.com/free-wedding-planner. You start the free planner with no account and no email; it asks for your email when you keep your plan, and marketing email goes only to people who tick an optional box. The planner turns what you tell it about your wedding, including the date, into dated planning tasks. Your plan stays in your browser. The planner's ideas never name a business, a price, availability or contract advice. Dream Wedding has no app in the App Store or Google Play today. Dream Wedding is not a vendor marketplace: it does not book vendors, show vendor prices or availability, or send vendor ads. Dream Wedding is not a wedding website builder or a gift registry. Dream Wedding has no monthly subscription. Dream Wedding never sells your email or your plan."
+      ],
+      "bullets": [
+        "Use a browser-based planner to generate dated tasks automatically",
+        "Keep your data secure by choosing tools that store plans locally",
+        "Check if your planning tool offers printable checklist formats for vendors"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should I share the schedule with wedding guests?",
+      "a": "You should not share the minute-by-minute photography schedule with your guests. Guests only need to know the ceremony start time, the reception arrival time, and the location addresses. Keep the detailed timeline strictly for your wedding party, family members, and photography team to prevent confusion during the morning preparations."
+    },
+    {
+      "q": "What is the best way to distribute the schedule?",
+      "a": "The best way to distribute your timeline is through a printed handout and a digital copy sent via email. Print physical copies for your photographer, your designated helper, and venue staff. Send a PDF version to your wedding party one week before the event so they can review their personal arrival times."
+    },
+    {
+      "q": "How do I handle unexpected delays on the wedding day?",
+      "a": "Build ten-minute buffer periods into every section of your schedule to absorb minor delays. If hair and makeup run late, your designated helper can quickly shorten portrait sessions or adjust group photo groupings. Stay calm, communicate changes to your photographer immediately, and focus on enjoying your celebration."
+    },
+    {
+      "q": "Does the free planner create hour-by-hour schedules?",
+      "a": "The free wedding planner turns what you tell it about your wedding, including the date, into dated planning tasks. It runs in your web browser at weddingplannerfree.com/free-wedding-planner with no account required upfront. It does not feature an hour-by-hour timeline builder or a seating plan chart today."
+    }
+  ],
+  "facts_heading": "Before you build your wedding day timeline",
+  "facts": [
+    {
+      "claim": "You can check daily sunrise and sunset times through the United States Naval Observatory data services to plan your outdoor wedding photography schedule accurately.",
+      "source_url": "https://www.timeanddate.com/sun/",
+      "source_name": "Time and Date",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 written tasks and 10 payments.",
+      "source_url": "https://weddingplannerfree.com/products/checklist-pdf",
+      "source_name": "Dream Wedding Builder",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "The Dream Wedding Operations Suite costs $39, paid once, and provides advanced operational templates for self-directed couples.",
+      "source_url": "https://weddingplannerfree.com/products/operations-suite",
+      "source_name": "Dream Wedding Builder",
+      "verified": true,
+      "checked_status": 200
+    }
+  ],
+  "rivals": []
+}
