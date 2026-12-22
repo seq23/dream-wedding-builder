@@ -8,7 +8,7 @@
  * this reads the real listing:
  *   - Google Play: the URL names the configured package (id=<package_id>) and the
  *     listing page answers 200 (Play answers 404 for a package it does not list).
- *   - App Store: the URL names id<app_id>, the listing page answers 200, and Apple's
+ *   - App Store: the URL names id<app_id>, the listing page answers 200 without redirecting (the stored URL is the final one), and Apple's
  *     lookup API returns exactly that app id with the configured bundle id (the
  *     listing page itself answers 200 even for an app that is not on sale).
  * A store that is not listed is hidden on the sites, so it is reported and skipped,
@@ -31,7 +31,7 @@ async function get(fetchImpl, url) {
       const response = await fetchImpl(url, { redirect: 'follow', headers: { 'User-Agent': UA, 'Accept-Language': 'en-US' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
       const body = await response.text();
       if (response.status >= 500 && attempt < 3) continue;
-      return { status: response.status, body };
+      return { status: response.status, body, finalUrl: response.url || url };
     } catch (error) {
       if (attempt === 3) return { status: null, body: '', error: String(error?.message ?? error) };
     }
@@ -59,6 +59,8 @@ async function checkAppStore(store, fetchImpl) {
   if (!new RegExp(`/id${store.app_id}(?:[/?#]|$)`).test(store.url)) problems.push(`url ${store.url} does not name id${store.app_id}`);
   const page = await get(fetchImpl, store.url);
   if (page.status !== 200) problems.push(`listing ${store.url} answered ${answered(page)}`);
+  // A link that Apple redirects is a redirect chain behind our own /go/ redirect (Ahrefs: "3XX redirect"): store the final URL.
+  else if (page.finalUrl && page.finalUrl !== store.url) problems.push(`listing ${store.url} redirects to ${page.finalUrl}: put that URL in config/app-stores.json`);
   const lookupUrl = `https://itunes.apple.com/lookup?id=${store.app_id}&country=us`;
   const lookup = await get(fetchImpl, lookupUrl);
   if (lookup.status !== 200) return [...problems, `lookup ${lookupUrl} answered ${answered(lookup)}`];
