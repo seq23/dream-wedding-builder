@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-19",
+  "generated_at": "2026-12-22",
   "policy_source": "data/cadence/policy.json",
-  "lane": "publish",
-  "urls": 78,
-  "dated": 78,
+  "lane": "merge_gate",
+  "urls": 82,
+  "dated": 82,
   "undated": 0,
   "stale_over_window": 2,
-  "stale_pct": 2.6,
-  "fresh_within_30d": 60,
-  "lastmod_within_7d": 29,
+  "stale_pct": 2.4,
+  "fresh_within_30d": 57,
+  "lastmod_within_7d": 26,
   "new_since_last_run": 0,
   "ledger_initialised": true,
   "maintainable_ceiling": 13,
@@ -32,11 +32,11 @@
     }
   },
   "refreshes_needed": 0,
-  "projected_stale_pct": 2.6,
+  "projected_stale_pct": 2.4,
   "blocking": [],
   "hold": null,
   "warnings": [
-    "library_over_ceiling: 78 pages against a ceiling of 13 (1 substantive refreshes per week held inside 91 days). 65 pages cannot be kept current at this capacity."
+    "library_over_ceiling: 82 pages against a ceiling of 13 (1 substantive refreshes per week held inside 91 days). 69 pages cannot be kept current at this capacity."
   ],
   "status": "CLEAR"
 }
