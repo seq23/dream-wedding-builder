@@ -23,7 +23,8 @@ const home = siteHome(HOST);
 // (Search Readiness item b1). Until 2026-12-18 the title and description sold the
 // $9 PDF; the owner approved leading with the free planner (Phase 2 of the
 // implementation plan), so the PDF is named as the paper upgrade, not the offer.
-const TITLE = 'Free Wedding Planner: A Checklist Dated to Your Day';
+// Names the site (Search Readiness b10/f6): the words are the same ones people search, reordered.
+const TITLE = 'Wedding Planner Free: A Checklist Dated to Your Day';
 const DESCRIPTION = 'Plan your wedding free, with no account and no email: every task, payment and deadline dated from your wedding date. Want it on paper? The printable PDF is $9.';
 const SOCIAL_DESCRIPTION = 'A free wedding planner with no account and no email: every task and payment dated from your wedding date. The printable PDF is an optional $9.';
 
