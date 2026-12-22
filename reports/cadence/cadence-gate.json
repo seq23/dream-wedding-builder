@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-22",
   "policy_source": "data/cadence/policy.json",
-  "lane": "merge_gate",
+  "lane": "publish",
   "urls": 82,
   "dated": 82,
   "undated": 0,
