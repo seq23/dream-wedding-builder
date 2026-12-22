@@ -2,31 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-21T21:00:31.677Z",
+  "generated_at": "2026-12-22T19:11:13.149Z",
   "state": "slow",
   "published": 5,
   "indexed": 14,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 641,
+  "ai_bot_hits": 629,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "zola versus the knot",
-      "strengthen": "https://weddingplannerfree.com/zola-vs-the-knot",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-15"
-    },
-    {
-      "query": "zola vs the knot",
-      "strengthen": "https://weddingplannerfree.com/zola-vs-the-knot",
-      "matched_by": "same wording",
-      "at": "2026-12-15"
-    },
     {
       "query": "kevin the wedding planner prices",
       "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
@@ -68,22 +56,24 @@
       "strengthen": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "at": "2026-12-19"
+    },
+    {
+      "query": "wedding venue checklist pdf",
+      "strengthen": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+      "matched_by": "same wording",
+      "at": "2026-12-22"
     }
   ],
   "cap": {
     "max_live_pages": 48,
-    "live": 29,
-    "room": 19,
+    "live": 30,
+    "room": 18,
     "why": "up from 43 to 48: Google impressions 1316 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-24..2026-11-20: the site had no impressions before 2026-11-21)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W50 (status not_read)); could not tell this run",
-    "cap: up from 43 to 48: Google impressions 1316 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-24..2026-11-20: the site had no impressions before 2026-11-21)",
-    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 13 page(s) due, 1 checked, 0 changed",
-    "CHECK learning: can-be-#1 weight \"unanswered\" 24.3 -> 21.9 (0% of 9 can-be-#1 pages picked on it reached the top 3)",
-    "CHECK learning: can-be-#1 weight \"weak_top10\" 29.2 -> 26.3 (0% of 7 can-be-#1 pages picked on it reached the top 3)"
+    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-21"
   ],
   "lanes": {
     "ratio": {
@@ -91,7 +81,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 17,
+      "pages": 18,
       "measured": 13,
       "top3": 0,
       "hit_rate": 0
@@ -162,14 +152,39 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W50 (status not_read)",
-    "week": "2026-W50",
-    "misses": 0,
+    "read": "ok",
+    "week": "2026-W51",
+    "misses": 6,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [],
+    "skipped": [
+      {
+        "id": "0e25b4e57a3962af6e4ff538f5a4403b4e31eb8c",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "63f50609db7d93c8703037f00c1759aae94de29e",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "75c8102ed91878b252b3e3ec1ff093663cf822a0",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "76e76c2d235ccf45d8ebf0c0e901d263acb1c032",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "9ebe25f3bbe3ba01b6b7d0acc96842cbf0cc6014",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      },
+      {
+        "id": "e08b7306e6443d77c2cd6eb3fe10d813bedf20f5",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
+      }
+    ],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 4
   },
   "comparison": {
     "pulled": "ok: 2 row(s)",
@@ -258,5 +273,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/50897800212"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/51145403519"
 }

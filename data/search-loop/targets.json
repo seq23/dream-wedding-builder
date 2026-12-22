@@ -3826,5 +3826,15 @@
       ]
     }
   ],
-  "strengthen": []
+  "strengthen": [
+    {
+      "query": "wedding venue checklist pdf",
+      "page": "/questions/wedding-venue-checklist",
+      "url": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+      "score": 67.3,
+      "from": "distinct-gate",
+      "matched_by": "same wording",
+      "at": "2026-12-22"
+    }
+  ]
 }

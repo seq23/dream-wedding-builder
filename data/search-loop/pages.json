@@ -2366,7 +2366,10 @@
       "indexnow_at": "2026-12-02",
       "inspected_at": "2026-12-15",
       "indexed": true,
-      "indexed_at": "2026-12-15"
+      "indexed_at": "2026-12-15",
+      "extra_queries": [
+        "wedding venue checklist pdf"
+      ]
     },
     {
       "slug": "how-to-plan-a-wedding-checklist-template",
@@ -3074,7 +3077,78 @@
       "checks": {},
       "gate_notes": [
         "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
-      ]
+      ],
+      "indexnow_at": "2026-12-22"
+    },
+    {
+      "slug": "wedding-venue-checklist-free",
+      "query": "wedding venue checklist free",
+      "lane": "can_be_one",
+      "priority": "wedding planning checklist",
+      "score": 67.3,
+      "scores": {
+        "striking": 20,
+        "can_be_one": 67.3
+      },
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 3",
+        "weak top 10 (0.23): 2 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "bing_suggest": true,
+        "neighbour": {
+          "sim": 0.75,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 3,
+          "parts_rows": 2
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.23,
+          "counts": {
+            "results": 10,
+            "directories": 2,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 2 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "rel": "public/questions/wedding-venue-checklist-free.html",
+      "route": "/questions/wedding-venue-checklist-free",
+      "url": "https://weddingplannerfree.com/questions/wedding-venue-checklist-free",
+      "published_at": "2026-12-22",
+      "status": "live",
+      "hash": "5fab6f155f4714fe2087ce70983d72824d9a239905e0e8dbaba18ec29f0adb30",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite",
+        "https://weddingplannerfree.com/free-wedding-planner"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/wedding-venue-checklist.html",
+          "route": "/questions/wedding-venue-checklist",
+          "before_hash": "554532dc2a8930dec1483ac9e0a0c84d31a1aab8766aaf1c3cae7139091394d5",
+          "after_hash": "5d31dde80426e0e48991d97f6ef0f207db12694c87b301aa38fe9776c2022343"
+        }
+      ],
+      "checks": {}
     }
   ],
   "dropped": [
@@ -3797,6 +3871,14 @@
       "reason": [
         "product claim: \"Open the free wedding planner (free with your email) to begin organizing your tasks today.\" is not in the site's product facts (Fact 2 states it is free with no email required to start.); say only what product.facts says about Dream Wedding Builder",
         "product claim: \"To access your planning resources, simply visit our website at weddingplannerfree.com/free-wedding-planner and log in to your account there.\" is not in the site's product facts (Fact 2 states you start with no account.); say only what product.facts says about Dream Wedding Builder"
+      ]
+    },
+    {
+      "query": "wedding venue checklist template",
+      "at": "2026-12-22",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"The Wedding Checklist PDF, which costs nine dollars, includes ten payment trackers to help you monit\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
     }
   ],
@@ -5090,6 +5172,16 @@
       "matched_by": "high token overlap (0.75 >= 0.6)",
       "matched_text": "How to Use a Wedding Checklist PDF for Your Big Day",
       "stage": "draft"
+    },
+    {
+      "query": "wedding venue checklist pdf",
+      "at": "2026-12-22",
+      "url": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+      "route": "/questions/wedding-venue-checklist",
+      "kind": "engine",
+      "matched_by": "same wording",
+      "matched_text": "wedding venue checklist",
+      "stage": "search"
     }
   ]
 }
