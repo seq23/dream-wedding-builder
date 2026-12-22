@@ -14996,7 +14996,7 @@
       "description": "Check the total, the deposit, when each payment is due and any service charge or tax, then cancellation, a moved date, bad weather and who replaces a vendor who cannot come.",
       "layout": "band-low",
       "palette": "ivory",
-      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
       "image": {
@@ -15004,7 +15004,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 231433,
+        "length": 201411,
         "text": [
           {
             "role": "headline",
@@ -15015,7 +15015,7 @@
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#F5F3ED"
+            "ground": "#F4F2EC"
           },
           {
             "role": "subline",
@@ -15025,7 +15025,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F5F3ED"
+            "ground": "#F4F2EC"
           },
           {
             "role": "brand",
@@ -15035,7 +15035,7 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F5F3ED"
+            "ground": "#F4F2EC"
           }
         ],
         "shape": {
@@ -17407,6 +17407,71 @@
         }
       },
       "release_date": "2026-12-18"
+    },
+    {
+      "id": "q-wedding-venue-checklist-free",
+      "seq": 0,
+      "path": "/questions/wedding-venue-checklist-free",
+      "eyebrow": "WEDDING PLANNING Q&A",
+      "headline": "Wedding venue\nchecklist free",
+      "subline": "The short answer + next steps",
+      "title": "Wedding venue checklist free",
+      "description": "Use this wedding venue checklist to evaluate potential locations. Learn what to check for capacity, accessibility, and logistics before you sign a contract.",
+      "layout": "band-low",
+      "palette": "sage",
+      "topic": "checklist",
+      "search": [
+        "wedding venue checklist free"
+      ],
+      "art": "/pinterest/topic-art/checklist-v4-2.jpg",
+      "generation": "dw-v3",
+      "image": {
+        "path": "/pinterest/drip/q-wedding-venue-checklist-free.jpg",
+        "type": "image/jpeg",
+        "width": 1000,
+        "height": 1500,
+        "length": 229238,
+        "text": [
+          {
+            "role": "headline",
+            "size": 104,
+            "lines": [
+              "Wedding venue",
+              "checklist free"
+            ],
+            "fit": true,
+            "ink": "#24302A",
+            "ground": "#E9ECE5"
+          },
+          {
+            "role": "subline",
+            "size": 46,
+            "lines": [
+              "The short answer + next steps"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E9ECE5"
+          },
+          {
+            "role": "brand",
+            "size": 25,
+            "lines": [
+              "Dream Wedding"
+            ],
+            "fit": true,
+            "ink": "#46524A",
+            "ground": "#E9ECE5"
+          }
+        ],
+        "shape": {
+          "layout": "band-low",
+          "photo_fraction": 0.725,
+          "bands": 1,
+          "brand": "Dream Wedding"
+        }
+      },
+      "release_date": "2026-12-22"
     }
   ],
   "pending": [],
