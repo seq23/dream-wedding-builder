@@ -4,34 +4,34 @@
     "weddingseatingchartmaker.com": {
       "site_property": "sc-domain:weddingseatingchartmaker.com",
       "period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
-      "collected_at": "2026-12-16T06:07:01.359Z",
+      "collected_at": "2026-12-22T19:37:51.146Z",
       "complete": true,
       "totals": {
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 8
+        "position": 45
       },
       "queries": [],
       "pages": [
         {
-          "page": "https://weddingseatingchartmaker.com/guides/round-table-seating-plan",
+          "page": "https://weddingseatingchartmaker.com/guides/wedding-seating-chart-template",
           "clicks": 0,
-          "impressions": 1,
-          "position": 8
+          "impressions": 2,
+          "position": 45
         }
       ]
     },
     "weddingbudgetspreadsheet.com": {
       "site_property": "sc-domain:weddingbudgetspreadsheet.com",
       "period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
-      "collected_at": "2026-12-16T06:07:02.089Z",
+      "collected_at": "2026-12-22T19:37:52.312Z",
       "complete": true,
       "totals": {
         "clicks": 0,
@@ -80,73 +80,73 @@
     "weddingtimelinetemplate.com": {
       "site_property": "sc-domain:weddingtimelinetemplate.com",
       "period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
-      "collected_at": "2026-12-16T06:07:03.398Z",
+      "collected_at": "2026-12-22T19:37:53.583Z",
       "complete": true,
       "totals": {
         "clicks": 0,
-        "impressions": 185,
+        "impressions": 201,
         "ctr": 0,
-        "position": 58.994594594594595
+        "position": 56.865671641791046
       },
       "queries": [
         {
           "query": "wedding timeline template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
-          "impressions": 56,
-          "position": 51.42857142857143
+          "impressions": 63,
+          "position": 55.714285714285715
         },
         {
           "query": "wedding day timeline template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
-          "impressions": 45,
-          "position": 67
+          "impressions": 44,
+          "position": 69.47727272727273
         },
         {
           "query": "wedding schedule template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
-          "impressions": 26,
-          "position": 59.69230769230769
+          "impressions": 34,
+          "position": 50.911764705882355
         },
         {
           "query": "wedding day schedule template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
-          "impressions": 7,
-          "position": 62.285714285714285
-        },
-        {
-          "query": "wedding ceremony timeline template",
-          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
-          "clicks": 0,
-          "impressions": 4,
-          "position": 71.25
-        },
-        {
-          "query": "wedding planning timeline template",
-          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
-          "clicks": 0,
-          "impressions": 4,
-          "position": 65.75
-        },
-        {
-          "query": "bridal party timeline template",
-          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
-          "clicks": 0,
-          "impressions": 3,
-          "position": 54.666666666666664
+          "impressions": 6,
+          "position": 62.166666666666664
         },
         {
           "query": "wedding itinerary template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
+          "impressions": 6,
+          "position": 48.833333333333336
+        },
+        {
+          "query": "wedding planning timeline template",
+          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+          "clicks": 0,
           "impressions": 3,
-          "position": 51.666666666666664
+          "position": 66.33333333333333
+        },
+        {
+          "query": "wedding timeline templates",
+          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 55.666666666666664
+        },
+        {
+          "query": "bridal party timeline template",
+          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 53.5
         },
         {
           "query": "free wedding timeline template",
@@ -156,18 +156,11 @@
           "position": 87
         },
         {
-          "query": "sample wedding day timeline template",
+          "query": "wedding ceremony timeline template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
           "impressions": 2,
-          "position": 69.5
-        },
-        {
-          "query": "wedding day of timeline template",
-          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
-          "clicks": 0,
-          "impressions": 2,
-          "position": 68
+          "position": 71.5
         },
         {
           "query": "wedding event timeline template",
@@ -184,18 +177,18 @@
           "position": 55.5
         },
         {
-          "query": "wedding timeline templates",
+          "query": "wedding timeline planner",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
           "impressions": 2,
-          "position": 49.5
+          "position": 71.5
         },
         {
-          "query": "anime style wedding schedule template",
+          "query": "where can i find wedding timeline templates for wedding day schedules?",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
-          "impressions": 1,
-          "position": 66
+          "impressions": 2,
+          "position": 3
         },
         {
           "query": "destination wedding timeline template",
@@ -226,6 +219,13 @@
           "position": 8
         },
         {
+          "query": "wedding day of timeline template",
+          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 66
+        },
+        {
           "query": "wedding party itinerary template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
@@ -233,11 +233,11 @@
           "position": 46
         },
         {
-          "query": "wedding planner timeline template",
+          "query": "wedding reception timeline template",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
           "impressions": 1,
-          "position": 57
+          "position": 87
         },
         {
           "query": "wedding timeline creation",
@@ -247,26 +247,26 @@
           "position": 86
         },
         {
-          "query": "wedding timeline planner",
-          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 74
-        },
-        {
           "query": "wedding timelines templates",
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
           "impressions": 1,
           "position": 67
+        },
+        {
+          "query": "what should my wedding day timeline look like, and what tool builds it?",
+          "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 5
         }
       ],
       "pages": [
         {
           "page": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "clicks": 0,
-          "impressions": 185,
-          "position": 59
+          "impressions": 201,
+          "position": 56.9
         }
       ]
     },
@@ -1139,108 +1139,136 @@
     "weddingplannerfree.com": {
       "site_property": "sc-domain:weddingplannerfree.com",
       "period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
-      "collected_at": "2026-12-16T06:07:04.179Z",
+      "collected_at": "2026-12-22T19:37:54.647Z",
       "complete": true,
       "totals": {
-        "clicks": 2,
-        "impressions": 1010,
-        "ctr": 0.0019801980198019802,
-        "position": 69.3970297029703
+        "clicks": 3,
+        "impressions": 1541,
+        "ctr": 0.001946787800129786,
+        "position": 69.67229072031148
       },
       "queries": [
         {
           "query": "wedding planner cost",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
-          "impressions": 55,
-          "position": 88.96363636363637
+          "impressions": 64,
+          "position": 87.859375
         },
         {
           "query": "wedding planner prices",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
-          "impressions": 54,
-          "position": 94.79629629629629
+          "impressions": 63,
+          "position": 94.73015873015873
         },
         {
           "query": "how much does a wedding planner cost",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
-          "impressions": 38,
-          "position": 91.23684210526316
+          "impressions": 58,
+          "position": 89.74137931034483
         },
         {
           "query": "average cost of wedding planner",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
-          "impressions": 34,
-          "position": 90.44117647058823
+          "impressions": 43,
+          "position": 91.16279069767442
         },
         {
           "query": "destination wedding checklist",
           "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
           "clicks": 0,
-          "impressions": 31,
-          "position": 86.87096774193549
+          "impressions": 36,
+          "position": 87.75
+        },
+        {
+          "query": "zola vs the knot",
+          "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+          "clicks": 0,
+          "impressions": 36,
+          "position": 68.5
         },
         {
           "query": "wedding coordinator checklist",
           "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
           "clicks": 0,
-          "impressions": 20,
-          "position": 60.2
+          "impressions": 28,
+          "position": 63.75
         },
         {
           "query": "day of wedding coordinator checklist",
           "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
           "clicks": 0,
-          "impressions": 18,
-          "position": 64.72222222222223
+          "impressions": 26,
+          "position": 67.11538461538461
         },
         {
           "query": "wedding reception checklist",
           "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
           "clicks": 0,
-          "impressions": 17,
-          "position": 90.11764705882354
-        },
-        {
-          "query": "cost of wedding planner",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 15,
-          "position": 89.26666666666667
+          "impressions": 22,
+          "position": 90.5909090909091
         },
         {
           "query": "free wedding planning checklist",
           "page": "https://weddingplannerfree.com/",
           "clicks": 0,
-          "impressions": 15,
-          "position": 80.46666666666667
-        },
-        {
-          "query": "how much does a 100 person wedding cost",
-          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
-          "clicks": 0,
-          "impressions": 15,
-          "position": 87.86666666666666
-        },
-        {
-          "query": "wedding planner rates",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 15,
-          "position": 93.33333333333333
+          "impressions": 21,
+          "position": 81.42857142857143
         },
         {
           "query": "wedding coordinators checklist",
           "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
           "clicks": 0,
+          "impressions": 20,
+          "position": 71.8
+        },
+        {
+          "query": "cost of wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 19,
+          "position": 90.73684210526316
+        },
+        {
+          "query": "how much is a 100 person wedding",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 18,
+          "position": 87.11111111111111
+        },
+        {
+          "query": "wedding planner rates",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 18,
+          "position": 94.27777777777777
+        },
+        {
+          "query": "how much does a 100 person wedding cost",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 16,
+          "position": 87.75
+        },
+        {
+          "query": "free wedding planner",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 15,
+          "position": 85.6
+        },
+        {
+          "query": "cost of a 100 person wedding",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
           "impressions": 14,
-          "position": 66.71428571428571
+          "position": 85.28571428571429
         },
         {
           "query": "bridal shower checklist",
@@ -1250,11 +1278,39 @@
           "position": 60.61538461538461
         },
         {
-          "query": "how much is a 100 person wedding",
+          "query": "how much is a wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 91
+        },
+        {
+          "query": "wedding planner fees",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 86.38461538461539
+        },
+        {
+          "query": "budget of wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 12,
+          "position": 79.83333333333333
+        },
+        {
+          "query": "cost of wedding for 100 people",
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
           "impressions": 12,
-          "position": 82.25
+          "position": 91.91666666666667
+        },
+        {
+          "query": "free wedding planner",
+          "page": "https://weddingplannerfree.com/free-wedding-planner",
+          "clicks": 0,
+          "impressions": 12,
+          "position": 76.33333333333333
         },
         {
           "query": "wedding list",
@@ -1262,27 +1318,6 @@
           "clicks": 0,
           "impressions": 12,
           "position": 73.66666666666667
-        },
-        {
-          "query": "wedding planner fees",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 12,
-          "position": 85.58333333333333
-        },
-        {
-          "query": "budget of wedding planner",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 11,
-          "position": 79.72727272727273
-        },
-        {
-          "query": "cost of a 100 person wedding",
-          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
-          "clicks": 0,
-          "impressions": 11,
-          "position": 84.54545454545455
         },
         {
           "query": "how to prepare for a wedding reception",
@@ -1299,6 +1334,27 @@
           "position": 76.63636363636364
         },
         {
+          "query": "free wedding planning template",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 10,
+          "position": 90
+        },
+        {
+          "query": "wedding planner charge",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 10,
+          "position": 90.1
+        },
+        {
+          "query": "wedding planner charges",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 10,
+          "position": 92.8
+        },
+        {
           "query": "wedding rehearsal timeline",
           "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
           "clicks": 0,
@@ -1313,81 +1369,144 @@
           "position": 63.666666666666664
         },
         {
-          "query": "zola vs the knot",
-          "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+          "query": "wedding checklist pdf",
+          "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
           "clicks": 0,
           "impressions": 9,
-          "position": 59.111111111111114
+          "position": 84.22222222222223
         },
         {
-          "query": "wedding planner charge",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "query": "free wedding plan",
+          "page": "https://weddingplannerfree.com/free-wedding-planner",
           "clicks": 0,
           "impressions": 8,
-          "position": 88.625
+          "position": 72.5
         },
         {
-          "query": "wedding planner charges",
+          "query": "wedding coordinator guide",
+          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+          "clicks": 0,
+          "impressions": 8,
+          "position": 77.625
+        },
+        {
+          "query": "wedding planner free",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 8,
+          "position": 85.875
+        },
+        {
+          "query": "day of wedding coordinator",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 73.85714285714286
+        },
+        {
+          "query": "free wedding plan",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 78.85714285714286
+        },
+        {
+          "query": "how much wedding planner cost",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 7,
           "position": 90.42857142857143
         },
         {
-          "query": "free wedding planner",
-          "page": "https://weddingplannerfree.com/",
+          "query": "micro wedding checklist",
+          "page": "https://weddingplannerfree.com/micro-wedding-planning",
           "clicks": 0,
-          "impressions": 6,
-          "position": 86.83333333333333
+          "impressions": 7,
+          "position": 80.28571428571429
         },
         {
-          "query": "free wedding planning template",
-          "page": "https://weddingplannerfree.com/",
+          "query": "wedding checklist pdf",
+          "page": "https://weddingplannerfree.com/wedding-checklist",
           "clicks": 0,
-          "impressions": 6,
-          "position": 89.16666666666667
+          "impressions": 7,
+          "position": 80.71428571428571
         },
         {
-          "query": "how much is a wedding planner",
+          "query": "wedding planner template free",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 7,
+          "position": 82.85714285714286
+        },
+        {
+          "query": "average price for wedding planner",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 6,
           "position": 92.33333333333333
         },
         {
-          "query": "how much wedding planner cost",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 6,
-          "position": 89.5
-        },
-        {
-          "query": "micro wedding checklist",
-          "page": "https://weddingplannerfree.com/micro-wedding-planning",
-          "clicks": 0,
-          "impressions": 6,
-          "position": 79
-        },
-        {
           "query": "average wedding planner cost",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 82.16666666666667
+        },
+        {
+          "query": "how much do wedding planners cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 75.33333333333333
+        },
+        {
+          "query": "how much is a wedding for 100 people",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 6,
+          "position": 90
+        },
+        {
+          "query": "free wedding checklist",
+          "page": "https://weddingplannerfree.com/",
           "clicks": 0,
           "impressions": 5,
           "position": 79.8
         },
         {
-          "query": "cost of wedding for 100 people",
-          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "query": "married to dos",
+          "page": "https://weddingplannerfree.com/wedding-to-do-list",
           "clicks": 0,
           "impressions": 5,
-          "position": 92.4
+          "position": 8
         },
         {
-          "query": "average price for wedding planner",
+          "query": "wedding coordinator wedding day checklist",
+          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+          "clicks": 0,
+          "impressions": 5,
+          "position": 78
+        },
+        {
+          "query": "wedding planner free template",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 5,
+          "position": 79.4
+        },
+        {
+          "query": "what does a wedding planner cost",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
+          "impressions": 5,
+          "position": 88.8
+        },
+        {
+          "query": "average cost per person for wedding",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
           "impressions": 4,
-          "position": 91.75
+          "position": 96.5
         },
         {
           "query": "destination wedding checklist pdf",
@@ -1397,11 +1516,11 @@
           "position": 48.5
         },
         {
-          "query": "how much do wedding planners cost",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "query": "how much does a wedding for 100 people cost",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
           "impressions": 4,
-          "position": 86.5
+          "position": 91.5
         },
         {
           "query": "how much is a courthouse wedding",
@@ -1411,20 +1530,6 @@
           "position": 85.5
         },
         {
-          "query": "how much is a wedding for 100 people",
-          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
-          "clicks": 0,
-          "impressions": 4,
-          "position": 90.25
-        },
-        {
-          "query": "wedding coordinator wedding day checklist",
-          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
-          "clicks": 0,
-          "impressions": 4,
-          "position": 73.25
-        },
-        {
           "query": "wedding guest list checklist",
           "page": "https://weddingplannerfree.com/wedding-guest-list-template",
           "clicks": 0,
@@ -1432,11 +1537,18 @@
           "position": 60.5
         },
         {
-          "query": "wedding planner template free",
-          "page": "https://weddingplannerfree.com/",
+          "query": "wedding planner free",
+          "page": "https://weddingplannerfree.com/free-wedding-planner",
           "clicks": 0,
           "impressions": 4,
-          "position": 79.5
+          "position": 81.25
+        },
+        {
+          "query": "wedding planner how much",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 98.5
         },
         {
           "query": "wedding planning checklist pdf",
@@ -1446,11 +1558,18 @@
           "position": 80
         },
         {
-          "query": "what does a wedding planner cost",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "query": "average wedding cost for 100 people",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
-          "impressions": 4,
-          "position": 86.5
+          "impressions": 3,
+          "position": 98.33333333333333
+        },
+        {
+          "query": "average wedding cost for 150 guests",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 61
         },
         {
           "query": "contents of wedding emergency kit",
@@ -1460,6 +1579,69 @@
           "position": 72
         },
         {
+          "query": "courthouse wedding checklist",
+          "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 81
+        },
+        {
+          "query": "day of coordinator",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 93
+        },
+        {
+          "query": "day of coordinator wedding",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 84
+        },
+        {
+          "query": "day of planner",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 89.33333333333333
+        },
+        {
+          "query": "day of wedding planner cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 60.333333333333336
+        },
+        {
+          "query": "destination wedding planning checklist",
+          "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 76.33333333333333
+        },
+        {
+          "query": "free wedding planner checklist",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 61.666666666666664
+        },
+        {
+          "query": "free wedding planner template",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 81.66666666666667
+        },
+        {
+          "query": "free wedding planner templates",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 82.33333333333333
+        },
+        {
           "query": "free wedding planning checklist",
           "page": "https://weddingplannerfree.com/printable-wedding-checklist",
           "clicks": 0,
@@ -1467,46 +1649,25 @@
           "position": 86.66666666666667
         },
         {
-          "query": "wedding checklist pdf",
+          "query": "free wedding planning templates",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 79
+        },
+        {
+          "query": "simple wedding checklist",
           "page": "https://weddingplannerfree.com/wedding-checklist",
           "clicks": 0,
           "impressions": 3,
-          "position": 78.66666666666667
+          "position": 85.33333333333333
         },
         {
-          "query": "wedding checklist pdf",
-          "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
-          "clicks": 0,
-          "impressions": 3,
-          "position": 72.33333333333333
-        },
-        {
-          "query": "wedding coordinator guide",
-          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
-          "clicks": 0,
-          "impressions": 3,
-          "position": 72.66666666666667
-        },
-        {
-          "query": "wedding planner free",
+          "query": "wedding planning template free",
           "page": "https://weddingplannerfree.com/",
           "clicks": 0,
           "impressions": 3,
-          "position": 89.33333333333333
-        },
-        {
-          "query": "wedding planner free template",
-          "page": "https://weddingplannerfree.com/",
-          "clicks": 0,
-          "impressions": 3,
-          "position": 81.33333333333333
-        },
-        {
-          "query": "wedding planner how much",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 3,
-          "position": 98.66666666666667
+          "position": 87.33333333333333
         },
         {
           "query": "wedding reception planning checklist",
@@ -1523,6 +1684,13 @@
           "position": 97.66666666666667
         },
         {
+          "query": "what is a wedding planner fee",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 86
+        },
+        {
           "query": "average cost of 150 person wedding",
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
@@ -1537,11 +1705,32 @@
           "position": 59.5
         },
         {
+          "query": "average cost per wedding guest",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 97
+        },
+        {
           "query": "cost for wedding planner",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 2,
           "position": 87
+        },
+        {
+          "query": "cost of planning a wedding",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 87.5
+        },
+        {
+          "query": "courthouse wedding checklist",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 91
         },
         {
           "query": "courtroom marriage cost",
@@ -1551,6 +1740,27 @@
           "position": 39
         },
         {
+          "query": "day of wedding coordinator checklist",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 97
+        },
+        {
+          "query": "day of wedding coordinators",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 65
+        },
+        {
+          "query": "day of wedding planner",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 58
+        },
+        {
           "query": "destination wedding checklist pdf",
           "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
           "clicks": 0,
@@ -1558,11 +1768,18 @@
           "position": 63
         },
         {
-          "query": "destination wedding planning checklist",
-          "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+          "query": "dream wedding planner online",
+          "page": "https://weddingplannerfree.com/app",
           "clicks": 0,
           "impressions": 2,
-          "position": 76.5
+          "position": 17
+        },
+        {
+          "query": "elopement planning checklist",
+          "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 63.5
         },
         {
           "query": "free printable wedding planning checklist",
@@ -1572,18 +1789,25 @@
           "position": 49
         },
         {
-          "query": "free wedding checklist",
+          "query": "free wedding planners",
           "page": "https://weddingplannerfree.com/",
           "clicks": 0,
           "impressions": 2,
-          "position": 72
+          "position": 93.5
         },
         {
-          "query": "free wedding planner",
+          "query": "free wedding planners",
           "page": "https://weddingplannerfree.com/free-wedding-planner",
           "clicks": 0,
           "impressions": 2,
-          "position": 85.5
+          "position": 75
+        },
+        {
+          "query": "free wedding planning guide",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 94.5
         },
         {
           "query": "hochzeitsplanung checkliste kostenlos",
@@ -1621,11 +1845,25 @@
           "position": 74
         },
         {
+          "query": "how much does a wedding planner cost in san francisco",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 70.5
+        },
+        {
           "query": "how much does it cost to.get married at the courthouse",
           "page": "https://weddingplannerfree.com/courthouse-wedding",
           "clicks": 0,
           "impressions": 2,
           "position": 47.5
+        },
+        {
+          "query": "how much for courthouse wedding",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 84.5
         },
         {
           "query": "how much is it to get married at a courthouse",
@@ -1642,11 +1880,39 @@
           "position": 66
         },
         {
+          "query": "how much should a wedding planner cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 86.5
+        },
+        {
+          "query": "how much should i tip wedding vendors miami",
+          "page": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 91
+        },
+        {
+          "query": "how to become a day of wedding coordinator",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 84
+        },
+        {
           "query": "maid of honor duties",
           "page": "https://weddingplannerfree.com/maid-of-honor-duties",
           "clicks": 0,
           "impressions": 2,
           "position": 62
+        },
+        {
+          "query": "mc script for wedding",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 63
         },
         {
           "query": "micro wedding checklist pdf",
@@ -1656,11 +1922,25 @@
           "position": 61.5
         },
         {
+          "query": "micro wedding planning checklist",
+          "page": "https://weddingplannerfree.com/micro-wedding-planning",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 85
+        },
+        {
           "query": "planning a wedding for dummies pdf",
           "page": "https://weddingplannerfree.com/guides",
           "clicks": 0,
           "impressions": 2,
           "position": 74
+        },
+        {
+          "query": "price of wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 78
         },
         {
           "query": "printable wedding checklist",
@@ -1691,6 +1971,13 @@
           "position": 86.5
         },
         {
+          "query": "wedding checklist",
+          "page": "https://weddingplannerfree.com/wedding-checklist",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 56
+        },
+        {
           "query": "wedding checklist pdf",
           "page": "https://weddingplannerfree.com/guides",
           "clicks": 0,
@@ -1703,6 +1990,20 @@
           "clicks": 0,
           "impressions": 2,
           "position": 70
+        },
+        {
+          "query": "wedding coordinator checklist printable",
+          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 58
+        },
+        {
+          "query": "wedding coordinator day of cost",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 69.5
         },
         {
           "query": "wedding destination checklist",
@@ -1726,6 +2027,27 @@
           "position": 66
         },
         {
+          "query": "wedding mc script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 60.5
+        },
+        {
+          "query": "wedding mc speech",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 85.5
+        },
+        {
+          "query": "wedding planner day of coordinator",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 95.5
+        },
+        {
           "query": "wedding planner how much does it cost",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
@@ -1738,6 +2060,13 @@
           "clicks": 0,
           "impressions": 2,
           "position": 74.5
+        },
+        {
+          "query": "wedding planner templates free",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 84.5
         },
         {
           "query": "wedding planning checklist free",
@@ -1775,6 +2104,13 @@
           "position": 84
         },
         {
+          "query": "wedding planning templates free",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 90
+        },
+        {
           "query": "wedding to do list free",
           "page": "https://weddingplannerfree.com/",
           "clicks": 0,
@@ -1782,11 +2118,32 @@
           "position": 97
         },
         {
-          "query": "what is a wedding planner fee",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "query": "wedding venue questions checklist pdf",
+          "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
           "clicks": 0,
           "impressions": 2,
-          "position": 86
+          "position": 53
+        },
+        {
+          "query": "wedding venue questions checklist printable",
+          "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 66
+        },
+        {
+          "query": "what is a wedding coordinator",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 90.5
+        },
+        {
+          "query": "when to give tips to wedding vendors",
+          "page": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 89.5
         },
         {
           "query": "100 people wedding cost",
@@ -1817,6 +2174,20 @@
           "position": 80
         },
         {
+          "query": "average cost for a 100 person wedding",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 85
+        },
+        {
+          "query": "average cost for wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 84
+        },
+        {
           "query": "average cost of a 150 person wedding",
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
@@ -1824,11 +2195,25 @@
           "position": 100
         },
         {
-          "query": "average wedding cost for 150 guests",
-          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "query": "average cost of a wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 1,
-          "position": 70
+          "position": 100
+        },
+        {
+          "query": "average cost of full service wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 85
+        },
+        {
+          "query": "average cost wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 97
         },
         {
           "query": "average wedding cost for 50 guests",
@@ -1859,6 +2244,20 @@
           "position": 65
         },
         {
+          "query": "checklist wedding",
+          "page": "https://weddingplannerfree.com/wedding-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 41
+        },
+        {
+          "query": "civil wedding planning checklist",
+          "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 98
+        },
+        {
           "query": "cost of 100 person wedding",
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
@@ -1866,18 +2265,18 @@
           "position": 87
         },
         {
+          "query": "cost of a wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 100
+        },
+        {
           "query": "cost of courthouse wedding",
           "page": "https://weddingplannerfree.com/courthouse-wedding",
           "clicks": 0,
           "impressions": 1,
           "position": 76
-        },
-        {
-          "query": "cost of planning a wedding",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 99
         },
         {
           "query": "cost per guest",
@@ -1894,11 +2293,25 @@
           "position": 88
         },
         {
+          "query": "cost to get married at courthouse",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 77
+        },
+        {
           "query": "cost wedding coordinator",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 1,
           "position": 100
+        },
+        {
+          "query": "court wedding cost",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 65
         },
         {
           "query": "courthouse wedding checklist",
@@ -1908,18 +2321,25 @@
           "position": 68
         },
         {
-          "query": "courthouse wedding checklist",
-          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "query": "cuanto cobra un wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 1,
-          "position": 89
+          "position": 100
         },
         {
-          "query": "courthouse wedding checklist",
-          "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+          "query": "day of coordination",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
           "clicks": 0,
           "impressions": 1,
-          "position": 84
+          "position": 73
+        },
+        {
+          "query": "day of planner wedding cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 81
         },
         {
           "query": "day of wedding checklist for coordinator",
@@ -1943,15 +2363,36 @@
           "position": 32
         },
         {
-          "query": "elopement planning checklist",
+          "query": "elopement checklist planning",
           "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
           "clicks": 0,
           "impressions": 1,
-          "position": 60
+          "position": 94
+        },
+        {
+          "query": "elopement checklist printable",
+          "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 78
         },
         {
           "query": "free printable wedding checklist",
           "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 67
+        },
+        {
+          "query": "free printable wedding checklist",
+          "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 65
+        },
+        {
+          "query": "free printable wedding checklist pdf",
+          "page": "https://weddingplannerfree.com/printable-wedding-checklist",
           "clicks": 0,
           "impressions": 1,
           "position": 67
@@ -1999,50 +2440,15 @@
           "position": 65
         },
         {
-          "query": "free wedding plan",
+          "query": "free wedding planner guide",
           "page": "https://weddingplannerfree.com/",
           "clicks": 0,
           "impressions": 1,
-          "position": 61
-        },
-        {
-          "query": "free wedding plan",
-          "page": "https://weddingplannerfree.com/free-wedding-planner",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 55
-        },
-        {
-          "query": "free wedding planner checklist",
-          "page": "https://weddingplannerfree.com/",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 91
-        },
-        {
-          "query": "free wedding planner template",
-          "page": "https://weddingplannerfree.com/",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 80
-        },
-        {
-          "query": "free wedding planner templates",
-          "page": "https://weddingplannerfree.com/",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 83
+          "position": 89
         },
         {
           "query": "free wedding planning checklist",
           "page": "https://weddingplannerfree.com/wedding-checklist",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 95
-        },
-        {
-          "query": "free wedding planning guide",
-          "page": "https://weddingplannerfree.com/",
           "clicks": 0,
           "impressions": 1,
           "position": 95
@@ -2069,11 +2475,39 @@
           "position": 48
         },
         {
-          "query": "free wedding planning templates",
-          "page": "https://weddingplannerfree.com/",
+          "query": "full service wedding planner cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 1,
-          "position": 58
+          "position": 89
+        },
+        {
+          "query": "full wedding planner cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 91
+        },
+        {
+          "query": "hindu wedding planning checklist",
+          "page": "https://weddingplannerfree.com/hindu-wedding-timeline-and-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 89
+        },
+        {
+          "query": "hochzeitsplaner kosten",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 100
+        },
+        {
+          "query": "hoe duur is een weddingplanner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 95
         },
         {
           "query": "how expensive are wedding planners",
@@ -2081,6 +2515,13 @@
           "clicks": 0,
           "impressions": 1,
           "position": 91
+        },
+        {
+          "query": "how expensive is a wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 99
         },
         {
           "query": "how long do rehearsal dinners last",
@@ -2118,11 +2559,25 @@
           "position": 95
         },
         {
+          "query": "how much do wedding planners charge",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 87
+        },
+        {
           "query": "how much does a 150 person wedding cost",
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
           "impressions": 1,
           "position": 81
+        },
+        {
+          "query": "how much does a 50 person wedding cost",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 94
         },
         {
           "query": "how much does a courthouse marriage cost",
@@ -2132,11 +2587,18 @@
           "position": 67
         },
         {
-          "query": "how much does a wedding for 100 people cost",
+          "query": "how much does a courthouse wedding cost",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 82
+        },
+        {
+          "query": "how much does a wedding cost for 100 people",
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
           "impressions": 1,
-          "position": 88
+          "position": 98
         },
         {
           "query": "how much does getting married at the courthouse cost",
@@ -2151,6 +2613,13 @@
           "clicks": 0,
           "impressions": 1,
           "position": 79
+        },
+        {
+          "query": "how much does it cost get married in a courthouse",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 83
         },
         {
           "query": "how much does it cost to get married at the courthouse",
@@ -2209,6 +2678,13 @@
           "position": 72
         },
         {
+          "query": "how much is it to get married in a courthouse",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 85
+        },
+        {
           "query": "how much is wedding planner cost",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
@@ -2216,18 +2692,18 @@
           "position": 59
         },
         {
-          "query": "how much should a wedding planner cost",
-          "page": "https://weddingplannerfree.com/wedding-planner-cost",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 73
-        },
-        {
           "query": "how much to get married at the courthouse",
           "page": "https://weddingplannerfree.com/courthouse-wedding",
           "clicks": 0,
           "impressions": 1,
           "position": 68
+        },
+        {
+          "query": "how much to get married by court",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 67
         },
         {
           "query": "how much to get married in court",
@@ -2258,6 +2734,13 @@
           "position": 72
         },
         {
+          "query": "how to mc an event script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 80
+        },
+        {
           "query": "how to organize a wedding rehearsal",
           "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
           "clicks": 0,
@@ -2265,11 +2748,32 @@
           "position": 9
         },
         {
+          "query": "how to permit ceremony",
+          "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 8
+        },
+        {
           "query": "how to plan a wedding step by step pdf",
           "page": "https://weddingplannerfree.com/guides",
           "clicks": 0,
           "impressions": 1,
           "position": 80
+        },
+        {
+          "query": "indian wedding timeline",
+          "page": "https://weddingplannerfree.com/hindu-wedding-timeline-and-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 97
+        },
+        {
+          "query": "is a wedding coordinator provided",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 92
         },
         {
           "query": "kevin the wedding planner prices",
@@ -2286,6 +2790,13 @@
           "position": 63
         },
         {
+          "query": "knot vs zola",
+          "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 76
+        },
+        {
           "query": "kosten weddingplanner",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
@@ -2300,11 +2811,67 @@
           "position": 86
         },
         {
-          "query": "micro wedding planning checklist",
-          "page": "https://weddingplannerfree.com/micro-wedding-planning",
+          "query": "maid of honor duties checklist",
+          "page": "https://weddingplannerfree.com/maid-of-honor-duties",
           "clicks": 0,
           "impressions": 1,
-          "position": 81
+          "position": 91
+        },
+        {
+          "query": "maid of honor responsibilities checklist",
+          "page": "https://weddingplannerfree.com/maid-of-honor-duties",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 98
+        },
+        {
+          "query": "marriage name change",
+          "page": "https://weddingplannerfree.com/name-change-after-marriage",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 66
+        },
+        {
+          "query": "master of ceremonies wedding script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 60
+        },
+        {
+          "query": "master of ceremony script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 71
+        },
+        {
+          "query": "master of ceremony wedding script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 47
+        },
+        {
+          "query": "mc for a wedding scripts",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 67
+        },
+        {
+          "query": "mc for wedding script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 62
+        },
+        {
+          "query": "mc wedding script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 61
         },
         {
           "query": "planning a reception",
@@ -2319,6 +2886,27 @@
           "clicks": 0,
           "impressions": 1,
           "position": 71
+        },
+        {
+          "query": "planning a wedding reception checklist",
+          "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 92
+        },
+        {
+          "query": "presupuesto wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 71
+        },
+        {
+          "query": "price to get married in court",
+          "page": "https://weddingplannerfree.com/courthouse-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 82
         },
         {
           "query": "printable elopement checklist",
@@ -2357,10 +2945,24 @@
         },
         {
           "query": "printable wedding planning checklist",
+          "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 72
+        },
+        {
+          "query": "printable wedding planning checklist",
           "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
           "clicks": 0,
           "impressions": 1,
           "position": 18
+        },
+        {
+          "query": "realistic wedding budget for 100 guests",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 94
         },
         {
           "query": "rehearsal dinner itinerary",
@@ -2391,13 +2993,6 @@
           "position": 71
         },
         {
-          "query": "simple wedding checklist",
-          "page": "https://weddingplannerfree.com/wedding-checklist",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 100
-        },
-        {
           "query": "small wedding checklist pdf",
           "page": "https://weddingplannerfree.com/printable-wedding-checklist",
           "clicks": 0,
@@ -2426,6 +3021,13 @@
           "position": 54
         },
         {
+          "query": "template for wedding guest list",
+          "page": "https://weddingplannerfree.com/wedding-guest-list-template",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 71
+        },
+        {
           "query": "the knot acquired zola",
           "page": "https://weddingplannerfree.com/zola-vs-the-knot",
           "clicks": 0,
@@ -2441,10 +3043,24 @@
         },
         {
           "query": "the wedding planner free",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 6
+        },
+        {
+          "query": "the wedding planner free",
           "page": "https://weddingplannerfree.com/shop",
           "clicks": 0,
           "impressions": 1,
           "position": 8
+        },
+        {
+          "query": "tips for vendors at wedding",
+          "page": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 91
         },
         {
           "query": "wedding abroad checklist",
@@ -2461,11 +3077,39 @@
           "position": 63
         },
         {
+          "query": "wedding budget for 50 guests",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 87
+        },
+        {
           "query": "wedding ceremony checklist printable",
           "page": "https://weddingplannerfree.com/printable-wedding-checklist",
           "clicks": 0,
           "impressions": 1,
           "position": 63
+        },
+        {
+          "query": "wedding ceremony mc script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 68
+        },
+        {
+          "query": "wedding checklists free",
+          "page": "https://weddingplannerfree.com/",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 83
+        },
+        {
+          "query": "wedding checklists printable",
+          "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 79
         },
         {
           "query": "wedding coordination checklist",
@@ -2476,10 +3120,10 @@
         },
         {
           "query": "wedding coordinator checklist printable",
-          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+          "page": "https://weddingplannerfree.com/printable-wedding-checklist",
           "clicks": 0,
           "impressions": 1,
-          "position": 42
+          "position": 90
         },
         {
           "query": "wedding coordinator checklist template",
@@ -2496,11 +3140,39 @@
           "position": 80
         },
         {
+          "query": "wedding coordinator day of",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 98
+        },
+        {
+          "query": "wedding coordinator day of wedding",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 98
+        },
+        {
+          "query": "wedding coordinator duties",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 98
+        },
+        {
           "query": "wedding coordinator duties checklist",
           "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
           "clicks": 0,
           "impressions": 1,
           "position": 54
+        },
+        {
+          "query": "wedding coordinator list",
+          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 79
         },
         {
           "query": "wedding cost for 100 guests",
@@ -2524,11 +3196,39 @@
           "position": 98
         },
         {
+          "query": "wedding day to do list",
+          "page": "https://weddingplannerfree.com/wedding-to-do-list",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 79
+        },
+        {
+          "query": "wedding director checklist",
+          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 87
+        },
+        {
+          "query": "wedding director duties",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 86
+        },
+        {
           "query": "wedding for 100 people budget",
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
           "impressions": 1,
           "position": 8
+        },
+        {
+          "query": "wedding for 50 guests cost",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 82
         },
         {
           "query": "wedding guest list sample",
@@ -2538,11 +3238,25 @@
           "position": 51
         },
         {
+          "query": "wedding mc speech examples",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 53
+        },
+        {
           "query": "wedding plan to do list",
           "page": "https://weddingplannerfree.com/wedding-to-do-list",
           "clicks": 0,
           "impressions": 1,
           "position": 77
+        },
+        {
+          "query": "wedding planner average cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 100
         },
         {
           "query": "wedding planner book pdf free download",
@@ -2594,11 +3308,32 @@
           "position": 82
         },
         {
+          "query": "wedding planner cost los angeles",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 89
+        },
+        {
           "query": "wedding planner costs",
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
           "impressions": 1,
           "position": 96
+        },
+        {
+          "query": "wedding planner dallas cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 89
+        },
+        {
+          "query": "wedding planner day of services",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 70
         },
         {
           "query": "wedding planner free pdf",
@@ -2620,6 +3355,27 @@
           "clicks": 0,
           "impressions": 1,
           "position": 12
+        },
+        {
+          "query": "wedding planner price",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 68
+        },
+        {
+          "query": "wedding planner price list",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 98
+        },
+        {
+          "query": "wedding planner prices packages",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 61
         },
         {
           "query": "wedding planner questionnaire",
@@ -2648,6 +3404,13 @@
           "clicks": 0,
           "impressions": 1,
           "position": 62
+        },
+        {
+          "query": "wedding planning cost",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 96
         },
         {
           "query": "wedding planning for dummies pdf",
@@ -2692,6 +3455,27 @@
           "position": 69
         },
         {
+          "query": "wedding planning in 6 months",
+          "page": "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 85
+        },
+        {
+          "query": "wedding planning list pdf",
+          "page": "https://weddingplannerfree.com/wedding-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 85
+        },
+        {
+          "query": "wedding planning list pdf",
+          "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 87
+        },
+        {
           "query": "wedding planning questionnaire",
           "page": "https://weddingplannerfree.com/questions",
           "clicks": 0,
@@ -2727,6 +3511,69 @@
           "position": 69
         },
         {
+          "query": "wedding reception emcee script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 61
+        },
+        {
+          "query": "wedding reception host script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 65
+        },
+        {
+          "query": "wedding reception introduction script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 55
+        },
+        {
+          "query": "wedding reception mc script",
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 71
+        },
+        {
+          "query": "wedding registry checklist pdf",
+          "page": "https://weddingplannerfree.com/guides",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 74
+        },
+        {
+          "query": "wedding registry checklist pdf",
+          "page": "https://weddingplannerfree.com/products/checklist-pdf",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 82
+        },
+        {
+          "query": "wedding registry checklist pdf",
+          "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 78
+        },
+        {
+          "query": "wedding tipping guidelines",
+          "page": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 98
+        },
+        {
+          "query": "wedding tips guide",
+          "page": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 99
+        },
+        {
           "query": "wedding to do list",
           "page": "https://weddingplannerfree.com/wedding-to-do-list",
           "clicks": 0,
@@ -2734,18 +3581,25 @@
           "position": 47
         },
         {
-          "query": "wedding venue questions checklist pdf",
+          "query": "wedding venue checklist",
           "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
           "clicks": 0,
           "impressions": 1,
-          "position": 69
+          "position": 3
+        },
+        {
+          "query": "wedding venue questions checklist pdf",
+          "page": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 64
         },
         {
           "query": "wedding venue questions checklist printable",
-          "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
+          "page": "https://weddingplannerfree.com/questions",
           "clicks": 0,
           "impressions": 1,
-          "position": 58
+          "position": 87
         },
         {
           "query": "what do i need for a courthouse wedding",
@@ -2762,11 +3616,53 @@
           "position": 93
         },
         {
+          "query": "what do you need for a courthouse wedding",
+          "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9
+        },
+        {
+          "query": "what do you tip wedding vendors",
+          "page": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 83
+        },
+        {
+          "query": "what does a day of wedding coordinator do",
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 99
+        },
+        {
           "query": "what does it cost to get married at the courthouse",
           "page": "https://weddingplannerfree.com/courthouse-wedding",
           "clicks": 0,
           "impressions": 1,
           "position": 57
+        },
+        {
+          "query": "what is a wedding planner fee",
+          "page": "https://weddingplannerfree.com/questions/wedding-planner-fees-structure",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 89
+        },
+        {
+          "query": "what is the average cost of a wedding planner",
+          "page": "https://weddingplannerfree.com/wedding-planner-cost",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 100
+        },
+        {
+          "query": "what is the average cost per person for a wedding",
+          "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 97
         },
         {
           "query": "which is better the knot or zola",
@@ -2781,6 +3677,13 @@
           "clicks": 0,
           "impressions": 1,
           "position": 75
+        },
+        {
+          "query": "zola or the knot",
+          "page": "https://weddingplannerfree.com/zola-vs-the-knot",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 69
         },
         {
           "query": "zola the knot",
@@ -2801,68 +3704,110 @@
         {
           "page": "https://weddingplannerfree.com/wedding-planner-cost",
           "clicks": 0,
-          "impressions": 324,
-          "position": 88.2
+          "impressions": 444,
+          "position": 86.6
         },
         {
           "page": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "clicks": 0,
-          "impressions": 102,
-          "position": 66.8
-        },
-        {
-          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
-          "clicks": 0,
-          "impressions": 70,
-          "position": 64.8
+          "impressions": 150,
+          "position": 70
         },
         {
           "page": "https://weddingplannerfree.com/",
           "clicks": 0,
-          "impressions": 68,
-          "position": 74.6
+          "impressions": 134,
+          "position": 76.5
         },
         {
-          "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
+          "page": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
           "clicks": 0,
-          "impressions": 52,
-          "position": 84
+          "impressions": 102,
+          "position": 68.7
         },
         {
           "page": "https://weddingplannerfree.com/courthouse-wedding",
           "clicks": 0,
-          "impressions": 48,
-          "position": 52.9
+          "impressions": 62,
+          "position": 54.5
         },
         {
-          "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
+          "page": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
           "clicks": 0,
-          "impressions": 36,
-          "position": 84.8
+          "impressions": 58,
+          "position": 84.7
         },
         {
           "page": "https://weddingplannerfree.com/zola-vs-the-knot",
           "clicks": 0,
-          "impressions": 26,
-          "position": 41.2
+          "impressions": 57,
+          "position": 55.9
         },
         {
-          "page": "https://weddingplannerfree.com/guides",
+          "page": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
           "clicks": 0,
-          "impressions": 25,
-          "position": 72.8
+          "impressions": 42,
+          "position": 85.9
+        },
+        {
+          "page": "https://weddingplannerfree.com/day-of-coordinator",
+          "clicks": 0,
+          "impressions": 39,
+          "position": 83.2
         },
         {
           "page": "https://weddingplannerfree.com/nigerian-traditional-and-white-wedding",
           "clicks": 1,
-          "impressions": 22,
-          "position": 18.5
+          "impressions": 33,
+          "position": 15.5
+        },
+        {
+          "page": "https://weddingplannerfree.com/wedding-mc-script",
+          "clicks": 1,
+          "impressions": 30,
+          "position": 60.4
+        },
+        {
+          "page": "https://weddingplannerfree.com/free-wedding-planner",
+          "clicks": 0,
+          "impressions": 27,
+          "position": 76.3
+        },
+        {
+          "page": "https://weddingplannerfree.com/guides",
+          "clicks": 0,
+          "impressions": 27,
+          "position": 70.5
+        },
+        {
+          "page": "https://weddingplannerfree.com/wedding-to-do-list",
+          "clicks": 0,
+          "impressions": 27,
+          "position": 56
         },
         {
           "page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
           "clicks": 0,
-          "impressions": 21,
-          "position": 38.3
+          "impressions": 22,
+          "position": 36.9
+        },
+        {
+          "page": "https://weddingplannerfree.com/methodology",
+          "clicks": 0,
+          "impressions": 22,
+          "position": 7.5
+        },
+        {
+          "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+          "clicks": 0,
+          "impressions": 22,
+          "position": 74.9
+        },
+        {
+          "page": "https://weddingplannerfree.com/wedding-checklist",
+          "clicks": 0,
+          "impressions": 22,
+          "position": 74.5
         },
         {
           "page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
@@ -2871,10 +3816,16 @@
           "position": 64.9
         },
         {
-          "page": "https://weddingplannerfree.com/wedding-to-do-list",
+          "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
           "clicks": 0,
-          "impressions": 21,
-          "position": 66.4
+          "impressions": 17,
+          "position": 76.4
+        },
+        {
+          "page": "https://weddingplannerfree.com/wedding-without-a-coordinator",
+          "clicks": 1,
+          "impressions": 16,
+          "position": 6.9
         },
         {
           "page": "https://weddingplannerfree.com/guides/bridal-shower-checklist",
@@ -2883,28 +3834,34 @@
           "position": 60.7
         },
         {
+          "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
+          "clicks": 0,
+          "impressions": 14,
+          "position": 42.8
+        },
+        {
           "page": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
           "clicks": 0,
           "impressions": 14,
           "position": 62.6
         },
         {
-          "page": "https://weddingplannerfree.com/printable-wedding-checklist",
+          "page": "https://weddingplannerfree.com/micro-wedding-planning",
           "clicks": 0,
           "impressions": 14,
-          "position": 74.8
+          "position": 72.9
         },
         {
-          "page": "https://weddingplannerfree.com/wedding-without-a-coordinator",
-          "clicks": 1,
-          "impressions": 13,
-          "position": 6.2
-        },
-        {
-          "page": "https://weddingplannerfree.com/methodology",
+          "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
           "clicks": 0,
           "impressions": 13,
-          "position": 5.7
+          "position": 36
+        },
+        {
+          "page": "https://weddingplannerfree.com/wedding-guest-list-template",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 60.9
         },
         {
           "page": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
@@ -2913,40 +3870,28 @@
           "position": 66.8
         },
         {
-          "page": "https://weddingplannerfree.com/wedding-checklist",
-          "clicks": 0,
-          "impressions": 12,
-          "position": 76.3
-        },
-        {
           "page": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
           "clicks": 0,
           "impressions": 10,
           "position": 74.2
         },
         {
-          "page": "https://weddingplannerfree.com/micro-wedding-planning",
-          "clicks": 0,
-          "impressions": 10,
-          "position": 75.1
-        },
-        {
-          "page": "https://weddingplannerfree.com/wedding-guest-list-template",
-          "clicks": 0,
-          "impressions": 10,
-          "position": 57
-        },
-        {
-          "page": "https://weddingplannerfree.com/wedding-checklist-pdf",
+          "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
           "clicks": 0,
           "impressions": 9,
-          "position": 65.8
+          "position": 50.1
         },
         {
-          "page": "https://weddingplannerfree.com/questions/wedding-venue-questions-checklist-pdf",
+          "page": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
+          "clicks": 0,
+          "impressions": 9,
+          "position": 82.2
+        },
+        {
+          "page": "https://weddingplannerfree.com/maid-of-honor-duties",
           "clicks": 0,
           "impressions": 8,
-          "position": 41.8
+          "position": 72.8
         },
         {
           "page": "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
@@ -2961,40 +3906,46 @@
           "position": 42.3
         },
         {
-          "page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
-          "clicks": 0,
-          "impressions": 7,
-          "position": 33.3
-        },
-        {
-          "page": "https://weddingplannerfree.com/free-wedding-planner",
-          "clicks": 0,
-          "impressions": 4,
-          "position": 78.5
-        },
-        {
-          "page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
-          "clicks": 0,
-          "impressions": 4,
-          "position": 49
-        },
-        {
           "page": "https://weddingplannerfree.com/disclaimer",
           "clicks": 0,
-          "impressions": 3,
-          "position": 7.3
+          "impressions": 7,
+          "position": 5.9
         },
         {
-          "page": "https://weddingplannerfree.com/maid-of-honor-duties",
+          "page": "https://weddingplannerfree.com/app",
           "clicks": 0,
-          "impressions": 3,
-          "position": 63
+          "impressions": 4,
+          "position": 13.3
         },
         {
           "page": "https://weddingplannerfree.com/questions",
           "clicks": 0,
+          "impressions": 4,
+          "position": 67.5
+        },
+        {
+          "page": "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding",
+          "clicks": 0,
+          "impressions": 4,
+          "position": 75
+        },
+        {
+          "page": "https://weddingplannerfree.com/about",
+          "clicks": 0,
           "impressions": 3,
-          "position": 61
+          "position": 12.3
+        },
+        {
+          "page": "https://weddingplannerfree.com/hindu-wedding-timeline-and-checklist",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 92.7
+        },
+        {
+          "page": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+          "clicks": 0,
+          "impressions": 3,
+          "position": 49.3
         },
         {
           "page": "https://weddingplannerfree.com/shop",
@@ -3003,10 +3954,16 @@
           "position": 14
         },
         {
-          "page": "https://weddingplannerfree.com/about",
+          "page": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
           "clicks": 0,
           "impressions": 2,
-          "position": 18
+          "position": 9.5
+        },
+        {
+          "page": "https://weddingplannerfree.com/amazon/wedding-guest-list-problem",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 10.5
         },
         {
           "page": "https://weddingplannerfree.com/guides/wedding-seating-chart-accessibility",
@@ -3015,10 +3972,16 @@
           "position": 50.5
         },
         {
-          "page": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
+          "page": "https://weddingplannerfree.com/products/checklist-pdf",
           "clicks": 0,
           "impressions": 2,
-          "position": 42
+          "position": 62
+        },
+        {
+          "page": "https://weddingplannerfree.com/questions/wedding-planner-fees-structure",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 45
         },
         {
           "page": "https://weddingplannerfree.com/readiness-score",
@@ -3027,10 +3990,28 @@
           "position": 6.5
         },
         {
-          "page": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
+          "page": "https://weddingplannerfree.com/amazon/maid-of-honor-handbook",
           "clicks": 0,
           "impressions": 1,
-          "position": 10
+          "position": 8
+        },
+        {
+          "page": "https://weddingplannerfree.com/amazon/wedding-budget-line-by-line",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 90
+        },
+        {
+          "page": "https://weddingplannerfree.com/jewish-wedding-planning-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 9
+        },
+        {
+          "page": "https://weddingplannerfree.com/name-change-after-marriage",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 66
         },
         {
           "page": "https://weddingplannerfree.com/privacy",
@@ -3039,22 +4020,28 @@
           "position": 210
         },
         {
-          "page": "https://weddingplannerfree.com/products/checklist-pdf",
+          "page": "https://weddingplannerfree.com/products/contract-red-flag-pack",
           "clicks": 0,
           "impressions": 1,
-          "position": 42
+          "position": 10
+        },
+        {
+          "page": "https://weddingplannerfree.com/wedding-budget-tradeoffs",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 96
+        },
+        {
+          "page": "https://weddingplannerfree.com/wedding-contract-checklist",
+          "clicks": 0,
+          "impressions": 1,
+          "position": 76
         },
         {
           "page": "https://weddingplannerfree.com/wedding-planning-reality-check",
           "clicks": 0,
           "impressions": 1,
           "position": 98
-        },
-        {
-          "page": "https://weddingplannerfree.com/what-to-do-6-months-before-the-wedding",
-          "clicks": 0,
-          "impressions": 1,
-          "position": 64
         },
         {
           "page": "https://weddingplannerfree.com/who-pays-for-what-wedding",
@@ -3067,5 +4054,5 @@
   },
   "truth_source": "google_search_console_search_analytics",
   "truth_boundary": "Own-site Google Search performance for the rolling window in each host period. Replaced per host on every answered run; a host that failed keeps its previous window.",
-  "updated_at": "2026-12-16T06:07:04.184Z"
+  "updated_at": "2026-12-22T19:37:54.657Z"
 }

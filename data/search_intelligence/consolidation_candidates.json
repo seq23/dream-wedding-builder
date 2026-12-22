@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-16T06:07:04.498Z",
+  "generated_at": "2026-12-22T19:37:55.184Z",
   "rule": "candidate = sitemap page with 0 Search Console impressions in the rolling window (gsc_truth.json pages) AND rendered word count below the library lower quartile for its page type. No redirects are made from this file.",
   "thin_thresholds_words": {
     "guide": 503,
@@ -10,8 +10,8 @@
     "weddingseatingchartmaker.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
       "content_pages_examined": 2,
       "candidate_count": 0,
@@ -23,8 +23,8 @@
     "weddingbudgetspreadsheet.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
       "content_pages_examined": 4,
       "candidate_count": 0,
@@ -36,8 +36,8 @@
     "weddingtimelinetemplate.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
       "content_pages_examined": 2,
       "candidate_count": 0,
@@ -49,8 +49,8 @@
     "weddingplannerfree.com": {
       "state": "MEASURED",
       "gsc_period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
       "content_pages_examined": 24,
       "candidate_count": 2,
@@ -75,31 +75,50 @@
       "excluded_utility_paths": [
         "/",
         "/about",
+        "/aisle-planner-promo-code",
         "/app",
+        "/catholic-wedding-planning-checklist",
+        "/chinese-tea-ceremony-wedding-checklist",
         "/courthouse-wedding",
+        "/day-of-coordinator",
         "/disclaimer",
         "/editorial-policy",
         "/free-wedding-planner",
         "/guides",
+        "/hindu-wedding-timeline-and-checklist",
+        "/jewish-wedding-planning-checklist",
+        "/joy-wedding-promo-code",
         "/maid-of-honor-duties",
         "/methodology",
+        "/mexican-wedding-traditions-checklist",
         "/micro-wedding-planning",
+        "/name-change-after-marriage",
         "/nigerian-traditional-and-white-wedding",
+        "/nikah-wedding-planning-checklist",
         "/photos",
         "/privacy",
         "/products/checklist-pdf",
+        "/products/closeout-kit",
+        "/products/contract-red-flag-pack",
+        "/products/day-of-handoff-pack",
         "/products/operations-suite",
         "/readiness-score",
         "/refund-policy",
         "/shop",
         "/terms",
+        "/the-knot-promo-code",
+        "/wedding-alcohol-calculator",
         "/wedding-budget-tradeoffs",
+        "/wedding-contract-checklist",
         "/wedding-cost-per-guest",
+        "/wedding-mc-script",
         "/wedding-planner-cost",
         "/wedding-planning-reality-check",
         "/wedding-to-do-list",
+        "/wedding-vendor-tipping-guide",
         "/wedding-without-a-coordinator",
         "/who-pays-for-what-wedding",
+        "/zola-promo-code",
         "/zola-vs-the-knot"
       ]
     }

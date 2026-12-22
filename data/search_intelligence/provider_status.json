@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-16T06:07:04.206Z",
+  "updated_at": "2026-12-22T19:37:54.715Z",
   "providers": {
     "gsc": {
       "state": "AVAILABLE",
       "requests": 12,
-      "rows_added": 262,
+      "rows_added": 391,
       "answered": [
         "weddingseatingchartmaker.com",
         "weddingbudgetspreadsheet.com",
@@ -13,10 +13,10 @@
         "weddingplannerfree.com"
       ],
       "period": {
-        "start": "2026-11-17",
-        "end": "2026-12-14"
+        "start": "2026-11-23",
+        "end": "2026-12-20"
       },
-      "checked_at": "2026-12-16T06:07:04.206Z"
+      "checked_at": "2026-12-22T19:37:54.715Z"
     },
     "agent_observation_import": {
       "state": "READY"
