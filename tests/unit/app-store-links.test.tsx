@@ -115,13 +115,15 @@ describe('weddingplannerfree.com/app', () => {
 });
 
 // The CI check (scripts/validate/store-links.mjs) against fake store answers.
-type Answer = { status: number; body?: string } | Error;
+type Answer = { status: number; body?: string; finalUrl?: string } | Error;
 function fakeFetch(answers: Record<string, Answer>) {
   return (async (url: string) => {
     const key = Object.keys(answers).find((k) => url.includes(k));
     const a = key ? answers[key] : { status: 404 };
     if (a instanceof Error) throw a;
-    return new Response(a.body ?? '', { status: a.status });
+    const res = new Response(a.body ?? '', { status: a.status });
+    if (a.finalUrl) Object.defineProperty(res, 'url', { value: a.finalUrl });
+    return res;
   }) as unknown as typeof fetch;
 }
 const lookup = (results: unknown[]) => JSON.stringify({ resultCount: results.length, results });
@@ -151,6 +153,11 @@ describe('the store link check', () => {
     expect((await checkStoreLinks(wrongPlay, fakeFetch(good))).failures.map((f) => f.store)).toEqual(['google-play']);
     const wrongBundle = fakeFetch({ ...good, 'itunes.apple.com/lookup': { status: 200, body: lookup([{ trackId: Number(APPLE.app_id), bundleId: 'com.other.app' }]) } });
     expect((await checkStoreLinks(config, wrongBundle)).failures.map((f) => f.store)).toEqual(['app-store']);
+  });
+  it('fails an App Store URL that Apple redirects to another slug (a redirect chain behind /go/app-store)', async () => {
+    const r = await checkStoreLinks(config, fakeFetch({ ...good, 'apps.apple.com': { status: 200, body: '<html></html>', finalUrl: APPLE.url.replace('dream-wedding-checklist', 'renamed-app') } }));
+    expect(r.failures.map((f) => f.store)).toEqual(['app-store']);
+    expect(r.failures[0].problems.join(' ')).toMatch(/redirects to/);
   });
   it('a network failure is a failure, never a pass', async () => {
     const r = await checkStoreLinks(config, fakeFetch({ ...good, 'itunes.apple.com/lookup': new Error('ECONNRESET') }));
