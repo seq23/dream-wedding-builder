@@ -18,3 +18,11 @@ describe('pages search engines already visit link to the promo pages', () => {
     for (const slug of promoCodeSlugs) expect(block, slug).toContain(`href="/${slug}"`);
   });
 });
+
+// It sat under step 1, inside the first phone screen, and competed with the planner (review of 349).
+it('on the planner the promo box comes after the planner and its small print', () => {
+  const markup = renderToStaticMarkup(React.createElement(PlannerPage as React.ComponentType));
+  const small = markup.indexOf('data-testid="planner-disclaimer"');
+  expect(small).toBeGreaterThan(markup.indexOf('data-testid="journey"'));
+  expect(markup.indexOf('data-testid="promo-links"')).toBeGreaterThan(small);
+});
