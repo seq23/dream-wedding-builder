@@ -42,7 +42,7 @@ const PANEL: Record<string, { h1: string; first: string }> = {
   'joy-wedding-promo-code': { h1: 'Skip the code: 0 accounts, 60 seconds, one dated wedding plan.', first: 'Joy’s planning tools are free too. Ours starts without signing up.' },
   'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' },
   'appy-couple-promo-code': { h1: 'Appy Couple is $99 a year. Your wedding plan here is $0.', first: 'We found no public Appy Couple code on 22 Dec 2026.' },
-  'planning-wedding-promo-code': { h1: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.', first: 'We found no public planning.wedding code on 22 Dec 2026.' },
+  'planning-wedding-promo-code': { h1: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.', first: 'No public code found on 22 Dec.' },
   'weddingwire-promo-code': { h1: ZERO.h1, first: 'We found no current public WeddingWire code on 22 Dec 2026. Its app is free.' },
   'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'A free alternative that starts with no account. The Knot’s app is free too.' }
 };

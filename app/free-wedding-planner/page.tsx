@@ -179,6 +179,8 @@ function BuildPage() {
   const select = (value: string, onChange: (value: string) => void, options: [string, string][], testId?: string) => <select data-testid={testId} value={value} onChange={event => onChange(event.target.value)} className={INPUT}><option value="">Not decided yet</option>{options.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>;
 
   return <div className="mx-auto max-w-3xl space-y-8 pb-24">
+    {/* At least one screen tall, so the promo box below never shows on the first one (review of 349). */}
+    <div className="min-h-[calc(100svh-6rem)] space-y-8">
     {seedReport && <section data-testid="seed-notice" className="rounded-[12px] border border-charcoal/15 bg-white p-5 text-sm leading-6">
       <p className="font-mono text-xs uppercase tracking-[.12em] text-midnight-muted">Started from the page you came from</p>
       {seedReport.applied.length > 0 && <p className="mt-2 font-semibold" data-testid="seed-applied">Filled in for you: {seedReport.applied.map(field => seedFieldLabels[field] ?? String(field)).join(', ')}.</p>}
@@ -377,6 +379,7 @@ function BuildPage() {
     </>}
 
     <p data-testid="planner-disclaimer" className="text-xs leading-5 text-midnight-muted">{disclaimers.cost} Venue types and ideas here are examples to ask about; no live prices or availability are shown. {disclaimers.professional}</p>
+    </div>
 
     {/* Below the planner and its small print: it competed with step 1 on the first phone screen (review of 349). */}
     <PromoCodeLinks />

@@ -224,7 +224,7 @@ export const promoCodePages: PromoCodePage[] = [
     title: 'planning.wedding promo code?',
     headline: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.',
     headlineFact: planningWeddingFacts[0],
-    firstLine: 'We found no public planning.wedding code on 22 Dec 2026.',
+    firstLine: 'No public code found on 22 Dec.',
     firstScreenNote: 'Their free plan has a seating chart for up to 5 tables; our app’s full plan has none.',
     description: 'We don’t sell planning.wedding codes and found no public one. Their premium is $29 a wedding; our app’s full plan is $9.99 once. Start at $0.',
     directoryLabel: 'planning.wedding promo code: a free planner instead',
