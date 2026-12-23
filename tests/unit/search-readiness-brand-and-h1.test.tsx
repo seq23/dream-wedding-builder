@@ -14,6 +14,7 @@ import ownership from '@/data/seo/route_ownership.json';
 import PlannerPage from '@/app/free-wedding-planner/page';
 import { metadata as plannerMetadata } from '@/app/free-wedding-planner/layout';
 import { hubBySlug } from '@/lib/seo';
+import NigerianPage, { metadata as nigerianMetadata } from '@/app/nigerian-traditional-and-white-wedding/page';
 import { HOSTS } from './helpers/site-homes';
 
 describe('one H1 per page (checklist b3)', () => {
@@ -52,5 +53,16 @@ describe('no page says the free planner needs an email to open', () => {
     const text = readFileSync('data/seo/hub_pages.json', 'utf8');
     expect(text).not.toMatch(/email address to open|opens with an email|Free with an email/);
     expect(text).toContain('no account and no email to open');
+  });
+});
+
+// 23 Dec 2026: the Nigerian page says "checklist" and has one numbered list for each day.
+describe('the Nigerian two-day page is a checklist', () => {
+  it('title, one h1 and a numbered list for each day', () => {
+    const html = renderToStaticMarkup(<NigerianPage />);
+    expect(html).toContain('>Nigerian traditional and white wedding checklist: one plan for both days</h1>');
+    expect(nigerianMetadata.title).toEqual({ absolute: 'Nigerian wedding checklist, both days | Wedding Planner Free' });
+    expect(html.match(/data-testid="day-checklist"/g)).toHaveLength(2);
+    expect(html).toMatch(/Traditional wedding day, step by step[\s\S]*?<ol[\s\S]*?White wedding day, step by step[\s\S]*?<ol/);
   });
 });
