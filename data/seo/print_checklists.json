@@ -1,0 +1,102 @@
+{
+  "_read_me": "One-page printable lists on question pages. scripts/seo/normalize_print_checklists.mjs writes them. Every line needs a source: exact words already on that page (data/search-loop/drafts/<slug>.json). No new facts here.",
+  "pages": {
+    "backyard-wedding-checklist-printable": {
+      "title": "Backyard wedding checklist to print, free",
+      "heading": "Backyard wedding checklist",
+      "groups": [
+        {
+          "label": "Rules and neighbors",
+          "items": [
+            { "line": "Ask the municipal office about special permits", "source": "see if you need special permits" },
+            { "line": "Check noise ordinances and curfews", "source": "Verify local noise ordinances and curfews" },
+            { "line": "Tell the neighbors before the day", "source": "Talk to neighbors in advance" },
+            { "line": "Plan guest parking: a nearby lot or school, with a shuttle", "source": "park at a nearby public lot or school, and hire a shuttle van" }
+          ]
+        },
+        {
+          "label": "Yard and power",
+          "items": [
+            { "line": "Book mowing, aeration and weed control early", "source": "Schedule lawn mowing, aeration, and weed control well ahead of time" },
+            { "line": "Test outdoor outlet capacity", "source": "Test current outdoor electrical outlet capacities" },
+            { "line": "Map generators and heavy-duty extension cords", "source": "generator rentals and heavy-duty extension cords" },
+            { "line": "Measure gate widths for rental delivery", "source": "Measure gate widths for rental equipment delivery" },
+            { "line": "Mark where the arch, catering and seats go", "source": "Map out where the ceremony arch will stand" }
+          ]
+        },
+        {
+          "label": "Rentals and guests",
+          "items": [
+            { "line": "Rent chairs, tables, plates and a tent", "source": "Renting chairs, tables, plates, and a tent" },
+            { "line": "Confirm delivery windows", "source": "Confirm delivery windows with rental companies" },
+            { "line": "Restrooms: one per 75 guests if over four hours", "source": "at least one portable restroom unit for every seventy-five guests if your event lasts longer than four hours" },
+            { "line": "Order enough waste bins and name a trash helper", "source": "order enough chairs, tables, and waste bins" },
+            { "line": "Set out bug spray, sunscreen and hand fans", "source": "bug spray, sunscreen, hand fans" },
+            { "line": "Put up signs to restrooms, parking and seats", "source": "find restrooms, parking spots, and the ceremony seating area" }
+          ]
+        },
+        {
+          "label": "Weather",
+          "items": [
+            { "line": "Choose a backup for rain, wind or heat", "source": "backup plan for heavy rain, high winds, or intense heat" },
+            { "line": "Reserve tent sidewalls and outdoor heaters", "source": "Reserve tent sidewalls and outdoor heaters" }
+          ]
+        },
+        {
+          "label": "Final week and the day",
+          "items": [
+            { "line": "Write the day's timeline, hair to last goodbye", "source": "hair and makeup, photography sessions, vendor arrivals, ceremony start, dinner service, and final departure" },
+            { "line": "Name the cleanup crew", "source": "Assign a designated cleanup crew" },
+            { "line": "Bring coolers for leftover food and drinks", "source": "Pack leftover food and drinks into coolers" },
+            { "line": "Stack rentals and return borrowed tools", "source": "Return borrowed garden tools and hoses" }
+          ]
+        }
+      ]
+    },
+    "wedding-venue-questions-checklist-pdf": {
+      "title": "Wedding venue questions to print, free",
+      "heading": "Wedding venue questions",
+      "groups": [
+        {
+          "label": "Space and guests",
+          "items": [
+            { "line": "What is the guest capacity for our layout?", "source": "Confirm total guest capacity for your layout" },
+            { "line": "Is there enough parking?", "source": "the venue lacks adequate parking for your guest count" },
+            { "line": "Is it accessible for elderly or disabled guests?", "source": "Review accessibility for elderly or disabled guests" },
+            { "line": "Where are the restrooms and outlets?", "source": "Ask about the location of restrooms, the quality of the lighting, and the availability of electrical outlets" },
+            { "line": "What is the backup plan for rain or heat?", "source": "always ask for the backup plan" }
+          ]
+        },
+        {
+          "label": "Time",
+          "items": [
+            { "line": "How many hours are in the rental?", "source": "How many hours are included in the rental?" },
+            { "line": "Are setup and cleanup included or billed separately?", "source": "Does the price include setup and cleanup time, or are those billed separately?" },
+            { "line": "When can our vendors arrive?", "source": "when your vendors can arrive" },
+            { "line": "What time must the music end?", "source": "Ask what time the music must be turned down or off" }
+          ]
+        },
+        {
+          "label": "Money and contract",
+          "items": [
+            { "line": "Can we see a breakdown of all fees?", "source": "request a breakdown of all fees" },
+            { "line": "Are tables, chairs and linens included?", "source": "Some venues include tables, chairs, and linens" },
+            { "line": "What service charges, taxes and gratuities are added?", "source": "service charges, taxes, and gratuities" },
+            { "line": "What is the deposit and when is the balance due?", "source": "the initial deposit and when the final balance is due" },
+            { "line": "What is the cancellation and date change policy?", "source": "the cancellation policy and what happens if you need to change your date" },
+            { "line": "Do we need event liability insurance?", "source": "require couples to purchase event liability insurance" }
+          ]
+        },
+        {
+          "label": "Vendors and rules",
+          "items": [
+            { "line": "Must we use your caterer or vendor list?", "source": "require you to use their exclusive catering team" },
+            { "line": "Can we bring our own drinks?", "source": "whether you must purchase a bar package through the venue or if you can provide your own beverages" },
+            { "line": "Is there a kitchen or a staging area for our caterer?", "source": "designated staging area for caterers" },
+            { "line": "What are the rules on candles, confetti and hanging decor?", "source": "policies about candles, confetti, or hanging items from the ceiling" }
+          ]
+        }
+      ]
+    }
+  }
+}

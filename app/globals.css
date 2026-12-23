@@ -42,6 +42,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .print-window, .print-card li, .print-card dl > div { break-inside: avoid; }
   .print-window { border: 1px solid #999 !important; }
   .page-break { break-before: page; }
+  /* A printable hub page puts its list on paper and nothing else (23 Dec 2026). */
+  .print-list-only { max-width: none !important; }
+  .print-list-only > :not(header):not([data-print-list]) { display: none !important; }
+  .print-list-only > header > :not(h1) { display: none !important; }
+  .print-list-only > * { margin: 0 !important; padding: 0 !important; box-shadow: none !important; background: transparent !important; }
+  .print-list-only h1 { margin: 0 0 8pt !important; font-size: 20pt !important; line-height: 1.2 !important; }
+  .print-list-only h2 { margin: 10pt 0 4pt !important; font-size: 14pt !important; line-height: 1.2 !important; }
+  .print-list-only [data-print-list] > p { display: none !important; }
+  .print-list-only ul { display: block !important; margin: 0 !important; }
+  .print-list-only li { padding: 2pt 0 !important; background: transparent !important; font-size: 11pt; break-inside: avoid; }
 }
 
 /* Entrance for the scroll-triggered planner pill. Applied via motion-safe:, so a
