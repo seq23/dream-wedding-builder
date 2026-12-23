@@ -26,7 +26,7 @@ export interface RivalFact {
   /** The rival page it came from. */
   sourceLabel: string;
   sourceUrl: string;
-  /** The day we read it, e.g. "19 Dec 2026". Older than 60 days fails the unit test. */
+  /** The day we read it, e.g. "19 Dec 2026". Past RIVAL_FACT_WARN_AGE_DAYS the tests warn; they never fail for age. */
   read: string;
 }
 
@@ -56,6 +56,10 @@ export interface PromoCodePage {
   kind?: 'alternative';
   /** Where we looked for a public code and what each place showed. Present on the pages that also show
    *  what is free and what $9.99 once adds. A place that blocked us is written as "couldn't check". */
+  /** A dated side-by-side table. Their column comes from the one linked source; ours from our own app. */
+  comparison?: { read: string; sourceLabel: string; sourceUrl: string; rows: { what: string; theirs: string; ours: string }[] };
+  /** Show what is free here and what the paid full plan adds. */
+  showPlans?: boolean;
   codeSearch?: { read: string; looked: { label: string; url?: string; saw: string }[] };
   /** Where the rival's plan does more than ours, said plainly. */
   planNote?: string;
@@ -80,10 +84,11 @@ export const PROMO_BUTTON = 'Open the free wedding planner ›';
 export const disclosureLine = (rival: string) => `We don’t sell ${rival} codes. Dream Wedding is not affiliated with ${rival}.`;
 
 /** How many days old a rival fact may be before the unit test fails and somebody re-reads the page. */
-export const RIVAL_FACT_MAX_AGE_DAYS = 60;
+export const RIVAL_FACT_WARN_AGE_DAYS = 45;
 
 const READ = '19 Dec 2026';
 const READ_TODAY = '22 Dec 2026';
+const READ_23 = '23 Dec 2026';
 
 const joyFacts: RivalFact[] = [
   { text: 'Joy’s home page banner reads “Up to 25% off all Save the Dates and Invitations”.', sourceLabel: 'withjoy.com', sourceUrl: 'https://withjoy.com/', read: READ },
@@ -115,13 +120,15 @@ const appyFacts: RivalFact[] = [
 
 const planningWeddingFacts: RivalFact[] = [
   { text: 'planning.wedding’s pricing page lists premium as a “One-time payment $29 per project”, not a subscription.', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_TODAY },
+  { text: 'The same page says the $29 premium adds unlimited tables, chairs and charts, high-resolution PDF export of the seating chart and supplies, advanced wedding website features such as templates and animations, and up to 1000 photos.', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_23 },
   { text: 'Its free Basic plan lists a guest list, RSVPs and invitations, a wedding website, a checklist, a budget and a seating chart (up to 5 tables, 3 rows of chairs).', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_TODAY },
   { text: 'It offers premium at no cost to couples “in a challenging financial situation” who reach out to them.', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_TODAY }
 ];
 
 const weddingWireFacts: RivalFact[] = [
   { text: 'WeddingWire’s App Store listing shows the app as free, with no in-app purchases listed.', sourceLabel: 'App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id316565575', read: READ_TODAY },
-  { text: 'WeddingWire’s home page says “Start planning your wedding with us, it’s free!”', sourceLabel: 'weddingwire.com', sourceUrl: 'https://www.weddingwire.com/', read: READ_TODAY }
+  { text: 'WeddingWire’s home page says “Start planning your wedding with us, it’s free!”', sourceLabel: 'weddingwire.com', sourceUrl: 'https://www.weddingwire.com/', read: READ_TODAY },
+  { text: 'WeddingWire’s “Deals for Weddings” page lists vendor discounts, some of them for WeddingWire couples. We saw no promo code on it.', sourceLabel: 'weddingwire.com/promotions', sourceUrl: 'https://www.weddingwire.com/promotions', read: READ_23 }
 ];
 
 const knotAlternativeFacts: RivalFact[] = [
@@ -141,7 +148,11 @@ export const promoCodePages: PromoCodePage[] = [
     rivalFacts: knotFacts,
     discountsLead: 'For any discount on The Knot’s invitations or registry, check The Knot’s own site. We haven’t read its current offers, so we won’t describe them. What we did read:',
     factsHeading: 'What we read in The Knot’s App Store listing',
-    related: { slug: 'the-knot-alternative', label: 'Looking for a The Knot alternative' },
+    codeSearch: { read: READ_TODAY, looked: [
+      { label: 'The Knot’s App Store listing', url: 'https://apps.apple.com/us/app/id457941553', saw: 'no code shown' },
+      { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: 'we couldn’t check it: the site refused our request (HTTP 403)' }
+    ] },
+    related: { slug: 'the-knot-alternative', label: 'The Knot alternative: our free planner' },
     faqs: [
       { question: 'Is there a The Knot promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list The Knot codes, and we are not affiliated with The Knot. What we have is a free wedding planner.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
@@ -201,9 +212,10 @@ export const promoCodePages: PromoCodePage[] = [
     title: 'Appy Couple promo code? $0',
     headline: 'Appy Couple is $99 a year. Your wedding plan here is $0.',
     headlineFact: appyFacts[0],
-    firstLine: 'We found no public Appy Couple code on 22 Dec 2026.',
+    firstLine: 'Appy Couple publishes no code we could find on 22 Dec.',
     firstScreenNote: 'Need a guest app or a wedding website? Theirs does that; ours does not.',
-    description: 'We don’t sell Appy Couple codes and found no public one on 22 Dec 2026. Appy Couple lists $99 a year. Our dated wedding plan is $0, no account.',
+    description: 'We don’t sell Appy Couple codes, and Appy Couple publishes none we could find on 22 Dec 2026. It lists $99 a year. Our dated plan is $0.',
+    showPlans: true,
     directoryLabel: 'Appy Couple promo code: a free planner instead',
     rivalFacts: appyFacts,
     factsHeading: 'What Appy Couple costs',
@@ -224,9 +236,10 @@ export const promoCodePages: PromoCodePage[] = [
     title: 'planning.wedding promo code?',
     headline: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.',
     headlineFact: planningWeddingFacts[0],
-    firstLine: 'No public code found on 22 Dec.',
+    firstLine: 'planning.wedding publishes no code we could find on 22 Dec.',
     firstScreenNote: 'Their free plan has a seating chart for up to 5 tables; our app’s full plan has none.',
-    description: 'We don’t sell planning.wedding codes and found no public one. Their premium is $29 a wedding; our app’s full plan is $9.99 once. Start at $0.',
+    description: 'We don’t sell planning.wedding codes, and planning.wedding publishes none we could find. Their premium is $29; our full plan is $9.99 once.',
+    showPlans: true,
     directoryLabel: 'planning.wedding promo code: a free planner instead',
     rivalFacts: planningWeddingFacts,
     factsHeading: 'What planning.wedding costs',
@@ -251,8 +264,9 @@ export const promoCodePages: PromoCodePage[] = [
     description: 'We don’t sell WeddingWire codes and aren’t affiliated with WeddingWire. Its app is free. Ours dates your wedding tasks with no account, for $0.',
     directoryLabel: 'WeddingWire promo code: a free planner instead',
     rivalFacts: weddingWireFacts,
-    factsHeading: 'What WeddingWire costs',
-    discountsLead: 'From WeddingWire’s own home page and App Store listing:',
+    factsHeading: 'What WeddingWire costs, and where its deals are',
+    discountsLead: 'From WeddingWire’s own home page, deals page and App Store listing:',
+    showPlans: true,
     codeSearch: { read: READ_TODAY, looked: [
       { label: 'WeddingWire’s home page', url: 'https://www.weddingwire.com/', saw: 'no code shown' },
       { label: 'WeddingWire’s App Store listing', url: 'https://apps.apple.com/us/app/id316565575', saw: 'no code shown' },
@@ -276,11 +290,19 @@ export const promoCodePages: PromoCodePage[] = [
     factsHeading: 'What The Knot costs',
     discountsLead: 'From The Knot’s own App Store listing:',
     planNote: 'The Knot does more with guests and invitations. Pick us for a dated plan with no account.',
-    codeSearch: { read: READ_TODAY, looked: [
-      { label: 'The Knot’s App Store listing', url: 'https://apps.apple.com/us/app/id457941553', saw: 'no code shown' },
-      { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: 'we couldn’t check it: the site refused our request (HTTP 403)' }
+    showPlans: true,
+    comparison: { read: READ_23, sourceLabel: 'The Knot’s App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', rows: [
+      { what: 'Price', theirs: 'Free; no in-app purchases listed', ours: `Free dated tasks; full plan $${APP_FULL_PLAN.priceUsd} once` },
+      { what: 'Digital invitations', theirs: 'Yes', ours: 'No' },
+      { what: 'Guest list and RSVPs', theirs: 'Yes, with replies', ours: 'A guest count; no RSVPs' },
+      { what: 'Registry', theirs: 'Yes', ours: 'No' },
+      { what: 'Wedding website', theirs: 'Yes', ours: 'No' },
+      { what: 'Finding vendors', theirs: 'Yes', ours: 'No' },
+      { what: 'Seating chart', theirs: 'Yes, interactive', ours: 'Not in the full plan' },
+      { what: 'Budget and payments', theirs: 'A budget tool', ours: 'Payment schedule in the full plan' },
+      { what: 'Dated plan with no account', theirs: 'We didn’t check', ours: 'Yes' }
     ] },
-    related: { slug: 'the-knot-promo-code', label: 'Searching for a The Knot promo code' },
+    related: { slug: 'the-knot-promo-code', label: 'The Knot promo code: what we found' },
     faqs: [
       { question: 'Is Dream Wedding part of The Knot?', answer: 'No. Dream Wedding is not affiliated with The Knot, and we don’t sell, issue or list The Knot codes.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
@@ -298,12 +320,34 @@ export function readDateMs(read: string): number {
   const month = match ? MONTHS.indexOf(match[2].toLowerCase()) : -1;
   return match && month >= 0 ? Date.UTC(Number(match[3]), month, Number(match[1])) : Number.NaN;
 }
-/** Rival facts older than RIVAL_FACT_MAX_AGE_DAYS, or with an unreadable date or no source link. */
-export function staleRivalFacts(now: number, pages: PromoCodePage[] = promoCodePages): string[] {
-  const stale: string[] = [];
-  for (const page of pages) for (const fact of page.rivalFacts) {
-    const age = (now - readDateMs(fact.read)) / 86_400_000;
-    if (!(age >= 0 && age <= RIVAL_FACT_MAX_AGE_DAYS) || !/^https:\/\//.test(fact.sourceUrl)) stale.push(`${page.slug}: ${fact.text.slice(0, 40)}`);
-  }
-  return stale;
+/** Every dated claim a page makes about a rival: its facts, its code search and its side-by-side table.
+ *  A code search names places, some of them unlinked on purpose, so it needs a date but no single source. */
+function datedRivalClaims(page: PromoCodePage): { what: string; read: string; sourceUrl: string | null }[] {
+  return [
+    ...page.rivalFacts.map((fact) => ({ what: fact.text.slice(0, 40), read: fact.read, sourceUrl: fact.sourceUrl })),
+    ...(page.codeSearch ? [{ what: 'where we looked for a code', read: page.codeSearch.read, sourceUrl: null }] : []),
+    ...(page.comparison ? [{ what: 'side-by-side table', read: page.comparison.read, sourceUrl: page.comparison.sourceUrl }] : [])
+  ];
+}
+
+const ageInDays = (now: number, read: string) => (now - readDateMs(read)) / 86_400_000;
+
+/** Claims that fail the build: no https source link, or a read date that is unreadable or in the future. */
+export function brokenRivalClaims(now: number, pages: PromoCodePage[] = promoCodePages): string[] {
+  return pages.flatMap((page) => datedRivalClaims(page)
+    .filter((claim) => !(ageInDays(now, claim.read) >= 0) || (claim.sourceUrl !== null && !/^https:\/\//.test(claim.sourceUrl)))
+    .map((claim) => `${page.slug}: ${claim.what}`));
+}
+
+/** Claims due a re-read, one line each naming the page and date. Age never fails a build: the page still
+ *  shows the true day each claim was read. */
+export function agedRivalClaims(now: number, pages: PromoCodePage[] = promoCodePages): string[] {
+  return pages.flatMap((page) => datedRivalClaims(page)
+    .filter((claim) => ageInDays(now, claim.read) > RIVAL_FACT_WARN_AGE_DAYS)
+    .map((claim) => `${page.slug}: "${claim.what}" was read ${claim.read}, ${Math.floor(ageInDays(now, claim.read))} days ago. Read the source again and update the date.`));
+}
+
+/** Prints each aged claim as a GitHub Actions warning. */
+export function warnAgedRivalClaims(now: number, warn: (line: string) => void = console.warn, pages: PromoCodePage[] = promoCodePages): void {
+  for (const line of agedRivalClaims(now, pages)) warn(`::warning title=Rival fact due a re-read::${line}`);
 }

@@ -7,7 +7,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'weddi
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('notFound'); }, usePathname: () => '/', useRouter: () => ({ push() {} }), useSearchParams: () => new URLSearchParams() }));
 
 import { PromoCodePage } from '@/components/PromoCodePage';
-import { promoCodePages, disclosureLine, APP_FULL_PLAN, staleRivalFacts, readDateMs } from '@/data/promo-code-pages';
+import { promoCodePages, disclosureLine, APP_FULL_PLAN, agedRivalClaims, brokenRivalClaims, warnAgedRivalClaims, readDateMs } from '@/data/promo-code-pages';
 import { productById } from '@/lib/products';
 import { labelFor } from '@/lib/site-directory';
 import { documentTitle } from '@/lib/seo';
@@ -34,6 +34,7 @@ const FIRST_FOUR = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo
 // The four added from the 22 Dec 2026 panel: these also say where we looked and what $9.99 once adds.
 const ADDED = ['appy-couple-promo-code', 'planning-wedding-promo-code', 'weddingwire-promo-code', 'the-knot-alternative'];
 const SLUGS = [...FIRST_FOUR, ...ADDED];
+const LOOKED = ['the-knot-promo-code', 'appy-couple-promo-code', 'planning-wedding-promo-code', 'weddingwire-promo-code'];
 // The panel's table (22 Dec 2026); The Knot takes the "$0 and 60 seconds" line until the owner says otherwise.
 const ZERO = { h1: 'Skip the code: $0 and 60 seconds to your dated wedding plan.', first: 'No account, and no email needed to see it.' };
 const PANEL: Record<string, { h1: string; first: string }> = {
@@ -41,8 +42,8 @@ const PANEL: Record<string, { h1: string; first: string }> = {
   'zola-promo-code': ZERO,
   'joy-wedding-promo-code': { h1: 'Skip the code: 0 accounts, 60 seconds, one dated wedding plan.', first: 'Joy’s planning tools are free too. Ours starts without signing up.' },
   'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' },
-  'appy-couple-promo-code': { h1: 'Appy Couple is $99 a year. Your wedding plan here is $0.', first: 'We found no public Appy Couple code on 22 Dec 2026.' },
-  'planning-wedding-promo-code': { h1: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.', first: 'No public code found on 22 Dec.' },
+  'appy-couple-promo-code': { h1: 'Appy Couple is $99 a year. Your wedding plan here is $0.', first: 'Appy Couple publishes no code we could find on 22 Dec.' },
+  'planning-wedding-promo-code': { h1: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.', first: 'planning.wedding publishes no code we could find on 22 Dec.' },
   'weddingwire-promo-code': { h1: ZERO.h1, first: 'We found no current public WeddingWire code on 22 Dec 2026. Its app is free.' },
   'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'A free alternative that starts with no account. The Knot’s app is free too.' }
 };
@@ -101,16 +102,35 @@ describe('promo-code pages', () => {
     expect(link).toMatch(/href="[^"]*\/free-wedding-planner#your-date"/);
   });
 
-  it('every rival fact has an https source and a read date no older than 60 days; an old or unreadable one fails', () => {
-    const day = Date.UTC(2026, 11, 22);
-    expect(staleRivalFacts(day)).toEqual([]);
-    expect(staleRivalFacts(day + 57 * 86_400_000)).toEqual([]);
-    expect(staleRivalFacts(day + 90 * 86_400_000).length).toBeGreaterThan(0);
+  it('a rival claim with no https source, or an unreadable or future date, fails', () => {
+    const day = Date.UTC(2026, 11, 23);
+    expect(brokenRivalClaims(day)).toEqual([]);
+    expect(brokenRivalClaims(Date.now())).toEqual([]);
     expect(Number.isNaN(readDateMs('last week'))).toBe(true);
-    const unreadable = [{ ...promoCodePages[1], rivalFacts: [{ ...promoCodePages[1].rivalFacts[0], read: 'last week' }] }];
-    expect(staleRivalFacts(day, unreadable).length).toBe(1);
-    const unsourced = [{ ...promoCodePages[1], rivalFacts: [{ ...promoCodePages[1].rivalFacts[0], sourceUrl: '' }] }];
-    expect(staleRivalFacts(day, unsourced).length).toBe(1);
+    const zola = promoCodePages[1];
+    const fact = (change: object) => [{ ...zola, rivalFacts: [{ ...zola.rivalFacts[0], ...change }] }];
+    for (const change of [{ read: 'last week' }, { read: '24 Dec 2026' }, { sourceUrl: '' }, { sourceUrl: 'http://zola.com' }, { sourceUrl: undefined }]) {
+      expect(brokenRivalClaims(day, fact(change)), JSON.stringify(change)).toHaveLength(1);
+    }
+    const search = { ...zola, rivalFacts: [], codeSearch: { read: 'last week', looked: [] } };
+    expect(brokenRivalClaims(day, [search])).toEqual(['zola-promo-code: where we looked for a code']);
+    const table = { ...zola, rivalFacts: [], comparison: { read: '23 Dec 2026', sourceLabel: 'x', sourceUrl: '', rows: [] } };
+    expect(brokenRivalClaims(day, [table])).toEqual(['zola-promo-code: side-by-side table']);
+  });
+
+  it('an old rival claim warns with its page and date, and never fails for age alone', () => {
+    const read = Date.UTC(2026, 11, 19);
+    const days = (n: number) => read + n * 86_400_000;
+    const zola = [promoCodePages[1]];
+    expect(agedRivalClaims(days(45), zola)).toEqual([]);
+    expect(agedRivalClaims(days(46), zola)[0]).toMatch(/^zola-promo-code: ".+" was read 19 Dec 2026, 46 days ago\./);
+    expect(brokenRivalClaims(days(400))).toEqual([]);
+    const printed: string[] = [];
+    warnAgedRivalClaims(days(400), (line) => printed.push(line));
+    for (const slug of SLUGS) expect(printed.join('\n')).toContain(`::warning title=Rival fact due a re-read::${slug}: `);
+    for (const what of ['where we looked for a code', 'side-by-side table']) expect(printed.join('\n')).toContain(what);
+    // The real run: what is due today shows up in the CI log.
+    warnAgedRivalClaims(Date.now());
   });
 
   it('the rendered rival facts show their source link and read date', () => {
@@ -174,7 +194,7 @@ describe('promo-code pages', () => {
     expect(block).toMatch(/data-testid="promo-planner-link-bottom"[^>]*href="[^"]*\/free-wedding-planner#your-date"|href="[^"]*\/free-wedding-planner#your-date"[^>]*data-testid="promo-planner-link-bottom"/);
   });
 
-  it.each(ADDED)('%s: says where we looked for a code, dated, and what each place showed', (slug) => {
+  it.each(LOOKED)('%s: says where we looked for a code, dated, and what each place showed', (slug) => {
     const page = promoCodePages.find((p) => p.slug === slug)!;
     const t = text(html(slug).match(/<section[^>]*data-testid="promo-looked"[\s\S]*?<\/section>/)![0]);
     expect(t).toContain('Read 22 Dec 2026');
@@ -183,8 +203,55 @@ describe('promo-code pages', () => {
     for (const place of page.codeSearch!.looked) if (place.url) expect(html(slug)).toContain(`href="${place.url}"`);
   });
 
+  it.each(['appy-couple-promo-code', 'planning-wedding-promo-code'])('%s: never says there is no code, only that the company publishes none', (slug) => {
+    const page = promoCodePages.find((p) => p.slug === slug)!;
+    for (const line of [page.firstLine, page.description]) {
+      expect(line).toContain(`${page.rival} publishes`);
+      expect(line).not.toMatch(/found no|no public/i);
+    }
+  });
+
+  it('planning.wedding’s page says what the $29 buys, sourced and dated', () => {
+    const t = text(html('planning-wedding-promo-code'));
+    expect(t).toContain('the $29 premium adds unlimited tables, chairs and charts');
+  });
+
+  it('the WeddingWire page links the deals page and says we saw no code there', () => {
+    expect(html('weddingwire-promo-code')).toContain('href="https://www.weddingwire.com/promotions"');
+    expect(text(html('weddingwire-promo-code'))).toContain('We saw no promo code on it.');
+  });
+
+  it('the alternative page compares side by side, sourced and dated, and drops the code question', () => {
+    const markup = html('the-knot-alternative');
+    expect(markup).not.toContain('data-testid="promo-looked"');
+    const block = markup.match(/<section[^>]*data-testid="promo-compare"[\s\S]*?<\/section>/)![0];
+    expect(block).toContain('href="https://apps.apple.com/us/app/id457941553"');
+    expect(text(block)).toContain('read 23 Dec 2026');
+    const rows = [...block.matchAll(/<tr[^>]*><th scope="row"[^>]*>([\s\S]*?)<\/th><td[^>]*>([\s\S]*?)<\/td><td[^>]*>([\s\S]*?)<\/td><\/tr>/g)].map((m) => m.slice(1).map((cell) => text(cell).trim()));
+    const ours = Object.fromEntries(rows.map(([what, , mine]) => [what, mine]));
+    // What our app does not do is said, in the same table as what theirs does.
+    for (const what of ['Digital invitations', 'Registry', 'Wedding website', 'Finding vendors']) expect(ours[what], what).toBe('No');
+    expect(ours['Guest list and RSVPs']).toContain('no RSVPs');
+    expect(ours['Seating chart']).toBe('Not in the full plan');
+    expect(ours.Price).toContain(`$${APP_FULL_PLAN.priceUsd} once`);
+  });
+
+  it('the two The Knot pages link each other in words that read', () => {
+    const related = (slug: string) => text(html(slug).match(/<a [^>]*data-testid="promo-related"[^>]*>([\s\S]*?)<\/a>/)![1]).trim();
+    expect(related('the-knot-promo-code')).toBe('The Knot alternative: our free planner');
+    expect(related('the-knot-alternative')).toBe('The Knot promo code: what we found');
+  });
+
+  it.each(SLUGS)('%s: on the first screen the button and the not-affiliated line come before the price source and note', (slug) => {
+    const header = html(slug).split('</header>')[0];
+    const at = (testId: string) => header.indexOf(`data-testid="${testId}"`);
+    expect(at('promo-planner-link')).toBeGreaterThan(at('promo-first-line'));
+    expect(at('promo-disclosure')).toBeGreaterThan(at('promo-planner-link'));
+    for (const later of ['promo-headline-source', 'promo-first-note']) if (at(later) > -1) expect(at(later), later).toBeGreaterThan(at('promo-disclosure'));
+  });
+
   it('a source that blocked us is written as not checked, never as no code', () => {
-    const blocked = promoCodePages.find((p) => p.slug === 'the-knot-alternative')!.codeSearch!.looked.find((p) => p.url?.includes('theknot.com/content'))!;
+    const blocked = promoCodePages.find((p) => p.slug === 'the-knot-promo-code')!.codeSearch!.looked.find((p) => p.url?.includes('theknot.com/content'))!;
     expect(blocked.saw).toMatch(/couldn’t check.*403/);
     expect(blocked.saw).not.toMatch(/no code/);
   });

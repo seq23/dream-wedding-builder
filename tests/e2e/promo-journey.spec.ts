@@ -48,6 +48,8 @@ test.describe('promo-code pages: the 60-second journey and the first screen', ()
       expect(lines, 'H1 lines at 320px').toBeLessThanOrEqual(3);
       const button = (await page.getByTestId('promo-planner-link').boundingBox())!;
       expect(button.y + button.height, 'the button ends inside a 320x640 first screen').toBeLessThanOrEqual(640);
+      const small = (await disclosure.boundingBox())!;
+      expect(small.y + small.height, 'the not-affiliated line ends inside a 320x640 first screen').toBeLessThanOrEqual(640);
     });
   }
 });

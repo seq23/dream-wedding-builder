@@ -60,10 +60,10 @@ export function PromoCodePage({ page }: { page: Promo }) {
       <p className="text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">{search}?</p>
       <h1 className="mt-2 font-serif text-2xl leading-tight md:text-5xl" data-testid="promo-h1">{page.headline}</h1>
       <p className="mt-3 text-base leading-7 text-charcoal/80 md:text-lg" data-testid="promo-first-line">{page.firstLine}</p>
-      {page.headlineFact && <p className="mt-1 text-xs leading-5 text-charcoal/70" data-testid="promo-headline-source">Price from <a href={page.headlineFact.sourceUrl} rel="noopener" className="underline underline-offset-4">{page.headlineFact.sourceLabel}</a>, read {page.headlineFact.read}.</p>}
-      {page.firstScreenNote && <p className="mt-2 text-sm leading-6 text-charcoal/80" data-testid="promo-first-note">{page.firstScreenNote}</p>}
-      {plannerButton('promo-planner-link', 'mt-5 flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex')}
+      {plannerButton('promo-planner-link', 'mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex')}
       <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-disclosure">{disclosureLine(page.rival)}</p>
+      {page.headlineFact && <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-headline-source">Price from <a href={page.headlineFact.sourceUrl} rel="noopener" className="underline underline-offset-4">{page.headlineFact.sourceLabel}</a>, read {page.headlineFact.read}.</p>}
+      {page.firstScreenNote && <p className="mt-2 text-sm leading-6 text-charcoal/80" data-testid="promo-first-note">{page.firstScreenNote}</p>}
       <StoreBadges className="mt-4" testId="promo-store-badges" />
     </header>
 
@@ -77,6 +77,15 @@ export function PromoCodePage({ page }: { page: Promo }) {
       <p className="mt-3 text-base leading-7 text-charcoal/80">{page.kind === 'alternative' ? 'We don’t do invitations, a registry or a wedding website.' : 'We don’t sell invitations, a registry or a wedding website, so we have no discount on those.'} We do have a planner that costs nothing.</p>
     </section>
 
+    {page.comparison && <section className="rounded-[12px] bg-white p-4 md:p-8" data-testid="promo-compare">
+      <h2 className="font-serif text-2xl md:text-3xl">{page.rival} and Dream Wedding, side by side</h2>
+      <table className="mt-3 w-full table-fixed border-collapse text-left text-sm leading-6 text-charcoal/80">
+        <thead><tr><th scope="col" className="w-1/3 py-2 pr-2 align-bottom"><span className="sr-only">What you need</span></th><th scope="col" className="py-2 pr-2 align-bottom">{page.rival}</th><th scope="col" className="py-2 align-bottom">Dream Wedding</th></tr></thead>
+        <tbody>{page.comparison.rows.map((row) => <tr key={row.what} className="border-t border-charcoal/15 align-top"><th scope="row" className="break-words py-2 pr-2 font-bold">{row.what}</th><td className="break-words py-2 pr-2">{row.theirs}</td><td className="break-words py-2">{row.ours}</td></tr>)}</tbody>
+      </table>
+      <p className="mt-3 text-sm leading-6 text-charcoal/70">The {page.rival} column is from <a href={page.comparison.sourceUrl} rel="noopener" className="underline underline-offset-4">{page.comparison.sourceLabel}</a>, read {page.comparison.read}. Ours is our own app.</p>
+    </section>}
+
     {page.codeSearch && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-looked">
       <h2 className="font-serif text-2xl md:text-3xl">Where we looked for a code</h2>
       <p className="mt-3 text-sm leading-6 text-charcoal/70">Read {page.codeSearch.read}. A code can appear or end after that day.</p>
@@ -85,7 +94,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
       </ul>
     </section>}
 
-    {page.codeSearch && <section className="rounded-[12px] bg-linen p-6 md:p-8" data-testid="promo-plans">
+    {page.showPlans && <section className="rounded-[12px] bg-linen p-6 md:p-8" data-testid="promo-plans">
       <h2 className="font-serif text-2xl md:text-3xl">Free here, and what ${APP_FULL_PLAN.priceUsd} once adds</h2>
       <p className="mt-3 text-base leading-7 text-charcoal/80">Free in our app, with no account: your tasks dated back from your wedding day, ticking them off and adding your own.</p>
       <p className="mt-3 text-base leading-7 text-charcoal/80">The full plan is ${APP_FULL_PLAN.priceUsd} once for one wedding, bought in the app, with no subscription. It adds:</p>
