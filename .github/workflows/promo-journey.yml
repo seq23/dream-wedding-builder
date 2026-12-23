@@ -12,6 +12,9 @@ on:
       - 'components/DatedPlanView.tsx'
       - 'components/WeddingJourney.tsx'
       - 'app/free-wedding-planner/**'
+      - 'components/DateInput.tsx'
+      - 'app/app/**'
+      - 'lib/app-price.ts'
       - 'tests/e2e/promo-journey.spec.ts'
       - '.github/workflows/promo-journey.yml'
   workflow_dispatch:
