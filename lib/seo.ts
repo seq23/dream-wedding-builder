@@ -65,7 +65,9 @@ export function documentTitle(title: string, host: string = PARENT_HOST): { abso
 const TOPIC_MIN = 15;
 function fitTopic(title: string, max: number): string {
   if (title.length <= max) return title;
-  const head = title.split(/:\s|\s[\u2014\u2013-]\s|\?\s/)[0].trim();
+  // A question keeps its "?": "Zola promo code? Try a free..." cut to "Zola promo code"
+  // read as if the page had a code (the live title until 22 Dec 2026).
+  const head = title.split(/:\s|\s[\u2014\u2013-]\s|(?<=\?)\s/)[0].trim();
   if (head.length >= TOPIC_MIN && head.length <= max && head.length < title.length) {
     // The numbers in a dropped clause are usually what the page was searched for:
     // every query /wedding-cost-per-guest ranked on named a guest count, and the
