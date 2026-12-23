@@ -319,7 +319,7 @@
       "host": "weddingplannerfree.com",
       "eyebrow": "Printer-first planning page",
       "h1": "Printable wedding checklist",
-      "intro": "A printable wedding checklist is the planning list you print and work from by hand: every task from setting the date to the wedding-week handoff, with a line for who owns it, when it is due and whether it is done. This one prints cleanly from your browser and keeps the critical path on a few pages; the $9 Wedding Checklist PDF is the full 13-page printable packet with an editable tracker.",
+      "intro": "A printable wedding checklist is the planning list you print and work from by hand: every task from setting the date to the wedding-week handoff, with a line for who owns it, when it is due and whether it is done. This one prints cleanly from your browser and prints the task list by itself; the $9 Wedding Checklist PDF is the full 13-page printable packet with an editable tracker.",
       "direct_answer": "Print the checklist, cross out non-applicable tasks, write one owner beside each remaining line, and transfer contract-based dates into your calendar or working tracker. The printout is a control sheet, not a replacement for contracts or vendor instructions.",
       "sections": [
         {
@@ -409,7 +409,7 @@
         },
         {
           "question": "How many pages will it print?",
-          "answer": "The compact version is designed for a small number of pages, although browser, paper, and font settings can change the result."
+          "answer": "The list prints on one page on Letter or A4 with default settings; a larger print scale or font can add a page."
         },
         {
           "question": "Should I write dates on the printable checklist?",

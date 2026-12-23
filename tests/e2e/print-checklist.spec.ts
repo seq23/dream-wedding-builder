@@ -29,3 +29,33 @@ test.describe('a page that says "to print" prints one sheet with only the list',
     });
   }
 });
+
+// /printable-wedding-checklist sells a paid PDF to people who typed "free": the free print comes first,
+// says what the paid one is, and puts only the list on paper.
+test.describe('the printable wedding checklist page', () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  test('offers the free print before anything paid and prints one sheet of tick boxes', async ({ page }) => {
+    await page.goto('/printable-wedding-checklist');
+    await expect(page.getByTestId('print-free-line')).toHaveText('Print this list free. The dated 13-page PDF is $9.');
+    const button = page.getByRole('button', { name: 'Print this list free' });
+    await expect(button).toBeVisible();
+    const top = (await button.boundingBox())!.y;
+    for (const paid of await page.locator('article a[href*="/products/"], article a[href*="/checkout"]').all()) {
+      if (await paid.isVisible()) expect((await paid.boundingBox())!.y, 'paid link above the free print').toBeGreaterThan(top);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('article h1')).toBeVisible();
+    await expect(page.locator('article [data-print-list] li')).toHaveCount(15);
+    await expect(page.locator('article [data-print-list] li').first()).toContainText('☐', { useInnerText: true });
+    for (const hidden of ['#guide-faq', 'footer', '[data-testid="print-free-line"]']) {
+      await expect(page.locator(hidden).first()).toBeHidden();
+    }
+    for (const format of ['Letter', 'A4'] as const) {
+      const pdf = (await page.pdf({ format })).toString('latin1');
+      expect(pdf.match(/\/Type\s*\/Page(?!s)/g)?.length, `${format} sheets`).toBe(1);
+    }
+  });
+});
