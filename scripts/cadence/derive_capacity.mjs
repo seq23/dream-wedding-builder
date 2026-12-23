@@ -186,7 +186,9 @@ for (let i = 1; i < series.length; i++) {
 const refreshCapacity = Math.max(1, Math.floor(throughput));
 // New pages take a minority of capacity so the rest can hold the tail inside the
 // refresh window. Half, floored, and never more than the refresh figure.
-const newPerWeek = Math.max(1, Math.floor(refreshCapacity / 2));
+// Never more than 1: the owner's limit of 3 new pages a week (23 Dec 2026) leaves the authority lane
+// one, and this number is recalculated every night (tests/unit/search-loop-pace.test.ts).
+const newPerWeek = Math.min(1, Math.max(1, Math.floor(refreshCapacity / 2)));
 
 const derivation = {
   // The date of the evidence, not the date of the run. Anchoring this to the wall
