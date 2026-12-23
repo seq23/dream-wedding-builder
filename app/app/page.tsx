@@ -7,13 +7,14 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
 import { listedStores } from '@/lib/app-stores';
 import { PLANNER_ABSOLUTE } from '@/lib/planner-seed';
+import { PRODUCTS } from '@/apps/mobile/src/billing/offers';
 
 // weddingplannerfree.com/app: what the Dream Wedding app does, and the store badges.
 // Every claim here is a claim the live store listing already makes
 // (apps/mobile/store/google-play.json, held equal to the App Store text by
 // apps/mobile/test/storeFiles.unit.ts). Partner sharing on a second phone is left out:
 // it is not switched on in the app (dream-wedding brain, 21 Nov 2026). No price is
-// typed here: the store page shows the price for the buyer's country.
+// typed here: the full plan's US price is read from the app's own price table.
 
 const PATH = '/app';
 const CANONICAL = canonicalUrl(PARENT_HOST, PATH);
@@ -71,7 +72,7 @@ export default function AppPage() {
 
     <section className="rounded-[12px] bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">The full plan: one payment, never a subscription</h2>
-      <p className="mt-3 text-lg leading-8 text-charcoal/70">One in-app payment per wedding adds:</p>
+      <p className="mt-3 text-lg leading-8 text-charcoal/70" data-testid="app-price">One in-app payment of ${PRODUCTS.dw_full_plan.priceUsd.toFixed(2)} per wedding (US price; other countries see their own in the store) adds:</p>
       <ul className="mt-5 grid gap-3 text-lg leading-8 text-charcoal/80">{FULL.map((line) => <li key={line} className="flex gap-3"><span aria-hidden className="mt-3 h-2 w-2 shrink-0 rounded-full bg-blue" />{line}</li>)}</ul>
     </section>
 
