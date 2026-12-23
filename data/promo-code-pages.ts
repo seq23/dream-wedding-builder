@@ -185,7 +185,8 @@ export const promoCodePages: PromoCodePage[] = [
     description: 'We don’t sell Joy codes and aren’t affiliated with Joy. Dream Wedding is a free planner: no account, a dated plan from your date, guests and budget.',
     directoryLabel: 'Joy wedding promo code: a free planner instead',
     rivalFacts: joyFacts,
-    discountsLead: 'Where Joy’s own discounts are, as Joy’s pages said on the day we read them:',
+    factsHeading: 'What we read on Joy’s own pages',
+    discountsLead: 'What Joy’s own pages said on the day each was read:',
     faqs: [
       { question: 'Is there a Joy wedding promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list Joy codes, and we are not affiliated with Joy. What we have is a free wedding planner.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }

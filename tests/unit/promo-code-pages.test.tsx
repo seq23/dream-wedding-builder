@@ -309,9 +309,24 @@ describe('promo-code pages', () => {
     const heading = (slug: string) => text(html(slug).match(/<section[^>]*data-testid="promo-discounts"[\s\S]*?<\/h2>/)![0]).trim();
     expect(heading('zola-promo-code')).toBe('What we read on Zola’s own pages');
     expect(heading('the-knot-promo-code')).toBe('What we read in The Knot’s App Store listing');
-    expect(heading('joy-wedding-promo-code')).toBe('Where Joy’s own discounts are');
+    expect(heading('joy-wedding-promo-code')).toBe('What we read on Joy’s own pages');
+    expect(text(html('joy-wedding-promo-code'))).not.toContain('own discounts are');
     expect(text(html('joy-wedding-promo-code'))).toContain('20% Registry Completion Discount');
     expect(promoCodePages.find((p) => p.slug === 'joy-wedding-promo-code')!.title).toContain('Joy wedding promo code');
+  });
+
+  it('no page prints a doubled word where a rival name starts with The', () => {
+    for (const slug of SLUGS) expect(text(html(slug)), slug).not.toMatch(/\bthe the\b/i);
+    expect(text(html('the-knot-alternative'))).toContain('The column for The Knot is from');
+  });
+
+  it('the Updated date is never older than the newest read a page quotes', () => {
+    const paths = (ledger as { paths: Record<string, { lastmod: string }> }).paths;
+    for (const page of promoCodePages) {
+      const reads = [...page.rivalFacts.map((f) => f.read), ...(page.comparison ? [page.comparison.read] : []), ...(page.codeSearch?.looked.flatMap((r) => (r.read ? [r.read] : [])) ?? [])];
+      const newestRead = new Date(Math.max(...reads.map((r) => readDateMs(r)!))).toISOString().slice(0, 10);
+      expect(paths[`/${page.slug}`].lastmod >= newestRead, `${page.slug}: Updated ${paths[`/${page.slug}`].lastmod}, quotes a ${newestRead} read`).toBe(true);
+    }
   });
 
   it('no two pages answer the same search, and the two The Knot pages link to each other', () => {
@@ -337,7 +352,7 @@ describe('promo-code pages', () => {
     const paths = (ledger as { paths: Record<string, { source: string }> }).paths;
     for (const slug of SLUGS) {
       expect(owned.has(`/${slug}`), slug).toBe(true);
-      expect(paths[`/${slug}`]?.source, slug).toBe(`app/${slug}/page.tsx`);
+      expect(paths[`/${slug}`]?.source, slug).toBe(`app/${slug}/page.tsx + data/promo-code-pages.ts#slug=${slug}`);
       expect(labelFor(`/${slug}`), slug).toBeTruthy();
     }
   });
