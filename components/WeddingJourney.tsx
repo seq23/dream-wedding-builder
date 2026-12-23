@@ -189,8 +189,8 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
 
     {step === 1 && <div className="grid gap-5" data-testid="journey-step-1">
       <div>
-        <h1 className="font-serif text-[2.05rem] leading-[1.12] md:text-5xl">What should your wedding feel like?</h1>
-        <p className="mt-2">Free, with no account and no email.</p>
+        <h1 className="font-serif text-[2.05rem] leading-[1.12] md:text-5xl">Free wedding planner, no account needed</h1>
+        <p className="mt-2 text-lg">What should your wedding feel like? No email needed either.</p>
       </div>
       <div role="radiogroup" aria-label="Do you know what you want?" className="grid grid-cols-2 gap-2.5">
         {([['idea', 'I have an idea', 'Say it in your own words'], ['dk', 'I don’t know yet', 'Tap a few things you like']] as const).map(([id, title, sub]) => <button key={id} type="button" role="radio" aria-checked={path === id} data-testid={`fork-${id}`} onClick={() => setPath(id)} className={`flex min-w-0 flex-col gap-1 rounded-xl border-[1.5px] bg-white p-3.5 text-left ${path === id ? 'border-blue shadow-[inset_0_0_0_1.5px_#2747D9]' : 'border-rule'}`}>

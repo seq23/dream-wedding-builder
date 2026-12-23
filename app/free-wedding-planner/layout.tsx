@@ -5,8 +5,8 @@ import { seoMetadata } from '@/lib/seo';
 import { PARENT_HOST } from '@/lib/site-config';
 import { PLANNER_ROUTE } from '@/lib/planner-seed';
 export const metadata = seoMetadata({
-  title: 'Free Wedding Planner — constraint-first planning in your browser',
-  description: 'A free wedding planner in your browser: say what your wedding should feel like, then weigh venue, budget, guest and timeline choices against your limits.',
+  title: 'Free wedding planner, no account',
+  description: 'Plan your wedding free in your browser, with no account and no email. See your dated plan first, then choose what to keep.',
   host: PARENT_HOST,
   path: PLANNER_ROUTE
 });

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Guard for a Search Readiness Checklist failure found on 26 Oct 2026.
 //
 // b3 (one H1): /free-wedding-planner shipped two <h1> elements, because
@@ -11,6 +12,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import ownership from '@/data/seo/route_ownership.json';
 import PlannerPage from '@/app/free-wedding-planner/page';
+import { metadata as plannerMetadata } from '@/app/free-wedding-planner/layout';
 import { hubBySlug } from '@/lib/seo';
 import { HOSTS } from './helpers/site-homes';
 
@@ -22,7 +24,10 @@ describe('one H1 per page (checklist b3)', () => {
   // email form in front of it.
   it('the planner renders its one h1, the way straight to the dated plan, and no email wall', () => {
     const html = renderToStaticMarkup(<PlannerPage />);
+    expect(html).toContain('>Free wedding planner, no account needed</h1>');
     expect(html).toContain('What should your wedding feel like?');
+    expect(plannerMetadata.title).toEqual({ absolute: 'Free wedding planner, no account | Wedding Planner Free' });
+    expect(plannerMetadata.description).toContain('with no account and no email');
     expect(countH1(html)).toBe(1);
     // A new bride sees the journey only (approved sample); the date is one tap away.
     expect(html).toContain('data-testid="journey-skip"');
@@ -39,4 +44,13 @@ describe('one H1 per page (checklist b3)', () => {
       expect(hubBySlug(cfg.root_target.replace(/^\//, '')).h1.trim().length).toBeGreaterThan(0);
     });
   }
+});
+
+// 23 Dec 2026: the planner opens for everyone, so no page may say it asks for an email to open.
+describe('no page says the free planner needs an email to open', () => {
+  it('hub pages', () => {
+    const text = readFileSync('data/seo/hub_pages.json', 'utf8');
+    expect(text).not.toMatch(/email address to open|opens with an email|Free with an email/);
+    expect(text).toContain('no account and no email to open');
+  });
 });

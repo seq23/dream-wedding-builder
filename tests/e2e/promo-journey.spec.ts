@@ -51,3 +51,15 @@ test.describe('promo-code pages: the 60-second journey and the first screen', ()
     });
   }
 });
+
+// 23 Dec 2026: the planner's heading says what a bride types, and the first thing she can tap stays on the first screen.
+test('the free planner says no account on its first screen, with something to tap under it', async ({ page }) => {
+  for (const [width, height] of [[390, 844], [320, 640]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/free-wedding-planner');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free wedding planner, no account needed');
+    for (const id of ['fork-idea', 'fork-dk']) await expect(page.getByTestId(id), `${id} at ${width}x${height}`).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('input[type="email"]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
+  }
+});
