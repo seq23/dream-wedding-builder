@@ -85,7 +85,12 @@ Set today: `STRIPE_SECRET_KEY` (vault `STRIPE_DWB_TEST_SECRET`), `DOWNLOAD_SIGNI
 named exception: `REVENUECAT_SECRET` (vault `REVENUECAT_DW_V2_SECRET_KEY`). The app has one
 RevenueCat project, so the purchase check of plan sharing can only be proven against it. The
 check only reads (customers, purchases, products). Branch previews are staging versions, so they
-hold it too. To take it back: `npx wrangler secret delete REVENUECAT_SECRET --env staging`.
+hold it too.
+
+**To do after the sharing proof (required):** the production RevenueCat key must be removed
+from staging, which also covers new branch previews: `npx wrangler secret delete
+REVENUECAT_SECRET --env staging`. It stays until the proof on staging is finished; this is
+not done yet. A preview version uploaded while it was set keeps its copy.
 
 ## The pattern for the next apps
 

@@ -10,31 +10,37 @@ set `APP_SHARING_ENABLED=true` on the Worker, and change the privacy page's app 
 The phone has one matching switch, EXPO_PUBLIC_DW_SHARING=1 (apps/mobile/src/sharingSwitch.ts),
 off by default: with it off the app does not list a second phone on the full plan and shows
 no Two phones link, share screen or invite handling. Turn both on together.
-Before enabling: apply migrations/0009_plan_shares.sql through the governed deploy,
-finish the phone protocol and entitlement gate, run the target-day load test against
-preview and verify two real clients, revoke, restore and conflict retry end to end.
+Before enabling: apply migrations 0009, 0019 and 0020 to production through the governed
+deploy, ship the phone half of the protocol below (PR 3), and verify two real phones,
+join, stop, leave and conflict retry end to end.
 
-POST /api/plan-share accepts {ciphertext: base64} and returns a 256-bit random id
-and revision 1. GET ?id= returns ciphertext and revision. PUT ?id= accepts
-{ciphertext, revision}; stale revisions return 409. The phone must fetch, decrypt,
-merge ticks by latest timestamp, re-encrypt with a fresh nonce and retry. DELETE
-?id= revokes the transport capability. All replies are no-store. Shares expire
-90 days after creation; updates do not extend that retention period.
+## Server protocol (`/api/plan-share`)
 
-The id is a bearer transport capability. Only send it to the canonical HTTPS host.
-The encryption key must be independently random and kept in the link fragment;
-never put it in an API request, query, logs or analytics. Authenticated encryption
-and the unknown/wrong-key common client error belong to the phone implementation.
-The server cannot validate that base64 is encrypted: it treats it as opaque bytes.
-Do not put plain JSON in the payload or trust any client claim of paid access.
+Everything except create and join needs the header `x-share-secret` (64 hex characters).
+The server keeps only hashes of the two secrets, never the secrets.
 
-Sharing cannot grant full_plan until the independent server purchase verification
-exists. Deleting a share cannot erase content already downloaded to another phone;
-the joined phone must drop its event entitlement and paid content on revocation.
+| Call | Who | Answers |
+|---|---|---|
+| `POST` `{ciphertext, replace?}` with `Authorization: Bearer <buyer id>` | a paid buyer | 201 `{id, revision: 1, secret}` (the owner's secret) |
+| `POST ?id=` | the first phone to join | 201 `{secret, revision}`; then 409 `link_used`; after 7 days 410 `invite_expired` |
+| `GET ?id=&revision=N` | owner or partner | 200 `{ciphertext, revision}`, or 204 with no body when N is current. Headers `x-share-expires`, `x-share-partner` (`waiting`, `joined`, `left`) |
+| `PUT ?id=` `{ciphertext, revision}` | owner or partner | 200 `{revision}`, or 409 when stale (fetch, merge ticks by latest timestamp, re-encrypt with a fresh nonce, retry) |
+| `PATCH ?id=` with the buyer id | owner | renews for 90 days after a fresh purchase check |
+| `DELETE ?id=` with the owner's secret | owner | deletes the copy. 200 again if it is already gone, so a phone can retry Stop until it is confirmed |
+| `DELETE ?id=` with the partner's secret | partner | 200 `{left: true}`: only their access ends, and the used link stays used |
 
-Request size includes JSON overhead and is limited to 256 KB, even with chunked
-transfer. Rate limits: 120 requests/minute/IP, 10,000 requests/day globally and
-4,000 mutating requests/day globally (UTC days). The write budget includes 3,000
-creates plus 1,000 updates; the request budget is a conservative stop, not proof
-that a day of one-minute polling fits the free allowance. Task 7 stays held until
-the load check demonstrates the full client protocol within the free allowance.
+A new link means a new share: create with `replace: true` removes the purchase's old one
+(one live share per purchase). A made-up or ended id, or a wrong secret, is 404 and spends
+nobody's daily allowance. All replies are no-store. With the switch off every call is 503:
+that is the emergency brake.
+
+Limits (UTC days): 120 requests a minute and 600 a day per connection, 300 a day per share,
+10,000 requests and 4,000 writes a day in all. Stop counts against none of the shared or
+per-share allowances; it has its own limit of 30 an hour per connection. A request is at
+most 256 KB, chunked or not.
+
+The id and secrets are only sent to the canonical HTTPS host. The encryption key is
+independently random and kept in the link fragment; never put it in a request, query, log
+or analytics. The server cannot check that the payload is encrypted: it is opaque bytes.
+Deleting a share cannot erase content already downloaded to another phone; the joined phone
+must drop its event entitlement and paid content when the share is gone.
