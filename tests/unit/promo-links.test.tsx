@@ -14,7 +14,7 @@ describe('pages search engines already visit link to the promo pages', () => {
   it.each([['home', Home], ['free planner', PlannerPage], ['Zola vs The Knot', ZolaVsTheKnot]] as const)('%s', (_name, Page) => {
     const markup = renderToStaticMarkup(React.createElement(Page as React.ComponentType));
     const block = markup.match(/<section[^>]*data-testid="promo-links"[\s\S]*?<\/section>/)?.[0] ?? '';
-    expect(promoCodeSlugs.length).toBe(8);
+    expect(promoCodeSlugs.length).toBe(5);
     for (const slug of promoCodeSlugs) expect(block, slug).toContain(`href="/${slug}"`);
   });
 });
