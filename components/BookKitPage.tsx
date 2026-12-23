@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { BookKit } from '@/lib/book-kits';
+import { suite, suitePacks } from '@/lib/products';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import { hrefFrom } from '@/lib/site-config';
 import { ProductDelivery } from '@/components/ProductDelivery';
@@ -27,6 +28,7 @@ export function BookKitPage({ kit }: { kit: BookKit }) {
       <p className="mt-3 font-serif text-2xl italic">{kit.headline}</p>
       <p className="definition mt-5 max-w-2xl text-lg leading-8 text-charcoal/75">{kit.promise}</p>
       <div className="mt-6 flex flex-wrap items-center gap-4"><p className="font-serif text-5xl">${kit.price}</p><p className="text-sm text-midnight-muted">One-time purchase · {kit.pages}-page printable PDF</p></div>
+      {suitePacks.some((pack) => pack.id === kit.id) && <p className="mt-4 font-bold">Also included in the <Link className="underline" href={hrefFrom(kit.domain, '/products/operations-suite')}>${suite.price} Operations Suite</Link>. Buying the suite? You do not need this pack too.</p>}
       <div className="mt-6 max-w-md">{buy()}</div>
       {kit.book_slug
         ? <p className="mt-4 text-sm text-midnight-muted">Made for readers of the Kindle book. <Link className="underline" href={hrefFrom(kit.domain, `/amazon/${kit.book_slug}`)}>Book companion page</Link>.</p>

@@ -469,8 +469,6 @@
         "Emergency contacts and responsibility matrix"
       ],
       "image": "/product-images/merch/operations-suite-hero.png",
-      "standalone_value": 52,
-      "savings": 13,
       "cta": "Get the Dream Wedding Operations Suite — $39"
     },
     {
@@ -605,7 +603,7 @@
     {
       "id": "closeout-kit",
       "sku": "DWB-CLOSEOUT-001",
-      "name": "The After-the-Wedding Closeout Kit",
+      "name": "The Wedding Closeout Kit",
       "domain": "weddingplannerfree.com",
       "price": 9,
       "route": "/products/closeout-kit",
@@ -626,7 +624,7 @@
       "hero_image": "/product-previews/closeout-kit/closeout-kit-preview-1.png",
       "canonical_url": "https://weddingplannerfree.com/products/closeout-kit",
       "parent_host": true,
-      "cta": "Get the After-the-Wedding Closeout Kit — $9"
+      "cta": "Get the Wedding Closeout Kit — $9"
     }
   ]
 }

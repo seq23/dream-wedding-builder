@@ -1,5 +1,5 @@
 // The three $9 book kits went on sale once their Stripe prices existed (owner, 8 Nov 2026). The $15 Day-of
-// Handoff Pack, the $12 Vendor Contract Red-Flag Pack and the $9 After-the-Wedding Closeout Kit went on sale
+// Handoff Pack, the $12 Vendor Contract Red-Flag Pack and the $9 Closeout Kit went on sale
 // on 18 Dec 2026 (owner: "i want all this for sale and live"), once their live Stripe prices existed.
 // While a kit is off sale it is unlisted (no page, no checkout, no companion button); the day on_sale flips,
 // its book's companion page leads with it and keeps the old product second.
@@ -71,7 +71,7 @@ describe('book kits and their price gate', () => {
     expect(priceEnvKeyForProduct(pack.id)).toBe(pack.price_env_key);
     expect(pack.limits.toLowerCase()).toContain('not legal advice');
   });
-  it('the After-the-Wedding Closeout Kit is on sale at $9 with its catalog row', () => {
+  it('the Wedding Closeout Kit is on sale at $9 with its catalog row', () => {
     const kit = bookKits.find((k) => k.id === 'closeout-kit')!;
     expect(kitOnSale(kit)).toBe(true);
     expect(productBySku(kit.sku)?.price).toBe(9);
