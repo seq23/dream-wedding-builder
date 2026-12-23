@@ -23,7 +23,7 @@ STUB
 chmod +x "$tmp/bin/gh"
 
 app=$(ruby -ryaml -e 'y = YAML.load_file(ARGV[0]); p = (y[true] || y["on"])["pull_request"]["paths"].find { |x| x.end_with?("/**") }; puts p.sub("**", "zz-screen.txt")' "$root/.github/workflows/device-gate.yml") || exit 1
-g() { git -C "$tmp/repo" -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false -c core.hooksPath=/dev/null "$@"; }
+g() { git -C "$tmp/repo" -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false -c core.hooksPath=/dev/null "$@"; }
 save() { mkdir -p "$(dirname "$tmp/repo/$1")"; echo "$2" > "$tmp/repo/$1"; g add -A; g commit -qm "$2"; g rev-parse HEAD; }
 new() {
   rm -rf "${tmp:?}/repo" "${tmp:?}/stub"; mkdir -p "$tmp/repo/.github/workflows" "$tmp/stub"
