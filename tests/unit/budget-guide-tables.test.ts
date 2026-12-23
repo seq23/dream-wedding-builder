@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
+import Guide from '@/app/guides/[slug]/page';
 import registry from '@/data/authority/content_registry.json';
 import { budgetShape } from '@/components/seo/BudgetEvidence';
 
@@ -23,5 +25,16 @@ describe('budget guides that need a table', () => {
     const rows = budgetShape(slug)!.table!.rows.map((row) => row[0].toLowerCase());
     expect(named.length).toBeGreaterThan(1);
     for (const category of named) expect(rows).toContain(category.toLowerCase());
+  });
+
+  it('shows the categories as a table on the page, not again as a sentence', async () => {
+    const slug = 'wedding-budget-spreadsheet-categories';
+    const html = renderToStaticMarkup(await Guide({ params: Promise.resolve({ slug }) }));
+    expect(html).toContain('data-testid="guide-table"');
+    expect(html).toContain('set up the major categories shown in the table below');
+    // The numbered steps may still name them: a list item is a list. A paragraph is what d2 fails.
+    const paragraphs = [...html.matchAll(/<p[\s>][^]*?<\/p>/g)].map((match) => match[0]);
+    expect(paragraphs.length).toBeGreaterThan(1);
+    expect(paragraphs.filter((p) => p.includes('venue, food and'))).toEqual([]);
   });
 });

@@ -135,7 +135,7 @@
     "faqs": [
       {
         "question": "Which wedding budget categories should I start with?",
-        "answer": "Start with the services your wedding actually needs: venue, food and drinks, photography, attire, flowers, entertainment, stationery and transport. Add separate lines for charges omitted from a headline quote. Remove unused categories rather than assigning money to services you do not plan to book, and keep a place for unresolved expenses."
+        "answer": "Start with the categories in the table on this page and keep the ones for services your wedding actually needs. Add separate lines for charges omitted from a headline quote. Remove unused categories rather than assigning money to services you do not plan to book, and keep a place for unresolved expenses."
       },
       {
         "question": "Where should taxes and service charges go?",
@@ -148,6 +148,7 @@
     ],
     "published": "2026-07-10",
     "updated": "2026-12-23",
+    "quick_answer": "First, set up the major categories shown in the table below; then add subcategories only when they improve control.",
     "table": {
       "heading": "Which wedding budget categories go in the spreadsheet?",
       "headers": ["Category", "What goes in it", "Check before you record the figure"],
