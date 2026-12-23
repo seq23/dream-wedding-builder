@@ -53,7 +53,7 @@ Dependency-backed `npm run validate:all`, Next/OpenNext build, Playwright, real 
 
 - Homepage sells the $9 Wedding Checklist PDF: title, hero and the primary CTA post straight to Stripe checkout (`DWB-CHECKLIST-001`).
 - Free planning builder opens after an email with explicit consent; addresses go to D1 `builder_signups` (`migrations/0002_builder_signups.sql`, also created by the route). No email is sent.
-- $39 Operations Suite shown as a bundle against the four individual prices ($52, save $13). Stripe prices unchanged.
+- $39 Operations Suite shown as a bundle against the four individual prices (the comparison and the saving are worked out from those prices). Stripe prices unchanged.
 - Affiliate slots (Zola, Minted, Amazon wedding registry) on every guide and hub page and the builder, driven by `data/affiliates/partners.json`; plain untracked links until `affiliate_url` is filled.
 - Cloudflare Web Analytics beacon rendered per host from `data/cf_web_analytics.json`.
 

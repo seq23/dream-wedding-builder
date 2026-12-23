@@ -1,3 +1,4 @@
+import { bookKits, kitIndexable } from '@/lib/book-kits';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { CANONICAL_HOSTS, canonicalUrl, guidesForHost } from '@/lib/site-config';
@@ -31,15 +32,18 @@ describe('collection schema matches visible cards', () => {
       expect(list(renderToStaticMarkup(await GuidesIndex())).url).toBe(canonicalUrl('weddingplannerfree.com', '/guides'));
     }
   });
-  it('shop lists the four visible products and its bundle, at canonical destinations', () => {
+  it('shop lists the four visible products, its bundle and the packs sold on their own page, at canonical destinations', () => {
+    const packs = bookKits.filter(kitIndexable);
     const html = renderToStaticMarkup(<ShopPage />);
     const node = list(html);
-    expect(node.numberOfItems).toBe(products.length + 1);
+    expect(node.numberOfItems).toBe(products.length + 1 + packs.length);
     expect(node.itemListElement.map((item: {name: string; url: string}) => [item.name, item.url])).toEqual([
       ...products.map(product => [product.name, product.canonical_url]),
-      [suite.name, 'https://weddingplannerfree.com/shop']
+      [suite.name, 'https://weddingplannerfree.com/shop'],
+      ...packs.map(kit => [kit.name, `https://weddingplannerfree.com${kit.route}`])
     ]);
     for (const product of products) expect(html).toContain(product.name);
     expect(html).toContain(suite.name);
+    for (const kit of packs) expect(html).toContain(`href="${kit.route}"`);
   });
 });

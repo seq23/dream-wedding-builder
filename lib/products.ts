@@ -54,9 +54,14 @@ export const products = catalog.products
 export const bookKitProducts = catalog.products
   .filter((product) => (product as { kind?: string }).kind === 'book_kit') as unknown as GovernedProduct[];
 
-export const suite = catalog.products.find(
+const suiteRow = catalog.products.find(
   (product) => product.id === 'operations-suite'
-) as unknown as SuiteProduct;
+) as unknown as Omit<SuiteProduct, 'standalone_value' | 'savings'>;
+
+// The comparison and the saving are worked out from the tool prices above, never typed:
+// a typed pair goes on claiming the old saving after a price changes.
+const separately = products.reduce((sum, product) => sum + product.price, 0);
+export const suite: SuiteProduct = { ...suiteRow, standalone_value: separately, savings: separately - suiteRow.price };
 
 export const governedProducts: GovernedProduct[] = [...products, suite, ...bookKitProducts];
 

@@ -40,8 +40,8 @@ export const metadata: Metadata = {
 
 const checklist = products.find((p) => p.id === 'checklist-pdf')!;
 const seating = products.find((p) => p.id === 'seating-chart-maker')!;
-const bundleSeparate = products.reduce((sum, p) => sum + p.price, 0);
-const bundleSavings = bundleSeparate - suite.price;
+const bundleSeparate = suite.standalone_value;
+const bundleSavings = suite.savings;
 
 const trust = [
   ['Files right after you pay','Your files open on the page after payment and are emailed to you.'],
