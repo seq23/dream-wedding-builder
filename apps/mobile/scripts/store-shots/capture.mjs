@@ -33,7 +33,7 @@ const SEED = () => {
 };
 /** Hides the preview's own notes, and on a paid screen the offer button, the way shot 5 was made. */
 const HIDE = (paid) => {
-  const notes = [/^Sample of a paid screen/, /^Sample: this preview/, /^This is a preview of the app/, /^Preview only:/];
+  const notes = [/^Sample of a paid screen/, /^Sample: this preview/, /^This is a preview of the app/, /^Preview only:/, /^Your browser opens printing/];
   if (paid) notes.push(/^See the full plan ›$/);
   const all = [...document.querySelectorAll('body *')];
   for (const re of notes) {
