@@ -5,9 +5,11 @@
 reordered shots; the promotional text and the Google Play listing (title, short text, description, 8 shots) were changed
 on 11 Dec 2026 and read back. English only: the app ships no other language.
 
+**23 Dec 2026: 1.0.3 carries them.** No app code changed since build 18; the build exists because Apple takes new keywords, description and screenshots only with a new version. What's New is in `store/app-store-release-notes.json`, the pictures are `store/app-store/dream-wedding-01.png` to `10.png`.
+
 **18 Dec 2026: tradition wording added (text only, no app change).** The promotional text goes live on iOS now (no new version
 needed). The first description paragraph and the keywords (Hindu, Jewish, Catholic, nikah, Muslim, Mexican, Chinese replace
-schedule, day of, payments, small, courthouse and seating) ship with the NEXT version, because 1.0.2 is in review.
+schedule, day of, payments, small, courthouse and seating) ship with 1.0.3 (1.0.2 was in review when they were written).
 No search-score data exists for the new keywords (the 11 Dec scoring covered the old list); they follow the seven pack names.
 The app dates tradition steps in its plan windows (a year out to wedding week); the text never says day-by-day or multi-day in the app.
 
