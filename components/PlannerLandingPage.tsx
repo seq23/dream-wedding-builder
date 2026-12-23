@@ -15,6 +15,7 @@ import { PageByline, bylineAuthorFields } from '@/components/seo/PageByline';
 import { ORGANIZATION_ID } from '@/lib/site-home';
 import { questionHeading } from '@/lib/question-heading';
 import { TraditionLinks } from '@/components/TraditionLinks';
+import { PromoCodeLinks } from '@/components/PromoCodeLinks';
 
 // One renderer, six hand-written records. The records carry genuinely different
 // content - different questions, different answers, different tables - so this is
@@ -115,6 +116,8 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
       <p className="mt-3 text-xs leading-6 text-midnight-muted">Opens with this page&rsquo;s constraint already entered. If you have used the planner before, your saved answers win — a link can never overwrite work you have already done.</p>
     </section>
     {!shape && <PlannerCta label={landing.ctaLabel} seed={landing.seed} />}
+
+    {landing.slug === 'zola-vs-the-knot' && <PromoCodeLinks />}
 
     <section id={shape ? "budget-faq" : "landing-faq"}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">Frequently asked questions</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details open key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
 
