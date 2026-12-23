@@ -1,7 +1,8 @@
 import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { planShare, purgeExpiredShares, SHARE_LIFE_MS, SHARE_PROOF_LIMIT } from '@/lib/plan-share';
-import { newEventToken } from '@/lib/app-unlock';
+import { confirmedNewEvents } from '@/lib/app-unlock';
+import { ENTITLEMENT_IDS, reviewIdHash } from '@/lib/review-unlock';
 import type { ShareEnv } from '@/lib/share-proof';
 import { webIdHash } from '@/lib/web-unlock';
 import { anon, purchase, revenueCat, SECRET, shareDb, shareEnv, SIGNING, type Purchase } from '../helpers/share-env';
@@ -28,6 +29,9 @@ const read = (id: string, at = now) => call('GET', { id, at, buyer: null });
 const shares = () => Number(raw.prepare('SELECT count(*) AS n FROM app_plan_shares').get()!.n);
 const expiry = (id: string) => Number(raw.prepare('SELECT expires_at FROM app_plan_shares WHERE id = ?').get(id)!.expires_at);
 const owns = (buyer: string, ...list: Purchase[]) => rc.buyers.set(buyer, list);
+/** The token the app unlock hands the phone for one verified extra-event purchase. */
+const newEventToken = async (id: string) =>
+  (await confirmedNewEvents([{ id, storeId: id, product: 'dw_new_event', store: 'app_store', environment: 'production', status: 'owned', purchasedAt: 0 }], now))[0];
 async function shared(o: Opts = {}) {
   const res = await create(o);
   expect(res.status).toBe(201);
@@ -145,7 +149,7 @@ it('moves a refunded share past a dead owner row, and ends it if the other purch
   expect((await renew(id)).status).toBe(200);
   owns(anon(3), purchase(3));
   const third = await shared({ buyer: anon(3) });
-  owns(bride, planner && { ...planner, status: 'refunded' }, purchase(3));
+  owns(bride, { ...planner, status: 'refunded' }, purchase(3));
   expect((await renew(id)).status).toBe(410);
   expect((await read(third)).status).toBe(200);
 });
@@ -181,6 +185,7 @@ it('stops frees the purchase, and another buyer cannot renew the share', async (
 it('lets an extra event be shared only by a full-plan buyer with that event', async () => {
   const event = purchase(5, { product_id: 'prod_event' });
   const token = await newEventToken(event.id);
+  expect(token).toMatch(/^[a-f0-9]{64}$/);
   owns(bride, purchase(1), event);
   const plan = await shared();
   const extra = await shared({ body: { ciphertext: cipher, event: token } });
@@ -195,24 +200,31 @@ it('lets an extra event be shared only by a full-plan buyer with that event', as
 
 it('accepts a paid web purchase, waits when RevenueCat cannot be read, and ends it on refund', async () => {
   const buyer = anon(7);
-  raw.exec(`INSERT INTO orders (id, product_id, stripe_checkout_id, amount_cents, currency) VALUES ('o7', 'dw_full_plan', 'cs_7', 1499, 'usd');
-    INSERT INTO entitlements (id, order_id, product_id, status) VALUES ('ent7', 'o7', 'dw_full_plan', 'ACTIVE')`);
-  raw.prepare('INSERT INTO web_unlock_device (app_id_hash, entitlement_id, linked_at) VALUES (?, ?, ?)').run(await webIdHash(buyer), 'ent7', new Date(now).toISOString());
-  const id = await shared({ buyer });
-  rc.fail = () => new Response('', { status: 500 });
-  expect(await answer(await renew(id, { buyer }))).toEqual(UNCHECKED);
+  const web = { ...env, WEB_TO_APP_UNLOCK_ENABLED: 'true', WEB_UNLOCK_SECRET: 'w'.repeat(40) };
+  raw.exec(`INSERT INTO orders (id, stripe_session_id, sku, product_id, customer_email, payment_status) VALUES ('o7', 'cs_7', 'SKU', 'dw_full_plan', 'test@example.com', 'paid');
+    INSERT INTO entitlements (id, order_id, sku, product_id, customer_email, release_key, status) VALUES ('ent7', 'o7', 'SKU', 'dw_full_plan', 'test@example.com', 'k', 'ACTIVE')`);
+  raw.prepare('INSERT INTO web_unlock_device (entitlement_id, id_hash, granted_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run('ent7', await webIdHash(web.WEB_UNLOCK_SECRET, buyer), now, now + 365 * 86400000);
+  rc.entitled.set(buyer, [{ entitlement_id: ENTITLEMENT_IDS.full_plan, expires_at: now + 365 * 86400000 }]);
+  const id = await shared({ buyer, env: web });
+  rc.fail = url => url.includes('/active_entitlements') ? new Response('', { status: 500 }) : undefined;
+  expect(await answer(await renew(id, { buyer, env: web }))).toEqual(UNCHECKED);
   rc.fail = undefined;
   raw.exec("UPDATE entitlements SET status = 'REVOKED' WHERE id = 'ent7'");
-  expect(await answer(await renew(id, { buyer }))).toEqual({ status: 410, code: 'refunded' });
+  expect(await answer(await renew(id, { buyer, env: web }))).toEqual({ status: 410, code: 'refunded' });
 });
 
 it('accepts a live store-review grant, so a reviewer can try sharing', async () => {
   const reviewer = anon(8);
-  const review = { REVIEW_CODE: 'review-code', REVIEW_CODE_VERSION: 'v1', REVIEW_UNTIL: new Date(now + 86400000).toISOString(), REVIEW_HASH_SECRET: 'h'.repeat(40) };
-  const { reviewGrantRow } = await import('../helpers/review-grant');
-  await reviewGrantRow(raw, reviewer, review, now);
+  const review = { REVIEW_CODE: '4829103756', REVIEW_CODE_VERSION: 'v1', REVIEW_UNTIL: new Date(now + 86400000).toISOString(), REVIEW_HASH_SECRET: 'h'.repeat(40) };
+  const reviewing = { ...env, ...review };
   owns(reviewer);
-  expect((await create({ buyer: reviewer, env: { ...env, ...review } })).status).toBe(201);
+  rc.entitled.set(reviewer, [{ entitlement_id: ENTITLEMENT_IDS.full_plan, expires_at: now + 86400000 }]);
+  // The entitlement alone, with no grant row, is not proof.
+  expect((await create({ buyer: reviewer, env: reviewing })).status).toBe(403);
+  raw.prepare('INSERT INTO review_grant (window_id, id_hash, granted_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run('v1', await reviewIdHash(reviewing, reviewer), now, now + 86400000);
+  expect((await create({ buyer: reviewer, env: reviewing })).status).toBe(201);
 });
 
 it('keeps buyer ids, keys and purchase ids out of the database, the replies and the logs', async () => {
@@ -226,7 +238,7 @@ it('keeps buyer ids, keys and purchase ids out of the database, the replies and 
   replies.push(await (await renew(id)).text(), await (await create()).text());
   rc.fail = () => new Response('', { status: 401 });
   replies.push(await (await renew(id)).text());
-  const rows = ['app_plan_shares', 'app_share_owners', 'abuse_limits'].map(t => JSON.stringify(raw.prepare(`SELECT * FROM ${t}`).all()));
+  const rows = ['app_plan_shares', 'app_share_owners', 'rate_events'].map(t => JSON.stringify(raw.prepare(`SELECT * FROM ${t}`).all()));
   const seen = [...logged, ...replies, ...rows].join('\n');
   expect(logged.length).toBeGreaterThan(0);
   for (const secret of ['RCAnonymousID', bride.split(':')[1], SECRET, SIGNING, 'purch_rc_', 'GPA.store-order']) expect(seen).not.toContain(secret);

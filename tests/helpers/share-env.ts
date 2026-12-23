@@ -40,10 +40,10 @@ const products = { items: [
 export function revenueCat() {
   const buyers = new Map<string, Purchase[]>();
   const entitled = new Map<string, unknown[]>();
-  const rc = {
+  const rc: { buyers: typeof buyers; entitled: typeof entitled; calls: number; fail?: (url: string) => Response | Promise<Response> | undefined; upstream: typeof fetch } = {
     buyers, entitled, calls: 0,
-    fail: undefined as undefined | ((url: string) => Response | Promise<Response> | undefined),
-    upstream: (async (input: unknown) => {
+    fail: undefined,
+    upstream: (async (input: unknown): Promise<Response> => {
       const url = String(input);
       rc.calls++;
       if (!url.includes(`/projects/${REVENUECAT_PROJECT}/`)) throw Error('wrong project');

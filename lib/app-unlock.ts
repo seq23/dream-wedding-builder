@@ -108,7 +108,7 @@ export async function confirmedNewEvents(purchases: StorePurchase[], now: number
 /** 'unknown' = RevenueCat has no such customer. 'unreadable' = couldn't check (down, slow, refused
  * or a partial answer): never treat it as "did not buy". `listed` is false when an answer carried
  * no list at all, which sharing treats as couldn't check. */
-export type PurchaseRead = { state: 'read'; purchases: StorePurchase[]; listed: boolean } | { state: 'unknown' | 'key_rejected' | 'unreadable' };
+export type PurchaseRead = { state: 'read'; purchases: StorePurchase[]; listed: boolean } | { state: 'unknown' } | { state: 'key_rejected' } | { state: 'unreadable' };
 
 /** The one server read of a buyer's store purchases, used by unlocking and by sharing. */
 export async function readPurchases(id: string, key: string, upstream: typeof fetch): Promise<PurchaseRead> {
