@@ -35,6 +35,7 @@ import { FullPlanCard } from '@/components/FullPlanCard';
 import { AiDraftLabel } from '@/components/AiDraftCard';
 import { WeddingJourney, type JourneyFacts } from '@/components/WeddingJourney';
 import { StepFold } from '@/components/StepFold';
+import { PromoCodeLinks } from '@/components/PromoCodeLinks';
 
 // One job per screen (hostile review, 10 Nov 2026): the sentence or the date, the
 // dated plan, the offer. The detail steps sit below, closed, and open one at a time.
@@ -374,6 +375,8 @@ function BuildPage() {
     </section>
 
     </>}
+
+    <PromoCodeLinks />
 
     <p data-testid="planner-disclaimer" className="text-xs leading-5 text-midnight-muted">{disclaimers.cost} Venue types and ideas here are examples to ask about; no live prices or availability are shown. {disclaimers.professional}</p>
   </div>;

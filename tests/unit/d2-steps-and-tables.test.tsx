@@ -85,17 +85,20 @@ describe('Search Readiness q1 (b3, b5, c6, d2) and f4 across all four Dream Wedd
     }
   });
 
-  it('folds /backyard-wedding-planning and /what-to-do-6-months-before-the-wedding into / with 301s and preserves their content', () => {
+  it('301s /backyard-wedding-planning and /what-to-do-6-months-before-the-wedding to the page that answers them, and keeps their content', () => {
     const homeHtml = renderToStaticMarkup(<HomePage />);
     expect(homeHtml).toContain('id="backyard-wedding-planning"');
     expect(homeHtml).toContain('id="six-months-before-wedding"');
     assertStructuredContent('/', homeHtml);
 
-    for (const path of ['/backyard-wedding-planning', '/what-to-do-6-months-before-the-wedding']) {
+    for (const [path, into] of [
+      ['/backyard-wedding-planning', '/questions/backyard-wedding-checklist-printable'],
+      ['/what-to-do-6-months-before-the-wedding', '/guides/wedding-planning-timeline']
+    ]) {
       const res = middleware(new NextRequest(`https://weddingplannerfree.com${path}`, { headers: { host: 'weddingplannerfree.com' } }));
       expect(res.status).toBe(301);
-      expect(res.headers.get('location')).toBe('https://weddingplannerfree.com/');
-      expect(consolidationLedger.merges.some((m) => m.from === path && m.into === '/')).toBe(true);
+      expect(new URL(res.headers.get('location')!).pathname).toBe(into);
+      expect(consolidationLedger.merges.some((m) => m.from === path && m.into === into)).toBe(true);
     }
   });
 

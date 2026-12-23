@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// Panel 19 Dec 2026: the headline promises "a $0 wedding plan in 60 seconds, no account". A person who
+// Panel 19 and 22 Dec 2026: a headline that says "60 seconds" is held to it. A person who
 // searched "zola promo code" lands, taps the button and must see a dated plan inside that minute, without
 // signing in or giving an email. No unlockBuilder() here on purpose: a real visitor has not unlocked anything.
 const PAGES = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
@@ -42,6 +42,12 @@ test.describe('promo-code pages: the 60-second journey and the first screen', ()
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
       }
+      // The designer's first screen at the narrowest phone: a headline of 3 lines at most, then the button.
+      await page.setViewportSize({ width: 320, height: 640 });
+      const lines = await page.getByTestId('promo-h1').evaluate((h) => Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)));
+      expect(lines, 'H1 lines at 320px').toBeLessThanOrEqual(3);
+      const button = (await page.getByTestId('promo-planner-link').boundingBox())!;
+      expect(button.y + button.height, 'the button ends inside a 320x640 first screen').toBeLessThanOrEqual(640);
     });
   }
 });

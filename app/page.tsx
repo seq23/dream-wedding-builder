@@ -13,6 +13,7 @@ import { dateModifiedFor } from '@/lib/lastmod';
 import { TrendCatalogue } from '@/components/TrendCatalogue';
 import TrendSubmitForm from '@/components/TrendSubmitForm';
 import { trends, standoutIdeaCategories } from '@/data/trends';
+import { PromoCodeLinks } from '@/components/PromoCodeLinks';
 
 // weddingplannerfree.com is the one host whose `/` renders this page instead of
 // redirecting to a hub, so it shares the hub template's homepage node set through
@@ -140,6 +141,8 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
     <aside className="rounded-[12px] bg-linen p-7 md:p-9"><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">How it works</p><h2 className="mt-3 font-serif text-4xl">From purchase to usable handoff in four steps.</h2><ol className="mt-7 space-y-5 text-charcoal/70">{[['1','Choose your tool',`Buy one tool, or all four as the ${suite.name}.`],['2','Pay securely','Stripe handles checkout and payment verification.'],['3','Receive access','After a verified purchase, your files open on screen and arrive by email.'],['4','Customize and hand off','Use the editable files with your partner, venue, vendors, or coordinator.']].map(([n,h,b])=><li key={n} className="grid grid-cols-[2rem_1fr] gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-charcoal text-sm font-bold text-linen">{n}</span><div><strong className="block text-charcoal">{h}</strong><span className="text-sm leading-6">{b}</span></div></li>)}</ol></aside>
   </section>
 
+  <PromoCodeLinks />
+
   <section className="rounded-[12px] bg-rose/20 p-7 text-center md:p-12"><p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Not sure where your plan is weakest?</p><h2 className="mx-auto mt-3 max-w-4xl font-serif text-4xl leading-tight md:text-6xl">Start with the free wedding planner, then pick the tool that fixes the gap.</h2><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/free-wedding-planner" className="rounded-2xl bg-charcoal px-7 py-4 font-bold text-linen shadow-lg">Open the free wedding planner →</Link><Link href="/shop" className="rounded-2xl border border-charcoal/20 bg-white px-7 py-4 font-bold">Compare All Wedding Tools & Prices →</Link></div>
     {/* The free planner's real dated plan, captured at 390px (scripts/brand/generate_product_mockups.py). */}
     <Image src="/product-images/free-planner-dated-plan.png" alt="The free wedding planner: a dated plan worked back from your wedding date" width={1600} height={1000} sizes="(max-width:1024px) 100vw, 900px" className="mx-auto mt-8 h-auto w-full max-w-3xl rounded-[10px] shadow-soft"/></section>
@@ -165,9 +168,8 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
   </section>
 
   {/* Folded from /backyard-wedding-planning and /what-to-do-6-months-before-the-wedding
-      on 13 Dec 2026 (Search Readiness f4: 90 days with zero Search Console impressions;
-      both routes 301 here via data/seo/page_rescue.json and are logged in
-      data/search-loop/consolidation-ledger.json). */}
+      on 13 Dec 2026. Their old addresses now 301 to the page that answers each search,
+      not here (data/seo/page_rescue.json, data/search-loop/consolidation-ledger.json). */}
   <section id="planning-scenarios" aria-labelledby="planning-scenarios-heading" className="scroll-mt-24 rounded-[12px] border border-charcoal/10 bg-white p-7 md:p-10" data-testid="home-planning-scenarios">
     <p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Common planning scenarios</p>
     <h2 id="planning-scenarios-heading" className="mt-3 font-serif text-4xl md:text-5xl">How do backyard weddings and 6-month timelines change the checklist?</h2>

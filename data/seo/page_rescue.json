@@ -99,8 +99,8 @@
     "/questions/basic-wedding-planning-checklist": "/guides/wedding-planning-timeline",
     "/questions/wedding-planning-detailed-checklist": "/guides/wedding-planning-timeline",
     "/trends": "/",
-    "/backyard-wedding-planning": "/",
-    "/what-to-do-6-months-before-the-wedding": "/"
+    "/backyard-wedding-planning": "/questions/backyard-wedding-checklist-printable",
+    "/what-to-do-6-months-before-the-wedding": "/guides/wedding-planning-timeline"
   },
   "reason": "One substantive guide per intent; numeric, venue and handoff variants fold into their owning working guide. General planning belongs to the main checklist site. New generated variants require distinct authored content and an explicit kept-ledger decision.",
   "kept_paths_by_host": {
