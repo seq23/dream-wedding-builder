@@ -3,15 +3,17 @@
 // store accounts and RevenueCat exist (NAMED STOP [DW_STORE_NOT_SET_UP]). The one rule
 // here: nobody is ever offered something that charges twice for what they already have.
 import { fullPlanSummary } from '../sharingSwitch';
+// Relative, not @core: the store tools run this file from another folder, where the app's path names do not resolve.
+import { FULL_PLAN_PRICE_USD } from '../../../../lib/app-price';
 export type Entitlement = 'full_plan' | 'printables' | 'day_of_kit';
 export type ProductId = 'dw_full_plan' | 'dw_planner_printables' | 'dw_printables_topup' | 'dw_day_of_kit' | 'dw_new_event';
 
 export const PRODUCTS: Record<ProductId, { priceUsd: number; grants: Entitlement[] }> = {
-  dw_full_plan: { priceUsd: 9.99, grants: ['full_plan'] }, // one price for good (plan Phase 9, 18 Dec 2026); the launch offer is gone
+  dw_full_plan: { priceUsd: FULL_PLAN_PRICE_USD, grants: ['full_plan'] }, // one price for good (plan Phase 9, 18 Dec 2026); the launch offer is gone
   // The bundle follows the full plan down, so bought in steps (full plan, then the top-up) it still costs the same.
   dw_planner_printables: { priceUsd: 29.99, grants: ['full_plan', 'printables', 'day_of_kit'] },
   dw_printables_topup: { priceUsd: 19.99, grants: ['printables'] },
-  dw_new_event: { priceUsd: 9.99, grants: ['full_plan'] }, // a new event is the same full plan, so the same price
+  dw_new_event: { priceUsd: FULL_PLAN_PRICE_USD, grants: ['full_plan'] }, // a new event is the same full plan, so the same price
   dw_day_of_kit: { priceUsd: 9.99, grants: ['day_of_kit'] },
 };
 
