@@ -6,7 +6,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'weddi
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('notFound'); }, usePathname: () => '/', useRouter: () => ({ push() {} }), useSearchParams: () => new URLSearchParams() }));
 
 import { PromoCodePage } from '@/components/PromoCodePage';
-import { promoCodePages, PROMO_HEADLINE, PROMO_FIRST_LINE, disclosureLine, staleRivalFacts, readDateMs } from '@/data/promo-code-pages';
+import { promoCodePages, disclosureLine, staleRivalFacts, readDateMs } from '@/data/promo-code-pages';
 import { productById } from '@/lib/products';
 import { labelFor } from '@/lib/site-directory';
 import { documentTitle } from '@/lib/seo';
@@ -30,6 +30,14 @@ function text(markup: string): string {
 }
 const jsonLd = (markup: string) => [...markup.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => { const v = JSON.parse(m[1]); return Array.isArray(v) ? v : [v]; });
 const SLUGS = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
+// The panel's table (22 Dec 2026); The Knot takes the "$0 and 60 seconds" line until the owner says otherwise.
+const ZERO = { h1: 'Skip the code: $0 and 60 seconds to your dated wedding plan.', first: 'No account, and no email needed to see it.' };
+const PANEL: Record<string, { h1: string; first: string }> = {
+  'the-knot-promo-code': ZERO,
+  'zola-promo-code': ZERO,
+  'joy-wedding-promo-code': { h1: 'Skip the code: 0 accounts, 60 seconds, one dated wedding plan.', first: 'Joy’s planning tools are free too. Ours starts without signing up.' },
+  'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' }
+};
 
 describe('promo-code pages', () => {
   it('has exactly the four panel pages', () => {
@@ -38,9 +46,9 @@ describe('promo-code pages', () => {
 
   it.each(SLUGS)('%s: the H1 is the panel headline, once', (slug) => {
     const markup = html(slug);
-    expect(PROMO_HEADLINE).toBe('Skip the code: a $0 wedding plan in 60 seconds, no account.');
     expect((markup.match(/<h1[ >]/g) ?? []).length).toBe(1);
-    expect(text(markup.match(/<h1[\s\S]*?<\/h1>/)![0]).trim()).toBe(PROMO_HEADLINE);
+    expect(text(markup.match(/<h1[\s\S]*?<\/h1>/)![0]).trim()).toBe(PANEL[slug].h1);
+    expect(jsonLd(markup).find((n) => n['@type'] === 'Article').headline).toBe(PANEL[slug].h1);
   });
 
   it.each(SLUGS)('%s: the small disclosure sits in the first screen, before any rival fact or later section', (slug) => {
@@ -58,12 +66,24 @@ describe('promo-code pages', () => {
     expect(header).toContain('data-testid="promo-store-badges"');
   });
 
-  it.each(SLUGS)('%s: the first line says free and no account, and scopes "no email" to seeing the plan', (slug) => {
+  it.each(SLUGS)('%s: the first line is the panel line, and the email ask for printing stays on the page', (slug) => {
+    const markup = html(slug);
+    expect(text(markup.match(/<p [^>]*data-testid="promo-first-line"[\s\S]*?<\/p>/)![0]).trim()).toBe(PANEL[slug].first);
+    expect(text(markup)).toContain('Printing asks for your email once.');
+  });
+
+  it('a rival number in a headline shows its source and read date on the first screen', () => {
+    const markup = html('aisle-planner-promo-code');
+    const header = markup.slice(markup.indexOf('data-testid="promo-first-screen"'), markup.indexOf('</header>'));
+    expect(header).toContain('href="https://www.aisleplanner.com/pricing"');
+    expect(text(header)).toContain('read 22 Dec 2026');
+    expect(promoCodePages.find((p) => p.slug === 'aisle-planner-promo-code')!.headlineFact!.text).toContain('$54.99');
+  });
+
+  it.each(SLUGS)('%s: says nothing about a rival tracking its users, and never sets our price beside theirs', (slug) => {
     const t = text(html(slug));
-    expect(PROMO_FIRST_LINE).toMatch(/free/i);
-    expect(PROMO_FIRST_LINE).toMatch(/no account/i);
-    expect(PROMO_FIRST_LINE).toMatch(/printing it asks for your email once/i);
-    expect(t).toContain(PROMO_FIRST_LINE);
+    expect(t).not.toMatch(/track(s|ed|ing)?\b|sells? your data|spam/i);
+    expect(t).not.toContain('$9.99');
   });
 
   it.each(SLUGS)('%s: the button lands on the date step of the free planner, not on the quiz', (slug) => {
@@ -72,9 +92,9 @@ describe('promo-code pages', () => {
   });
 
   it('every rival fact has an https source and a read date no older than 60 days; an old or unreadable one fails', () => {
-    const day = Date.UTC(2026, 11, 19);
+    const day = Date.UTC(2026, 11, 22);
     expect(staleRivalFacts(day)).toEqual([]);
-    expect(staleRivalFacts(day + 59 * 86_400_000)).toEqual([]);
+    expect(staleRivalFacts(day + 57 * 86_400_000)).toEqual([]);
     expect(staleRivalFacts(day + 90 * 86_400_000).length).toBeGreaterThan(0);
     expect(Number.isNaN(readDateMs('last week'))).toBe(true);
     const unreadable = [{ ...promoCodePages[1], rivalFacts: [{ ...promoCodePages[1].rivalFacts[0], read: 'last week' }] }];
@@ -91,10 +111,10 @@ describe('promo-code pages', () => {
     }
   });
 
-  it('The Knot page states no fact about The Knot (its pages were unreadable on the day)', () => {
+  it('The Knot page states only what its App Store listing showed (its website was unreadable)', () => {
     const knot = promoCodePages.find((p) => p.slug === 'the-knot-promo-code')!;
-    expect(knot.rivalFacts).toEqual([]);
-    expect(html(knot.slug)).not.toMatch(/\(<a [^>]*>[^<]*<\/a>, read /);
+    expect(knot.rivalFacts.map((f) => f.sourceUrl)).toEqual(['https://apps.apple.com/us/app/id457941553']);
+    expect(knot.rivalFacts[0].text).not.toMatch(/\$\d/);
   });
 
   it.each(SLUGS)('%s: no Coupon schema, offers only for our own planner ($0) and PDF (catalog price), no code shown', (slug) => {
