@@ -3,6 +3,7 @@ import { getCloudflareContext } from '@opennextjs/cloudflare';
 export type RuntimeEnv = {
   DB?: any;
   APP_SHARING_ENABLED?: string;
+  APP_SHARING_SANDBOX?: string;
   APP_PURCHASES_ENABLED?: string;
   APP_SANDBOX_PURCHASES?: string;
   APP_METRICS_ENABLED?: string;

@@ -1,34 +1,31 @@
-import { readFileSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
+import type { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { planShare, purgeExpiredShares, SHARE_MAX_BYTES, SHARE_DAILY_REQUESTS, SHARE_DAILY_WRITES, SHARE_IP_LIMIT } from '@/lib/plan-share';
+import { anon, purchase, revenueCat, shareDb, shareEnv } from '../helpers/share-env';
 
+let store: ReturnType<typeof shareDb>;
+let rc: ReturnType<typeof revenueCat>;
 let raw: DatabaseSync;
+let buyers = 0;
 const now = Date.parse('2026-11-11T06:00:00Z');
 const cipher = Buffer.alloc(40, 17).toString('base64');
-function db() {
-  const statement = (sql: string, args: unknown[] = []) => ({
-    async run() { return { meta: { changes: Number(raw.prepare(sql).run(...args as never[]).changes) } }; },
-    async first() { return raw.prepare(sql).get(...args as never[]) as Record<string, unknown> ?? null; }
-  });
-  return { prepare(sql: string) { return { ...statement(sql), bind: (...args: unknown[]) => statement(sql, args) }; } };
-}
+const db = () => store.db;
+/** Every create is made by a new buyer who owns one purchase: a purchase holds one share. */
 function request(method = 'POST', id = '', body: unknown = { ciphertext: cipher }, ip = '203.0.113.1') {
+  const buyer = anon(++buyers);
+  if (method === 'POST') rc.buyers.set(buyer, [purchase(buyers)]);
   return new Request('https://weddingplannerfree.com/api/plan-share' + (id ? '?id=' + id : ''), {
-    method, headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip },
+    method, headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip, authorization: `Bearer ${buyer}` },
     ...(method === 'GET' || method === 'DELETE' ? {} : { body: JSON.stringify(body) })
   });
 }
-const call = (req: Request, time = now) => planShare(req, db(), true, time);
+const call = (req: Request, time = now) => planShare(req, shareEnv(db()), rc.upstream, time);
 async function create() { return (await (await call(request())).json()) as { id: string; revision: number }; }
-beforeEach(() => {
-  raw = new DatabaseSync(':memory:');
-  raw.exec(readFileSync('migrations/0009_plan_shares.sql', 'utf8'));
-});
+beforeEach(() => { store = shareDb(); raw = store.raw; rc = revenueCat(); });
 afterEach(() => raw.close());
 
 it('is off by default and never writes without a migration', async () => {
-  expect((await planShare(request(), db(), false)).status).toBe(503);
+  expect((await planShare(request(), shareEnv(db(), { APP_SHARING_ENABLED: undefined }), rc.upstream, now)).status).toBe(503);
   expect(raw.prepare('SELECT COUNT(*) AS n FROM app_plan_shares').get()?.n).toBe(0);
   raw.exec('DROP TABLE app_plan_shares');
   expect((await call(request())).status).toBe(503);

@@ -61,7 +61,7 @@ export { REVENUECAT_PROJECT };
 const RC = `https://api.revenuecat.com/v2/projects/${REVENUECAT_PROJECT}`;
 /** One store purchase from GET /customers/{id}/purchases, with the store product ID resolved
  * through GET /products (a purchase names RevenueCat's internal product ID only). */
-export interface StorePurchase { id: string; product: string; store: string; environment: string; status: string; purchasedAt: number }
+export interface StorePurchase { id: string; storeId: string; product: string; store: string; environment: string; status: string; purchasedAt: number }
 export function storePurchases(purchases: unknown, products: unknown): StorePurchase[] {
   const storeIds = new Map<string, string>();
   for (const value of Array.isArray(record(products).items) ? record(products).items as unknown[] : []) {
@@ -72,7 +72,9 @@ export function storePurchases(purchases: unknown, products: unknown): StorePurc
   return (Array.isArray(list) ? list.slice(0, 1000) : []).map(record).flatMap(p => {
     const product = typeof p.product_id === 'string' ? storeIds.get(p.product_id) : undefined;
     return product && typeof p.id === 'string' && p.id && typeof p.purchased_at === 'number' ? [{
-      id: p.id, product, store: String(p.store), environment: String(p.environment), status: String(p.status), purchasedAt: p.purchased_at,
+      id: p.id, product, store: String(p.store),
+      // The store's own transaction or order ID: it stays the same after a restore or a new phone.
+      storeId: typeof p.store_purchase_identifier === 'string' && p.store_purchase_identifier ? p.store_purchase_identifier : p.id, environment: String(p.environment), status: String(p.status), purchasedAt: p.purchased_at,
     }] : [];
   });
 }
@@ -103,8 +105,36 @@ export async function confirmedNewEvents(purchases: StorePurchase[], now: number
   return [...tokens];
 }
 
+/** 'unknown' = RevenueCat has no such customer. 'unreadable' = couldn't check (down, slow, refused
+ * or a partial answer): never treat it as "did not buy". `listed` is false when an answer carried
+ * no list at all, which sharing treats as couldn't check. */
+export type PurchaseRead = { state: 'read'; purchases: StorePurchase[]; listed: boolean } | { state: 'unknown' | 'key_rejected' | 'unreadable' };
+
+/** The one server read of a buyer's store purchases, used by unlocking and by sharing. */
+export async function readPurchases(id: string, key: string, upstream: typeof fetch): Promise<PurchaseRead> {
+  try {
+    const get = (path: string) => upstream(`${RC}${path}`, {
+      headers: { Authorization: `Bearer ${key}`, Accept: 'application/json' },
+      // Workers refuse redirect 'error' (TypeError on every call); 'manual' leaves a 3xx
+      // unfollowed and !ok, so it fails closed below.
+      signal: AbortSignal.timeout(10000), redirect: 'manual',
+    });
+    const customer = encodeURIComponent(id);
+    const [purchasesReply, productsReply] = await Promise.all([get(`/customers/${customer}/purchases?limit=1000`), get('/products?limit=1000')]);
+    if ([purchasesReply, productsReply].some(r => r.status === 401 || r.status === 403)) return { state: 'key_rejected' };
+    if (purchasesReply.status === 404) return { state: 'unknown' };
+    if (!purchasesReply.ok || !productsReply.ok) return { state: 'unreadable' };
+    const [purchasesJson, productsJson] = await Promise.all([customerJson(purchasesReply), customerJson(productsReply)]);
+    if (record(purchasesJson).next_page || record(productsJson).next_page) return { state: 'unreadable' };
+    const listed = [purchasesJson, productsJson].every(json => Array.isArray(record(json).items));
+    return { state: 'read', purchases: storePurchases(purchasesJson, productsJson), listed };
+  } catch { return { state: 'unreadable' }; }
+}
+
 /** Anonymous SDK IDs are random bearer capabilities. Never accept emails or custom
  * predictable IDs, put them in URLs, log them, or accept entitlement names from a phone. */
+export const buyerId = (req: Request): string | undefined => req.headers.get('authorization')?.match(/^Bearer (\$RCAnonymousID:[a-f0-9]{32})$/)?.[1];
+
 export async function appUnlock(req: Request, env: UnlockEnv, upstream: typeof fetch = fetch, now = Date.now()): Promise<Response> {
   if (!env.REVENUECAT_SECRET) return stop('REVENUECAT_SECRET_MISSING');
   if (env.APP_PURCHASES_ENABLED !== 'true') return stop('DW_STORE_NOT_SET_UP');
@@ -125,27 +155,18 @@ export async function appUnlock(req: Request, env: UnlockEnv, upstream: typeof f
       } });
     }
     if (req.method !== 'POST') return reply(405, { error: 'Method unavailable.' });
-    const id = req.headers.get('authorization')?.match(/^Bearer (\$RCAnonymousID:[a-f0-9]{32})$/)?.[1];
+    const id = buyerId(req);
     if (!id) return refused();
     if (!await takeSlot(env.DB, 'app-unlock-ip', await callerKey(req.headers), { max: 20, windowS: 3600 }, Math.floor(now / 1000)) ||
         !await takeSlot(env.DB, 'app-unlock-day', 'all', { max: 10000, windowS: 86400 }, Math.floor(now / 1000))) {
       return reply(429, { error: 'Purchases are busy. Please try again later.' });
     }
-    const get = (path: string) => upstream(`${RC}${path}`, {
-      headers: { Authorization: `Bearer ${env.REVENUECAT_SECRET}`, Accept: 'application/json' },
-      // Workers refuse redirect 'error' (TypeError on every call); 'manual' leaves a 3xx
-      // unfollowed and !ok, so it fails closed below.
-      signal: AbortSignal.timeout(10000), redirect: 'manual',
-    });
-    const customer = encodeURIComponent(id);
-    const [purchasesReply, productsReply] = await Promise.all([get(`/customers/${customer}/purchases?limit=1000`), get('/products?limit=1000')]);
+    const read = await readPurchases(id, env.REVENUECAT_SECRET, upstream);
     // Our key refused is never the buyer's fault: a named stop, not a refusal she can't fix.
-    if ([purchasesReply, productsReply].some(r => r.status === 401 || r.status === 403)) return stop('REVENUECAT_KEY_REJECTED');
-    if (purchasesReply.status === 404) return refused();
-    if (!purchasesReply.ok || !productsReply.ok) return reply(503, { error: 'Could not check your purchase. Please try again.' });
-    const [purchasesJson, productsJson] = await Promise.all([customerJson(purchasesReply), customerJson(productsReply)]);
-    if (record(purchasesJson).next_page || record(productsJson).next_page) return reply(503, { error: 'Could not check your purchase. Please try again.' });
-    const purchases = storePurchases(purchasesJson, productsJson);
+    if (read.state === 'key_rejected') return stop('REVENUECAT_KEY_REJECTED');
+    if (read.state === 'unknown') return refused();
+    if (read.state === 'unreadable') return reply(503, { error: 'Could not check your purchase. Please try again.' });
+    const purchases = read.purchases;
     const sandbox = env.APP_SANDBOX_PURCHASES === 'true';
     const bought = confirmedEntitlements(purchases, now, sandbox);
     // A Play review grant (lib/review-unlock.ts) adds entitlements only while its row, its window and RevenueCat all

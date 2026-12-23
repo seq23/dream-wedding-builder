@@ -1,25 +1,21 @@
-import { readFileSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
 import { expect, it } from 'vitest';
 import { planShare } from '@/lib/plan-share';
+import { anon, purchase, revenueCat, shareDb, shareEnv } from '../helpers/share-env';
 // @ts-expect-error standalone Node CLI also exports the replay for regression coverage
 import { previewOrigin, replayAppDay } from '../../scripts/load/app-day.mjs';
 
 it('replays the complete day through the real handler and SQL, detects read corruption, and cleans up', async () => {
-  const raw = new DatabaseSync(':memory:');
-  raw.exec(readFileSync('migrations/0009_plan_shares.sql', 'utf8'));
-  const statement = (sql: string, args: unknown[] = []) => ({
-    async run() { return { meta: { changes: Number(raw.prepare(sql).run(...args as never[]).changes) } }; },
-    async first() { return raw.prepare(sql).get(...args as never[]) as Record<string, unknown> ?? null; }
-  });
-  const db = { prepare(sql: string) { return { ...statement(sql), bind: (...args: unknown[]) => statement(sql, args) }; } };
+  const { raw, db } = shareDb();
+  const rc = revenueCat();
+  rc.buyers.set(anon(1), [purchase(1)]);
   let now = Date.parse('2026-11-11T06:00:00Z');
   let corrupt = false;
   const options = {
     origin: 'https://app-load-isolated.example.workers.dev',
+    buyer: anon(1),
     pause: async (ms: number) => { now += ms; },
     fetcher: async (url: string, init: RequestInit) => {
-      const result = await planShare(new Request(url, init), db, true, now);
+      const result = await planShare(new Request(url, init), shareEnv(db), rc.upstream, now);
       if (corrupt && init.method === 'GET' && result.status === 200) return Response.json({ ciphertext: 'damaged', revision: 1 });
       return result;
     }

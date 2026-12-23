@@ -204,16 +204,17 @@ export async function webUnlockCode(request: Request, env: WebUnlockEnv & { DOWN
   } catch { stop('WEB_UNLOCK_DB_UNAVAILABLE'); return json({ error: 'TRY_AGAIN' }, 503); }
 }
 
-/** The door's side (lib/app-unlock.ts): ['full_plan'] only while the switch is on, a live device row exists for this ID,
- * its web purchase is still ACTIVE (refunds close it), and RevenueCat shows a dated full_plan. Any failure is "none":
- * real store purchases are decided elsewhere, unchanged. */
-export async function webEntitlements(id: string, env: WebUnlockEnv, upstream: typeof fetch, now: number): Promise<'full_plan'[]> {
-  if (!webUnlockOpen(env) || !ANON_ID.test(id)) return [];
+/** The web purchase behind this phone: 'active' only while the switch is on, a live device row exists for this ID,
+ * its web purchase is still ACTIVE (refunds close it), and RevenueCat shows a dated full_plan.
+ * 'unchecked' = couldn't check, which is never "did not buy". */
+export type WebPurchase = { state: 'active'; purchase: string } | { state: 'none' | 'unchecked' };
+export async function webPurchase(id: string, env: WebUnlockEnv, upstream: typeof fetch, now: number): Promise<WebPurchase> {
+  if (!webUnlockOpen(env) || !ANON_ID.test(id)) return { state: 'none' };
   try {
     const idHash = await webIdHash(env.WEB_UNLOCK_SECRET!, id);
-    const row = await env.DB!.prepare(`SELECT d.expires_at FROM web_unlock_device d JOIN entitlements e ON e.id = d.entitlement_id
+    const row = await env.DB!.prepare(`SELECT e.id AS purchase FROM web_unlock_device d JOIN entitlements e ON e.id = d.entitlement_id
       WHERE d.id_hash = ? AND d.expires_at > ? AND e.status = 'ACTIVE' LIMIT 1`).bind(idHash, now).first();
-    if (!row) return [];
+    if (!row) return { state: 'none' };
     const res = await upstream(`${RC}/${encodeURIComponent(id)}/active_entitlements?limit=20`, {
       headers: { Authorization: `Bearer ${env.REVENUECAT_SECRET}`, Accept: 'application/json' }, signal: AbortSignal.timeout(8000), redirect: 'manual',
     });
@@ -223,8 +224,24 @@ export async function webEntitlements(id: string, env: WebUnlockEnv, upstream: t
       const item = (v ?? {}) as Record<string, unknown>;
       return item.entitlement_id === ENTITLEMENT_IDS.full_plan && typeof item.expires_at === 'number' && item.expires_at > now;
     });
-    return live ? ['full_plan'] : [];
-  } catch { stop('WEB_UNLOCK_DOOR_UNAVAILABLE'); return []; }
+    return live ? { state: 'active', purchase: String(row.purchase) } : { state: 'none' };
+  } catch { stop('WEB_UNLOCK_DOOR_UNAVAILABLE'); return { state: 'unchecked' }; }
+}
+
+/** The web purchase this phone unlocked that has since been refunded, or null. Anything unsure is null. */
+export async function refundedWebPurchase(id: string, env: WebUnlockEnv): Promise<string | null> {
+  if (!env.DB || !env.WEB_UNLOCK_SECRET || !ANON_ID.test(id)) return null;
+  try {
+    const idHash = await webIdHash(env.WEB_UNLOCK_SECRET, id);
+    const row = await env.DB.prepare(`SELECT e.id AS purchase FROM web_unlock_device d JOIN entitlements e ON e.id = d.entitlement_id
+      WHERE d.id_hash = ? AND e.status = 'REVOKED' LIMIT 1`).bind(idHash).first();
+    return row ? String(row.purchase) : null;
+  } catch { return null; }
+}
+
+/** The door's side (lib/app-unlock.ts). Anything but 'active' is "none": real store purchases are decided elsewhere. */
+export async function webEntitlements(id: string, env: WebUnlockEnv, upstream: typeof fetch, now: number): Promise<'full_plan'[]> {
+  return (await webPurchase(id, env, upstream, now)).state === 'active' ? ['full_plan'] : [];
 }
 
 /** Hourly cron: device rows abandoned mid-grant (expires_at 0 for over a day) and try counters older than a day.
