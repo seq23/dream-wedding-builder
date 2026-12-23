@@ -8,7 +8,7 @@ export function PromoCodeLinks() {
   return <section className="rounded-[12px] border border-charcoal/10 bg-white p-5 md:p-7 print:hidden" data-testid="promo-links">
     <h2 className="font-serif text-2xl md:text-3xl">Searching for a wedding promo code?</h2>
     <p className="mt-2 text-sm leading-6 text-charcoal/75">We don’t sell other companies’ codes. These pages say what we read about each one, and what our planner does for $0.</p>
-    <ul className="mt-2 grid gap-x-6 md:grid-cols-2">
+    <ul className="mt-3 grid gap-x-6 gap-y-3 md:grid-cols-2">
       {promoCodePages.map((page) => <li key={page.slug}><Link href={hrefFrom(PARENT_HOST, `/${page.slug}`)} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">{page.directoryLabel}</Link></li>)}
     </ul>
   </section>;
