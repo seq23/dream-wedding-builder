@@ -23,4 +23,5 @@ jobs:
       - name: Replay 3000 shared-plan opens and 1000 ciphertext writes
         env:
           APP_LOAD_PREVIEW_ORIGIN: ${{ inputs.preview_origin }}
+          APP_LOAD_BUYER_ID: ${{ secrets.APP_LOAD_BUYER_ID }}
         run: node scripts/load/app-day.mjs

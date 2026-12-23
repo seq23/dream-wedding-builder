@@ -81,7 +81,11 @@ cd ~/GitHub/boss-os && npm run -s vault:run -- sh -c \
 
 Set today: `STRIPE_SECRET_KEY` (vault `STRIPE_DWB_TEST_SECRET`), `DOWNLOAD_SIGNING_SECRET`
 (vault `DW_STAGING_DOWNLOAD_SIGNING_SECRET`), `ADMIN_SESSION_SECRET` (vault
-`DW_STAGING_ADMIN_SESSION_SECRET`). Never copy a production secret to staging.
+`DW_STAGING_ADMIN_SESSION_SECRET`). Never copy a production secret to staging, with one
+named exception: `REVENUECAT_SECRET` (vault `REVENUECAT_DW_V2_SECRET_KEY`). The app has one
+RevenueCat project, so the purchase check of plan sharing can only be proven against it. The
+check only reads (customers, purchases, products). Branch previews are staging versions, so they
+hold it too. To take it back: `npx wrangler secret delete REVENUECAT_SECRET --env staging`.
 
 ## The pattern for the next apps
 

@@ -79,6 +79,10 @@
 				"APP_ENV": "staging",
 				"STRIPE_MODE": "test",
 				"APP_BASE_URL": "https://dream-wedding-builder-staging.seq-taylor.workers.dev",
+				// Plan sharing is switched on here only, so its purchase check can be proven; production has no
+				// APP_SHARING_ENABLED and answers 503. Staging holds REVENUECAT_SECRET (docs/STAGING.md).
+				"APP_SHARING_ENABLED": "true",
+				"APP_PURCHASES_ENABLED": "true",
 				// Stripe TEST-mode prices (the DWB test account); production keeps its own.
 				"STRIPE_SEATING_CHART_MAKER_PRICE_ID": "price_1UbWWKLQYQp4nqlqn3YxXND2",
 				"STRIPE_BUDGET_SPREADSHEET_PRICE_ID": "price_1UbWWKLQYQp4nqlqZorMOW6m",
