@@ -36,7 +36,8 @@ type Changes = { meta?: { changes?: number } };
 type Share = { revision: number; expires_at: number; created_at: number | null; owner_hash: string | null; partner_hash: string | null; left_at: number | null };
 
 const held = async (db: ShareDB, id: string) =>
-  await db.prepare('SELECT revision, expires_at, created_at, owner_hash, partner_hash, left_at FROM app_plan_shares WHERE id = ?').bind(id).first() as Share | null;
+  await db.prepare(`SELECT s.revision, s.expires_at, k.created_at, k.owner_hash, k.partner_hash, k.left_at
+    FROM app_plan_shares s LEFT JOIN app_share_secrets k ON k.share_id = s.id WHERE s.id = ?`).bind(id).first() as Share | null;
 
 /** Whose secret this is; null for a missing, wrong or left partner's secret. */
 async function role(req: Request, row: Share): Promise<'owner' | 'partner' | 'left' | null> {
@@ -53,8 +54,8 @@ async function role(req: Request, row: Share): Promise<'owner' | 'partner' | 'le
 async function spend(db: ShareDB, id: string | null, write: boolean, now: number): Promise<boolean> {
   const day = new Date(now).toISOString().slice(0, 10);
   if (id) {
-    const own = await db.prepare(`UPDATE app_plan_shares SET used = CASE WHEN used_day = ?1 THEN used + 1 ELSE 1 END, used_day = ?1
-      WHERE id = ?2 AND (used_day IS NOT ?1 OR used < ?3)`).bind(day, id, SHARE_DAY_LIMIT).run() as Changes;
+    const own = await db.prepare(`UPDATE app_share_secrets SET used = CASE WHEN used_day = ?1 THEN used + 1 ELSE 1 END, used_day = ?1
+      WHERE share_id = ?2 AND (used_day IS NOT ?1 OR used < ?3)`).bind(day, id, SHARE_DAY_LIMIT).run() as Changes;
     if (own.meta?.changes !== 1) return false;
   }
   const all = await db.prepare(`INSERT INTO app_share_capacity(day, requests, writes) VALUES (?1, 1, ?2)
@@ -89,20 +90,25 @@ async function create(req: Request, env: ShareEnv, db: ShareDB, body: { cipherte
   const results = await db.batch([
     // "End the old share and invite again": the lost link stops working in the same transaction.
     ...(replace ? same.flatMap(hash => [
+      db.prepare('DELETE FROM app_share_secrets WHERE share_id IN (SELECT share_id FROM app_share_owners WHERE purchase_hash = ?)').bind(hash),
       db.prepare('DELETE FROM app_plan_shares WHERE id IN (SELECT share_id FROM app_share_owners WHERE purchase_hash = ?)').bind(hash),
       db.prepare('DELETE FROM app_share_owners WHERE purchase_hash = ?').bind(hash),
     ]) : []),
     db.prepare(`INSERT INTO app_share_owners(purchase_hash, share_id) VALUES (?1, ?2)
       ON CONFLICT(purchase_hash) DO UPDATE SET share_id = excluded.share_id
       WHERE NOT EXISTS (SELECT 1 FROM app_plan_shares s WHERE s.id = app_share_owners.share_id AND s.expires_at > ?3)`).bind(key, created, now),
-    db.prepare(`INSERT INTO app_plan_shares(id, ciphertext, revision, expires_at, owner_hash, created_at)
-      SELECT ?1, ?2, 1, ?3, ?5, ?6 WHERE EXISTS (SELECT 1 FROM app_share_owners WHERE purchase_hash = ?4 AND share_id = ?1)`).bind(created, body.ciphertext, now + SHARE_LIFE_MS, key, ownerHash, now),
+    db.prepare(`INSERT INTO app_plan_shares(id, ciphertext, revision, expires_at)
+      SELECT ?1, ?2, 1, ?3 WHERE EXISTS (SELECT 1 FROM app_share_owners WHERE purchase_hash = ?4 AND share_id = ?1)`).bind(created, body.ciphertext, now + SHARE_LIFE_MS, key),
+    // Who may touch it sits beside the share (migration 0020); written only when the share was.
+    db.prepare(`INSERT INTO app_share_secrets(share_id, owner_hash, created_at)
+      SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT 1 FROM app_plan_shares WHERE id = ?1)`).bind(created, ownerHash, now),
   ]);
   return results[results.length - 1]?.meta?.changes === 1 ? reply(201, { id: created, revision: 1, secret }) : alreadyShared();
 }
 
 const end = (db: ShareDB, id: string) => db.batch([
   db.prepare('DELETE FROM app_plan_shares WHERE id = ?').bind(id),
+  db.prepare('DELETE FROM app_share_secrets WHERE share_id = ?').bind(id),
   db.prepare('DELETE FROM app_share_owners WHERE share_id = ?').bind(id),
 ]);
 
@@ -138,8 +144,9 @@ async function join(db: ShareDB, id: string, row: Share, now: number) {
   if (!(Number(row.created_at) + SHARE_INVITE_MS > now)) return tooOld();
   if (!(await spend(db, id, true, now))) return limited();
   const secret = random();
-  const taken = await db.prepare('UPDATE app_plan_shares SET partner_hash = ?, joined_at = ? WHERE id = ? AND partner_hash IS NULL AND expires_at > ?')
-    .bind(await sha256(secret), now, id, now).run() as Changes;
+  const taken = await db.prepare(`UPDATE app_share_secrets SET partner_hash = ?1, joined_at = ?2 WHERE share_id = ?3 AND partner_hash IS NULL
+    AND EXISTS (SELECT 1 FROM app_plan_shares WHERE id = ?3 AND expires_at > ?2)`)
+    .bind(await sha256(secret), now, id).run() as Changes;
   return taken.meta?.changes === 1 ? reply(201, { secret, revision: row.revision }) : linkUsed();
 }
 
@@ -152,7 +159,7 @@ async function stop(req: Request, db: ShareDB, id: string, now: number) {
   const who = await role(req, row);
   if (who === 'owner') { await end(db, id); return reply(200, { ok: true }); }
   if (!who) return notOwner();
-  if (who === 'partner') await db.prepare('UPDATE app_plan_shares SET left_at = ? WHERE id = ?').bind(now, id).run();
+  if (who === 'partner') await db.prepare('UPDATE app_share_secrets SET left_at = ? WHERE share_id = ?').bind(now, id).run();
   return reply(200, { ok: true, left: true });
 }
 
@@ -250,6 +257,9 @@ export async function purgeExpiredShares(db: LimitDB, now = Date.now()) {
   // Before migration 0019 there is no owner table: nothing to tidy, and the sweep above has already run.
   if (await table('app_share_owners')) {
     await db.prepare('DELETE FROM app_share_owners WHERE share_id NOT IN (SELECT id FROM app_plan_shares)').run();
+  }
+  if (await table('app_share_secrets')) {
+    await db.prepare('DELETE FROM app_share_secrets WHERE share_id NOT IN (SELECT id FROM app_plan_shares)').run();
   }
   return { deleted: result.meta?.changes ?? 0 };
 }

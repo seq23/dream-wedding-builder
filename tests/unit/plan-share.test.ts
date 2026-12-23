@@ -89,6 +89,7 @@ it('retention sweep removes expired ciphertext without any new request and keeps
   raw.prepare('INSERT INTO app_share_capacity VALUES (?, 1, 1)').run('2026-11-08');
   expect(await purgeExpiredShares(db(), now)).toEqual({ deleted: 1 });
   expect(raw.prepare('SELECT id FROM app_plan_shares').all()).toEqual([{ id: live.id }]);
+  expect(raw.prepare('SELECT share_id FROM app_share_secrets').all()).toEqual([{ share_id: live.id }]);
   expect(raw.prepare('SELECT day FROM app_share_capacity').all()).toEqual([{ day: '2026-11-11' }]);
 });
 
@@ -105,8 +106,12 @@ const join = async (id: string, at = now) => {
   return { status: res.status, ...(await res.json() as { secret?: string; code?: string }) };
 };
 const counters = () => raw.prepare('SELECT requests, writes FROM app_share_capacity').get();
-const used = (id: string) => raw.prepare('SELECT used FROM app_plan_shares WHERE id = ?').get(id)?.used;
-const stored = () => raw.prepare('SELECT count(*) AS n FROM app_plan_shares').get()?.n;
+const used = (id: string) => raw.prepare('SELECT used FROM app_share_secrets WHERE share_id = ?').get(id)?.used;
+const stored = () => {
+  const n = raw.prepare('SELECT count(*) AS n FROM app_plan_shares').get()?.n;
+  expect(raw.prepare('SELECT count(*) AS n FROM app_share_secrets').get()?.n, 'no share keeps another share\u2019s secrets behind').toBe(n);
+  return n;
+};
 
 it('the first phone to join gets its own secret; the next is told the link is used; two at once, one wins', async () => {
   const owner = await create();
@@ -117,8 +122,8 @@ it('the first phone to join gets its own secret; the next is told the link is us
   const other = await create();
   const both = await Promise.all([join(other.id), join(other.id)]);
   expect(both.map(r => r.status).sort()).toEqual([201, 409]);
-  expect(JSON.stringify(raw.prepare('SELECT * FROM app_plan_shares').all())).not.toContain(first.secret);
-  expect(JSON.stringify(raw.prepare('SELECT * FROM app_plan_shares').all())).not.toContain(owner.secret);
+  expect(JSON.stringify([raw.prepare('SELECT * FROM app_plan_shares').all(), raw.prepare('SELECT * FROM app_share_secrets').all()])).not.toContain(first.secret);
+  expect(JSON.stringify([raw.prepare('SELECT * FROM app_plan_shares').all(), raw.prepare('SELECT * FROM app_share_secrets').all()])).not.toContain(owner.secret);
 });
 it('an invite can be joined until the seventh day ends, not after', async () => {
   const early = await create(); const late = await create();
@@ -178,7 +183,7 @@ it('made-up ids and wrong secrets spend neither the day\'s allowance nor the sha
 });
 it('one share has its own daily ceiling, which reopens the next day', async () => {
   const busy = await create(); const quiet = await create();
-  raw.prepare('UPDATE app_plan_shares SET used = ?, used_day = ? WHERE id = ?').run(SHARE_DAY_LIMIT - 1, '2026-11-11', busy.id);
+  raw.prepare('UPDATE app_share_secrets SET used = ?, used_day = ? WHERE share_id = ?').run(SHARE_DAY_LIMIT - 1, '2026-11-11', busy.id);
   expect((await ask('GET', { id: busy.id, secret: busy.secret })).status).toBe(200);
   const before = counters();
   expect((await ask('GET', { id: busy.id, secret: busy.secret })).status).toBe(429);
@@ -197,7 +202,7 @@ it('Stop still works when every allowance is used up, and keeps a per-connection
   for (let i = 0; i < SHARE_IP_LIMIT.max; i++) await ask('GET', { id: 'f'.repeat(64) });
   expect((await ask('GET', { id: owner.id, secret: owner.secret })).status).toBe(429);
   raw.prepare('UPDATE app_share_capacity SET requests = ?, writes = ?').run(SHARE_DAILY_REQUESTS, SHARE_DAILY_WRITES);
-  raw.prepare('UPDATE app_plan_shares SET used = ?, used_day = ?').run(SHARE_DAY_LIMIT, '2026-11-11');
+  raw.prepare('UPDATE app_share_secrets SET used = ?, used_day = ?').run(SHARE_DAY_LIMIT, '2026-11-11');
   expect((await ask('DELETE', { id: owner.id, secret: owner.secret })).status).toBe(200);
   expect(stored()).toBe(0);
   for (let i = 1; i < SHARE_STOP_LIMIT.max; i++) expect((await ask('DELETE', { id: owner.id })).status).toBe(200);

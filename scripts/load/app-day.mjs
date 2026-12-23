@@ -26,7 +26,8 @@ export function ciphertextFor(revision) {
 }
 /** Test shares that end in a day. Only the hashes of the secrets are written. */
 export const seedSql = (shares, now) => shares.map(({ id, owner }) =>
-  `INSERT INTO app_plan_shares (id, ciphertext, revision, expires_at, owner_hash, created_at) VALUES ('${id}', '${ciphertextFor(1)}', 1, ${now + 86400000}, '${createHash('sha256').update(owner).digest('hex')}', ${now});`,
+  `INSERT INTO app_plan_shares (id, ciphertext, revision, expires_at) VALUES ('${id}', '${ciphertextFor(1)}', 1, ${now + 86400000});\n`
+  + `INSERT INTO app_share_secrets (share_id, owner_hash, created_at) VALUES ('${id}', '${createHash('sha256').update(owner).digest('hex')}', ${now});`,
 ).join('\n');
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -98,7 +99,7 @@ export async function proveLimits({ share, query, ...options }) {
     if (before !== after) throw Error(`Refused requests moved the daily counter: ${before} -> ${after}`);
     // One open stamps the share with the server's own day; then its count is moved to 299.
     await call('GET', 200, { id: share.id, secret: share.owner });
-    await query(`UPDATE app_plan_shares SET used = 299 WHERE id = '${share.id}'`);
+    await query(`UPDATE app_share_secrets SET used = 299 WHERE share_id = '${share.id}'`);
     await call('GET', 200, { id: share.id, secret: share.owner });
     await call('GET', 429, { id: share.id, secret: share.owner });
   } finally {
