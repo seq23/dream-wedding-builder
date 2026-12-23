@@ -43,7 +43,7 @@
     "priority_topics": 7
   },
   "action": {
-    "label": "Open the free wedding planner (free with your email)",
+    "label": "Open the free wedding planner (no account needed)",
     "url": "https://weddingplannerfree.com/free-wedding-planner"
   },
   "allowed_link_targets": [
