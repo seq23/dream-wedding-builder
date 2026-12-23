@@ -139,6 +139,7 @@ it('nothing is read, written or renewed without one of the two secrets', async (
 });
 it('a partner cannot delete: leaving ends only their access, and the used link stays used', async () => {
   const owner = await create();
+  const buyer = anon(buyers);
   const partner = (await join(owner.id)).secret!;
   const state = async () => (await ask('GET', { id: owner.id, secret: owner.secret })).headers.get('x-share-partner');
   expect(await state()).toBe('joined');
@@ -150,7 +151,13 @@ it('a partner cannot delete: leaving ends only their access, and the used link s
   expect((await ask('PUT', { id: owner.id, secret: partner, body: { ciphertext: cipher, revision: 1 } })).status).toBe(404);
   expect((await ask('DELETE', { id: owner.id, secret: partner })).status).toBe(200); // a retry of Leave
   expect((await join(owner.id)).status).toBe(409);
-  expect((await ask('DELETE', { id: owner.id, secret: owner.secret })).status).toBe(200);
+  // The place is free for a new link (new id), which replaces the old share.
+  const next = await ask('POST', { buyer, body: { ciphertext: cipher, replace: true } });
+  expect(next.status).toBe(201);
+  const fresh = await next.json() as { id: string; secret: string };
+  expect((await join(fresh.id)).status).toBe(201);
+  expect((await ask('GET', { id: owner.id, secret: owner.secret })).status).toBe(404);
+  expect((await ask('DELETE', { id: fresh.id, secret: fresh.secret })).status).toBe(200);
   expect(stored()).toBe(0);
   expect((await ask('DELETE', { id: owner.id, secret: owner.secret })).status).toBe(200); // a retry of Stop
 });
