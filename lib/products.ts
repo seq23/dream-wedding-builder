@@ -1,4 +1,5 @@
 import catalog from '@/data/products/product_catalog.json';
+import downloads from '@/product-builds/manifests/download_manifest.json';
 
 export type ProductPreview = { src: string; title: string; caption: string; alt: string };
 export type ProductInventory = { pdf: string; workbook: string; sheets: string[]; formula_count: number; extra: string[] };
@@ -54,9 +55,21 @@ export const products = catalog.products
 export const bookKitProducts = catalog.products
   .filter((product) => (product as { kind?: string }).kind === 'book_kit') as unknown as GovernedProduct[];
 
-export const suite = catalog.products.find(
+const suiteRow = catalog.products.find(
   (product) => product.id === 'operations-suite'
-) as unknown as SuiteProduct;
+) as unknown as Omit<SuiteProduct, 'standalone_value' | 'savings'>;
+
+// The suite also delivers files this shop sells on their own (the Day-of Handoff and Cue Pack). Which ones is read
+// from the release files (same checksum in both), so adding a sold file to the suite adds it to the comparison.
+const suiteFiles = new Set(downloads.products.find((row) => row.product_id === 'operations-suite')!.files.map((file) => file.sha256));
+export const suitePacks = bookKitProducts.filter((kit) =>
+  downloads.products.find((row) => row.product_id === kit.id)?.files.some((file) => suiteFiles.has(file.sha256)));
+export const suiteCompared = ['the four tools', ...suitePacks.map((pack) => pack.name)].join(' and ');
+
+// The comparison and the saving are worked out from the prices above, never typed:
+// a typed pair goes on claiming the old saving after a price changes.
+const separately = [...products, ...suitePacks].reduce((sum, product) => sum + product.price, 0);
+export const suite: SuiteProduct = { ...suiteRow, standalone_value: separately, savings: separately - suiteRow.price };
 
 export const governedProducts: GovernedProduct[] = [...products, suite, ...bookKitProducts];
 

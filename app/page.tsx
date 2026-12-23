@@ -5,7 +5,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import { BinderTabs } from '@/components/BinderTabs';
 import { PLANNER_ROUTE } from '@/lib/planner-seed';
-import { products, suite, supportEmail } from '@/lib/products';
+import { products, suite, suiteCompared, suitePacks, supportEmail } from '@/lib/products';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SiteDefinition } from '@/components/seo/SiteDefinition';
 import { homeSchemaNodes, ogImages, ogImageUrl, siteHome } from '@/lib/site-home';
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
 
 const checklist = products.find((p) => p.id === 'checklist-pdf')!;
 const seating = products.find((p) => p.id === 'seating-chart-maker')!;
-const bundleSeparate = products.reduce((sum, p) => sum + p.price, 0);
-const bundleSavings = bundleSeparate - suite.price;
+const bundleSeparate = suite.standalone_value;
+const bundleSavings = suite.savings;
 
 const trust = [
   ['Files right after you pay','Your files open on the page after payment and are emailed to you.'],
@@ -129,10 +129,10 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
   </section>
 
   <section data-testid="bundle" className="overflow-hidden rounded-[12px] bg-charcoal text-linen shadow-soft"><div className="grid lg:grid-cols-[.9fr_1.1fr]"><div className="p-7 md:p-10 lg:p-12"><p className="inline-flex rounded-full bg-coral px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-midnight">Bundle — save ${bundleSavings}</p><h2 className="mt-5 font-serif text-5xl md:text-6xl">{suite.name}: all four tools for ${suite.price}</h2>
-    <table className="mt-6 w-full max-w-md text-sm"><tbody>{products.map((p) => <tr key={p.id} className="border-b border-linen/15"><td className="py-2 text-linen/85">{p.name}</td><td className="py-2 text-right text-linen/85">${p.price}</td></tr>)}
+    <table className="mt-6 w-full max-w-md text-sm"><tbody>{[...products, ...suitePacks].map((p) => <tr key={p.id} className="border-b border-linen/15"><td className="py-2 text-linen/85">{p.name}</td><td className="py-2 text-right text-linen/85">${p.price}</td></tr>)}
       <tr className="border-b border-linen/15"><td className="py-2 text-linen/60">Bought separately</td><td className="py-2 text-right text-linen/60 line-through">${bundleSeparate}</td></tr>
       <tr><td className="py-2 font-bold">Bundle price</td><td className="py-2 text-right text-xl font-bold">${suite.price}</td></tr></tbody></table>
-    <p className="mt-3 font-bold text-coral">You save ${bundleSavings} ({Math.round((bundleSavings / bundleSeparate) * 100)}%) against buying the four tools one at a time.</p>
+    <p className="mt-3 font-bold text-coral">You save ${bundleSavings} ({Math.round((bundleSavings / bundleSeparate) * 100)}%) against buying {suiteCompared} one at a time.</p>
     <div className="mt-8 max-w-md"><CheckoutButton sku={suite.sku} price={suite.price} label={`Get the ${suite.name} — $${suite.price}`} productName={suite.name}/></div><p className="mt-3 text-sm text-linen/55">One-time payment • Files right after you pay • No subscription</p></div><div className="relative min-h-[420px] lg:min-h-full"><Image src="/product-images/operations-suite.png" alt="All four planning tools included in the $39 Dream Wedding Operations Suite" fill sizes="(max-width:1024px) 100vw, 55vw" className="bg-ivory object-contain"/></div></div></section>
 
   <section className="grid gap-8 lg:grid-cols-[1.35fr_.65fr]">
