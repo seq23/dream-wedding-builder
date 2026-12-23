@@ -214,7 +214,7 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'The coupon sites promocodes.com and shopper.com', saw: 'they list offers that Appy Couple’s own pages do not show, so we repeat none' }
     ] },
     faqs: [
-      { question: 'Is there a Appy Couple promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list Appy Couple codes, and we are not affiliated with Appy Couple. We looked and found none published by Appy Couple on 22 Dec 2026.' },
+      { question: 'Is there an Appy Couple promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list Appy Couple codes, and we are not affiliated with Appy Couple. We looked and found none published by Appy Couple on 22 Dec 2026.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
     ]
   },
