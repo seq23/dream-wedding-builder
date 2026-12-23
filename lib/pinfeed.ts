@@ -4,7 +4,7 @@ import pinQueue from '@/data/pinterest/queue.json';
 import boardsConfig from '@/data/pinterest/boards.json';
 import { lastmodFor } from '@/lib/lastmod';
 import { pinBoards, pinDescription, pinTitle, type PinBoard } from '@/lib/pinboards.mjs';
-import { chicagoDate, dueVariants, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
+import { chicagoDate, dueVariants, heldByPause, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
 
 // Pinterest RSS feed for weddingplannerfree.com (owner-approved 16 Oct 2026).
 // Canonical URL: https://weddingplannerfree.com/pinfeed.xml (/pinfeed answers too).
@@ -80,7 +80,7 @@ function itemXml(entry: FeedEntry): string {
 /** Drip variants and question pins due at `now` (America/Chicago date) for one board's feed, newest first. */
 export function releasedVariants(now: Date = new Date(), board: PinBoard = boards.MAIN_BOARD): PinVariant[] {
   const all = [...queue.variants, ...(queue.questions ?? [])];
-  const mine = all.filter((v) => boards.inFeed(board, boards.boardFor(v.path, v.title), v.release_date));
+  const mine = all.filter((v) => !heldByPause(queue.config, v.release_date) && boards.inFeed(board, boards.boardFor(v.path, v.title), v.release_date));
   return dueVariants(mine, chicagoDate(now), queue.config.max_feed_items);
 }
 

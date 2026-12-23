@@ -1,7 +1,8 @@
 {
-  "_comment": "Pinterest daily drip queue (owner-approved 16 Oct 2026). config.pins_per_day is THE release rate. The feed (lib/pinfeed.ts) shows the 6 launch items plus every variant whose release_date <= today in America/Chicago, newest config.max_feed_items, filtered at request time on the Worker - no deploy per day. Written by scripts/pinterest/pin_queue.mjs (weekly: .github/workflows/pinterest-drip.yml); guarded by tests/unit/pinqueue.test.ts.",
+  "_comment": "Pinterest daily drip queue (owner-approved 16 Oct 2026). config.pins_per_day is THE release rate. The feed (lib/pinfeed.ts) shows the 6 launch items plus every variant whose release_date <= today in America/Chicago, newest config.max_feed_items, filtered at request time on the Worker - no deploy per day. Written by scripts/pinterest/pin_queue.mjs (weekly: .github/workflows/pinterest-drip.yml); guarded by tests/unit/pinqueue.test.ts. config.paused_from (YYYY-MM-DD) pauses the drip: no pin dated on or after it is released and scripts/pinterest/pin_queue.mjs dates and pins nothing. Held pins carry no date, so taking the line out releases nothing; the next run of pinterest-drip.yml dates them config.pins_per_day a day from the next day.",
   "config": {
     "pins_per_day": 3,
+    "paused_from": "2026-12-23",
     "timezone": "America/Chicago",
     "launch_date": "2026-10-16",
     "drip_start": "2026-10-17",
@@ -6596,7 +6597,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-24"
+      "release_date": null
     },
     {
       "id": "wedding-cost-per-guest-01",
@@ -6723,7 +6724,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-18"
+      "release_date": null
     },
     {
       "id": "wedding-cost-per-guest-03",
@@ -6785,7 +6786,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-24"
+      "release_date": null
     },
     {
       "id": "guides-rehearsal-dinner-timeline-08",
@@ -7903,7 +7904,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": null
     },
     {
       "id": "guides-wedding-day-timeline-17",
@@ -7964,7 +7965,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": null
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-16",
@@ -8089,7 +8090,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-18",
@@ -8463,7 +8464,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-30"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-19",
@@ -8712,7 +8713,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-29"
+      "release_date": null
     },
     {
       "id": "guides-elopement-planning-checklist-19",
@@ -8774,7 +8775,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-20",
@@ -8836,7 +8837,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-29"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-20",
@@ -8899,7 +8900,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-29"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-21",
@@ -8961,7 +8962,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-21",
@@ -9024,7 +9025,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-05"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-21",
@@ -9087,7 +9088,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": null
     },
     {
       "id": "guides-bridal-shower-checklist-14",
@@ -9834,7 +9835,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-09"
+      "release_date": null
     },
     {
       "id": "guides-wedding-rehearsal-timeline-29",
@@ -10020,7 +10021,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-04"
+      "release_date": null
     },
     {
       "id": "guides-day-of-coordinator-checklist-39",
@@ -10082,7 +10083,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-09"
+      "release_date": null
     },
     {
       "id": "guides-rehearsal-dinner-timeline-31",
@@ -10144,7 +10145,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-15"
+      "release_date": null
     },
     {
       "id": "guides-wedding-emergency-kit-32",
@@ -10207,7 +10208,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-03"
+      "release_date": null
     },
     {
       "id": "guides-wedding-planning-timeline-27",
@@ -10330,7 +10331,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-02"
+      "release_date": null
     },
     {
       "id": "products-operations-suite-37",
@@ -10393,7 +10394,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-03"
+      "release_date": null
     },
     {
       "id": "guides-bridal-shower-checklist-18",
@@ -10455,7 +10456,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-11"
+      "release_date": null
     },
     {
       "id": "guides-day-of-coordinator-checklist-40",
@@ -10518,7 +10519,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-13"
+      "release_date": null
     },
     {
       "id": "guides-rehearsal-dinner-timeline-32",
@@ -10579,7 +10580,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-20"
+      "release_date": null
     },
     {
       "id": "guides-wedding-emergency-kit-33",
@@ -10641,7 +10642,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-10"
+      "release_date": null
     },
     {
       "id": "guides-wedding-planning-timeline-28",
@@ -10704,7 +10705,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-02"
+      "release_date": null
     },
     {
       "id": "guides-wedding-rehearsal-timeline-31",
@@ -10766,7 +10767,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-04"
+      "release_date": null
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-25",
@@ -10828,7 +10829,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": null
     },
     {
       "id": "products-checklist-pdf-24",
@@ -10891,7 +10892,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-01"
+      "release_date": null
     },
     {
       "id": "products-operations-suite-38",
@@ -10953,7 +10954,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-11"
+      "release_date": null
     },
     {
       "id": "guides-bridal-shower-checklist-19",
@@ -11014,7 +11015,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-18"
+      "release_date": null
     },
     {
       "id": "guides-day-of-coordinator-checklist-41",
@@ -11076,7 +11077,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-18"
+      "release_date": null
     },
     {
       "id": "guides-wedding-emergency-kit-34",
@@ -11139,7 +11140,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-16"
+      "release_date": null
     },
     {
       "id": "guides-wedding-planning-timeline-29",
@@ -11201,7 +11202,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-04"
+      "release_date": null
     },
     {
       "id": "guides-wedding-day-timeline-22",
@@ -11263,7 +11264,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-02"
+      "release_date": null
     },
     {
       "id": "guides-wedding-rehearsal-timeline-32",
@@ -11324,7 +11325,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-10"
+      "release_date": null
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-26",
@@ -11386,7 +11387,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-03"
+      "release_date": null
     },
     {
       "id": "products-checklist-pdf-25",
@@ -11449,7 +11450,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-06"
+      "release_date": null
     },
     {
       "id": "products-operations-suite-39",
@@ -11512,7 +11513,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-17"
+      "release_date": null
     },
     {
       "id": "guides-wedding-planning-timeline-30",
@@ -11575,7 +11576,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-10"
+      "release_date": null
     },
     {
       "id": "guides-wedding-day-timeline-23",
@@ -11638,7 +11639,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-06"
+      "release_date": null
     },
     {
       "id": "guides-wedding-emergency-kit-35",
@@ -11701,7 +11702,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-22"
+      "release_date": null
     },
     {
       "id": "guides-wedding-rehearsal-timeline-33",
@@ -11764,7 +11765,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-16"
+      "release_date": null
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-27",
@@ -11825,7 +11826,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-11"
+      "release_date": null
     },
     {
       "id": "products-checklist-pdf-26",
@@ -11888,7 +11889,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": null
     },
     {
       "id": "products-operations-suite-40",
@@ -11950,7 +11951,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-24"
+      "release_date": null
     },
     {
       "id": "guides-elopement-planning-checklist-22",
@@ -12012,7 +12013,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-06"
+      "release_date": null
     },
     {
       "id": "guides-wedding-planning-timeline-31",
@@ -12075,7 +12076,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-16"
+      "release_date": null
     },
     {
       "id": "guides-wedding-day-timeline-24",
@@ -12137,7 +12138,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-09"
+      "release_date": null
     },
     {
       "id": "guides-wedding-rehearsal-timeline-34",
@@ -12198,7 +12199,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-23"
+      "release_date": null
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-28",
@@ -12260,7 +12261,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-17"
+      "release_date": null
     },
     {
       "id": "products-checklist-pdf-27",
@@ -12322,7 +12323,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-13"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-22",
@@ -12384,7 +12385,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-05"
+      "release_date": null
     },
     {
       "id": "guides-elopement-planning-checklist-23",
@@ -12445,7 +12446,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-08"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-22",
@@ -12507,7 +12508,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-31"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-22",
@@ -12569,7 +12570,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-05"
+      "release_date": null
     },
     {
       "id": "guides-wedding-planning-timeline-32",
@@ -12632,7 +12633,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-22"
+      "release_date": null
     },
     {
       "id": "guides-wedding-day-timeline-25",
@@ -12695,7 +12696,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-15"
+      "release_date": null
     },
     {
       "id": "guides-wedding-seating-chart-accessibility-29",
@@ -12757,7 +12758,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-23"
+      "release_date": null
     },
     {
       "id": "products-checklist-pdf-28",
@@ -12819,7 +12820,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-17"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-23",
@@ -12882,7 +12883,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-07"
+      "release_date": null
     },
     {
       "id": "guides-elopement-planning-checklist-24",
@@ -12943,7 +12944,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-13"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-23",
@@ -13004,7 +13005,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-07"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-23",
@@ -13065,7 +13066,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-07"
+      "release_date": null
     },
     {
       "id": "guides-wedding-day-timeline-26",
@@ -13126,7 +13127,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-20"
+      "release_date": null
     },
     {
       "id": "products-checklist-pdf-29",
@@ -13189,7 +13190,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-23"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-24",
@@ -13251,7 +13252,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-12"
+      "release_date": null
     },
     {
       "id": "guides-elopement-planning-checklist-25",
@@ -13313,7 +13314,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-15"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-24",
@@ -13374,7 +13375,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-12"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-24",
@@ -13436,7 +13437,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-12"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-25",
@@ -13498,7 +13499,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": null
     },
     {
       "id": "guides-elopement-planning-checklist-26",
@@ -13559,7 +13560,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-20"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-25",
@@ -13621,7 +13622,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-25",
@@ -13683,7 +13684,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-14"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-26",
@@ -13745,7 +13746,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-19"
+      "release_date": null
     },
     {
       "id": "guides-elopement-planning-checklist-27",
@@ -13806,7 +13807,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-22"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-26",
@@ -13867,7 +13868,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-19"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-26",
@@ -13929,7 +13930,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-19"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-27",
@@ -13992,7 +13993,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-21"
+      "release_date": null
     },
     {
       "id": "guides-courthouse-wedding-checklist-27",
@@ -14054,7 +14055,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-21"
+      "release_date": null
     },
     {
       "id": "guides-destination-wedding-checklist-27",
@@ -14115,7 +14116,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2027-01-21"
+      "release_date": null
     },
     {
       "id": "printable-wedding-checklist-28",
@@ -14362,7 +14363,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-24"
+      "release_date": null
     },
     {
       "id": "name-change-after-marriage-01",
@@ -14487,7 +14488,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-26"
+      "release_date": null
     },
     {
       "id": "products-closeout-kit-01",
@@ -14612,7 +14613,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-26"
+      "release_date": null
     },
     {
       "id": "products-contract-red-flag-pack-01",
@@ -14736,7 +14737,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": null
     },
     {
       "id": "products-day-of-handoff-pack-01",
@@ -14859,7 +14860,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": null
     },
     {
       "id": "wedding-alcohol-calculator-01",
@@ -14983,7 +14984,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-27"
+      "release_date": null
     },
     {
       "id": "wedding-contract-checklist-01",
@@ -15045,7 +15046,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-23"
+      "release_date": null
     },
     {
       "id": "wedding-contract-checklist-02",
@@ -15107,7 +15108,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-28"
+      "release_date": null
     },
     {
       "id": "wedding-mc-script-01",
@@ -15168,7 +15169,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-23"
+      "release_date": null
     },
     {
       "id": "wedding-mc-script-02",
@@ -15230,7 +15231,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-28"
+      "release_date": null
     },
     {
       "id": "wedding-vendor-tipping-guide-01",
@@ -15292,7 +15293,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-23"
+      "release_date": null
     },
     {
       "id": "wedding-vendor-tipping-guide-02",
@@ -15355,7 +15356,7 @@
           "brand": "Dream Wedding"
         }
       },
-      "release_date": "2026-12-28"
+      "release_date": null
     },
     {
       "id": "catholic-wedding-planning-checklist-01",
@@ -15433,7 +15434,7 @@
       "art": "/pinterest/topic-art/planning-timeline-v4-2.jpg",
       "topic": "planning-timeline",
       "generation": "dw-v3",
-      "release_date": "2026-12-24",
+      "release_date": null,
       "image": {
         "path": "/pinterest/drip/catholic-wedding-planning-checklist-02.jpg",
         "type": "image/jpeg",
@@ -15558,7 +15559,7 @@
       "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-24",
+      "release_date": null,
       "image": {
         "path": "/pinterest/drip/chinese-tea-ceremony-wedding-checklist-02.jpg",
         "type": "image/jpeg",
@@ -15683,7 +15684,7 @@
       "art": "/pinterest/topic-art/planning-timeline-v4-2.jpg",
       "topic": "planning-timeline",
       "generation": "dw-v3",
-      "release_date": "2026-12-25",
+      "release_date": null,
       "image": {
         "path": "/pinterest/drip/hindu-wedding-timeline-and-checklist-02.jpg",
         "type": "image/jpeg",
@@ -15807,7 +15808,7 @@
       "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-25",
+      "release_date": null,
       "image": {
         "path": "/pinterest/drip/jewish-wedding-planning-checklist-02.jpg",
         "type": "image/jpeg",
@@ -15932,7 +15933,7 @@
       "art": "/pinterest/topic-art/planning-timeline-v4-4.jpg",
       "topic": "planning-timeline",
       "generation": "dw-v3",
-      "release_date": "2026-12-25",
+      "release_date": null,
       "image": {
         "path": "/pinterest/drip/mexican-wedding-traditions-checklist-02.jpg",
         "type": "image/jpeg",
@@ -16056,7 +16057,7 @@
       "art": "/pinterest/topic-art/checklist-v4-2.jpg",
       "topic": "checklist",
       "generation": "dw-v3",
-      "release_date": "2026-12-26",
+      "release_date": null,
       "image": {
         "path": "/pinterest/drip/nikah-wedding-planning-checklist-02.jpg",
         "type": "image/jpeg",
