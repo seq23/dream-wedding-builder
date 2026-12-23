@@ -18,7 +18,7 @@ const separately = products.reduce((sum, p) => sum + p.price, 0);
 const saving = separately - suite.price;
 
 // What a reader sees: tags and React's text-node comments removed.
-const text = (node: React.ReactElement) => renderToStaticMarkup(node).replace(/<!-- -->/g, '').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const text = (node: React.ReactElement) => renderToStaticMarkup(node).replace(/<!-- -->/g, '').replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 describe('the suite saving is the tool prices minus the suite price', () => {
   it('matches the live price list', () => {
