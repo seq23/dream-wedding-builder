@@ -4,10 +4,13 @@ on:
     inputs:
       mutate: { description: 'none, all, or patch names', default: none, type: string }
       group: { description: 'all, or group names', default: all, type: string }
-  # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
-  # a pull request or a merge to main that touches the app or this gate, a push to device-gate/mutate*, or by
-  # hand before each store build. paths = build-paths below + the gate's own folder + this file.
+  # The full test runs ONCE, on the finished change (her yes 22 Dec 2026): `land` starts it (workflow_dispatch) on a
+  # pull request's last commit and will not merge without a green `gate / merge` on that exact commit. A push to a pull
+  # request starts no test (the job is skipped); its run only cancels the unfinished test of the older commit.
+  # It also runs on a merge to main, on a push to device-gate/mutate*, and by hand (before each store build); never on
+  # a timer (her ruling 10 Dec 2026). paths = build-paths below + the gate's own folder + this file.
   pull_request:
+    types: [synchronize]
     paths:
       - 'apps/mobile/app/**'
       - 'apps/mobile/src/**'
@@ -46,10 +49,11 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: device-gate-${{ github.ref }}
+  group: device-gate-${{ github.event_name == 'push' && 'push-' || '' }}${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && github.run_id || github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   gate:
+    if: github.event_name != 'pull_request'   # see `on:`: a push to a PR only cancels
     uses: seq23/device-gate/.github/workflows/gate.yml@e0f26f5be623dbf6427a42e56e3cb972a469b5e9   # v1.0.0
     with:
       app-name: DreamWedding

@@ -4,7 +4,7 @@ Dream Wedding's real iPhone app, built in Release for the iOS Simulator from `ma
 
 ## When it runs
 
-`.github/workflows/device-gate.yml` runs when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
+`.github/workflows/device-gate.yml` runs when the app changes (once on a finished pull request, started by `land`, which will not merge without a green result on that exact commit (by hand: `gh workflow run device-gate.yml --ref <branch>`), and on a merge to main, when the change touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file; a push to a pull request starts no test and only cancels the older commit's unfinished one), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
 
 - **On change:** `pull_request` and `push` to `main`, filtered by `paths`. The build paths hold every file the app's build reads (its imports and the release config app.config.ts loads); `apps/mobile/test/deviceGatePaths.unit.ts` walks the imports and fails when one is outside them or a trigger misses one.
 - **By hand before a store build:** `workflow_dispatch` with optional `group` (`all` or group names `A`, `B`, `C`) and `mutate` (`none`, `all`, or patch names).
