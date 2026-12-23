@@ -174,11 +174,14 @@ test('what she keeps on her page is still kept after she leaves the app', async 
   const ph = phone();
   ph.mem.set(JOURNEY, JSON.stringify({ answers: journey.EMPTY_ANSWERS, read, reason: 'ai', picks: [] }));
   const first = await open(ph);
+  const toKeep = 'Continue · step 2 of 4 ›';
+  await first.do(() => first.labelled(toKeep).onPress());
   const box = first.boxes()[0];
   assert.ok(box, 'nothing to keep on her page');
   assert.equal(box['aria-checked'], false);
   await first.do(() => box.onPress());
 
   const again = await open(ph);
+  await again.do(() => again.labelled(toKeep).onPress());
   assert.equal(again.boxes()[0]['aria-checked'], true);
 });
