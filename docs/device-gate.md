@@ -39,3 +39,9 @@ Every check starts from a clean install and imports its expected labels, tabs, p
 - **Real purchases, live App Store prices, and Restore purchases:** no RevenueCat key is present on the Simulator build, so `purchases.available` is `false` (StoreKit prices show as unavailable and the Restore button is hidden by `full-plan.tsx`). Apple's reviewer performs the real sandbox purchase and restore; IAP review screenshots with live sandbox prices are captured separately by `.github/workflows/ios-iap-shots.yml`.
 - **Apple's purchase sheet and server-side `/api/app-unlock` delivery** after a real StoreKit receipt.
 - **iCloud backup/sync, local notification delivery, and share-sheet PDF export.**
+
+## Store builds
+
+`ios-store-build.yml` first runs `scripts/store-gate.sh` on Linux. It refuses, naming the files, when any file in the gate's
+`paths` differs from the last commit on main whose `gate / merge` was green, and when it cannot read that answer. To clear a
+refusal: `gh workflow run device-gate.yml --ref main`, wait for green, start the store build again. It covers iOS only.

@@ -62,3 +62,5 @@ jobs:
         # and by the publisher, not on a merge, which cannot pay it down
         # (run 41057861308, 30 Oct 2026).
         run: npm run cadence:gate:merge
+      - name: The store build refuses an app the iPhone test has not seen
+        run: bash scripts/store-gate.test.sh

@@ -23,7 +23,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # First, on Linux, before a Mac, a signing key or an upload is asked for: has the iPhone test seen this app?
+  tested:
+    name: iPhone test covers this build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse when the app changed since main's last green iPhone test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/store-gate.sh
   build:
+    needs: tested
     if: github.ref == 'refs/heads/main'
     environment: reviewed-main
     runs-on: macos-26
