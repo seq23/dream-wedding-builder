@@ -4235,7 +4235,7 @@
       "route": "/public/questions/diy-wedding-planning-checklist-printable",
       "kind": "page",
       "matched_by": "same wording",
-      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "DIY Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4255,7 +4255,7 @@
       "route": "/public/questions/diy-wedding-planning-checklist-printable",
       "kind": "page",
       "matched_by": "same wording",
-      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "DIY Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4275,7 +4275,7 @@
       "route": "/public/questions/free-printable-wedding-planning-checklist-and-timeline",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "Free Printable Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "Free Printable Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4315,7 +4315,7 @@
       "route": "/public/questions/diy-wedding-planning-checklist-printable",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "DIY Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4515,7 +4515,7 @@
       "route": "/questions/free-wedding-checklist-pdf",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "Free for Your Own Plan — Wedding Checklist PDF",
+      "matched_text": "Free for Your Own Plan",
       "stage": "search"
     },
     {
@@ -4565,7 +4565,7 @@
       "route": "/questions/diy-wedding-planning-checklist-printable",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "DIY Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4785,7 +4785,7 @@
       "route": "/questions/diy-wedding-planning-checklist-printable",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "DIY Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4795,7 +4795,7 @@
       "route": "/questions/diy-wedding-planning-checklist-printable",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "DIY Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4825,7 +4825,7 @@
       "route": "/questions/free-printable-wedding-planning-checklist-and-timeline",
       "kind": "page",
       "matched_by": "same wording",
-      "matched_text": "Free Printable Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "Free Printable Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -4865,7 +4865,7 @@
       "route": "/questions/how-to-plan-a-wedding-in-3-months",
       "kind": "page",
       "matched_by": "same wording",
-      "matched_text": "Planning a wedding in 3 months — Wedding Checklist PDF",
+      "matched_text": "Planning a wedding in 3 months",
       "stage": "draft"
     },
     {
@@ -4925,7 +4925,7 @@
       "route": "/questions/how-to-plan-a-wedding-in-3-months",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "Planning a wedding in 3 months — Wedding Checklist PDF",
+      "matched_text": "Planning a wedding in 3 months",
       "stage": "search"
     },
     {
@@ -4945,7 +4945,7 @@
       "route": "/questions/diy-wedding-planning-checklist-printable",
       "kind": "page",
       "matched_by": "same wording",
-      "matched_text": "DIY Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "DIY Wedding Planning Checklist",
       "stage": "search"
     },
     {
@@ -5165,7 +5165,7 @@
       "route": "/questions/free-printable-wedding-planning-checklist-and-timeline",
       "kind": "page",
       "matched_by": "high token overlap (0.67 >= 0.6)",
-      "matched_text": "Free Printable Wedding Planning Checklist — Wedding Checklist PDF",
+      "matched_text": "Free Printable Wedding Planning Checklist",
       "stage": "search"
     },
     {
