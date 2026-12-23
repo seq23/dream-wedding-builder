@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "342b4b49e06e9d273f09465515446b9939c02f60",
+  "generated_from_commit": "41f8737f8e2e8a1ded9d1c4da2d7e03904e95f44",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
@@ -53,6 +53,10 @@
       "lastmod": "2026-12-12",
       "source": "app/app/page.tsx"
     },
+    "/appy-couple-promo-code": {
+      "lastmod": "2026-12-22",
+      "source": "app/appy-couple-promo-code/page.tsx"
+    },
     "/catholic-wedding-planning-checklist": {
       "lastmod": "2026-12-18",
       "source": "app/catholic-wedding-planning-checklist/page.tsx"
@@ -78,7 +82,7 @@
       "source": "app/editorial-policy/page.tsx"
     },
     "/free-wedding-planner": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-22",
       "source": "app/free-wedding-planner/page.tsx"
     },
     "/guides": {
@@ -193,6 +197,10 @@
       "lastmod": "2026-11-27",
       "source": "app/photos/page.tsx"
     },
+    "/planning-wedding-promo-code": {
+      "lastmod": "2026-12-22",
+      "source": "app/planning-wedding-promo-code/page.tsx"
+    },
     "/printable-wedding-checklist": {
       "lastmod": "2026-11-29",
       "source": "data/seo/editorial_page_shape.json#printable-wedding-checklist"
@@ -210,7 +218,7 @@
       "source": "data/products/product_catalog.json#products[id=checklist-pdf]"
     },
     "/products/closeout-kit": {
-      "lastmod": "2026-12-18",
+      "lastmod": "2026-12-22",
       "source": "data/products/product_catalog.json#products[id=closeout-kit]"
     },
     "/products/contract-red-flag-pack": {
@@ -230,7 +238,7 @@
       "source": "data/products/product_catalog.json#products[id=maid-of-honor-kit]"
     },
     "/products/operations-suite": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-22",
       "source": "app/products/operations-suite/page.tsx"
     },
     "/products/seating-chart-maker": {
@@ -258,16 +266,20 @@
       "source": "app/refund-policy/page.tsx"
     },
     "/shop": {
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-22",
       "source": "app/shop/page.tsx"
     },
     "/shop/compare": {
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-22",
       "source": "app/shop/compare/page.tsx"
     },
     "/terms": {
       "lastmod": "2026-11-29",
       "source": "app/terms/page.tsx"
+    },
+    "/the-knot-alternative": {
+      "lastmod": "2026-12-22",
+      "source": "app/the-knot-alternative/page.tsx"
     },
     "/the-knot-promo-code": {
       "lastmod": "2026-12-19",
@@ -340,6 +352,10 @@
     "/wedding-without-a-coordinator": {
       "lastmod": "2026-11-21",
       "source": "app/wedding-without-a-coordinator/page.tsx"
+    },
+    "/weddingwire-promo-code": {
+      "lastmod": "2026-12-22",
+      "source": "app/weddingwire-promo-code/page.tsx"
     },
     "/who-pays-for-what-wedding": {
       "lastmod": "2026-11-21",
