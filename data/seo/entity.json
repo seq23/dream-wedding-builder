@@ -23,10 +23,10 @@
   "sites": {
     "weddingplannerfree.com": {
       "@id": "https://weddingplannerfree.com/#site",
-      "name": "Wedding Checklist PDF",
+      "name": "Wedding Planner Free",
       "url": "https://weddingplannerfree.com/",
       "logo": "https://weddingplannerfree.com/icon-512.png",
-      "description": "Wedding Checklist PDF publishes wedding planning checklist guides and sells a $9 editable checklist with a 13-page printable packet.",
+      "description": "Wedding Planner Free publishes wedding planning checklist guides and sells a $9 editable checklist with a 13-page printable packet.",
       "sameAs": [],
       "parentOrganization": "https://weddingplannerfree.com/#organization",
       "profiles_pending": []

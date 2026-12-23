@@ -1,7 +1,7 @@
-name: Promo-code pages journey
+name: Promo-code and print journeys
 
 # The four "<rival> promo code" pages promise "a $0 wedding plan in 60 seconds, no account" in their H1.
-# This walks that journey in a real phone-sized browser. It runs on pull requests that touch those pages
+# This walks that journey in a real phone-sized browser, and prints the two "to print" question pages and the printable checklist page. It runs on pull requests that touch those pages
 # or the planner they send people to; there is no schedule on purpose.
 on:
   pull_request:
@@ -13,6 +13,14 @@ on:
       - 'components/WeddingJourney.tsx'
       - 'app/free-wedding-planner/**'
       - 'tests/e2e/promo-journey.spec.ts'
+      - 'tests/e2e/print-checklist.spec.ts'
+      - 'public/questions/**'
+      - 'data/seo/print_checklists.json'
+      - 'scripts/seo/normalize_print_checklists.mjs'
+      - 'components/seo/HubPage.tsx'
+      - 'components/PrintButton.tsx'
+      - 'app/globals.css'
+      - 'data/seo/hub_pages.json'
       - '.github/workflows/promo-journey.yml'
   workflow_dispatch:
 permissions: { contents: read }
@@ -27,6 +35,6 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/e2e/promo-journey.spec.ts --project=chromium --reporter=line
+      - run: npx playwright test tests/e2e/promo-journey.spec.ts tests/e2e/print-checklist.spec.ts --project=chromium --reporter=line
         env:
           CI: '1'

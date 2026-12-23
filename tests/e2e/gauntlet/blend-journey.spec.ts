@@ -24,7 +24,7 @@ test('step 1 asks nothing until she chooses, needs no email, and shows her weddi
   let posted: Record<string, unknown> | null = null;
   await page.route('**/api/wedding-read', async route => { posted = route.request().postDataJSON(); await route.fulfill({ json: { ok: true, read: read('ai'), remaining: 2, limit: 3, reason: 'ai' } }); });
   await page.goto('/free-wedding-planner');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What should your wedding feel like?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free wedding planner, no account needed');
   await expect(page.getByTestId('journey-continue')).toBeDisabled();
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
   await expect(page.locator('input[type="email"]')).toHaveCount(0);
