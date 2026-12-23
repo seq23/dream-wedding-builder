@@ -13,18 +13,32 @@ import { bookKits, kitIndexable } from '@/lib/book-kits';
 import { governedProducts, products, suite } from '@/lib/products';
 import { priceEnvKeyForProduct } from '@/lib/checkout-contract';
 import catalog from '@/data/products/product_catalog.json';
+import releases from '@/product-builds/r2/release_manifest.json';
 
-const separately = products.reduce((sum, p) => sum + p.price, 0);
+// What the suite delivers, read from its release manifest (the code under test reads the download manifest).
+const releaseFiles = (id: string) => releases.releases.find((r) => r.product_id === id)?.files ?? [];
+const suiteFiles = releaseFiles('operations-suite');
+const packsInSuite = governedProducts.filter((p) => p.id !== 'operations-suite' && !products.some((t) => t.id === p.id) && releaseFiles(p.id).some((f) => suiteFiles.includes(f)));
+const separately = [...products, ...packsInSuite].reduce((sum, p) => sum + p.price, 0);
+const holds = ['the four tools', ...packsInSuite.map((p) => p.name)].join(' and ');
+const INCLUDED = `Also included in the $${suite.price} Operations Suite`;
 const saving = separately - suite.price;
 
 // What a reader sees: tags and React's text-node comments removed.
 const text = (node: React.ReactElement) => renderToStaticMarkup(node).replace(/<!-- -->/g, '').replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
-describe('the suite saving is the tool prices minus the suite price', () => {
+describe('the suite saving is everything it delivers, bought alone, minus the suite price', () => {
   it('matches the live price list', () => {
     expect(products.map((p) => p.id).sort()).toEqual(['budget-spreadsheet', 'checklist-pdf', 'seating-chart-maker', 'timeline-template']);
     expect(suite.standalone_value).toBe(separately);
     expect(suite.savings).toBe(saving);
+  });
+
+  it('counts every file in the suite release, so a sold item cannot be left out', () => {
+    const unaccounted = suiteFiles.filter((f) => !f.startsWith('DWB-SUITE-001_') && !packsInSuite.some((p) => releaseFiles(p.id).includes(f)));
+    expect(unaccounted).toEqual([]);
+    expect(packsInSuite.map((p) => p.id)).toEqual(['day-of-handoff-pack']);
+    expect(suite.standalone_value).toBe(separately);
   });
 
   it('is never typed into the catalog, so it cannot go stale', () => {
@@ -49,6 +63,23 @@ describe('the suite saving is the tool prices minus the suite price', () => {
     expect(seen).not.toMatch(/\$\s?52\b|\$\s?13\b/);
   });
 
+  it('names what the sum covers', async () => {
+    expect(text(<ShopPage />)).toContain(`${holds} cost $${separately}`);
+    expect(text(<ComparePage />)).toContain(`compared with buying ${holds} one at a time`);
+    expect(text(<ComparePage />)).not.toMatch(/every product separately/i);
+    expect(text(<SuitePage />)).toContain(`$${separately} separately for ${holds}`);
+    expect(text(<HomePage />)).toContain(`against buying ${holds} one at a time`);
+  });
+
+  it('adds up on the home table and lists the pack under "Everything included"', () => {
+    const home = renderToStaticMarkup(<HomePage />).replace(/<!-- -->/g, '');
+    const rows = home.slice(home.indexOf('<tbody>'), home.indexOf('Bought separately'));
+    expect([...rows.matchAll(/>\$(\d+)<\/td>/g)].reduce((sum, m) => sum + Number(m[1]), 0)).toBe(separately);
+    const page = renderToStaticMarkup(<SuitePage />);
+    const included = page.slice(page.indexOf('Everything included'), page.indexOf('Buy once. Keep'));
+    for (const p of [...products, ...packsInSuite]) expect(included).toContain(`>${p.name}</h3>`);
+  });
+
   it('is shown on the shop', () => {
     expect(text(<ShopPage />)).toContain(`Save $${saving}.`);
     expect(text(<ShopPage />)).toContain(`$${separately} $${suite.price}`);
@@ -68,6 +99,14 @@ describe('the shop lists every pack sold on its own page', () => {
       expect(item, kit.name).toContain(`>$${kit.price}</p>`);
       expect(item, kit.name).toContain(`href="${kit.route}"`);
     }
+  });
+
+  it.each(packs.map((k) => [k.id, k] as const))('%s says on its card and page whether the suite already has it', async (slug, kit) => {
+    const inSuite = packsInSuite.some((p) => p.id === slug);
+    const card = renderToStaticMarkup(<ShopPage />).replace(/<!-- -->/g, '').split(`>${kit.name}</h3>`)[1].split('</li>')[0];
+    const page = text(await ProductPage({ params: Promise.resolve({ slug }) }));
+    expect(card.includes(INCLUDED)).toBe(inSuite);
+    expect(page.includes(INCLUDED)).toBe(inSuite);
   });
 
   it.each(packs.map((k) => [k.id, k.price] as const))('%s keeps the dollar sign in its page title', async (slug, price) => {
