@@ -147,6 +147,28 @@
       }
     ],
     "published": "2026-07-10",
-    "updated": "2026-11-02"
+    "updated": "2026-12-23",
+    "table": {
+      "heading": "Which wedding budget categories go in the spreadsheet?",
+      "headers": ["Category", "What goes in it", "Check before you record the figure"],
+      "rows": [
+        ["Venue", "Room or site hire and the hours it covers", "Which hours, setup time and cleaning the quote includes"],
+        ["Food and beverage", "Meals, drinks, cake and the staff who serve them", "Whether the price is per guest and what headcount it uses"],
+        ["Photography", "Photo and video coverage, albums and prints", "Coverage hours, delivery date and the rate for extra time"],
+        ["Attire", "Dress, suits, shoes, accessories and alterations", "Whether alterations and pressing are quoted separately"],
+        ["Flowers and decor", "Bouquets, ceremony pieces, centerpieces and signs", "Delivery, installation and pickup of rented pieces"],
+        ["Entertainment", "DJ, band, ceremony musicians and their equipment", "Set times, breaks and the overtime rate"],
+        ["Stationery", "Save-the-dates, invitations, programs and postage", "Print quantity and the postage for each mailing"],
+        ["Transportation", "Cars and shuttles for you and your guests", "Minimum hours, waiting time and pickup points"],
+        ["Lodging", "Rooms you pay for, including the night before", "Cutoff date and any unsold-room charge in the block"],
+        ["Ceremony", "Officiant, marriage license and ceremony site fee", "License rules and fees with the issuing office"],
+        ["Gifts", "Wedding party gifts, family thank-yous and favors", "Order date and shipping time"],
+        ["Beauty", "Hair, makeup and trial appointments", "Price per person, trial cost and travel fee"],
+        ["Rentals", "Chairs, tables, linens, place settings, tents and power", "What the venue already provides, so nothing is counted twice"],
+        ["Taxes and fees", "Permits and charges that no single vendor line carries", "A vendor's own tax and service charge stay beside that vendor"],
+        ["Contingency", "Money held for changes and costs you did not foresee", "Move it into a named category when you spend it"]
+      ],
+      "note": "Delete a category your wedding does not use. Record a deposit as a payment against its vendor, not as a new expense."
+    }
   }
 }
