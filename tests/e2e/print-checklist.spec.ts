@@ -8,7 +8,12 @@ test.describe('a page that says "to print" prints one sheet with only the list',
   test.use({ viewport: { width: 320, height: 700 } });
 
   for (const slug of PAGES) {
-    test(slug, async ({ page }) => {
+    test(slug, async ({ page, baseURL }) => {
+      // Production serves these as static files. The dev server redirects to itself forever on
+      // /questions/<slug>, so on this machine the committed file is served at the same address.
+      if (/127\.0\.0\.1|localhost/.test(baseURL ?? '')) {
+        await page.route(`**/questions/${slug}`, (route) => route.fulfill({ path: `public/questions/${slug}.html`, contentType: 'text/html; charset=utf-8' }));
+      }
       await page.goto(`/questions/${slug}`);
       await expect(page.getByRole('link', { name: 'Print this list on one page' })).toBeInViewport();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
