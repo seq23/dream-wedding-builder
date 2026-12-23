@@ -648,7 +648,7 @@ describe('every live search-loop question page becomes a pin (spry brain, 1 Nov 
     expect(skipped).toEqual([]);
     const diy = pages.find((page) => /\bdiy\b/.test(page.query) && /\bpdf\b|printable/.test(page.query));
     expect(diy, 'a live diy question page').toBeDefined();
-    expect(questionPin({ ...diy!, query: 'diy wedding checklist pdf' }, config, 'q-test')!.title).toBe('DIY wedding checklist PDF');
+    expect(questionPin({ ...diy!, query: 'diy wedding checklist pdf', label: undefined }, config, 'q-test')!.title).toBe('DIY wedding checklist PDF');
   });
 });
 

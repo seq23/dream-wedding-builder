@@ -252,6 +252,15 @@
       ]
     }
   ],
+  "gate": {
+    "banned_patterns": [
+      "\\bfree\\b(?:\\s+(?!general\\b)[\\w-]+){0,4}\\s+pdf\\b",
+      "\\bdownloadable\\b",
+      "\\bfree\\s+(?:to\\s+)?download\\b",
+      "\\bfree\\b(?:\\s+(?!general\\b)[\\w-]+){0,5}\\s+printable\\b",
+      "\\bfree\\s+printable\\b[^.]{0,60}\\btimeline\\b"
+    ]
+  },
   "product": {
     "name": "Dream Wedding Builder",
     "checked_at": "2026-11-27 from https://weddingplannerfree.com/free-wedding-planner, the pricing links on the site and the spry brain (13 Nov blend)",
@@ -269,7 +278,8 @@
       "Dream Wedding has no app in the App Store or Google Play today.",
       "Dream Wedding is not a vendor marketplace: it does not book vendors, show vendor prices or availability, or send vendor ads.",
       "Dream Wedding is not a wedding website builder or a gift registry.",
-      "Dream Wedding has no monthly subscription."
+      "Dream Wedding has no monthly subscription.",
+      "Dream Wedding has no free PDF and no free file: the Wedding Checklist PDF costs $9. Free are the online planner and a short general checklist you can print from your browser at /printable-wedding-checklist."
     ],
     "sources": [
       {
