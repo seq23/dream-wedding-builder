@@ -170,7 +170,7 @@ test('a tap before the kept answers are back does not write over them', async ()
 });
 
 test('what she keeps on her page is still kept after she leaves the app', async () => {
-  const read = { headline: 'A garden in June', read: 'Soft and green.', directions: [], colours: [], venueTypes: ['A family garden'], ideas: ['Long tables by candlelight'], details: [], ask: [] };
+  const read = { by: 'ai', headline: 'A garden in June', read: 'Soft and green.', directions: [], colours: [], venueTypes: [{ id: 'family-garden', name: 'A family garden', why: 'It is outside in June.' }], ideas: [{ id: 'long-tables', name: 'Long tables by candlelight', cost: 'low', why: 'Everyone sits together.' }], details: [], ask: [], honest: '', photoNotes: [] };
   const ph = phone();
   ph.mem.set(JOURNEY, JSON.stringify({ answers: journey.EMPTY_ANSWERS, read, reason: 'ai', picks: [] }));
   const first = await open(ph);
