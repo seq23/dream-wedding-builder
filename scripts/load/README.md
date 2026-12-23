@@ -7,10 +7,15 @@ The synthetic payload contains no real plan or paid content. The initial create 
 one of the 1,000 writes; cleanup adds one delete and one read.
 
 Use the **App target-day preview load** workflow on the branch being checked, with
-an isolated `https://…workers.dev` origin. Apply migration 0009 and enable sharing
+an isolated `https://…workers.dev` origin. Apply migrations 0009 and 0019 and enable sharing
 on that preview only, using an isolated database with unused daily capacity. Do not
 use a production Worker or a preview bound to production storage. The runner never
 sets forwarding headers, changes deployment settings or calls a model or store.
+
+A share is opened only for a paid buyer. Set the repository secret `APP_LOAD_BUYER_ID`
+to the RevenueCat anonymous id of a test purchase; the preview needs
+`APP_PURCHASES_ENABLED`, `REVENUECAT_SECRET` and, for a sandbox purchase,
+`APP_SHARING_SANDBOX=true`. The create replaces that purchase's earlier test share.
 
 The replay takes about 37 minutes: 550 ms between requests keeps the one CI caller
 below 120 requests/minute. Each request has a ten-second deadline; redirects are

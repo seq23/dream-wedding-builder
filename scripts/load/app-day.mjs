@@ -11,7 +11,7 @@ export function previewOrigin(value) {
   return url.origin;
 }
 
-export async function replayAppDay({ origin, fetcher = fetch, pause = ms => new Promise(resolve => setTimeout(resolve, ms)) }) {
+export async function replayAppDay({ origin, buyer, fetcher = fetch, pause = ms => new Promise(resolve => setTimeout(resolve, ms)) }) {
   origin = previewOrigin(origin);
   let opens = 0; let writes = 0; let id; let revision = 1;
   // Keep the payload size stable while making every persisted version distinct.
@@ -23,7 +23,8 @@ export async function replayAppDay({ origin, fetcher = fetch, pause = ms => new 
     await pause(550);
     const response = await fetcher(`${origin}/api/plan-share${id ? `?id=${id}` : ''}`, {
       method, redirect: 'error', signal: AbortSignal.timeout(10000),
-      headers: { 'content-type': 'application/json' },
+      // A share is opened only for a paid buyer (the server checks with RevenueCat).
+      headers: { 'content-type': 'application/json', ...(buyer ? { authorization: `Bearer ${buyer}` } : {}) },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
     if (response.status !== expected) throw Error(`Expected ${expected}, received ${response.status}; opens=${opens}, writes=${writes}`);
@@ -31,7 +32,7 @@ export async function replayAppDay({ origin, fetcher = fetch, pause = ms => new 
     return data;
   }
   try {
-    const created = await call('POST', 201, { ciphertext }); writes++;
+    const created = await call('POST', 201, { ciphertext, replace: true }); writes++;
     if (!/^[a-f0-9]{64}$/.test(created.id) || created.revision !== 1) throw Error('Invalid create response.');
     id = created.id;
     // Includes the initial create: exactly 1,000 ciphertext writes, 3,000 opens.
@@ -58,7 +59,8 @@ export async function replayAppDay({ origin, fetcher = fetch, pause = ms => new 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     if (!process.env.APP_LOAD_PREVIEW_ORIGIN) throw Error('APP_LOAD_PREVIEW_ORIGIN is missing; nothing was checked.');
-    const result = await replayAppDay({ origin: process.env.APP_LOAD_PREVIEW_ORIGIN });
+    if (!process.env.APP_LOAD_BUYER_ID) throw Error('APP_LOAD_BUYER_ID is missing; nothing was checked.');
+    const result = await replayAppDay({ origin: process.env.APP_LOAD_PREVIEW_ORIGIN, buyer: process.env.APP_LOAD_BUYER_ID });
     console.log(`LOAD_APP_DAY PASS opens=${result.opens} writes=${result.writes} cleanup=confirmed`);
   } catch (error) {
     console.error(`NAMED STOP [APP_DAY_LOAD_FAILED] ${error.message}`);
