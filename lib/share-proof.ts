@@ -65,6 +65,7 @@ export async function shareProof(id: string, env: ShareEnv, upstream: typeof fet
   const webRefund = await refundedWebPurchase(id, env);
   if (webRefund) proof.refunded.set(await hash('web', webRefund), 'full');
   const review = await reviewEntitlements(id, env, upstream, now);
+  if (review.unreadable) proof.incomplete = true;
   if (review.idHash && review.active.includes('full_plan')) {
     proof.full.push(await hash('review', env.REVIEW_CODE_VERSION ?? '', review.idHash));
     const token = await reviewEventToken(env, review.idHash);

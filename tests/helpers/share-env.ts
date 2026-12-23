@@ -8,9 +8,9 @@ export const SIGNING = 'signing-secret-for-share-tests-0123456789';
 export const anon = (n: number) => `$RCAnonymousID:${n.toString(16).padStart(32, '0')}`;
 
 /** Every migration in order on an in-memory database. batch() runs as one transaction, as D1's does. */
-export function shareDb() {
+export function shareDb(before = '9999') {
   const raw = new DatabaseSync(':memory:');
-  for (const f of readdirSync('migrations').filter(f => f.endsWith('.sql')).sort()) raw.exec(readFileSync(`migrations/${f}`, 'utf8').replace('PRAGMA foreign_keys = ON;', ''));
+  for (const f of readdirSync('migrations').filter(f => f.endsWith('.sql') && f < before).sort()) raw.exec(readFileSync(`migrations/${f}`, 'utf8').replace('PRAGMA foreign_keys = ON;', ''));
   const statement = (sql: string, args: unknown[] = []) => {
     const exec = () => ({ meta: { changes: Number(raw.prepare(sql).run(...args as never[]).changes) } });
     return { exec, run: async () => exec(), first: async () => (raw.prepare(sql).get(...args as never[]) ?? null) as Record<string, unknown> | null };

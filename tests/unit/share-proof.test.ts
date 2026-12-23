@@ -15,15 +15,21 @@ const now = Date.parse('2026-12-01T12:00:00Z');
 const cipher = Buffer.alloc(40, 17).toString('base64');
 const bride = anon(1);
 let ip = 0;
+/** The owner secret of each share made in a test, as the phone that made it would hold it. */
+const secrets = new Map<string, string>();
 
 type Opts = { buyer?: string | null; id?: string; body?: object; at?: number; env?: ShareEnv; ip?: string };
 function call(method: string, { buyer = bride, id, body = { ciphertext: cipher }, at = now, env: e = env, ip: from }: Opts = {}) {
   return planShare(new Request('https://weddingplannerfree.com/api/plan-share' + (id ? `?id=${id}` : ''), {
-    method, headers: { 'cf-connecting-ip': from ?? `198.51.100.${++ip % 250}`, ...(buyer ? { authorization: `Bearer ${buyer}` } : {}) },
+    method, headers: { 'cf-connecting-ip': from ?? `198.51.100.${++ip % 250}`, ...(buyer ? { authorization: `Bearer ${buyer}` } : {}), ...(id && secrets.has(id) ? { 'x-share-secret': secrets.get(id)! } : {}) },
     ...(method === 'POST' || method === 'PUT' ? { body: JSON.stringify(body) } : {}),
   }), e, rc.upstream, at);
 }
-const create = (o: Opts = {}) => call('POST', o);
+async function create(o: Opts = {}) {
+  const res = await call('POST', o);
+  if (res.status === 201) { const made = (await res.clone().json()) as { id: string; secret: string }; secrets.set(made.id, made.secret); }
+  return res;
+}
 const renew = (id: string, o: Opts = {}) => call('PATCH', { ...o, id });
 const read = (id: string, at = now) => call('GET', { id, at, buyer: null });
 const shares = () => Number(raw.prepare('SELECT count(*) AS n FROM app_plan_shares').get()!.n);
@@ -227,6 +233,20 @@ it('accepts a live store-review grant, so a reviewer can try sharing', async () 
   expect((await create({ buyer: reviewer, env: reviewing })).status).toBe(201);
 });
 
+it('answers "couldn\'t check", never "not bought", when the store-reviewer grant cannot be read', async () => {
+  const reviewer = anon(8);
+  const reviewing = { ...env, REVIEW_CODE: '4829103756', REVIEW_CODE_VERSION: 'v1', REVIEW_UNTIL: new Date(now + 86400000).toISOString(), REVIEW_HASH_SECRET: 'h'.repeat(40) };
+  owns(reviewer);
+  raw.prepare('INSERT INTO review_grant (window_id, id_hash, granted_at, expires_at) VALUES (?, ?, ?, ?)')
+    .run('v1', await reviewIdHash(reviewing, reviewer), now, now + 86400000);
+  rc.fail = url => url.includes('/active_entitlements') ? new Response('', { status: 500 }) : undefined;
+  expect(await answer(await create({ buyer: reviewer, env: reviewing }))).toEqual(UNCHECKED);
+  rc.fail = undefined;
+  raw.exec('DROP TABLE review_grant');
+  expect(await answer(await create({ buyer: reviewer, env: reviewing }))).toEqual(UNCHECKED);
+  expect(shares()).toBe(0);
+});
+
 it('keeps buyer ids, keys and purchase ids out of the database, the replies and the logs', async () => {
   const logged: string[] = [];
   for (const k of ['log', 'warn', 'error', 'info'] as const) vi.spyOn(console, k).mockImplementation((...a: unknown[]) => { logged.push(a.map(String).join(' ')); });
@@ -239,6 +259,8 @@ it('keeps buyer ids, keys and purchase ids out of the database, the replies and 
   rc.fail = () => new Response('', { status: 401 });
   replies.push(await (await renew(id)).text());
   const rows = ['app_plan_shares', 'app_share_owners', 'rate_events'].map(t => JSON.stringify(raw.prepare(`SELECT * FROM ${t}`).all()));
+  // The phone's secret is stored only as a hash and never logged.
+  expect([...logged, ...rows].join('\n')).not.toContain(secrets.get(id));
   const seen = [...logged, ...replies, ...rows].join('\n');
   expect(logged.length).toBeGreaterThan(0);
   for (const secret of ['RCAnonymousID', bride.split(':')[1], SECRET, SIGNING, 'purch_rc_', 'GPA.store-order']) expect(seen).not.toContain(secret);

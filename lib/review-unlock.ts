@@ -169,8 +169,9 @@ export async function reviewUnlock(request: Request, env: ReviewEnv, fetcher: ty
  * The door's side (lib/app-unlock.ts): the entitlements a review grant gives this ID right now. Needs ALL of: the window
  * open, a live review_grant row for this code version, and RevenueCat's active_entitlements still showing a dated
  * (granted, not purchased) entitlement. Any failure is "no review grant": real purchases are decided elsewhere, unchanged.
+ * `unreadable` says the failure was one, so a caller that would otherwise answer "not bought" can say "couldn't check".
  */
-export async function reviewEntitlements(id: string, env: ReviewEnv, upstream: typeof fetch, now: number): Promise<{ active: ReviewEntitlement[]; idHash: string | null }> {
+export async function reviewEntitlements(id: string, env: ReviewEnv, upstream: typeof fetch, now: number): Promise<{ active: ReviewEntitlement[]; idHash: string | null; unreadable?: true }> {
   const none = { active: [] as ReviewEntitlement[], idHash: null };
   if (!reviewOpen(env, now) || !ANON_ID.test(id)) return none;
   try {
@@ -187,7 +188,7 @@ export async function reviewEntitlements(id: string, env: ReviewEnv, upstream: t
       return typeof item.entitlement_id === 'string' && typeof item.expires_at === 'number' && item.expires_at > now ? [item.entitlement_id] : [];
     }));
     return { active: (Object.keys(ENTITLEMENT_IDS) as ReviewEntitlement[]).filter(name => live.has(ENTITLEMENT_IDS[name])), idHash };
-  } catch { stop('REVIEW_DOOR_UNAVAILABLE'); return none; }
+  } catch { stop('REVIEW_DOOR_UNAVAILABLE'); return { ...none, unreadable: true }; }
 }
 
 /** Hourly cron (worker.ts): rows 7 days past their expiry (or a reservation abandoned mid-call) and review try counters
