@@ -5,9 +5,9 @@
 //
 // Rules this file enforces through tests/unit/promo-code-pages.test.ts:
 //  - Every fact about a rival is quoted from the rival's own page, linked, with the day we read it.
-//    The Knot's website answered HTTP 403 when read (19 Dec 2026), so The Knot page states only what its
-//    App Store listing showed.
-//  - Nothing here is a code, a coupon or an implied invitation, registry or website sale.
+//    Offers change, so a claim says what we saw on that day ("on <date> we saw"), never what is true now.
+//  - We sell no code and imply no invitation, registry or website sale. A rival's code appears only as
+//    quoted from the rival's own page, dated, and marked "not tested by us".
 //  - The PDF price is read from the product catalog at render, never typed here. The app's full-plan price
 //    and paywall lines are the one copy (APP_FULL_PLAN): a test reads the app's own files and fails on any drift.
 //
@@ -60,7 +60,8 @@ export interface PromoCodePage {
   comparison?: { read: string; sourceLabel: string; sourceUrl: string; rows: { what: string; theirs: string; ours: string }[] };
   /** Show what is free here and what the paid full plan adds. */
   showPlans?: boolean;
-  codeSearch?: { read: string; looked: { label: string; url?: string; saw: string }[] };
+  /** A row read on another day than the rest carries its own date. */
+  codeSearch?: { read: string; looked: { label: string; url?: string; saw: string; read?: string }[] };
   /** Where the rival's plan does more than ours, said plainly. */
   planNote?: string;
   /** One line on the first screen when the rival does something ours does not. */
@@ -83,21 +84,22 @@ export const PROMO_BUTTON = 'Open the free wedding planner ›';
 /** The one small line, as it must read on the first screen. */
 export const disclosureLine = (rival: string) => `We don’t sell ${rival} codes. Dream Wedding is not affiliated with ${rival}.`;
 
-/** How many days old a rival fact may be before the unit test fails and somebody re-reads the page. */
-export const RIVAL_FACT_WARN_AGE_DAYS = 45;
+/** How many days old a dated rival claim may be before the tests warn somebody to re-read the page. */
+export const RIVAL_FACT_WARN_AGE_DAYS = 7;
 
 const READ = '19 Dec 2026';
 const READ_TODAY = '22 Dec 2026';
 const READ_23 = '23 Dec 2026';
 
 const joyFacts: RivalFact[] = [
-  { text: 'Joy’s home page banner reads “Up to 25% off all Save the Dates and Invitations”.', sourceLabel: 'withjoy.com', sourceUrl: 'https://withjoy.com/', read: READ },
+  { text: 'On 19 Dec 2026 we saw a banner on Joy’s home page offering “Up to 25% off all Save the Dates and Invitations”. On 23 Dec 2026 we saw no percentage-off banner there.', sourceLabel: 'withjoy.com', sourceUrl: 'https://withjoy.com/', read: READ_23 },
   { text: 'Joy’s registry page offers a “20% Registry Completion Discount” on items left in your registry after the wedding.', sourceLabel: 'withjoy.com/registry', sourceUrl: 'https://withjoy.com/registry/', read: READ },
   { text: 'Joy says “Joy wedding websites, planning tools, and registry are free”.', sourceLabel: 'withjoy.com/registry', sourceUrl: 'https://withjoy.com/registry/', read: READ },
   { text: 'Joy’s wedding website page says “You can create a Joy account using either your email or Facebook”.', sourceLabel: 'withjoy.com/wedding-website', sourceUrl: 'https://withjoy.com/wedding-website/', read: READ_TODAY }
 ];
 
 const zolaFacts: RivalFact[] = [
+  { text: 'On 23 Dec 2026 we saw a banner on Zola’s site that read “Enjoy 50% off* holiday cards with code TINSEL50”. It is Zola’s code, for holiday cards only, under Zola’s terms, and not tested by us.', sourceLabel: 'zola.com', sourceUrl: 'https://www.zola.com/', read: READ_23 },
   { text: 'Zola’s App Store listing shows a free app with in-app purchases, including “Seating Chart $14.99” and “Premium SMS” at $59.99 and $79.99.', sourceLabel: 'apps.apple.com, Zola', sourceUrl: 'https://apps.apple.com/us/app/zola-wedding-planner/id852691916', read: READ_TODAY },
   { text: 'Zola says “our wedding websites are free to create and publish”; a custom domain from Zola starts at $17.99.', sourceLabel: 'zola.com/wedding-planning/website', sourceUrl: 'https://www.zola.com/wedding-planning/website', read: READ },
   { text: 'Zola says it “charges 0%” on cash gifts.', sourceLabel: 'zola.com/registry', sourceUrl: 'https://www.zola.com/registry', read: READ },
@@ -146,15 +148,15 @@ export const promoCodePages: PromoCodePage[] = [
     description: 'We don’t sell The Knot codes and aren’t affiliated with it. Dream Wedding is a free planner: no account, a dated plan from your date, guests and budget.',
     directoryLabel: 'The Knot promo code: a free planner instead',
     rivalFacts: knotFacts,
-    discountsLead: 'For any discount on The Knot’s invitations or registry, check The Knot’s own site. We haven’t read its current offers, so we won’t describe them. What we did read:',
+    discountsLead: 'For a current discount on The Knot’s invitations or registry, check The Knot’s own site. We haven’t tested any of its codes. What its App Store listing showed:',
     factsHeading: 'What we read in The Knot’s App Store listing',
     codeSearch: { read: READ_TODAY, looked: [
       { label: 'The Knot’s App Store listing', url: 'https://apps.apple.com/us/app/id457941553', saw: 'no code shown' },
-      { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: 'we couldn’t check it: the site refused our request (HTTP 403)' }
+      { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: 'on 23 Dec 2026 we saw it list codes for partner brands. Its code for The Knot’s own paper, CYBER50, had ended on 1 Dec 2026. These codes are not tested by us', read: READ_23 }
     ] },
     related: { slug: 'the-knot-alternative', label: 'The Knot alternative: our free planner' },
     faqs: [
-      { question: 'Is there a The Knot promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list The Knot codes, and we are not affiliated with The Knot. What we have is a free wedding planner.' },
+      { question: 'Is there a The Knot promo code on this page?', answer: 'None of ours. Dream Wedding doesn’t sell or issue The Knot codes, and we are not affiliated with The Knot. On 23 Dec 2026 we saw that The Knot’s own paper code, CYBER50 (not tested by us), had ended on 1 Dec. What we have is a free wedding planner.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
     ]
   },
@@ -170,7 +172,7 @@ export const promoCodePages: PromoCodePage[] = [
     factsHeading: 'What we read on Zola’s own pages',
     discountsLead: 'What Zola’s own pages and App Store listing said on the day each was read:',
     faqs: [
-      { question: 'Is there a Zola promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list Zola codes, and we are not affiliated with Zola. What we have is a free wedding planner.' },
+      { question: 'Is there a Zola promo code on this page?', answer: 'Only one that Zola showed itself: on 23 Dec 2026 we saw code TINSEL50 on Zola’s own banner, for holiday cards only, not tested by us. It may have ended since. Dream Wedding doesn’t sell or issue Zola codes and is not affiliated with Zola.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
     ]
   },
@@ -304,7 +306,7 @@ export const promoCodePages: PromoCodePage[] = [
     ] },
     related: { slug: 'the-knot-promo-code', label: 'The Knot promo code: what we found' },
     faqs: [
-      { question: 'Is Dream Wedding part of The Knot?', answer: 'No. Dream Wedding is not affiliated with The Knot, and we don’t sell, issue or list The Knot codes.' },
+      { question: 'Is Dream Wedding part of The Knot?', answer: 'No. Dream Wedding is not affiliated with The Knot, and we don’t sell or issue The Knot codes.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
     ]
   }
@@ -326,6 +328,7 @@ function datedRivalClaims(page: PromoCodePage): { what: string; read: string; so
   return [
     ...page.rivalFacts.map((fact) => ({ what: fact.text.slice(0, 40), read: fact.read, sourceUrl: fact.sourceUrl })),
     ...(page.codeSearch ? [{ what: 'where we looked for a code', read: page.codeSearch.read, sourceUrl: null }] : []),
+    ...(page.codeSearch?.looked ?? []).flatMap((place) => place.read ? [{ what: place.label, read: place.read, sourceUrl: place.url ?? null }] : []),
     ...(page.comparison ? [{ what: 'side-by-side table', read: page.comparison.read, sourceUrl: page.comparison.sourceUrl }] : [])
   ];
 }

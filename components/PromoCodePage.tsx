@@ -88,7 +88,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
 
     {page.codeSearch && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-looked">
       <h2 className="font-serif text-2xl md:text-3xl">Where we looked for a code</h2>
-      <p className="mt-3 text-sm leading-6 text-charcoal/70">Read {page.codeSearch.read}. A code can appear or end after that day.</p>
+      <p className="mt-3 text-sm leading-6 text-charcoal/70">Read {page.codeSearch.read}{page.codeSearch.looked.some((place) => place.read) ? ', unless a line names another day' : ''}. A code can appear or end after that day.</p>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">
         {page.codeSearch.looked.map((place) => <li key={place.label} className="break-words">{place.url ? <a href={place.url} rel="noopener" className="underline underline-offset-4">{place.label}</a> : place.label}: {place.saw}.</li>)}
       </ul>
