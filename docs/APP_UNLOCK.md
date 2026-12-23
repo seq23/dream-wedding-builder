@@ -88,6 +88,10 @@ No configuration or product is created by code. Set on the live Worker on 14 Nov
   Google reviewers buy in the sandbox, so set it for the review period (and for her own
   test purchase); otherwise their purchase is refused and the app fails review. Sandbox
   purchases are never counted on the scorecard. Leave absent at all other times.
+- `APP_SHARING_SANDBOX=true`: lets a sandbox purchase start a shared plan (`lib/share-proof.ts`).
+  Separate from `APP_SANDBOX_PURCHASES`, so a store review can unlock without opening sharing
+  to sandbox purchases. Leave absent in production. Sharing itself stays off unless
+  `APP_SHARING_ENABLED=true`, which production does not have.
 - `DOWNLOAD_SIGNING_SECRET`, `DB`, `PRODUCT_RELEASES`: missing gives
   `NAMED STOP [APP_DELIVERY_NOT_CONFIGURED]`.
 - Missing private objects give `NAMED STOP [APP_PAID_ASSET_MISSING]`, never an

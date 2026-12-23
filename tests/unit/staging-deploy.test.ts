@@ -191,6 +191,9 @@ describe('deploy path wiring (package.json, wrangler.jsonc)', () => {
     expect(staging.services[0].service).toBe(staging.name);
     expect(staging.vars.APP_ENV).toBe('staging');
     expect(staging.vars.STRIPE_MODE).toBe('test');
+    // Plan sharing is on in staging only; switching it on in production is the owner's call.
+    expect(staging.vars.APP_SHARING_ENABLED).toBe('true');
+    expect(config.vars?.APP_SHARING_ENABLED).toBeUndefined();
     expect(staging.triggers.crons).toEqual([]);
     expect(staging.routes ?? []).toEqual([]);
     expect(Object.keys(staging.vars)).not.toContain('RESEND_API_KEY');
