@@ -165,9 +165,8 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
   </section>
 
   {/* Folded from /backyard-wedding-planning and /what-to-do-6-months-before-the-wedding
-      on 13 Dec 2026 (Search Readiness f4: 90 days with zero Search Console impressions;
-      both routes 301 here via data/seo/page_rescue.json and are logged in
-      data/search-loop/consolidation-ledger.json). */}
+      on 13 Dec 2026. Their old addresses now 301 to the page that answers each search,
+      not here (data/seo/page_rescue.json, data/search-loop/consolidation-ledger.json). */}
   <section id="planning-scenarios" aria-labelledby="planning-scenarios-heading" className="scroll-mt-24 rounded-[12px] border border-charcoal/10 bg-white p-7 md:p-10" data-testid="home-planning-scenarios">
     <p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Common planning scenarios</p>
     <h2 id="planning-scenarios-heading" className="mt-3 font-serif text-4xl md:text-5xl">How do backyard weddings and 6-month timelines change the checklist?</h2>
