@@ -18,7 +18,7 @@ const passthroughPrefixes = ['/api/', '/_next/', '/google'];
 export const KINDLE_SLASH_PATHS = ['/amazon/courthouse-wedding-planner', '/amazon/wedding-vows', '/amazon/maid-of-honor-handbook'];
 
 export const ROUTE_SEGMENTS = [
-  'about', 'admin', 'aisle-planner-promo-code', 'amazon', 'api', 'app', 'appy-couple-promo-code', 'apple-touch-icon.png',
+  'about', 'admin', 'aisle-planner-promo-code', 'amazon', 'api', 'app', 'apple-touch-icon.png', 'appy-couple-promo-code',
   'catholic-wedding-planning-checklist', 'chinese-tea-ceremony-wedding-checklist', 'courthouse-wedding',
   'dashboard', 'day-of-coordinator', 'day-of-handoff', 'disclaimer', 'editorial-policy', 'favicon.ico',
   'free-wedding-planner', 'full-plan', 'go', 'guides', 'hindu-wedding-timeline-and-checklist', 'icon-192.png',
