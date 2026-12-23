@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 // Panel 19 and 22 Dec 2026: a headline that says "60 seconds" is held to it. A person who
 // searched "zola promo code" lands, taps the button and must see a dated plan inside that minute, without
 // signing in or giving an email. No unlockBuilder() here on purpose: a real visitor has not unlocked anything.
-const PAGES = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
+const PAGES = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code', 'appy-couple-promo-code', 'planning-wedding-promo-code', 'weddingwire-promo-code', 'the-knot-alternative'];
 const iso = (daysAhead: number) => { const d = new Date(); d.setDate(d.getDate() + daysAhead); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 // The dev server compiles a route on first request; that is not the visitor's wait, so warm each route once.
@@ -48,6 +48,22 @@ test.describe('promo-code pages: the 60-second journey and the first screen', ()
       expect(lines, 'H1 lines at 320px').toBeLessThanOrEqual(3);
       const button = (await page.getByTestId('promo-planner-link').boundingBox())!;
       expect(button.y + button.height, 'the button ends inside a 320x640 first screen').toBeLessThanOrEqual(640);
+    });
+  }
+});
+
+test.describe('free planner: the promo-code box stays out of the way', () => {
+  for (const [width, height] of [[390, 844], [320, 640]] as const) {
+    test(`at ${width}x${height} the box starts below the first screen, after the planner`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/free-wedding-planner');
+      const links = page.getByTestId('promo-links');
+      await expect(links).toBeVisible();
+      await expect(page.getByTestId('journey')).toBeVisible();
+      const top = await links.evaluate((box) => box.getBoundingClientRect().top + window.scrollY);
+      expect(top, 'the box is not on the first screen').toBeGreaterThanOrEqual(height);
+      const afterSmallPrint = await links.evaluate((box) => !!(document.querySelector('[data-testid="planner-disclaimer"]')!.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING));
+      expect(afterSmallPrint, 'the box comes after the planner and its small print').toBe(true);
     });
   }
 });

@@ -20,8 +20,8 @@ const ledger = { pages: [
 describe('search-loop pages', () => {
   it('lists live pages under the engine prefix, newest change first, with the latest real date', () => {
     expect(searchLoopPages(config, ledger)).toEqual([
-      { route: '/questions/b', query: 'wedding budget split', lastmod: '2026-12-15' },
-      { route: '/questions/a', query: 'how early to book a venue', lastmod: '2026-11-01' },
+      { route: '/questions/b', query: 'wedding budget split', label: 'wedding budget split', lastmod: '2026-12-15' },
+      { route: '/questions/a', query: 'how early to book a venue', label: 'how early to book a venue', lastmod: '2026-11-01' },
     ]);
   });
 

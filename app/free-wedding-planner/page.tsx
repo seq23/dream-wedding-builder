@@ -376,9 +376,10 @@ function BuildPage() {
 
     </>}
 
-    <PromoCodeLinks />
-
     <p data-testid="planner-disclaimer" className="text-xs leading-5 text-midnight-muted">{disclaimers.cost} Venue types and ideas here are examples to ask about; no live prices or availability are shown. {disclaimers.professional}</p>
+
+    {/* Below the planner and its small print: it competed with step 1 on the first phone screen (review of 349). */}
+    <PromoCodeLinks />
   </div>;
 }
 

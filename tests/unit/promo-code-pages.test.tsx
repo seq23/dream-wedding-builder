@@ -1,4 +1,5 @@
-// The four "<rival> promo code" pages (panel 19 Dec 2026). Each test names the failure it catches.
+// The "<rival> promo code" and "<rival> alternative" pages (panels 19 and 22 Dec 2026). Each test names the failure it catches.
+import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -6,7 +7,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'weddi
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('notFound'); }, usePathname: () => '/', useRouter: () => ({ push() {} }), useSearchParams: () => new URLSearchParams() }));
 
 import { PromoCodePage } from '@/components/PromoCodePage';
-import { promoCodePages, disclosureLine, staleRivalFacts, readDateMs } from '@/data/promo-code-pages';
+import { promoCodePages, disclosureLine, APP_FULL_PLAN, staleRivalFacts, readDateMs } from '@/data/promo-code-pages';
 import { productById } from '@/lib/products';
 import { labelFor } from '@/lib/site-directory';
 import { documentTitle } from '@/lib/seo';
@@ -29,18 +30,25 @@ function text(markup: string): string {
   return out.split('&#x27;').join('’').split('&#39;').join('’').replace(/\s+/g, ' ');
 }
 const jsonLd = (markup: string) => [...markup.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => { const v = JSON.parse(m[1]); return Array.isArray(v) ? v : [v]; });
-const SLUGS = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
+const FIRST_FOUR = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
+// The four added from the 22 Dec 2026 panel: these also say where we looked and what $9.99 once adds.
+const ADDED = ['appy-couple-promo-code', 'planning-wedding-promo-code', 'weddingwire-promo-code', 'the-knot-alternative'];
+const SLUGS = [...FIRST_FOUR, ...ADDED];
 // The panel's table (22 Dec 2026); The Knot takes the "$0 and 60 seconds" line until the owner says otherwise.
 const ZERO = { h1: 'Skip the code: $0 and 60 seconds to your dated wedding plan.', first: 'No account, and no email needed to see it.' };
 const PANEL: Record<string, { h1: string; first: string }> = {
   'the-knot-promo-code': ZERO,
   'zola-promo-code': ZERO,
   'joy-wedding-promo-code': { h1: 'Skip the code: 0 accounts, 60 seconds, one dated wedding plan.', first: 'Joy’s planning tools are free too. Ours starts without signing up.' },
-  'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' }
+  'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' },
+  'appy-couple-promo-code': { h1: 'Appy Couple is $99 a year. Your wedding plan here is $0.', first: 'We found no public Appy Couple code on 22 Dec 2026.' },
+  'planning-wedding-promo-code': { h1: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.', first: 'We found no public planning.wedding code on 22 Dec 2026.' },
+  'weddingwire-promo-code': { h1: ZERO.h1, first: 'We found no current public WeddingWire code on 22 Dec 2026. Its app is free.' },
+  'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'A free alternative that starts with no account. The Knot’s app is free too.' }
 };
 
 describe('promo-code pages', () => {
-  it('has exactly the four panel pages', () => {
+  it('has exactly the eight panel pages', () => {
     expect(promoCodePages.map((p) => p.slug).sort()).toEqual([...SLUGS].sort());
   });
 
@@ -80,10 +88,12 @@ describe('promo-code pages', () => {
     expect(promoCodePages.find((p) => p.slug === 'aisle-planner-promo-code')!.headlineFact!.text).toContain('$54.99');
   });
 
-  it.each(SLUGS)('%s: says nothing about a rival tracking its users, and never sets our price beside theirs', (slug) => {
-    const t = text(html(slug));
-    expect(t).not.toMatch(/track(s|ed|ing)?\b|sells? your data|spam/i);
-    expect(t).not.toContain('$9.99');
+  it.each(SLUGS)('%s: says nothing about a rival tracking its users', (slug) => {
+    expect(text(html(slug))).not.toMatch(/track(s|ed|ing)?\b|sells? your data|spam/i);
+  });
+
+  it.each(FIRST_FOUR)('%s: never sets our price beside theirs', (slug) => {
+    expect(text(html(slug))).not.toContain('$9.99');
   });
 
   it.each(SLUGS)('%s: the button lands on the date step of the free planner, not on the quiz', (slug) => {
@@ -136,7 +146,7 @@ describe('promo-code pages', () => {
 
   it.each(SLUGS)('%s: never offers invitations, a registry or a website as ours, and never says live or available now', (slug) => {
     const t = text(html(slug));
-    expect(t).toContain('We don’t sell invitations, a registry or a wedding website');
+    expect(t).toContain(slug === 'the-knot-alternative' ? 'We don’t do invitations, a registry or a wedding website' : 'We don’t sell invitations, a registry or a wedding website');
     expect(t).not.toMatch(/available now|\blive now\b|\bnow live\b/i);
     expect(t).not.toMatch(/we (offer|sell|have) (an? )?(invitations|registry|wedding website)(?!,)/i);
   });
@@ -144,6 +154,74 @@ describe('promo-code pages', () => {
   it('Aisle Planner says its paid plans are for wedding pros; the others do not borrow that line', () => {
     expect(text(html('aisle-planner-promo-code'))).toContain('paid plans are for wedding pros');
     expect(text(html('zola-promo-code'))).not.toContain('paid plans are for wedding pros');
+  });
+
+  it('the full-plan price and lines on the page are the app’s own, with partner sharing off', () => {
+    const app = (file: string) => readFileSync(`apps/mobile/src/${file}`, 'utf8');
+    expect(app('billing/offers.ts')).toContain(`dw_full_plan: { priceUsd: ${APP_FULL_PLAN.priceUsd},`);
+    const list = app('sharingSwitch.ts').split('\n').find((line) => line.trim().startsWith('const lines = ['))!;
+    expect(list.split("'").filter((_, i) => i % 2 === 1)).toEqual(APP_FULL_PLAN.adds);
+  });
+
+  it.each(ADDED)('%s: what $9.99 adds is the app’s own price and paywall list, with no partner sharing', (slug) => {
+    const block = html(slug).match(/<section[^>]*data-testid="promo-plans"[\s\S]*?<\/section>/)![0];
+    const t = text(block);
+    expect(t).toContain(`The full plan is $${APP_FULL_PLAN.priceUsd}`);
+    expect(t).toContain('once for one wedding, bought in the app, with no subscription');
+    expect([...block.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]).trim())).toEqual(APP_FULL_PLAN.adds);
+    expect(t).toContain('full plan has no seating chart, guest website or RSVPs');
+    expect(text(html(slug))).not.toMatch(/partner|second phone|shar(e|ing)/i);
+    expect(block).toMatch(/data-testid="promo-planner-link-bottom"[^>]*href="[^"]*\/free-wedding-planner#your-date"|href="[^"]*\/free-wedding-planner#your-date"[^>]*data-testid="promo-planner-link-bottom"/);
+  });
+
+  it.each(ADDED)('%s: says where we looked for a code, dated, and what each place showed', (slug) => {
+    const page = promoCodePages.find((p) => p.slug === slug)!;
+    const t = text(html(slug).match(/<section[^>]*data-testid="promo-looked"[\s\S]*?<\/section>/)![0]);
+    expect(t).toContain('Read 22 Dec 2026');
+    expect(page.codeSearch!.looked.length).toBeGreaterThan(1);
+    for (const place of page.codeSearch!.looked) expect(t).toContain(place.saw);
+    for (const place of page.codeSearch!.looked) if (place.url) expect(html(slug)).toContain(`href="${place.url}"`);
+  });
+
+  it('a source that blocked us is written as not checked, never as no code', () => {
+    const blocked = promoCodePages.find((p) => p.slug === 'the-knot-alternative')!.codeSearch!.looked.find((p) => p.url?.includes('theknot.com/content'))!;
+    expect(blocked.saw).toMatch(/couldn’t check.*403/);
+    expect(blocked.saw).not.toMatch(/no code/);
+  });
+
+  it('a rival price in a headline is the price in the dated fact shown under it', () => {
+    for (const [slug, price] of [['appy-couple-promo-code', '$99'], ['planning-wedding-promo-code', '$29']]) {
+      const page = promoCodePages.find((p) => p.slug === slug)!;
+      expect(page.headline).toContain(price);
+      expect(page.headlineFact!.text).toContain(price);
+      const header = html(slug).split('</header>')[0];
+      expect(header).toContain(`href="${page.headlineFact!.sourceUrl}"`);
+      expect(text(header)).toContain('read 22 Dec 2026');
+    }
+    expect(promoCodePages.find((p) => p.slug === 'planning-wedding-promo-code')!.headline).toContain(`$${APP_FULL_PLAN.priceUsd} once`);
+  });
+
+  it('where the rival does more than we do, the first screen or the plan note says so', () => {
+    expect(text(html('appy-couple-promo-code').split('</header>')[0])).toContain('Theirs does that; ours does not.');
+    expect(text(html('planning-wedding-promo-code').split('</header>')[0])).toContain('our app’s full plan has none');
+    expect(text(html('the-knot-alternative'))).toContain('The Knot does more with guests and invitations.');
+  });
+
+  it('a heading promises discounts only where the list holds one', () => {
+    const heading = (slug: string) => text(html(slug).match(/<section[^>]*data-testid="promo-discounts"[\s\S]*?<\/h2>/)![0]).trim();
+    expect(heading('zola-promo-code')).toBe('What we read on Zola’s own pages');
+    expect(heading('the-knot-promo-code')).toBe('What we read in The Knot’s App Store listing');
+    expect(heading('joy-wedding-promo-code')).toBe('Where Joy’s own discounts are');
+    expect(text(html('joy-wedding-promo-code'))).toContain('20% Registry Completion Discount');
+    expect(promoCodePages.find((p) => p.slug === 'joy-wedding-promo-code')!.title).toContain('Joy wedding promo code');
+  });
+
+  it('no two pages answer the same search, and the two The Knot pages link to each other', () => {
+    const searches = promoCodePages.map((p) => `${p.rival}/${p.kind ?? 'promo code'}`);
+    expect(new Set(searches).size).toBe(searches.length);
+    expect(new Set(promoCodePages.map((p) => p.title)).size).toBe(promoCodePages.length);
+    expect(html('the-knot-alternative')).toMatch(/href="[^"]*\/the-knot-promo-code"/);
+    expect(html('the-knot-promo-code')).toMatch(/href="[^"]*\/the-knot-alternative"/);
   });
 
   it('title and description stay inside the lengths seoMetadata accepts', () => {
@@ -166,7 +244,7 @@ describe('promo-code pages', () => {
     }
   });
 
-  it('the served sitemap.xml and llms.txt each list all four pages', async () => {
+  it('the served sitemap.xml and llms.txt each list every page', async () => {
     const llms = await import('@/app/llms.txt/route');
     const sitemap = await import('@/app/sitemap.xml/route');
     const req = (url: string) => new Request(url, { headers: { host: 'weddingplannerfree.com' } }) as never;
