@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "342b4b49e06e9d273f09465515446b9939c02f60",
+  "generated_from_commit": "7ca4ef71563e528dd817e52635388da55afd04ce",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-23",
       "source": "app/page.tsx"
     },
     "/about": {
@@ -18,11 +18,11 @@
       "source": "app/aisle-planner-promo-code/page.tsx"
     },
     "/amazon/courthouse-wedding-planner": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-23",
       "source": "data/seo/editorial_page_shape.json#amazon/courthouse-wedding-planner"
     },
     "/amazon/maid-of-honor-handbook": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-23",
       "source": "data/seo/editorial_page_shape.json#amazon/maid-of-honor-handbook"
     },
     "/amazon/wedding-budget-line-by-line": {
@@ -46,7 +46,7 @@
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-vendor-questions"
     },
     "/amazon/wedding-vows": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-23",
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-vows"
     },
     "/app": {
@@ -78,7 +78,7 @@
       "source": "app/editorial-policy/page.tsx"
     },
     "/free-wedding-planner": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-23",
       "source": "app/free-wedding-planner/page.tsx"
     },
     "/guides": {
@@ -182,7 +182,7 @@
       "source": "app/name-change-after-marriage/page.tsx"
     },
     "/nigerian-traditional-and-white-wedding": {
-      "lastmod": "2026-11-21",
+      "lastmod": "2026-12-23",
       "source": "app/nigerian-traditional-and-white-wedding/page.tsx"
     },
     "/nikah-wedding-planning-checklist": {
@@ -194,7 +194,7 @@
       "source": "app/photos/page.tsx"
     },
     "/printable-wedding-checklist": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-23",
       "source": "data/seo/editorial_page_shape.json#printable-wedding-checklist"
     },
     "/privacy": {
@@ -210,7 +210,7 @@
       "source": "data/products/product_catalog.json#products[id=checklist-pdf]"
     },
     "/products/closeout-kit": {
-      "lastmod": "2026-12-18",
+      "lastmod": "2026-12-23",
       "source": "data/products/product_catalog.json#products[id=closeout-kit]"
     },
     "/products/contract-red-flag-pack": {
@@ -230,7 +230,7 @@
       "source": "data/products/product_catalog.json#products[id=maid-of-honor-kit]"
     },
     "/products/operations-suite": {
-      "lastmod": "2026-11-29",
+      "lastmod": "2026-12-23",
       "source": "app/products/operations-suite/page.tsx"
     },
     "/products/seating-chart-maker": {
@@ -246,7 +246,7 @@
       "source": "data/products/product_catalog.json#products[id=wedding-vows-workbook]"
     },
     "/questions": {
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-21",
       "source": "app/questions/page.tsx + newest live search-loop page"
     },
     "/readiness-score": {
@@ -258,11 +258,11 @@
       "source": "app/refund-policy/page.tsx"
     },
     "/shop": {
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-23",
       "source": "app/shop/page.tsx"
     },
     "/shop/compare": {
-      "lastmod": "2026-11-10",
+      "lastmod": "2026-12-23",
       "source": "app/shop/compare/page.tsx"
     },
     "/terms": {

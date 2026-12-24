@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "policy_source": "data/cadence/policy.json",
   "lane": "publish",
   "urls": 82,
@@ -7,8 +7,8 @@
   "undated": 0,
   "stale_over_window": 2,
   "stale_pct": 2.4,
-  "fresh_within_30d": 57,
-  "lastmod_within_7d": 26,
+  "fresh_within_30d": 58,
+  "lastmod_within_7d": 29,
   "new_since_last_run": 0,
   "ledger_initialised": true,
   "maintainable_ceiling": 13,

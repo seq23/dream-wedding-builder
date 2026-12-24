@@ -5,7 +5,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import { BinderTabs } from '@/components/BinderTabs';
 import { PLANNER_ROUTE } from '@/lib/planner-seed';
-import { products, suite, supportEmail } from '@/lib/products';
+import { products, suite, suiteCompared, suitePacks, supportEmail } from '@/lib/products';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SiteDefinition } from '@/components/seo/SiteDefinition';
 import { homeSchemaNodes, ogImages, ogImageUrl, siteHome } from '@/lib/site-home';
@@ -13,6 +13,7 @@ import { dateModifiedFor } from '@/lib/lastmod';
 import { TrendCatalogue } from '@/components/TrendCatalogue';
 import TrendSubmitForm from '@/components/TrendSubmitForm';
 import { trends, standoutIdeaCategories } from '@/data/trends';
+import { PromoCodeLinks } from '@/components/PromoCodeLinks';
 
 // weddingplannerfree.com is the one host whose `/` renders this page instead of
 // redirecting to a hub, so it shares the hub template's homepage node set through
@@ -40,8 +41,8 @@ export const metadata: Metadata = {
 
 const checklist = products.find((p) => p.id === 'checklist-pdf')!;
 const seating = products.find((p) => p.id === 'seating-chart-maker')!;
-const bundleSeparate = products.reduce((sum, p) => sum + p.price, 0);
-const bundleSavings = bundleSeparate - suite.price;
+const bundleSeparate = suite.standalone_value;
+const bundleSavings = suite.savings;
 
 const trust = [
   ['Files right after you pay','Your files open on the page after payment and are emailed to you.'],
@@ -129,16 +130,18 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
   </section>
 
   <section data-testid="bundle" className="overflow-hidden rounded-[12px] bg-charcoal text-linen shadow-soft"><div className="grid lg:grid-cols-[.9fr_1.1fr]"><div className="p-7 md:p-10 lg:p-12"><p className="inline-flex rounded-full bg-coral px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-midnight">Bundle — save ${bundleSavings}</p><h2 className="mt-5 font-serif text-5xl md:text-6xl">{suite.name}: all four tools for ${suite.price}</h2>
-    <table className="mt-6 w-full max-w-md text-sm"><tbody>{products.map((p) => <tr key={p.id} className="border-b border-linen/15"><td className="py-2 text-linen/85">{p.name}</td><td className="py-2 text-right text-linen/85">${p.price}</td></tr>)}
+    <table className="mt-6 w-full max-w-md text-sm"><tbody>{[...products, ...suitePacks].map((p) => <tr key={p.id} className="border-b border-linen/15"><td className="py-2 text-linen/85">{p.name}</td><td className="py-2 text-right text-linen/85">${p.price}</td></tr>)}
       <tr className="border-b border-linen/15"><td className="py-2 text-linen/60">Bought separately</td><td className="py-2 text-right text-linen/60 line-through">${bundleSeparate}</td></tr>
       <tr><td className="py-2 font-bold">Bundle price</td><td className="py-2 text-right text-xl font-bold">${suite.price}</td></tr></tbody></table>
-    <p className="mt-3 font-bold text-coral">You save ${bundleSavings} ({Math.round((bundleSavings / bundleSeparate) * 100)}%) against buying the four tools one at a time.</p>
+    <p className="mt-3 font-bold text-coral">You save ${bundleSavings} ({Math.round((bundleSavings / bundleSeparate) * 100)}%) against buying {suiteCompared} one at a time.</p>
     <div className="mt-8 max-w-md"><CheckoutButton sku={suite.sku} price={suite.price} label={`Get the ${suite.name} — $${suite.price}`} productName={suite.name}/></div><p className="mt-3 text-sm text-linen/55">One-time payment • Files right after you pay • No subscription</p></div><div className="relative min-h-[420px] lg:min-h-full"><Image src="/product-images/operations-suite.png" alt="All four planning tools included in the $39 Dream Wedding Operations Suite" fill sizes="(max-width:1024px) 100vw, 55vw" className="bg-ivory object-contain"/></div></div></section>
 
   <section className="grid gap-8 lg:grid-cols-[1.35fr_.65fr]">
     <div><p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Why couples pay for these tools</p><h2 className="mt-3 font-serif text-4xl md:text-6xl">Free inspiration is easy. Getting the details done is not.</h2><p className="mt-4 max-w-3xl text-lg leading-8 text-charcoal/65">These products are built around the handoffs and mistakes that create expensive wedding-week stress: unassigned guests, hidden balances, missing owners, impossible timing, and generic task lists.</p><div className="mt-8 grid gap-4 sm:grid-cols-2">{trust.map(([h,b])=><article className="rounded-[12px] border border-charcoal/8 bg-white p-6 shadow-soft" key={h}><h3 className="font-serif text-2xl">{h}</h3><p className="mt-3 text-sm leading-6 text-charcoal/65">{b}</p></article>)}</div></div>
     <aside className="rounded-[12px] bg-linen p-7 md:p-9"><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">How it works</p><h2 className="mt-3 font-serif text-4xl">From purchase to usable handoff in four steps.</h2><ol className="mt-7 space-y-5 text-charcoal/70">{[['1','Choose your tool',`Buy one tool, or all four as the ${suite.name}.`],['2','Pay securely','Stripe handles checkout and payment verification.'],['3','Receive access','After a verified purchase, your files open on screen and arrive by email.'],['4','Customize and hand off','Use the editable files with your partner, venue, vendors, or coordinator.']].map(([n,h,b])=><li key={n} className="grid grid-cols-[2rem_1fr] gap-3"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-charcoal text-sm font-bold text-linen">{n}</span><div><strong className="block text-charcoal">{h}</strong><span className="text-sm leading-6">{b}</span></div></li>)}</ol></aside>
   </section>
+
+  <PromoCodeLinks />
 
   <section className="rounded-[12px] bg-rose/20 p-7 text-center md:p-12"><p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Not sure where your plan is weakest?</p><h2 className="mx-auto mt-3 max-w-4xl font-serif text-4xl leading-tight md:text-6xl">Start with the free wedding planner, then pick the tool that fixes the gap.</h2><div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row"><Link href="/free-wedding-planner" className="rounded-2xl bg-charcoal px-7 py-4 font-bold text-linen shadow-lg">Open the free wedding planner →</Link><Link href="/shop" className="rounded-2xl border border-charcoal/20 bg-white px-7 py-4 font-bold">Compare All Wedding Tools & Prices →</Link></div>
     {/* The free planner's real dated plan, captured at 390px (scripts/brand/generate_product_mockups.py). */}
@@ -165,9 +168,8 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
   </section>
 
   {/* Folded from /backyard-wedding-planning and /what-to-do-6-months-before-the-wedding
-      on 13 Dec 2026 (Search Readiness f4: 90 days with zero Search Console impressions;
-      both routes 301 here via data/seo/page_rescue.json and are logged in
-      data/search-loop/consolidation-ledger.json). */}
+      on 13 Dec 2026. Their old addresses now 301 to the page that answers each search,
+      not here (data/seo/page_rescue.json, data/search-loop/consolidation-ledger.json). */}
   <section id="planning-scenarios" aria-labelledby="planning-scenarios-heading" className="scroll-mt-24 rounded-[12px] border border-charcoal/10 bg-white p-7 md:p-10" data-testid="home-planning-scenarios">
     <p className="text-xs font-bold uppercase tracking-[.25em] text-midnight-muted">Common planning scenarios</p>
     <h2 id="planning-scenarios-heading" className="mt-3 font-serif text-4xl md:text-5xl">How do backyard weddings and 6-month timelines change the checklist?</h2>

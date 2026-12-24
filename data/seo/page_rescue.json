@@ -20,6 +20,9 @@
     "wedding-seating-chart-template"
   ],
   "redirects": {
+    "/questions/wedding-venue-checklist": "/questions/wedding-venue-questions-checklist-pdf",
+    "/questions/wedding-venue-checklist-free": "/questions/wedding-venue-questions-checklist-pdf",
+    "/questions/diy-backyard-wedding-checklist": "/questions/backyard-wedding-checklist-printable",
     "/guides/wedding-seating-chart-for-50-guests": "/guides/wedding-seating-chart-template",
     "/guides/wedding-seating-chart-for-100-guests": "/guides/wedding-seating-chart-template",
     "/guides/wedding-seating-chart-for-150-guests": "/guides/wedding-seating-chart-template",
@@ -99,8 +102,8 @@
     "/questions/basic-wedding-planning-checklist": "/guides/wedding-planning-timeline",
     "/questions/wedding-planning-detailed-checklist": "/guides/wedding-planning-timeline",
     "/trends": "/",
-    "/backyard-wedding-planning": "/",
-    "/what-to-do-6-months-before-the-wedding": "/"
+    "/backyard-wedding-planning": "/questions/backyard-wedding-checklist-printable",
+    "/what-to-do-6-months-before-the-wedding": "/guides/wedding-planning-timeline"
   },
   "reason": "One substantive guide per intent; numeric, venue and handoff variants fold into their owning working guide. General planning belongs to the main checklist site. New generated variants require distinct authored content and an explicit kept-ledger decision.",
   "kept_paths_by_host": {

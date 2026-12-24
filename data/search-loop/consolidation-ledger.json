@@ -13,20 +13,47 @@
     {
       "at": "2026-12-13",
       "from": "/backyard-wedding-planning",
-      "into": "/",
+      "into": "/questions/backyard-wedding-checklist-printable",
       "query": null,
-      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root; published 2026-09-02, >90 days old)",
-      "redirect": "/backyard-wedding-planning -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "reason": "Redirect target corrected 2026-12-22: the fold sent this address to the homepage, and it had Search Console views under another of our hosts (data/search_intelligence/gsc_page_history.json). First reason, now known to be wrong: 90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root; published 2026-09-02, >90 days old)",
+      "redirect": "/backyard-wedding-planning -> /questions/backyard-wedding-checklist-printable 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
       "moved": "The backyard infrastructure breakdown (what the house must supply, <50 / 50-75 / >75 guest-count comparison table, 5-step property audit, and backyard tradeoffs) now sits in the homepage's #backyard-wedding-planning section under #planning-scenarios."
     },
     {
       "at": "2026-12-13",
       "from": "/what-to-do-6-months-before-the-wedding",
-      "into": "/",
+      "into": "/guides/wedding-planning-timeline",
       "query": null,
-      "reason": "90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root; published 2026-09-02, >90 days old)",
-      "redirect": "/what-to-do-6-months-before-the-wedding -> / 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
+      "reason": "Redirect target corrected 2026-12-22: the fold sent this address to the homepage, and it had Search Console views under another of our hosts (data/search_intelligence/gsc_page_history.json). First reason, now known to be wrong: 90 days with no Search Console impressions (Search Readiness f4, brief so-weddingplannerfree.com-fold-root; published 2026-09-02, >90 days old)",
+      "redirect": "/what-to-do-6-months-before-the-wedding -> /guides/wedding-planning-timeline 301 (data/seo/page_rescue.json redirects, applied by middleware.ts)",
       "moved": "The 12/9/6/3/1-month wedding planning sequence, urgent vs non-urgent lead-time distinction at 6 months, and the four-item wedding dependency chain now sit in the homepage's #six-months-before-wedding section under #planning-scenarios."
+    },
+    {
+      "at": "2026-12-23",
+      "from": "/questions/wedding-venue-checklist",
+      "into": "/questions/wedding-venue-questions-checklist-pdf",
+      "query": "wedding venue checklist",
+      "reason": "Two or three pages answered the same search; what only this page said was moved to the kept page first.",
+      "redirect": "/questions/wedding-venue-checklist -> /questions/wedding-venue-questions-checklist-pdf (data/seo/page_rescue.json)",
+      "moved": true
+    },
+    {
+      "at": "2026-12-23",
+      "from": "/questions/wedding-venue-checklist-free",
+      "into": "/questions/wedding-venue-questions-checklist-pdf",
+      "query": "wedding venue checklist free",
+      "reason": "Two or three pages answered the same search; what only this page said was moved to the kept page first.",
+      "redirect": "/questions/wedding-venue-checklist-free -> /questions/wedding-venue-questions-checklist-pdf (data/seo/page_rescue.json)",
+      "moved": true
+    },
+    {
+      "at": "2026-12-23",
+      "from": "/questions/diy-backyard-wedding-checklist",
+      "into": "/questions/backyard-wedding-checklist-printable",
+      "query": "diy backyard wedding checklist",
+      "reason": "Two or three pages answered the same search; what only this page said was moved to the kept page first.",
+      "redirect": "/questions/diy-backyard-wedding-checklist -> /questions/backyard-wedding-checklist-printable (data/seo/page_rescue.json)",
+      "moved": true
     }
   ]
 }

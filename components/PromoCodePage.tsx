@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { promoCodeBySlug, disclosureLine, PROMO_BUTTON, PROMO_FIRST_LINE, PROMO_HEADLINE, type PromoCodePage as Promo } from '@/data/promo-code-pages';
+import { promoCodeBySlug, disclosureLine, PROMO_BUTTON, type PromoCodePage as Promo } from '@/data/promo-code-pages';
 import { productById } from '@/lib/products';
 import { PARENT_HOST, canonicalUrl, hrefFrom } from '@/lib/site-config';
 import { seoMetadata } from '@/lib/seo';
@@ -32,7 +32,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: PROMO_HEADLINE,
+    headline: page.headline,
     description: page.description,
     mainEntityOfPage: canonical,
     ...dateModifiedFor(path),
@@ -54,10 +54,11 @@ export function PromoCodePage({ page }: { page: Promo }) {
   return <article className="mx-auto max-w-3xl space-y-8 md:space-y-10" data-testid="promo-page" data-promo={page.slug}>
     <Breadcrumbs items={[{ name: 'Free wedding planner', href: hrefFrom(HOST, PLANNER_ROUTE), canonical: plannerUrl }, { name: `${page.rival} promo code`, href: path, canonical }]} />
 
-    <header className="rounded-[12px] bg-white p-6 shadow-soft md:p-10" data-testid="promo-first-screen">
+    <header className="rounded-[12px] bg-white p-4 shadow-soft md:p-10" data-testid="promo-first-screen">
       <p className="text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">{page.rival} promo code?</p>
-      <h1 className="mt-3 font-serif text-3xl leading-tight md:text-5xl" data-testid="promo-h1">{PROMO_HEADLINE}</h1>
-      <p className="mt-4 text-base leading-7 text-charcoal/80 md:text-lg" data-testid="promo-first-line">{PROMO_FIRST_LINE}</p>
+      <h1 className="mt-2 font-serif text-2xl leading-tight md:text-5xl" data-testid="promo-h1">{page.headline}</h1>
+      <p className="mt-3 text-base leading-7 text-charcoal/80 md:text-lg" data-testid="promo-first-line">{page.firstLine}</p>
+      {page.headlineFact && <p className="mt-1 text-xs leading-5 text-charcoal/70" data-testid="promo-headline-source">Price from <a href={page.headlineFact.sourceUrl} rel="noopener" className="underline underline-offset-4">{page.headlineFact.sourceLabel}</a>, read {page.headlineFact.read}.</p>}
       <Link href={hrefFrom(HOST, `${PLANNER_ROUTE}#your-date`)} data-testid="promo-planner-link" className="mt-5 flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex">{PROMO_BUTTON}</Link>
       <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-disclosure">{disclosureLine(page.rival)}</p>
       <StoreBadges className="mt-4" testId="promo-store-badges" />
