@@ -24,6 +24,7 @@
 
 import { BUILDER_SIGNUPS_DDL, MARKETING_OK_SQL, ensureSignupTable } from './builder-signup';
 import { bookKitById, kitOnSale } from './book-kits';
+import { resendFetch, type ResendGuardEnv } from './resend';
 import { CLOSEOUT_KIND, CLOSEOUT_WINDOW_DAYS, closeoutDue, closeoutEnabled, ensureCloseoutTable } from './closeout-reminder';
 
 export const MAILING_ADDRESS = '2055 Lombard St #471024, San Francisco, CA 94147';
@@ -250,7 +251,7 @@ type Row = Record<string, unknown>;
 export type NurtureDB = {
   prepare(sql: string): { bind(...v: unknown[]): { run(): Promise<unknown>; all(): Promise<{ results?: Row[] }>; first(): Promise<Row | null> }; run(): Promise<unknown> };
 };
-export type NurtureEnv = { DB?: NurtureDB; RESEND_API_KEY?: string; DOWNLOAD_SIGNING_SECRET?: string; MARKETING_FROM_EMAIL?: string; CLOSEOUT_EMAIL_ENABLED?: string };
+export type NurtureEnv = ResendGuardEnv & { DB?: NurtureDB; RESEND_API_KEY?: string; DOWNLOAD_SIGNING_SECRET?: string; MARKETING_FROM_EMAIL?: string; CLOSEOUT_EMAIL_ENABLED?: string };
 
 export async function ensureTables(db: NurtureDB) {
   for (const ddl of NURTURE_DDL) await db.prepare(ddl).run();
@@ -299,7 +300,7 @@ async function sendOnce(env: NurtureEnv, email: string, hash: string, step: Step
   const { html, text } = renderEmail(sendStep, unsubscribe);
   let res: Response;
   try {
-    res = await fetchImpl('https://api.resend.com/emails', {
+    res = await resendFetch(env, {
     method: 'POST',
     // Resend keeps an idempotency key for 24 hours: a retry after a timeout that did deliver is not sent twice.
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `${hash}:${step.kind}` },
@@ -307,7 +308,7 @@ async function sendOnce(env: NurtureEnv, email: string, hash: string, step: Step
       from: env.MARKETING_FROM_EMAIL || MARKETING_FROM, to: [email], reply_to: REPLY_TO, subject: step.subject, html, text,
       headers: { 'List-Unsubscribe': `<${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
     })
-    });
+    }, fetchImpl);
   } catch (e) {
     // Network error or timeout: release the claim so the next run retries (never lost), and say so.
     lastSendFailure = `Resend unreachable: ${String(e).slice(0, 160)}`;
