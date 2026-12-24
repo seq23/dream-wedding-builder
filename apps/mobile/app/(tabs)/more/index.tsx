@@ -77,7 +77,7 @@ export default function More() {
         const api = await phoneSharing();
         if ((await api.read())?.role === 'owner') await sharingDeadline(() => api.stop(), 5000);
       });
-      router.replace('/welcome');
+      router.replace('/');
     } catch { setError('Deletion could not finish. Please try again.'); }
     finally { resume?.(); setBusy(false); }
   }
@@ -90,7 +90,7 @@ export default function More() {
     {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
     {busy ? <Text style={type.body}>Deleting your plan…</Text> : <>
       <Text style={type.body}>{date ? `Wedding date: ${plainDate(date)}` : 'You have not chosen a wedding date yet.'}</Text>
-      {sharedName || event?.fullPlan ? <Text style={type.body}>🔒 {sharedName || event?.name}</Text> : null}
+      {sharedName || event?.fullPlan ? <Text style={type.body}>{sharedName || event?.name}</Text> : null}
       {!joined && event?.fullPlan ? <GoButton href="/more/full-plan" label="Change the wedding’s name ›" /> : null}
       {joined ? <Text style={type.sub}>Your partner manages the shared wedding date.</Text> : <GoButton href="/welcome?from=more" label={date ? 'Change the wedding date ›' : 'Choose my wedding date ›'} />}
       {joined ? null : <GoButton href="/feel" label="Describe my wedding ›" />}

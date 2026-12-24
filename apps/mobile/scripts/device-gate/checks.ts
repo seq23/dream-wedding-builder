@@ -6,12 +6,12 @@ import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path';
 import {
   type Check, type Ctx, type Layout,
-  SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words,
+  SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words, pause,
 } from '@seq23/device-gate';
 import { PLAN_WINDOWS } from '@core/dated-plan';
 import { TABS } from '../../src/screens';
 import { NO_ACCOUNT_LINE } from '../../src/firstScreen';
-import { PREVIEW_NOTE, STORE_AWAY, partOfFullPlan } from '../../src/build';
+import { PREVIEW_NOTE, RESTORE_AWAY, STORE_AWAY, partOfFullPlan } from '../../src/build';
 import {
   OFFER_NAME, OFFER_TAG, PRICE_PROMISE, PRODUCTS, buyButtonLabel, offersFor,
   type ProductId,
@@ -70,6 +70,22 @@ function tapHeaderBack(c: Ctx) {
   const p = center(b.box);
   c.log(`tap header Back at ${p.x},${p.y}`);
   c.ui.tapPoint(p.x, p.y, 'header-back');
+}
+
+/** Pictures of this screen at the biggest accessibility text size, for a person to read; the size is put back. */
+function largestText(c: Ctx, name: string) {
+  const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
+  size('accessibility-extra-extra-extra-large');
+  try {
+    pause(3_000);
+    c.sim.screenshot(join(c.work, `${name}-largest-1.png`));
+    c.ui.swipeRaw(8, 650, 250);
+    pause(1_000);
+    c.sim.screenshot(join(c.work, `${name}-largest-2.png`));
+  } finally {
+    size('large');
+    pause(2_000);
+  }
 }
 
 export const CHECKS: Record<string, Check> = {
@@ -206,6 +222,12 @@ export const CHECKS: Record<string, Check> = {
       absent(c, PREVIEW_NOTE, 'Paywall: store build never shows preview note');
       want(c, 'Terms', 'Paywall: Terms link');
       want(c, 'Privacy', 'Paywall: Privacy link');
+      absent(c, /Loading the price/, 'Paywall: no loading line once the store is known to be away');
+      want(c, 'Try again', 'Paywall: Try again while the store is away');
+      c.sim.screenshot(join(c.work, 'paywall.png'));
+      c.ui.tap(/I already bought this: restore it/);
+      waitScreen(c, RESTORE_AWAY, 'Paywall: Restore says why it cannot run with the store away');
+      largestText(c, 'paywall');
       return `Paywall shows promise, ${fullPlanLines().length} features, unpaid offers (${offersFor([]).map(id => OFFER_NAME[id]).join(', ')}), Terms & Privacy`;
     },
   },
@@ -217,11 +239,20 @@ export const CHECKS: Record<string, Check> = {
       openSeeded(c, { [WEDDING_DATE_KEY]: SEED_DATE });
       c.ui.tap('Add my guests, place and budget ›');
       waitScreen(c, 'Guests, place and budget', 'Details / AI draft screen');
+      c.sim.screenshot(join(c.work, 'details-form.png'));
+      largestText(c, 'details-form');
       c.ui.tap('Fill it in from a sentence (free AI) ▾');
       const consentBox = see(c, /Send my sentence to a free AI model outside the app/, 'AI draft consent box');
-      if (consentBox.value === '1') miss(c, 'AI draft consent box defaulted to checked (must start off)');
+      if (!/\bunchecked\b/.test(consentBox.value)) miss(c, `AI draft consent box must start unchecked (it says "${consentBox.value}")`);
       c.ui.type('Describe your wedding', 'TEST 120 guests in Austin next October with a 25000 budget');
-      c.ui.tap(/Send my sentence to a free AI model outside the app/);
+      // Five taps, each one has to take: a consent box that eats a tap leaves Send grey and nothing sent.
+      const CONSENT = /Send my sentence to a free AI model outside the app/;
+      for (let n = 1; n <= 5; n++) {
+        c.ui.tap(CONSENT);
+        const on = /\bchecked\b/.test(see(c, CONSENT, 'AI draft consent box').value);
+        if (on !== (n % 2 === 1)) miss(c, `AI draft consent box: tap ${n} left it ${on ? 'ticked' : 'unticked'}`);
+      }
+      c.sim.screenshot(join(c.work, 'consent-ticked.png'));
       c.ui.tap('Send for a free draft');
       waitScreen(c, 'Check your draft', 'AI draft review screen', 60_000);
       want(c, /Drafted by a free AI model\.|Filled from your sentence without AI\./, 'Draft screen: AI/rules attribution line');
@@ -250,6 +281,11 @@ export const CHECKS: Record<string, Check> = {
       tapHeaderBack(c);
       waitScreen(c, 'Change my guests, place and budget ›', 'Plan screen with saved draft details');
       want(c, /120 guests|Austin|\$25,000/i, 'Plan screen shows applied draft note on tasks');
+      // Close and reopen: what she saved is still there.
+      c.sim.terminate();
+      c.sim.launch();
+      waitScreen(c, 'Change my guests, place and budget ›', 'Plan screen after reopening keeps the details', 60_000);
+      want(c, /120 guests|Austin|\$25,000/i, 'Saved details are still on the tasks after reopening');
       return `AI draft returned and marked; Report this answer showed "${reported?.text.slice(0, 80) ?? ''}"; draft saved and applied to Plan`;
     },
   },
@@ -264,7 +300,7 @@ export const CHECKS: Record<string, Check> = {
       c.ui.tap('Delete my plan from this phone');
       waitScreen(c, 'Delete this plan from this phone?', 'Delete confirmation');
       c.ui.tap('Yes, delete from this phone');
-      waitScreen(c, 'When is your wedding?', 'Welcome screen after delete');
+      waitScreen(c, 'What should your wedding feel like?', 'Delete lands on the same first screen as a new install');
 
       // Relaunch from cold start: deleted date must route back to Feel step 1, not the old Plan.
       c.sim.terminate();

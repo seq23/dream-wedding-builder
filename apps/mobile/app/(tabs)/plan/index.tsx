@@ -128,7 +128,7 @@ export default function Plan() {
       </View> : null}
       {/* A full plan bought before a date was set shows the same gentle way to add one. */}
       {plan.state === 'none' ? <GoButton href="/welcome" label="Choose my wedding date ›" primary /> : null}
-      {shared ? <><Text style={type.body}>🔒 {shared.event.name}</Text>{sharingControlsShown() ? <GoButton href="/more/sharing" label="♧ Two phones ›" /> : null}</> : null}
+      {shared ? <><Text style={type.body}>{shared.event.name}</Text>{sharingControlsShown() ? <GoButton href="/more/sharing" label="♧ Two phones ›" /> : null}</> : null}
       {plan.warning ? <Text style={type.body}>{plan.warning}</Text> : null}
       <Text style={type.section}>{shared ? 'Full plan' : 'Free plan'} · {count.done} of {count.total} tasks done</Text>
       {blocks.startHere.length ? <View><Text accessibilityRole="header" style={type.section}>Start here · {blocks.startHere.length}</Text><Text style={type.sub}>These came before you began. Do the ones that still apply to you.</Text>
@@ -152,7 +152,7 @@ export default function Plan() {
       </ScrollView>
       {plan.windows.filter(w => w.id === windowId).map(w => <Text key={w.id} style={type.sub}>{plainDate(w.startsOn)} – {plainDate(w.endsOn)}</Text>)}
       {windowRows(rows, blocks, windowId).map(r => row(r))}
-      {(!shared ? lockedPlanRows(date, windowId, startedOn) : []).map(r => <Pressable key={r.text} accessibilityRole="button" onPress={() => router.push(r.href)} style={{ minHeight: 64, paddingVertical: space[2], borderBottomWidth: 1, borderColor: color.rule }}>
+      {(!shared ? lockedPlanRows(date, windowId, today) : []).map(r => <Pressable key={r.text} accessibilityRole="button" onPress={() => router.push(r.href)} style={{ minHeight: 64, paddingVertical: space[2], borderBottomWidth: 1, borderColor: color.rule }}>
         <Text style={[type.body, { color: color.midnightMuted }]}>🔒 {r.text}</Text>
         <Text style={type.sub}>{r.dueOn ? `By ${plainDate(r.dueOn)}` : 'Do now'} · {partOfFullPlan(price)} ›</Text>
       </Pressable>)}

@@ -85,7 +85,7 @@ export default function Payments() {
     {error ? <Text accessibilityRole="alert" style={[type.body,{color:color.redPen}]}>{error}</Text> : null}
     {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : !preview && !shared ? <>
       <Text style={type.title}>Your payment schedule</Text><Text style={type.body}>{partOfFullPlan(price)}. It adds every payment with its date, your own payments, and a running total still owed.</Text>
-      {locked.map(r=><Text key={r.id} style={type.body}>🔒 {r.text} · {plainDate(r.date)}</Text>)}
+      {locked.map(r=><Text key={r.id} style={type.body}>🔒 {r.text} · {r.overdue ? 'Do now' : plainDate(r.date)}</Text>)}
       <GoButton href="/more/full-plan" label="See the full plan ›" />
     </> : <>
       {shared ? <Text style={type.sub}>Payment amounts saved on this phone</Text> : <Text style={type.body}>Sample of a paid screen. Payments are {partOfFullPlan(price, 'part')}. The two vendors below are made up so you can try it.</Text>}

@@ -89,14 +89,14 @@ export function initialTaskWindow(requested?: string) {
 }
 
 // Public sample names only; these rows never enter progress or completion totals.
-/** `startedOn` is the day she began (src/planStart.ts). A task whose date fell before that day
- * carries no date: it is "Start here", so a brand-new plan never shows a locked task dated in the past. */
-export function lockedPlanRows(date: string, windowId: string, startedOn: string) {
+/** A locked row whose date has passed carries no date (the screen says "Do now"): a sample never
+ * shows a day in the past. */
+export function lockedPlanRows(date: string, windowId: string, today: string) {
   const wedding = parseDay(date);
   if (!wedding) return [];
   return (FULL_PLAN_TEASER[windowId] ?? []).map(task => {
     const due = isoDay(addDays(wedding, -task.daysBefore));
-    return { text: task.text, dueOn: due < startedOn ? null : due, startHere: due < startedOn, href: '/more/full-plan' as const };
+    return { text: task.text, dueOn: due < today ? null : due, startHere: due < today, href: '/more/full-plan' as const };
   });
 }
 export function planOverview(progress: PlanProgress, plan: DatedPlan) {

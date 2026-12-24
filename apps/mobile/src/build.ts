@@ -6,6 +6,8 @@ export const PREVIEW = process.env.EXPO_PUBLIC_DW_PREVIEW === '1';
 export const PREVIEW_NOTE = 'This is a preview of the app, so buying is switched off.';
 /** What a customer reads if the store cannot be reached. */
 export const STORE_AWAY = 'The store is not answering right now. Please try again in a little while.';
+/** Restore tapped with no store to ask. */
+export const RESTORE_AWAY = 'We could not reach the store, so nothing was restored. Please try again in a little while.';
 
 /** The full plan's price as a person reads it: the store's own price when it is loaded;
  * in the preview, the list price; otherwise nothing rather than a guess. */
