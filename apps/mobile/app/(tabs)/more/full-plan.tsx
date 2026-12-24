@@ -20,6 +20,7 @@ import { newEventDate } from '../../../src/billing/newEvent';
 import { phoneSharing } from '../../../src/sharing/runtime';
 import { syncReminders } from '../../../src/localReminders';
 import { color, type, font, space, radius, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { useStacked } from '../../../src/stack';
 import { PREVIEW, PREVIEW_NOTE, RESTORE_AWAY, STORE_AWAY } from '../../../src/build';
 import { PRODUCTS, OFFER_NAME } from '../../../src/billing/offers';
@@ -195,9 +196,9 @@ export default function FullPlan() {
       {price ? <Text style={[type.sub, { fontFamily: font.sansBold }]}>{price}</Text> : null}
       {compare ? <Text style={type.sub}>{compare}</Text> : null}
     </Pressable>; })}
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: !canBuy }} disabled={!canBuy} onPress={() => { void transact(); }}
+    <Pressable accessibilityRole="button" accessibilityLabel={buyButtonLabel({ available: purchases.available && (!away || prepaid), preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' })} accessibilityState={{ disabled: !canBuy }} disabled={!canBuy} onPress={() => { void transact(); }}
       style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor: color.blue, borderRadius: radius.md, opacity: canBuy ? 1 : 0.5 }}>
-      <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{buyButtonLabel({ available: purchases.available && (!away || prepaid), preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' })}</Text>
+      <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{keepArrow(buyButtonLabel({ available: purchases.available && (!away || prepaid), preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' }))}</Text>
     </Pressable>
     {/* Any message about buying sits right under the button she tapped, never scrolled away. */}
     {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}

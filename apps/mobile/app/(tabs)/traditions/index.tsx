@@ -13,6 +13,7 @@ import { savedProgress } from '../../../src/savedProgress';
 import { TRADITION_PREVIEWS, addTraditionPack, addTraditionExample, hasTraditionPack, removeTraditionPack, restoreTraditionTasks } from '../../../src/traditionPacks';
 import { loadTraditions } from '../../../src/traditionView';
 import { color, radius, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { boundedRead } from '../../../src/boundedRead';
@@ -59,9 +60,9 @@ export default function Traditions() {
     } catch { setError('Your change could not be saved. Try again.'); }
     finally { setBusy(false); }
   }
-  const button = (label: string, onPress: () => void, primary = false, disabled = false, spoken?: string) => <Pressable accessibilityRole="button" accessibilityLabel={spoken} accessibilityState={{ disabled: busy || disabled }} disabled={busy || disabled} onPress={onPress}
+  const button = (label: string, onPress: () => void, primary = false, disabled = false, spoken?: string) => <Pressable accessibilityRole="button" accessibilityLabel={spoken ?? label} accessibilityState={{ disabled: busy || disabled }} disabled={busy || disabled} onPress={onPress}
     style={{ minHeight: 48, justifyContent: 'center', padding: space[3], borderRadius: radius.md, backgroundColor: primary ? color.blue : color.ivory, opacity: busy || disabled ? 0.5 : 1 }}>
-    <Text style={[type.button, { color: primary ? color.onBlue : color.blue }]}>{label}</Text>
+    <Text style={[type.button, { color: primary ? color.onBlue : color.blue }]}>{keepArrow(label)}</Text>
   </Pressable>;
   // One task with its window and, when it has one, its own source. VoiceOver hears which task the link belongs to.
   const sourced = (task: { text: string; windowId: string; source: string }) => <>

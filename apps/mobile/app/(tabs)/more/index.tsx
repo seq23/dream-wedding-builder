@@ -22,6 +22,7 @@ import type { PaidEvent } from '../../../src/billing/events';
 import { calendarFile } from '../../../src/calendar';
 import { saveCalendar } from '../../../src/calendarOutput';
 import { color, space, type } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { plainDate } from '@core/dated-plan';
 import { boundedRead } from '../../../src/boundedRead';
@@ -83,7 +84,7 @@ export default function More() {
     } catch { setError('Deletion could not finish. Please try again.'); }
     finally { resume?.(); setBusy(false); }
   }
-  const button = (label: string, action: () => void) => <Pressable accessibilityRole="button" disabled={busy} accessibilityState={{ disabled: busy }} onPress={action} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{label}</Text></Pressable>;
+  const button = (label: string, action: () => void) => <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={busy} accessibilityState={{ disabled: busy }} onPress={action} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{keepArrow(label)}</Text></Pressable>;
   async function open(path: string) {
     try { await Linking.openURL(path === 'privacy' ? release.privacyUrl : path === 'disclaimer' ? DISCLAIMER_URL : release.termsUrl); }
     catch { setError('Could not open the page. Please try again.'); }

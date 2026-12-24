@@ -19,6 +19,7 @@ import { phonePhotos } from '../src/keptPhotos';
 import { BUDGETS, COLOURS_NOT_SURE, EMPTY_ANSWERS, LOVES, MOODS, READ_FAILED, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, answersToSend, applyPicks, applyTradition, colourView, journeyStore, lateReplaces, pickable, placePicks, quotaNote, readLabel, toggleColour, togglePick, toggleTradition, traditionList, weddingReadClient,
   type JourneyAnswers, type JourneyPick, type ReadReason, type WeddingRead } from '../src/journey';
 import { color, font, radius, serifFoot, space, type, TITLE_MAX_SCALE } from '../src/theme';
+import { keepArrow } from '../src/arrow';
 import { detailStore, journeyDetails } from '../src/draftReview';
 import { localToday, plainDate } from '@core/dated-plan';
 import { dateCheck } from '../src/welcomeStart';
@@ -67,12 +68,12 @@ const Swatches = ({ colours }: { colours: { name?: string; hex: string }[] }) =>
   <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: space[3], rowGap: space[2] }}>{colours.map((c, i) =>
     <View key={`${c.hex}-${i}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: c.hex, borderWidth: 1, borderColor: color.rule }} />{c.name ? <Text style={type.sub}>{c.name}</Text> : null}</View>)}</View>;
 const Blue = ({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) =>
-  <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
+  <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
     style={{ minHeight: 52, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor: color.blue, borderRadius: 12, opacity: disabled ? 0.4 : 1 }}>
-    <Text style={[type.button, { color: color.onBlue, fontSize: 17, textAlign: 'center' }]}>{label}</Text>
+    <Text style={[type.button, { color: color.onBlue, fontSize: 17, textAlign: 'center' }]}>{keepArrow(label)}</Text>
   </Pressable>;
 const Under = ({ label, onPress }: { label: string; onPress: () => void }) =>
-  <Pressable accessibilityRole="button" onPress={onPress} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}><Text style={[type.body, { fontFamily: font.sansBold, textDecorationLine: 'underline' }]}>{label}</Text></Pressable>;
+  <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}><Text style={[type.body, { fontFamily: font.sansBold, textDecorationLine: 'underline' }]}>{keepArrow(label)}</Text></Pressable>;
 
 /** What is saved of her photos: the copy's name, never a path (the app's folder moves on an update). */
 const toKeep = (list: JourneyPhoto[]) => list.flatMap(({ uri: _uri, file, ...rest }) => file ? [{ ...rest, file }] : []);

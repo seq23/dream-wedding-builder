@@ -11,6 +11,7 @@ import { SHARED_PAYMENTS_NOTE } from '../../../src/sharing/details';
 import { ShareRefused } from '../../../src/sharing/client';
 import { INVITE_MS, type ShareSession } from '../../../src/sharing/session';
 import { color, type, space, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { plainDate } from '@core/dated-plan';
 import { boundedRead } from '../../../src/boundedRead';
 import { StatusText } from '../../../src/StatusText';
@@ -63,7 +64,7 @@ function SharingScreen() {
       setBusy(false); sharingChanged();
     }
   }
-  const button = (label: string, run: () => void, primary = false) => <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={run} style={{ minHeight: 48, padding: space[3], justifyContent: 'center', backgroundColor: primary ? color.blue : color.ivory }}><Text style={[type.button, { color: primary ? color.onBlue : color.blue }]}>{label}</Text></Pressable>;
+  const button = (label: string, run: () => void, primary = false) => <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: busy }} disabled={busy} onPress={run} style={{ minHeight: 48, padding: space[3], justifyContent: 'center', backgroundColor: primary ? color.blue : color.ivory }}><Text style={[type.button, { color: primary ? color.onBlue : color.blue }]}>{keepArrow(label)}</Text></Pressable>;
   // The same link can be sent again only while nobody has taken it and it can still be joined.
   const resend = !!session && !session.plan.joined && (session.partner ?? 'waiting') === 'waiting' && Date.now() - (session.invitedAt ?? 0) < INVITE_MS;
   const partner = session?.partner === 'left' ? 'Your partner left' : session?.partner === 'joined' || session?.plan.joined ? 'Your partner joined' : resend ? 'Link ready to send' : 'This link can no longer be joined';
