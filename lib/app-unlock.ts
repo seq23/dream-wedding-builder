@@ -16,7 +16,7 @@ export const APP_ASSETS = [
   { id: 'full-plan', entitlement: 'full_plan', key: FULL_PLAN_KEY },
   ...TRADITION_PACKS.map(({ id }) => ({ id: `tradition-${id}`, entitlement: 'full_plan', key: traditionPackKey(id) })),
   { id: 'printables', entitlement: 'printables', key: 'app/printables-v1.zip' },
-  { id: 'day-of-kit', entitlement: 'day_of_kit', key: 'app/day-of-kit-v2.zip' },
+  { id: 'day-of-kit', entitlement: 'day_of_kit', key: 'app/day-of-kit-v3.zip', previousKey: 'app/day-of-kit-v2.zip' },
 ] as const;
 export interface UnlockEnv extends Omit<ReviewEnv, 'DB'>, Omit<WebUnlockEnv, 'DB' | 'REVENUECAT_SECRET' | 'APP_PURCHASES_ENABLED'> {
   APP_PURCHASES_ENABLED?: string;
@@ -135,6 +135,18 @@ export async function readPurchases(id: string, key: string, upstream: typeof fe
  * predictable IDs, put them in URLs, log them, or accept entitlement names from a phone. */
 export const buyerId = (req: Request): string | undefined => req.headers.get('authorization')?.match(/^Bearer (\$RCAnonymousID:[a-f0-9]{32})$/)?.[1];
 
+/** The buyer's file: the current one or, where a file replaced an older one, the older one while the
+ * current one is missing, empty or unreadable. An empty object is never served. */
+async function releaseFile(bucket: NonNullable<UnlockEnv['PRODUCT_RELEASES']>, key: string, previousKey?: string) {
+  if (previousKey) {
+    const current = await bucket.get(key).catch(() => null);
+    if (current?.size) return current;
+    console.error(JSON.stringify({ event: 'APP_PAID_ASSET_FALLBACK', key }));
+  }
+  const object = await bucket.get(previousKey ?? key);
+  return object?.size ? object : null;
+}
+
 export async function appUnlock(req: Request, env: UnlockEnv, upstream: typeof fetch = fetch, now = Date.now()): Promise<Response> {
   if (!env.REVENUECAT_SECRET) return stop('REVENUECAT_SECRET_MISSING');
   if (env.APP_PURCHASES_ENABLED !== 'true') return stop('DW_STORE_NOT_SET_UP');
@@ -146,7 +158,7 @@ export async function appUnlock(req: Request, env: UnlockEnv, upstream: typeof f
       const signed = verifyDownloadToken(url.searchParams.get('token') ?? '', secret, now);
       const asset = APP_ASSETS.find(a => `dwapp:${a.id}` === signed?.entitlementId);
       if (!asset) return refused();
-      const object = await env.PRODUCT_RELEASES.get(asset.key);
+      const object = await releaseFile(env.PRODUCT_RELEASES, asset.key, 'previousKey' in asset ? asset.previousKey : undefined);
       if (!object) return stop('APP_PAID_ASSET_MISSING');
       return new Response(object.body, { headers: {
         'content-type': asset.key.endsWith('.json') ? 'application/json' : 'application/zip',

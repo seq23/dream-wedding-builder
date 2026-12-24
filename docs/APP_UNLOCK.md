@@ -108,7 +108,10 @@ bytes exercise delivery in tests; no paid text is committed):
 | Private source | Key in `dream-wedding-builder-products` | Entitlement |
 | --- | --- | --- |
 | `~/.boss-os/dream-wedding/printables-v1.zip` | `app/printables-v1.zip` | `printables` |
-| `~/.boss-os/dream-wedding/day-of-kit-v2.zip` | `app/day-of-kit-v2.zip` | `day_of_kit` |
+| `~/.boss-os/dream-wedding/day-of-kit-v3.zip` | `app/day-of-kit-v3.zip` | `day_of_kit` |
+
+`app/day-of-kit-v2.zip` stays in the bucket: the door serves it while v3 is missing, empty or
+unreadable, and logs `APP_PAID_ASSET_FALLBACK`. An empty object is never served.
 
 Reference contract: [RevenueCat Customer Info](https://www.revenuecat.com/docs/api-v1/customer-info-model)
 and [customer lookup](https://www.revenuecat.com/docs/api-v1/customers).

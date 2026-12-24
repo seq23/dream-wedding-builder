@@ -93,6 +93,6 @@ Still open before the store is switched on:
   event takes over the name and date, ticks and own tasks carry over, and an earlier
   event cannot be reopened.
 - `app/printables-v1.zip` (73,513 bytes) and `app/day-of-kit-v1.zip` (18,451 bytes, now unused) are
-  in the private bucket since 13 Nov 2026; the live day-of kit is `app/day-of-kit-v2.zip` (6 files, with the handoff PDF) since 18 Dec 2026, built from files the website already sells.
+  in the private bucket since 13 Nov 2026; the app's day-of kit is `app/day-of-kit-v3.zip` (6 files, with the app edition of the handoff PDF); `app/day-of-kit-v2.zip` (18 Dec 2026) stays behind it as the fallback.
 - The RevenueCat reply shape (`non_subscriptions`, matching purchase dates) is
   taken from its documentation and has not been checked against a real purchase.
