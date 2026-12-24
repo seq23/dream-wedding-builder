@@ -10,6 +10,7 @@
 
 import { DEFAULT_FROM, DEFAULT_REPLY_TO, type DeliveryEnv } from './delivery-email';
 import type { RetryRun } from './delivery-retry';
+import { resendFetch } from './resend';
 
 export type AlertEnv = DeliveryEnv & { OWNER_ALERT_EMAIL?: string; APP_BASE_URL?: string };
 export type AlertOutcome = { status: 'NOT_NEEDED' | 'SENT' | 'FAILED'; error: string | null };
@@ -34,7 +35,7 @@ export async function alertOwnerIfFailed(env: AlertEnv, run: RetryRun | null, ru
   };
   if (!env.RESEND_API_KEY) return fail('RESEND_API_KEY is not configured');
   try {
-    const response = await fetchImpl('https://api.resend.com/emails', {
+    const response = await resendFetch(env, {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -43,7 +44,7 @@ export async function alertOwnerIfFailed(env: AlertEnv, run: RetryRun | null, ru
         subject: runError ? 'Wedding Checklist PDF: delivery retry crashed' : `Wedding Checklist PDF: ${run!.failed} buyer delivery email(s) failed`,
         text: alertBody(run, runError, base)
       })
-    });
+    }, fetchImpl);
     if (!response.ok) return fail(`Resend HTTP ${response.status}`);
     console.log(JSON.stringify({ event: 'DELIVERY_ALERT_SENT', failed: run?.failed ?? null, run_error: runError }));
     return { status: 'SENT', error: null };

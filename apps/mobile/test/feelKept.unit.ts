@@ -74,6 +74,7 @@ async function open(ph: Phone) {
       uri: async (name: string) => ph.files.has(name) ? `file:///now/${name}` : null,
       remove: async (name: string) => { ph.files.delete(name); },
     } },
+    '../src/StepBar': { StepBar: 'StepBar' },
     '../src/draftReview': {},
     '../src/theme': { color: {}, font: {}, radius: {}, space: [], type: {} },
   };

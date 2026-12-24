@@ -67,7 +67,11 @@ async function proven(req: Request, env: ShareEnv, db: LimitDB, upstream: typeof
   const id = buyerId(req);
   if (!id) return notBought();
   if (!(await takeSlot(db, 'app-share-proof', await callerKey(req.headers), SHARE_PROOF_LIMIT, Math.floor(now / 1000)))) return limited();
-  return (await shareProof(id, env, upstream, now)) ?? unchecked();
+  const proof = await shareProof(id, env, upstream, now);
+  if (!proof) return unchecked();
+  // The signing secret was replaced: what this buyer just proved is theirs moves to the new hash, so the share stays theirs.
+  for (const [old, current] of proof.renamed) await db.prepare('UPDATE OR IGNORE app_share_owners SET purchase_hash = ?1 WHERE purchase_hash = ?2').bind(current, old).run();
+  return proof;
 }
 
 /** Opens a share for a purchase the server confirmed. One live share per purchase, decided inside one transaction. */
@@ -118,7 +122,8 @@ async function renew(req: Request, env: ShareEnv, db: ShareDB, id: string, upstr
   if (!row) return missing();
   const proof = await proven(req, env, db, upstream, now);
   if (proof instanceof Response) return proof;
-  const held = String(row.purchase ?? '');
+  const stored = String(row.purchase ?? '');
+  const held = proof.renamed.get(stored) ?? stored;
   if (!proof.full.includes(held) && ![...proof.events.values()].includes(held)) {
     const kind = proof.refunded.get(held);
     if (!kind || (kind === 'full' && proof.incomplete)) return proof.incomplete ? unchecked() : notBought();

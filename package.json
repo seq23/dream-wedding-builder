@@ -118,6 +118,7 @@
     "brand-social:prove": "node scripts/brand_social/collect_metrics.mjs --prove",
     "brand-social:stop-check": "node scripts/brand_social/stop_check.mjs",
     "load:app-day": "node scripts/load/app-day.mjs replay",
+    "prove:staging": "node scripts/deploy/staging-proof.mjs",
     "deploy:staging": "opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node scripts/deploy/staging-release.mjs"
   },
   "dependencies": {

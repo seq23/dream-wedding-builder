@@ -1,5 +1,5 @@
 import type { DatabaseSync } from 'node:sqlite';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { planShare, purgeExpiredShares, SHARE_LIFE_MS, SHARE_PROOF_LIMIT } from '@/lib/plan-share';
 import { confirmedNewEvents } from '@/lib/app-unlock';
 import { ENTITLEMENT_IDS, reviewIdHash } from '@/lib/review-unlock';
@@ -286,4 +286,60 @@ it('sweeps owner rows with their shares, and still sweeps before migration 0019'
 it('stays off without the sharing switch, without asking RevenueCat', async () => {
   for (const method of ['POST', 'PATCH']) expect((await call(method, { id: 'a'.repeat(64), env: { ...env, APP_SHARING_ENABLED: undefined } })).status).toBe(503);
   expect(rc.calls).toBe(0);
+});
+
+describe('a replaced signing secret', () => {
+  const NEXT = 'a-new-signing-secret-for-share-tests-9876543210';
+  const rotated = (): ShareEnv => ({ ...env, DOWNLOAD_SIGNING_SECRET: NEXT, DOWNLOAD_SIGNING_SECRET_PREVIOUS: SIGNING });
+  const holder = (id: string) => String(raw.prepare('SELECT purchase_hash FROM app_share_owners WHERE share_id = ?').get(id)!.purchase_hash);
+
+  it('keeps the share with its owner: renewal works and the hash moves to the new secret', async () => {
+    const id = await shared();
+    const before = holder(id);
+    expect((await renew(id, { env: rotated() })).status).toBe(200);
+    expect(holder(id)).not.toBe(before);
+    // Once moved, the previous value can be deleted.
+    expect((await renew(id, { env: { ...env, DOWNLOAD_SIGNING_SECRET: NEXT } })).status).toBe(200);
+  });
+
+  it('lets an invitation sent before the replacement open its own plan', async () => {
+    const id = await shared();
+    for (const after of [rotated(), { ...env, DOWNLOAD_SIGNING_SECRET: NEXT }]) {
+      const res = await call('GET', { id, env: after, buyer: null });
+      expect((await res.json()) as { ciphertext: string }).toMatchObject({ ciphertext: cipher });
+    }
+    expect((await call('POST', { id, env: rotated(), buyer: null })).status).toBe(201);
+  });
+
+  it('still allows one live share per purchase', async () => {
+    const id = await shared();
+    expect(await answer(await create({ env: rotated() }))).toEqual({ status: 409, code: 'already_shared' });
+    expect(shares()).toBe(1);
+    expect(holder(id)).toBeTruthy();
+  });
+
+  it('ends the old link when the owner invites again', async () => {
+    const old = await shared();
+    const next = await shared({ env: rotated(), body: { ciphertext: cipher, replace: true } });
+    expect(shares()).toBe(1);
+    expect((await read(old)).status).toBe(404);
+    expect((await read(next)).status).toBe(200);
+  });
+
+  it('moves nobody else\'s share', async () => {
+    const id = await shared();
+    const before = holder(id);
+    const other = anon(2);
+    owns(other, purchase(2));
+    expect((await create({ buyer: other, env: rotated() })).status).toBe(201);
+    expect(holder(id)).toBe(before);
+    expect(shares()).toBe(2);
+  });
+
+  it('ends a refunded share under the new secret', async () => {
+    const id = await shared();
+    owns(bride, purchase(1, { status: 'refunded' }));
+    expect((await renew(id, { env: rotated() })).status).toBe(410);
+    expect(shares()).toBe(0);
+  });
 });

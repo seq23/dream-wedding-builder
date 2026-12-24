@@ -2,7 +2,7 @@
 // wedding date (gate pictures of 23 Dec 2026). Each test draws the real component at that size.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import ts from 'typescript';
 import { plainDate } from '@core/dated-plan';
 
@@ -14,10 +14,10 @@ function load(path: string, os: string, fontScale: number, state: unknown[] = []
   const fakes: Record<string, unknown> = {
     'react': { useState: (first: unknown) => { if (!state.length) state.push(first); return [state[0], (next: unknown) => { state[0] = next; }]; }, useEffect: () => {} },
     'react/jsx-runtime': { jsx: element, jsxs: element, Fragment: 'Fragment' },
-    'react-native': { Platform: { OS: os }, Pressable: 'Pressable', Text: 'Text', BackHandler: {}, useWindowDimensions: () => ({ fontScale }) },
+    'react-native': { Platform: { OS: os }, Pressable: 'Pressable', Text: 'Text', View: 'View', BackHandler: {}, useWindowDimensions: () => ({ fontScale }) },
     '@react-native-community/datetimepicker': 'DateTimePicker',
     '@core/dated-plan': { plainDate },
-    './theme': { color: {}, type: { button: {} } },
+    './theme': { color: {}, font: {}, type: { button: {} } },
     './screens': { HOME: '/plan', byRoute: () => ({ back: '/plan' }) },
     'expo-router': { router: {} },
   };
@@ -85,4 +85,45 @@ test('at ordinary text sizes the iPhone keeps its own date control, and an empty
   assert.equal(droid.words(), plainDate(DAY));
   droid.button()!.onPress();
   assert.equal(droid.calendar()!.display, 'default');
+});
+
+// Android shaved the foot of the logo's "g": its line was shorter than the serif's (large-text
+// pictures of 24 Dec 2026). Instrument Serif: 990 up, 310 down, and the g reaches 299 of 1000.
+test('the logo has room below its letters for the g, and takes no more space for it', () => {
+  const nodes = all(load('src/Logo.tsx', 'android', 2).Logo({}));
+  const word = nodes.find(n => n.type === 'Text')!;
+  const { fontSize, lineHeight, paddingBottom = 0, marginBottom = 0 } = word.props.style;
+  for (const scale of [1, word.props.maxFontSizeMultiplier]) {
+    const below = (0.31 * fontSize - (1.3 * fontSize - lineHeight) / 2) * scale;
+    assert.ok(below + paddingBottom >= 0.299 * fontSize * scale, `the g is shaved at text size ${scale}`);
+  }
+  assert.equal(marginBottom, -paddingBottom);
+});
+
+// The same shave under "When is your wedding?" at large text (pictures of 24 Dec 2026): every serif
+// line with a set height needs the room, wherever it is written.
+test('every serif heading has room below its letters, and takes no more space for it', () => {
+  const files = ['app', 'src'].flatMap(dir => readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter(file => /\.tsx?$/.test(file)).map(file => `${dir}/${file}`));
+  const bare: string[] = [];
+  let serif = 0;
+  for (const file of files) {
+    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const visit = (node: ts.Node) => {
+      if (ts.isObjectLiteralExpression(node)) {
+        const parts = node.properties.map(part => part.getText());
+        if (parts.some(part => /^fontFamily:\s*font\.serif/.test(part)) && parts.some(part => part.startsWith('lineHeight'))) {
+          serif += 1;
+          if (!parts.some(part => part === '...serifFoot' || part.startsWith('paddingBottom'))) bare.push(`${file}: ${node.getText()}`);
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+  }
+  assert.deepEqual(bare, []);
+  assert.ok(serif >= 5, `only ${serif} serif styles were read`);
+  const room = readFileSync('src/theme.ts', 'utf8').match(/serifFoot = \{ paddingBottom: (\d+), marginBottom: -(\d+) \}/)!;
+  assert.ok(Number(room[1]) >= 4, 'less than 4 points of room shaves the g');
+  assert.equal(room[1], room[2]);
 });
