@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "3ab177ffd5af1853c0257368bc3c4637b3120eeb",
+  "generated_from_commit": "ecfdf9796c2fbb7a94647ce62559df8a51c38cd9",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
@@ -14,7 +14,7 @@
       "source": "app/about/page.tsx"
     },
     "/aisle-planner-promo-code": {
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-23",
       "source": "app/aisle-planner-promo-code/page.tsx + data/promo-code-pages.ts#slug=aisle-planner-promo-code"
     },
     "/amazon/courthouse-wedding-planner": {
@@ -50,7 +50,7 @@
       "source": "data/seo/editorial_page_shape.json#amazon/wedding-vows"
     },
     "/app": {
-      "lastmod": "2026-12-12",
+      "lastmod": "2026-12-23",
       "source": "app/app/page.tsx"
     },
     "/catholic-wedding-planning-checklist": {
@@ -78,11 +78,11 @@
       "source": "app/editorial-policy/page.tsx"
     },
     "/free-wedding-planner": {
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-23",
       "source": "app/free-wedding-planner/page.tsx"
     },
     "/guides": {
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-24",
       "source": "app/guides/page.tsx + newest listed guide"
     },
     "/guides/bridal-shower-checklist": {
@@ -110,7 +110,7 @@
       "source": "data/seo/consolidated_decisions.json#/guides/rehearsal-dinner-timeline"
     },
     "/guides/wedding-budget-calculator": {
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-24",
       "source": "data/seo/budget_page_shape.json#wedding-budget-calculator"
     },
     "/guides/wedding-budget-spreadsheet-categories": {
@@ -246,7 +246,7 @@
       "source": "data/products/product_catalog.json#products[id=wedding-vows-workbook]"
     },
     "/questions": {
-      "lastmod": "2026-12-22",
+      "lastmod": "2026-12-23",
       "source": "app/questions/page.tsx + newest live search-loop page"
     },
     "/readiness-score": {
@@ -282,7 +282,7 @@
       "source": "app/wedding-alcohol-calculator/page.tsx"
     },
     "/wedding-budget-spreadsheet": {
-      "lastmod": "2026-12-18",
+      "lastmod": "2026-12-24",
       "source": "data/seo/budget_page_shape.json#wedding-budget-spreadsheet"
     },
     "/wedding-budget-tradeoffs": {

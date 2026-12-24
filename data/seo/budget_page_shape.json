@@ -112,6 +112,12 @@
     ],
     "published": "2026-08-27",
     "updated": "2026-12-23",
+    "example_steps": [
+      "A couple confirms a total, then lists fixed costs: venue hire, photography, attire, officiant, and stationery design.",
+      "Subtracting the fixed block from the total leaves the money available for everything that scales.",
+      "Divided by a guest ceiling of one hundred, that remainder becomes a per-guest allowance they can hold a catering quote against directly.",
+      "The first quote exceeds it once service charge is added, so the ceiling is tested at eighty before the contract is signed rather than after."
+    ],
     "quick_answer_steps": [
       "Start with the confirmed total from every contributor.",
       "Subtract the fixed commitments that do not scale with guests.",

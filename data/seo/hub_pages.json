@@ -436,7 +436,31 @@
       "eyebrow": "What to track, and two ways to start",
       "h1": "Wedding budget spreadsheet",
       "intro": "A wedding budget should show more than category targets. It should separate estimates from contracted amounts, track deposits and due dates, and show what cash is still required by month.",
-      "direct_answer": "Give every vendor one row with five numbers: the estimate, the contracted amount, what is paid, what is left and the date the next payment is due. Add lines for tax, service charges, tips, delivery and alterations, because those are where budgets go over. You can start free in the Wedding Planner Free planner, which dates your payments from your wedding date, or use the editable $12 workbook previewed below.",
+      "direct_answer": "Give every vendor its own row, and keep separate lines for the costs that are easy to leave out, because those are where budgets go over. You can start free in the Wedding Planner Free planner, which dates your payments from your wedding date, or use the editable $12 workbook previewed below.",
+      "answer_lists": [
+        {
+          "lead": "The five numbers on every vendor row",
+          "ordered": true,
+          "items": [
+            "The estimate",
+            "The contracted amount",
+            "What is paid",
+            "What is left",
+            "The date the next payment is due"
+          ]
+        },
+        {
+          "lead": "The extra lines to add",
+          "ordered": false,
+          "items": [
+            "Tax",
+            "Service charges",
+            "Tips",
+            "Delivery",
+            "Alterations"
+          ]
+        }
+      ],
       "sections": [
         {
           "heading": "How should I track quotes and signed commitments?",

@@ -1,7 +1,10 @@
+import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Guide from '@/app/guides/[slug]/page';
 import registry from '@/data/authority/content_registry.json';
+import hubs from '@/data/seo/hub_pages.json';
+import { HubPage } from '@/components/seo/HubPage';
 import { budgetShape } from '@/components/seo/BudgetEvidence';
 import { guideRecommendation } from '@/lib/seo';
 
@@ -77,5 +80,33 @@ describe('a guide states its verification boundary once', () => {
     const shown = [...html.matchAll(/<(p|footer)[\s>][^]*?<\/\1>/g)].map((match) => match[0].replaceAll('&#x27;', "'"));
     const sentence = page.verification_boundary!;
     expect(shown.filter((block) => block.includes(sentence))).toHaveLength(1);
+  });
+});
+
+// Search check d2 (24 Dec 2026): the spreadsheet page's quick answer and the calculator's worked
+// example still ran their items and steps as sentences. Both are lists now.
+describe('the last two prose lists on the budget pages', () => {
+  const liTexts = (html: string) => [...html.matchAll(/<li[^>]*>([^]*?)<\/li>/g)].map((match) => match[1]);
+
+  it('numbers the calculator worked example and adds or drops no sentence', async () => {
+    const slug = 'wedding-budget-calculator';
+    const example = registry.pages.find((page) => page.slug === slug)!.examples.find((e) => e.title === 'Working example')!;
+    const steps = budgetShape(slug)!.example_steps!;
+    expect(steps.join(' ')).toBe(example.body);
+    const html = renderToStaticMarkup(await Guide({ params: Promise.resolve({ slug }) }));
+    const list = html.match(/How would this work in practice\?<\/h2><ol[^>]*>([^]*?)<\/ol>/)![1];
+    expect(liTexts(list)).toEqual(steps);
+  });
+
+  it('lists the five numbers and the five extra lines on the spreadsheet page', () => {
+    const slug = 'wedding-budget-spreadsheet';
+    const page = hubs.pages[slug];
+    const html = renderToStaticMarkup(createElement(HubPage, { slug, page }));
+    const answer = html.match(/data-testid="hub-answer">([^]*?)<\/section>/)![1];
+    const [numbers, extras] = page.answer_lists;
+    expect(numbers.items).toHaveLength(5);
+    expect(answer).toMatch(/<ol[^>]*>/);
+    expect(liTexts(answer)).toEqual([...numbers.items, ...extras.items]);
+    expect(answer.match(/<p[\s>][^]*?<\/p>/g)!.join(' ')).not.toContain('contracted amount');
   });
 });

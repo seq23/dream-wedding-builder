@@ -2,7 +2,7 @@ import Link from 'next/link';
 import content from '@/data/seo/budget_page_shape.json';
 
 export type BudgetShapeTable = { heading: string; headers: string[]; rows: string[][]; note?: string };
-export type BudgetShape = typeof content['wedding-budget-spreadsheet'] & { table?: BudgetShapeTable; section_headings?: Record<string, string>; quick_answer?: string; quick_answer_steps?: string[] };
+export type BudgetShape = typeof content['wedding-budget-spreadsheet'] & { table?: BudgetShapeTable; section_headings?: Record<string, string>; example_steps?: string[]; quick_answer?: string; quick_answer_steps?: string[] };
 
 export function budgetShape(slug: string): BudgetShape | undefined {
   return (content as Record<string, BudgetShape>)[slug];
