@@ -18,6 +18,7 @@ for build in before after; do
     adb logcat -c
     (cd "$out" && maestro test -e NAME="$build-$flow" "$DIR/$flow.yaml")
     rc=$?
+    find "$HOME/.maestro/tests" -name "$build-$flow-*.png" -exec cp {} "$out/" \; 2>/dev/null
     sleep 3
     adb logcat -d > "$out/$flow-logcat.txt"
     crashes=$(grep -c 'Invalid accessibility role value' "$out/$flow-logcat.txt")
