@@ -111,9 +111,15 @@
       }
     ],
     "published": "2026-08-27",
-    "updated": "2026-12-13",
+    "updated": "2026-12-23",
+    "quick_answer_steps": [
+      "Start with the confirmed total from every contributor.",
+      "Subtract the fixed commitments that do not scale with guests.",
+      "Divide what remains by the guest ceiling to get a real per-guest allowance.",
+      "Only then compare that figure against the quotes in front of you, because a quote is evidence and an average is not."
+    ],
     "section_headings": {
-      "Calculate downward from what exists": "How do you calculate a wedding budget downward from what you can spend?",
+      "Calculate downward from what exists":"How do you calculate a wedding budget downward from what you can spend?",
       "Separate fixed costs from per-guest costs before dividing": "Why should you separate fixed costs from per-guest costs before dividing?",
       "Add the three lines that are usually missing": "Which three hidden lines are usually missing from a wedding budget calculation?",
       "Test the answer against a lower guest count": "How do you test your wedding budget against a lower guest count?"
