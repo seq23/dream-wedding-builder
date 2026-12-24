@@ -20,6 +20,6 @@ jobs:
         run: python3 -I .github/dw-mutate.py "$PWD/apps/mobile" | tee mutate.log
       - name: Every mutation went red
         run: |
-          test "$(grep -c '| exit' mutate.log)" -eq 6
+          test "$(grep -c '| exit' mutate.log)" -eq 8
           ! grep -q 'NOTHING WENT RED' mutate.log
           ! grep -q '| exit 0 |' mutate.log

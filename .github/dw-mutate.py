@@ -17,6 +17,10 @@ MUTATIONS = [
      '<StepBar step={step} />', '', 'test/stepBar.unit.ts'),
     ('no room under the logo letters', 'src/Logo.tsx',
      ' paddingBottom: 4, marginBottom: -4,', '', 'test/largestText.unit.ts'),
+    ('tab names grow without the cap', 'src/TabLabel.tsx',
+     'const cap = Math.max(1, room / WIDEST);', 'const cap = 4;', 'test/tabLabel.unit.ts'),
+    ('tab bar draws the old name again', 'app/(tabs)/_layout.tsx',
+     'tabBarLabel: ({ color: tint, children }) => <TabLabel color={tint} tabs={TABS.length}>{children}</TabLabel>', '', 'test/tabLabel.unit.ts'),
 ]
 for label, path, old, new, check in MUTATIONS:
     file = app / path
