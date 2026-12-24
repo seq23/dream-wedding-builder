@@ -45,9 +45,9 @@ const PANEL: Record<string, { h1: string; first: string }> = {
   'zola-promo-code': ZERO,
   'joy-wedding-promo-code': { h1: 'Skip the code: 0 accounts, 60 seconds, one dated wedding plan.', first: 'Joy’s planning tools are free too. Ours starts without signing up.' },
   'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' },
-  'appy-couple-promo-code': { h1: 'Appy Couple is $99 a year. Your wedding plan here is $0.', first: 'Appy Couple publishes no code we could find on 24 Dec.' },
-  'planning-wedding-promo-code': { h1: 'Their premium is $29 a wedding. Our full app plan is $9.99 once.', first: 'planning.wedding publishes no code we could find on 24 Dec.' },
-  'weddingwire-promo-code': { h1: 'WeddingWire’s app lists 5 kinds of data used to track you. Ours lists 0.', first: 'We found no current WeddingWire code on 24 Dec 2026. Both App Store privacy labels read that day. Your plan is $0, no account.' },
+  'appy-couple-promo-code': { h1: 'Your wedding plan is $0 here. Appy Couple is $99 a year.', first: 'Free, no account, no email. Appy Couple publishes no code we could find.' },
+  'planning-wedding-promo-code': { h1: 'Full plan $9.99 once. planning.wedding premium: $29.', first: 'Free, no account, no email. planning.wedding publishes no code we could find.' },
+  'weddingwire-promo-code': { h1: 'WeddingWire’s app lists 5 kinds of data used to track you. Ours lists 0.', first: 'Your dated plan is $0: no code, no account, no email.' },
   'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'A free alternative that starts with no account. The Knot’s app is free too.' }
 };
 
@@ -325,10 +325,20 @@ describe('promo-code pages', () => {
     expect(promoCodePages.find((p) => p.slug === 'planning-wedding-promo-code')!.headline).toContain(`$${APP_FULL_PLAN.priceUsd} once`);
   });
 
-  it('where the rival does more than we do, the first screen or the plan note says so', () => {
-    expect(text(html('appy-couple-promo-code').split('</header>')[0])).toContain('Theirs does that; ours does not.');
-    expect(text(html('planning-wedding-promo-code').split('</header>')[0])).toContain('our app’s full plan has none');
+  it('a headline that compares prices says on the first screen what the rival’s price buys', () => {
+    expect(text(html('appy-couple-promo-code').split('</header>')[0])).toContain('Their $99 is a website, app and invites package.');
+    expect(text(html('planning-wedding-promo-code').split('</header>')[0])).toContain('Their $29, also one-time, adds unlimited seating charts.');
     expect(text(html('the-knot-alternative'))).toContain('The Knot does more with guests and invitations.');
+  });
+
+  it('the three new pages open with our offer, never with a caveat or what we lack', () => {
+    for (const slug of ['appy-couple-promo-code', 'planning-wedding-promo-code', 'weddingwire-promo-code']) {
+      const page = promoCodePages.find((p) => p.slug === slug)!;
+      for (const opening of [page.headline, page.firstLine, page.description]) {
+        expect(opening, slug).not.toMatch(/^(We don’t|No |We found no)|ours does not/);
+        expect(opening.startsWith(`${page.rival} publishes no`), slug).toBe(false);
+      }
+    }
   });
 
   it('a heading promises discounts only where the list holds one', () => {
