@@ -22,7 +22,7 @@
     ],
     "dw_day_of_kit": [
       "Run sheet, contact list and day-of checklists",
-      "The Day-of kit adds the day's run sheet to print."
+      "The Day-of kit adds the day's run sheet and a handoff sheet to print."
     ]
   },
   "promises": {
@@ -116,6 +116,12 @@
         "files": [
           "DWB-DAYOF-001_v1.0.0.pdf",
           "DWB-DAYOF-001_v1.0.0.xlsx"
+        ]
+      },
+      {
+        "says": "handoff sheet",
+        "files": [
+          "DWB-HANDOFF-001_v1.0.0.pdf"
         ]
       }
     ]
