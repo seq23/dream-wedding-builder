@@ -6,13 +6,18 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
  * not have. A new or moved wedding date begins again from today. No date: nothing is stored. */
 export function planStartStore(storage: DateStorage) {
   return {
-    async read(weddingDate: string, today: string): Promise<string> {
+    /** A read that fails throws: what could not be read is never written over. `live()` false means
+     * the caller has given up, so nothing is written either. */
+    async read(weddingDate: string, today: string, live: () => boolean = () => true): Promise<string> {
       if (!weddingDate) return today;
+      const raw = await storage.getItem(PLAN_START_KEY);
       try {
-        const saved = JSON.parse((await storage.getItem(PLAN_START_KEY)) ?? 'null');
+        const saved = JSON.parse(raw ?? 'null');
         if (saved?.date === weddingDate && DAY.test(saved.startedOn) && saved.startedOn <= today) return saved.startedOn;
-      } catch { /* unreadable: begin again from today */ }
-      await storage.setItem(PLAN_START_KEY, JSON.stringify({ date: weddingDate, startedOn: today }));
+      } catch { /* damaged: begin again from today */ }
+      if (live()) {
+        try { await storage.setItem(PLAN_START_KEY, JSON.stringify({ date: weddingDate, startedOn: today })); } catch { /* remembered next time */ }
+      }
       return today;
     },
   };

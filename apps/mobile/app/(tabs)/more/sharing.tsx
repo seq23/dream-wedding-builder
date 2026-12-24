@@ -4,13 +4,15 @@ import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-rou
 import { sharingControlsShown } from '../../../src/sharingSwitch';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlannedScreen, GoButton } from '../../../src/ui';
-import { phoneSharing, sharedAccess, sharingChanged } from '../../../src/sharing/runtime';
+import { retryStart, phoneSharing, sharedAccess, sharingChanged } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import { inviteLink, SHARE_UNAVAILABLE } from '../../../src/sharing/crypto';
 import { SHARED_PAYMENTS_NOTE } from '../../../src/sharing/details';
-import type { SharedEvent, ShareSession } from '../../../src/sharing/session';
+import { ShareRefused } from '../../../src/sharing/client';
+import { INVITE_MS, type ShareSession } from '../../../src/sharing/session';
 import { color, type, space } from '../../../src/theme';
 import { plainDate } from '@core/dated-plan';
+import { boundedRead } from '../../../src/boundedRead';
 // Sharing off (src/sharingSwitch.ts): no Send the link, Join or Stop controls; back to More.
 export default function Sharing() {
   return sharingControlsShown() ? <SharingScreen /> : <Redirect href="/more" />;
@@ -19,59 +21,75 @@ function SharingScreen() {
   const { invite } = useLocalSearchParams<{ invite?: string }>();
   const revision = useSharingRevision();
   const [session, setSession] = useState<ShareSession | null>(null);
-  const [event, setEvent] = useState<SharedEvent | null>(null);
+  const [invited, setInvited] = useState(false), [taken, setTaken] = useState(false);
+  const [confirmNew, setConfirmNew] = useState(false);
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(false);
   const [error, setError] = useState(''), [confirm, setConfirm] = useState(false);
   useFocusEffect(useCallback(() => {
     let active = true;
-    (async () => {
+    boundedRead(async () => {
       const api = await phoneSharing();
       const current = await api.read();
-      const inspected = invite && !current ? await api.inspect(invite) : null;
-      const failure = await AsyncStorage.getItem('dw.sharing.error.v1');
-      if (active) { setSession(current); setEvent(inspected); setReady(true); setError(failure ?? ''); }
-    })().catch(e => { if (active) { setReady(true); setError(e instanceof Error ? e.message : SHARE_UNAVAILABLE); } });
+      if (invite && !current) await api.inspect(invite);
+      return { current, failure: await AsyncStorage.getItem('dw.sharing.error.v1') };
+    }, undefined, retryStart).then(({ current, failure }) => {
+      if (active) { setSession(current); setInvited(!!invite && !current); setReady(true); setError(failure ?? ''); }
+    }).catch(e => { if (active) { setReady(true); setError(e?.message === 'READ_TIMEOUT' ? 'Could not open sharing. Reopen this screen to try again.' : e instanceof Error ? e.message : SHARE_UNAVAILABLE); } });
     return () => { active = false; };
   }, [invite, revision]));
-  async function action(kind: 'invite' | 'join' | 'stop' | 'leave' | 'sync') {
+  async function action(kind: 'invite' | 'replace' | 'resend' | 'newLink' | 'join' | 'stop' | 'leave' | 'sync') {
     setBusy(true); setError('');
     try {
       const api = await phoneSharing();
-      if (kind === 'invite') {
-        const current = await api.read() ?? await api.invite();
-        await Share.share({ message: inviteLink(current.link) });
+      const send = async (current: ShareSession) => { await Share.share({ message: inviteLink(current.link) }); };
+      if (kind === 'invite' || kind === 'replace') {
+        await AsyncStorage.removeItem('dw.sharing.error.v1');
+        await send(await api.read() ?? await api.invite({ replace: kind === 'replace' }));
+        setTaken(false);
       }
+      if (kind === 'resend') { const current = await api.read(); if (current) await send(current); }
+      if (kind === 'newLink') { const fresh = await api.newLink(); setConfirmNew(false); await send(fresh); }
       if (kind === 'join' && invite) { await api.join(invite); router.replace('/plan'); }
       if (kind === 'stop') { await (await sharedAccess()).stop(); setConfirm(false); }
       if (kind === 'leave') { await api.leave(); router.replace('/plan'); }
       if (kind === 'sync') await api.sync();
-      setSession(await api.read()); sharingChanged();
-    } catch(e) { setError(e instanceof Error ? e.message : SHARE_UNAVAILABLE); }
-    finally { setBusy(false); sharingChanged(); }
+    } catch(e) {
+      if (e instanceof ShareRefused && e.code === 'already_shared') setTaken(true);
+      setError(e instanceof Error ? e.message : SHARE_UNAVAILABLE);
+    } finally {
+      // Read again after a failure too: a join can succeed and only its first sync fail.
+      try { const current = await (await phoneSharing()).read(); setSession(current); if (current) setInvited(false); } catch { /* the error above stays on screen */ }
+      setBusy(false); sharingChanged();
+    }
   }
   const button = (label: string, run: () => void, primary = false) => <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={run} style={{ minHeight: 48, padding: space[3], justifyContent: 'center', backgroundColor: primary ? color.blue : color.ivory }}><Text style={[type.button, { color: primary ? color.onBlue : color.blue }]}>{label}</Text></Pressable>;
+  // The same link can be sent again only while nobody has taken it and it can still be joined.
+  const resend = !!session && !session.plan.joined && (session.partner ?? 'waiting') === 'waiting' && Date.now() - (session.invitedAt ?? 0) < INVITE_MS;
+  const partner = session?.partner === 'left' ? 'Your partner left' : session?.partner === 'joined' || session?.plan.joined ? 'Your partner joined' : resend ? 'Link ready to send' : 'This link can no longer be joined';
   return <PlannedScreen route="/more/sharing">
     {error ? <Text accessibilityRole="alert" style={type.body}>{error}</Text> : null}
     {!ready ? <Text style={type.body}>Opening sharing…</Text> : session ? <>
       <Text style={type.title}>{session.role === 'owner' ? 'Sharing is on' : 'Shared with you'}</Text>
       <Text style={type.body}>{session.plan.event.name} · {session.plan.event.date ? plainDate(session.plan.event.date) : 'No date yet'}</Text>
-      <Text style={type.sub}>{session.plan.joined ? 'Your partner joined' : 'Link ready to send'} · Last updated {new Date(session.syncedAt).toLocaleTimeString()}</Text>
+      <Text style={type.sub}>{session.role === 'owner' ? `${partner} · ` : ''}Last updated {new Date(session.syncedAt).toLocaleTimeString()}</Text>
       <Text style={type.body}>Ticks catch up when both phones are online. {SHARED_PAYMENTS_NOTE}</Text>
       {button('Sync now', () => void action('sync'))}
       {session.role === 'owner' ? <>
-        {button('Send the link again', () => void action('invite'))}
+        {resend ? button('Send the link again', () => void action('resend'))
+          : confirmNew ? <View><Text style={type.body}>The old link stops working, and a phone that joined with it goes back to the free plan.</Text>{button('Send a new link', () => void action('newLink'), true)}{button('Keep this link', () => setConfirmNew(false))}</View>
+          : button('Send a new link', () => setConfirmNew(true))}
         {confirm ? <View><Text style={type.body}>Your partner’s phone goes back to the free plan. Nothing is removed from yours.</Text>{button('Stop sharing', () => void action('stop'))}{button('Keep sharing', () => setConfirm(false))}</View> : button('Stop sharing', () => setConfirm(true))}
       </> : button('Leave this plan', () => void action('leave'))}
       <GoButton href="/plan" label="Back to my plan ›" />
-    </> : event ? <>
-      <Text style={type.title}>Join this plan</Text><Text style={type.body}>{event.name}</Text><Text style={type.body}>{event.date ? plainDate(event.date) : 'No date yet'}</Text>
-      <Text style={type.body}>You will see the same tasks, and who is paid and when. {SHARED_PAYMENTS_NOTE} Ticks show on both phones. No account and nothing more to pay.</Text>
+    </> : invited ? <>
+      <Text style={type.title}>Join your partner’s plan</Text>
+      <Text style={type.body}>You will see the same tasks, and who is paid and when. {SHARED_PAYMENTS_NOTE} Ticks show on both phones. No account and nothing more to pay. The link works once, so join on the phone you will use.</Text>
       {button('Join this plan', () => void action('join'), true)}
       {button('Not now', () => router.replace('/plan'))}
     </> : invite ? <GoButton href="/plan" label="Back to my plan ›" /> : <>
       <Text style={type.title}>Invite my partner</Text><Text style={type.body}>Both phones show the same plan. {SHARED_PAYMENTS_NOTE} No account and nothing more to pay.</Text>
-      <Text style={type.body}>Anyone with the link can open the plan. Send it only to your partner. The link needs a connection once; ticks catch up later.</Text>
-      {button('Send the link', () => void action('invite'), true)}
+      <Text style={type.body}>Whoever opens the link first joins your plan, so send it only to your partner. It works once, for 7 days. Joining needs a connection; ticks catch up later.</Text>
+      {taken ? button('End the old link and send a new one', () => void action('replace'), true) : button('Send the link', () => void action('invite'), true)}
       <GoButton href="/more/full-plan" label="See the full plan ›" />
     </>}
     {busy ? <Text accessibilityRole="status" style={type.sub}>Saving…</Text> : null}

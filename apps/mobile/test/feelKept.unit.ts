@@ -14,8 +14,9 @@ import * as datedPlan from '@core/dated-plan';
 // throw the screen away (the app was closed), open it again over the same phone storage.
 const JOURNEY = 'dw.journey.v1';
 
-interface Phone { mem: Map<string, string>; planDate: string | null; gate?: Promise<void> }
-const phone = (over: Partial<Phone> = {}): Phone => ({ mem: new Map(), planDate: null, ...over });
+// `files` are the photo copies on the phone; `pick` is what her library hands back next.
+interface Phone { mem: Map<string, string>; planDate: string | null; files: Set<string>; pick: string | null; gate?: Promise<void> }
+const phone = (over: Partial<Phone> = {}): Phone => ({ mem: new Map(), planDate: null, files: new Set(), pick: null, ...over });
 
 const settle = () => new Promise<void>(r => setTimeout(r, 0));
 
@@ -63,7 +64,16 @@ async function open(ph: Phone) {
     '../src/savedProgress': { savedProgress: {} },
     '../src/useFullPlanPrice': { useFullPlanPrice: () => '' },
     '../src/WeddingDatePicker': names('WeddingDatePicker'),
-    '../src/photos': { MAX_PHOTOS: 3, pickPhoto: async () => null },
+    '../src/photos': { MAX_PHOTOS: 3, pickPhoto: async () => {
+      if (!ph.pick) return null;
+      ph.files.add(`${ph.pick}.jpg`);
+      return { id: ph.pick, uri: `file:///before/${ph.pick}.jpg`, file: `${ph.pick}.jpg`, width: 800, height: 600, colours: ['#aabbcc'], loves: [] };
+    } },
+    // The app's folder has moved since the copy was made: only the name still finds it.
+    '../src/keptPhotos': { phonePhotos: {
+      uri: async (name: string) => ph.files.has(name) ? `file:///now/${name}` : null,
+      remove: async (name: string) => { ph.files.delete(name); },
+    } },
     '../src/draftReview': {},
     '../src/theme': { color: {}, font: {}, radius: {}, space: [], type: {} },
   };
@@ -102,6 +112,7 @@ async function open(ph: Phone) {
     labelled,
     shows: (label: string) => all(tree).some(n => n.props.label === label || n.props.accessibilityLabel === label),
     picker: () => find('the date picker', n => n.type === 'WeddingDatePicker'),
+    images: () => all(tree).filter(n => n.type === 'Image').map(n => n.props.source.uri as string),
     boxes: () => all(tree).filter(n => n.type === 'Pressable' && n.props.accessibilityRole === 'checkbox').map(n => n.props),
     async do(act: () => void) { act(); render(); await flush(); },
   };
@@ -184,4 +195,52 @@ test('what she keeps on her page is still kept after she leaves the app', async 
   const again = await open(ph);
   await again.do(() => again.labelled(toKeep).onPress());
   assert.equal(again.boxes()[0]['aria-checked'], true);
+});
+
+const ADD = 'Add a photo ›';
+
+test('the photo she added is shown again after she leaves the app', async () => {
+  const ph = phone({ pick: '1' });
+  const first = await open(ph);
+  await first.do(() => first.labelled('I have an idea').onPress());
+  await first.do(() => first.labelled(ADD).onPress());
+  assert.deepEqual(first.images(), ['file:///before/1.jpg']);
+  assert.equal(ph.mem.get(JOURNEY)!.includes('file:///'), false, 'a path was saved, and the app folder moves');
+  assert.deepEqual((await open(ph)).images(), ['file:///now/1.jpg']);
+});
+
+test('a photo she removed stays gone, and its copy is deleted', async () => {
+  const ph = phone({ pick: '1' });
+  const first = await open(ph);
+  await first.do(() => first.labelled('I have an idea').onPress());
+  await first.do(() => first.labelled(ADD).onPress());
+  await first.do(() => first.labelled('Remove this photo').onPress());
+  assert.deepEqual([...ph.files], []);
+  assert.deepEqual((await open(ph)).images(), []);
+});
+
+test('a photo whose copy is no longer on the phone is not shown as an empty frame', async () => {
+  const ph = phone({ pick: '1' });
+  const first = await open(ph);
+  await first.do(() => first.labelled('I have an idea').onPress());
+  await first.do(() => first.labelled(ADD).onPress());
+  ph.files.clear();
+  assert.deepEqual((await open(ph)).images(), []);
+});
+
+test('a photo picked while the kept ones are still loading does not lose either', async () => {
+  const ph = phone({ pick: '1' });
+  const first = await open(ph);
+  await first.do(() => first.labelled('I have an idea').onPress());
+  await first.do(() => first.labelled(ADD).onPress());
+
+  let release = () => {};
+  ph.gate = new Promise<void>(r => { release = () => r(); });
+  ph.pick = '2';
+  const slow = await open(ph);
+  await slow.do(() => slow.labelled('I have an idea').onPress());
+  await slow.do(() => slow.labelled(ADD).onPress());
+  release();
+  await slow.flush();
+  assert.deepEqual(slow.images(), ['file:///now/1.jpg', 'file:///before/2.jpg']);
 });

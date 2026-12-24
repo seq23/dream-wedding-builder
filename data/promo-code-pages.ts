@@ -17,7 +17,7 @@
  *  sharing off). A copy because the web build and its tests cannot load the app's TypeScript project. */
 export const APP_FULL_PLAN = {
   priceUsd: 9.99,
-  adds: ['Payments and the final-payment schedule', 'Your wedding-week sheet, with who to call', 'The printable hand-over packet with payments and contacts', 'Every tradition pack', 'Reminders for your dated tasks']
+  adds: ['Every payment with its due date, and the total still owed', 'Your wedding-week sheet: who to call and the payment envelopes', 'A printable hand-over packet, with payments and contacts for whoever helps', 'Every tradition pack', 'A 9:00 reminder the morning each set of tasks begins']
 };
 
 export interface RivalFact {

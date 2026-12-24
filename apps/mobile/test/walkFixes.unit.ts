@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { priceLine, storeIsAway } from '../src/billing/offers';
+import { COORDINATOR_COMPARE, compareLine, priceLine, storeIsAway } from '../src/billing/offers';
 import { lockedPlanRows } from '../src/planTasks';
 import { firstRoute } from '../src/firstScreen';
 import { PLAN_WINDOWS } from '@core/dated-plan';
@@ -93,4 +93,18 @@ test('the consent line takes the first tap with the keyboard up, on a row with a
   assert.match(draft, /<CheckRow label="Send my sentence to a free AI model outside the app\./);
   assert.match(draft, /const \[consent, setConsent\] = useState\(false\)/, 'never pre-ticked');
   assert.match(draft, /!ready \|\| !consent \|\| !sentence\.trim\(\)/, 'never sends without it');
+});
+
+test('price screen: the coordinator comparison sits directly under our price, and only once our price is there', () => {
+  const offer = { paid: false, preview: false };
+  assert.equal(compareLine('dw_full_plan', { ...offer, price: '$14.99' }), COORDINATOR_COMPARE);
+  assert.equal(compareLine('dw_full_plan', offer), null, 'our price has not loaded: hidden');
+  assert.equal(compareLine('dw_full_plan', { ...offer, preview: true }), COORDINATOR_COMPARE, 'the preview shows the list price');
+  assert.equal(compareLine('dw_full_plan', { ...offer, paid: true, price: '$14.99' }), null, 'paid: nothing to compare');
+  assert.equal(compareLine('dw_new_event', { ...offer, price: '$14.99' }), null, 'a new event is not her whole wedding');
+  assert.equal(compareLine('dw_planner_printables', { ...offer, price: '$29.99' }), null);
+  const screen = readFileSync(new URL('../app/(tabs)/more/full-plan.tsx', import.meta.url), 'utf8');
+  assert.match(screen, /const price = priceLine\(offer\); const compare = compareLine\(id, offer\)/);
+  assert.match(screen, /<Text style=\{\[type\.sub, \{ fontFamily: font\.sansBold \}\]\}>\{price\}<\/Text> : null\}\s*\{compare \? <Text style=\{type\.sub\}>\{compare\}<\/Text>/,
+    'our price is bold, the comparison is directly under it and no larger');
 });

@@ -7,20 +7,29 @@ import { ownTaskKey } from '../planTasks';
 import { emptyProgress, type PlanProgress } from '@core/plan-progress';
 import { taskKey } from '@core/plan-progress';
 import type { DateStorage } from '../weddingDate';
-import { ShareConflict, ShareMissing, type shareClient } from './client';
+import { ShareConflict, ShareMissing, ShareRefused, type Partner, type shareClient } from './client';
 import { parseInvite, SHARE_UNAVAILABLE, validateLink, type ShareLink } from './crypto';
 import { mergeTicks, stampTick, type SharedTicks } from './ticks';
 
 export const SHARE_SESSION_KEY = 'dw.sharing.session.v1';
+/** The partner's secret, kept the moment Join is answered: the link cannot be used twice. */
+export const PENDING_JOIN_KEY = 'dw.sharing.pending-join.v1';
+export const OWNER_SHARE_ENDED = 'The shared copy has ended. Stop sharing, then send a new link.';
+/** A link can be joined for this long after it was made (SHARE_INVITE_MS on the server). */
+export const INVITE_MS = 7 * 86400000;
 export interface SharedEvent { id: string; name: string; date: string }
 /** Payment amounts, purchase identities and download credentials never belong here.
  * Completion of payment tasks uses the same stamped ticks as every other task. */
 export interface SharedCustom { at: number; actor: string; value: PlanProgress['custom'][number] | null }
 export interface SharedPlan { history?: EventLedger; custom?: Record<string, SharedCustom>; packs?: TraditionPack[]; event: SharedEvent; list: FullPlanList; ticks: SharedTicks; joined: boolean }
 export interface ShareSession {
-  version: 1; role: 'owner' | 'joined'; link: ShareLink; plan: SharedPlan;
+  version: 1; role: 'owner' | 'joined'; link: ShareLink; secret: string; plan: SharedPlan;
   revision: number; syncedAt: number;
+  /** Owner only: the partner's place, when the link was made, and when the purchase was last checked. */
+  partner?: Partner; invitedAt?: number; renewTriedAt?: number;
 }
+/** The full plan as the server delivered it, the buyer id that proves it, and (for an extra event) its token. */
+export interface VerifiedOwner { plan: SharedPlan; buyer: string; event?: string }
 type Client = ReturnType<typeof shareClient>;
 const record = (value: unknown): Record<string, unknown> => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error(SHARE_UNAVAILABLE);
@@ -85,10 +94,14 @@ function parseSession(raw: string | null): ShareSession | null {
     const value = record(JSON.parse(raw));
     if (value.version !== 1 || (value.role !== 'owner' && value.role !== 'joined')
       || !Number.isSafeInteger(value.revision) || Number(value.revision) < 1
-      || !Number.isSafeInteger(value.syncedAt) || Number(value.syncedAt) < 0) throw Error();
+      || !Number.isSafeInteger(value.syncedAt) || Number(value.syncedAt) < 0
+      || typeof value.secret !== 'string' || !/^[a-f0-9]{64}$/.test(value.secret)) throw Error();
     const link = record(value.link);
-    return { version: 1, role: value.role, link: validateLink({ id: String(link.id), key: String(link.key) }),
-      plan: sharedPlan(value.plan), revision: Number(value.revision), syncedAt: Number(value.syncedAt) };
+    const partner = value.partner === 'waiting' || value.partner === 'joined' || value.partner === 'left' ? value.partner : undefined;
+    const time = (key: 'invitedAt' | 'renewTriedAt') => Number.isSafeInteger(value[key]) ? { [key]: Number(value[key]) } : {};
+    return { version: 1, role: value.role, link: validateLink({ id: String(link.id), key: String(link.key) }), secret: value.secret,
+      plan: sharedPlan(value.plan), revision: Number(value.revision), syncedAt: Number(value.syncedAt),
+      ...(partner ? { partner } : {}), ...time('invitedAt'), ...time('renewTriedAt') };
   } catch { throw Error(SHARE_UNAVAILABLE); }
 }
 
@@ -98,7 +111,7 @@ function parseSession(raw: string | null): ShareSession | null {
  * never an SDK entitlement or an invite. This module creates no purchase grants.
  * A foreground coordinator calls sync() at least once a minute and on reconnect.
  */
-export function sharingSession(storage: DateStorage, client: Client, actor: string, verifiedOwnerPlan: () => Promise<SharedPlan | null>, now = Date.now) {
+export function sharingSession(storage: DateStorage, client: Client, actor: string, verifiedOwnerPlan: () => Promise<VerifiedOwner | null>, now = Date.now) {
   let queue: Promise<unknown> = Promise.resolve();
   const save = async (value: ShareSession | null) => { await storage.setItem(SHARE_SESSION_KEY, value ? JSON.stringify(value) : 'null'); };
   // Null tombstones use setItem so this store needs only the same atomic write
@@ -117,12 +130,32 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     if (!session) throw Error(SHARE_UNAVAILABLE);
     return session;
   }
+  async function verified(): Promise<VerifiedOwner> {
+    const owner = await verifiedOwnerPlan();
+    if (!owner) throw Error('The full plan is needed to invite your partner.');
+    return owner;
+  }
+  /** Makes the server copy and the new link; a phone that cannot keep the secret takes the copy back down. */
+  async function open(owner: VerifiedOwner, plan: SharedPlan, replace: boolean): Promise<ShareSession> {
+    const { link, secret } = await client.create(JSON.stringify(plan), owner.buyer, { replace, event: owner.event });
+    const at = now();
+    const session: ShareSession = { version: 1, role: 'owner', link, secret, plan, revision: 1, syncedAt: at, partner: 'waiting', invitedAt: at, renewTriedAt: at };
+    try { await save(session); }
+    catch (error) { await client.remove(link, secret).catch(() => {}); throw error; }
+    return session;
+  }
+  const pendingJoin = async (id: string): Promise<string | undefined> => {
+    try {
+      const value = record(JSON.parse(await storage.getItem(PENDING_JOIN_KEY) ?? 'null'));
+      return value.id === id && typeof value.secret === 'string' ? value.secret : undefined;
+    } catch { return undefined; }
+  };
   async function synchronize(): Promise<ShareSession | null> {
     const local = await current();
     if (!local) return null;
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
-        const latest = await client.read(local.link);
+        const latest = await client.read(local.link, local.secret);
         const remote = sharedPlan(JSON.parse(latest.plaintext));
         if (remote.event.id !== local.plan.event.id) throw Error(SHARE_UNAVAILABLE);
         // The owner controls event metadata and the delivered list; joining can
@@ -134,16 +167,17 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
         const plan = sharedPlan({ ...base, ticks, ...(Object.keys(custom).length ? { custom } : {}), joined: local.role === 'joined' || local.plan.joined || remote.joined });
         let revision = latest.revision;
         if (JSON.stringify(plan) !== JSON.stringify(remote)) {
-          try { revision = await client.write(local.link, JSON.stringify(plan), latest.revision); }
+          try { revision = await client.write(local.link, local.secret, JSON.stringify(plan), latest.revision); }
           catch (error) { if (error instanceof ShareConflict) continue; throw error; }
         }
-        const next = { ...local, plan, revision, syncedAt: now() };
+        const next = { ...local, plan, revision, syncedAt: now(), ...(local.role === 'owner' && latest.partner ? { partner: latest.partner } : {}) };
         await save(next);
         return next;
       }
       throw Error('Your ticks are saved on this phone. Try syncing again.');
     } catch (error) {
       if (error instanceof ShareMissing && local.role === 'joined') { await save(null); return null; }
+      if (error instanceof ShareMissing) throw Error(OWNER_SHARE_ENDED);
       // No access is revoked for an outage or timeout; pending ticks stay local.
       throw error;
     }
@@ -151,30 +185,53 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
   return {
     read: current,
     drain: () => serial(current),
-    invite: () => serial(async () => {
+    /** `replace` ends a share this purchase already has, for a phone that lost its secret. */
+    invite: (options: { replace?: boolean } = {}) => serial(async () => {
       if (await current()) throw Error('Leave or stop the current shared plan first.');
-      const verified = await verifiedOwnerPlan();
-      if (!verified) throw Error('The full plan is needed to invite your partner.');
-      const plan = sharedPlan({ ...verified, joined: false });
-      const link = await client.create(JSON.stringify(plan));
-      const session: ShareSession = { version: 1, role: 'owner', link, plan, revision: 1, syncedAt: now() };
-      try { await save(session); }
-      catch (error) { await client.stop(link).catch(() => {}); throw error; }
-      return session;
+      const owner = await verified();
+      return open(owner, sharedPlan({ ...owner.plan, joined: false }), options.replace === true);
     }),
-    /** Inspect before the acceptance button, with no local change or join marker. */
-    inspect: async (invite: string) => {
-      const link = parseInvite(invite);
-      return sharedPlan(JSON.parse((await client.read(link)).plaintext)).event;
-    },
+    /** A fresh link for the plan being shared. The old link, and a phone that joined with it, stop working. */
+    newLink: () => serial(async () => {
+      const session = await requireSession();
+      if (session.role !== 'owner') throw Error('Only the inviting phone can make a new link.');
+      return open(await verified(), sharedPlan({ ...session.plan, joined: false }), true);
+    }),
+    /** Checks the invite before the acceptance button. It asks the server nothing: the link is used by Join. */
+    inspect: async (invite: string) => { parseInvite(invite); },
     join: (invite: string) => serial(async () => {
       if (await current()) throw Error('Leave or stop the current shared plan first.');
-      const link = parseInvite(invite), latest = await client.read(link);
+      const link = parseInvite(invite);
+      let secret = await pendingJoin(link.id);
+      if (!secret) {
+        secret = await client.join(link);
+        await storage.setItem(PENDING_JOIN_KEY, JSON.stringify({ id: link.id, secret }));
+      }
+      let latest;
+      try { latest = await client.read(link, secret); }
+      catch (error) { if (error instanceof ShareMissing) await storage.setItem(PENDING_JOIN_KEY, 'null'); throw error; }
       const plan = sharedPlan(JSON.parse(latest.plaintext));
-      await save({ version: 1, role: 'joined', link, plan, revision: latest.revision, syncedAt: now() });
+      await save({ version: 1, role: 'joined', link, secret, plan, revision: latest.revision, syncedAt: now() });
+      await storage.setItem(PENDING_JOIN_KEY, 'null');
       // Join is durable even if the acknowledgement meets a network outage.
       // Let the caller show that syncing is pending and offer a retry.
       return synchronize();
+    }),
+    /** Once a day, on the inviting phone: keeps the share alive while the purchase stands. The attempt is
+     * noted first, so an answer that is unsure waits for tomorrow instead of asking every minute. */
+    renew: (buyer: () => Promise<string>, keep: (plan: SharedPlan) => Promise<void>) => serial(async () => {
+      const session = await current();
+      if (session?.role !== 'owner') return;
+      const since = now() - (session.renewTriedAt ?? 0);
+      if (since >= 0 && since < 86400000) return;
+      await save({ ...session, renewTriedAt: now() });
+      try { await client.renew(session.link, session.secret, await buyer()); }
+      catch (error) {
+        if (!(error instanceof ShareRefused) || error.code !== 'refunded') return;
+        await keep(session.plan);
+        await save(null);
+        throw error;
+      }
     }),
     tick: (key: string, done: boolean) => serial(async () => {
       const session = await requireSession();
@@ -207,12 +264,14 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       const session = await requireSession();
       if (session.role !== 'owner') throw Error('Only the inviting phone can stop sharing.');
       if (preserve) await preserve(session.plan);
-      await client.stop(session.link);
+      await client.remove(session.link, session.secret);
       await save(null);
     }),
     leave: () => serial(async () => {
       const session = await requireSession();
       if (session.role !== 'joined') throw Error('Stop sharing before leaving the inviting phone.');
+      // Told so the inviting phone can see it; offline never traps anyone, the secret goes either way.
+      await client.remove(session.link, session.secret).catch(() => {});
       await save(null);
     }),
   };

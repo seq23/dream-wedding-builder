@@ -173,7 +173,11 @@ export function applyPicks(progress: PlanProgress, picks: JourneyPick[], venueBo
   return next;
 }
 
+/** A photo's saved copy: its file name and what was read from it, never the picture itself. */
+export interface KeptPhoto { id: string; file: string; width: number; height: number; colours: string[]; loves: string[] }
+
 export interface SavedJourney { answers: JourneyAnswers; read: WeddingRead | null; reason: ReadReason; picks: JourneyPick[];
+  photos?: KeptPhoto[];
   /** A date picked on the screen but not yet kept in the plan, and the plan's date at that moment. */
   date?: { picked: string; over: string | null } }
 
@@ -184,7 +188,7 @@ export function journeyStore(storage: DateStorage) {
       try {
         const v = JSON.parse(await storage.getItem(JOURNEY_STORE_KEY) ?? 'null') as SavedJourney | null;
         if (!v || typeof v !== 'object' || !v.answers || typeof v.answers !== 'object') return null;
-        return { answers: { ...EMPTY_ANSWERS, ...v.answers, colours: Array.isArray(v.answers.colours) ? v.answers.colours : [] }, read: isRead(v.read) ? v.read : null, reason: v.reason ?? 'no_model', picks: Array.isArray(v.picks) ? v.picks : [], date: typeof v.date?.picked === 'string' ? v.date : undefined };
+        return { answers: { ...EMPTY_ANSWERS, ...v.answers, colours: Array.isArray(v.answers.colours) ? v.answers.colours : [] }, read: isRead(v.read) ? v.read : null, reason: v.reason ?? 'no_model', picks: Array.isArray(v.picks) ? v.picks : [], photos: Array.isArray(v.photos) ? v.photos.filter(p => typeof p?.file === 'string' && Array.isArray(p.colours) && Array.isArray(p.loves)) : [], date: typeof v.date?.picked === 'string' ? v.date : undefined };
       } catch { return null; }
     },
     save: (j: SavedJourney) => storage.setItem(JOURNEY_STORE_KEY, JSON.stringify(j)),

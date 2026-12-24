@@ -1,4 +1,4 @@
-# App sharing server (task 7, unfinished)
+# App sharing (task 7): server and phone, switched off
 
 The route is off unless APP_SHARING_ENABLED=true. Leave it unset in production.
 
@@ -11,8 +11,8 @@ The phone has one matching switch, EXPO_PUBLIC_DW_SHARING=1 (apps/mobile/src/sha
 off by default: with it off the app does not list a second phone on the full plan and shows
 no Two phones link, share screen or invite handling. Turn both on together.
 Before enabling: apply migrations 0009, 0019 and 0020 to production through the governed
-deploy, ship the phone half of the protocol below (PR 3), and verify two real phones,
-join, stop, leave and conflict retry end to end.
+deploy and verify two real phones: join, stop, leave, a new link and a conflict retry, end
+to end. The phone half is built and tested against this server code, not yet on two phones.
 
 ## Server protocol (`/api/plan-share`)
 
@@ -51,3 +51,24 @@ independently random and kept in the link fragment; never put it in a request, q
 or analytics. The server cannot check that the payload is encrypted: it is opaque bytes.
 Deleting a share cannot erase content already downloaded to another phone; the joined phone
 must drop its event entitlement and paid content when the share is gone.
+
+## What the phone does (`apps/mobile/src/sharing`)
+
+- **Invite** sends the buyer id and keeps the secret it gets back. A purchase that already has
+  a share answers `already_shared`; the screen then offers to end the old link and send a new
+  one (`replace: true`). **Send a new link** does the same for a phone that still has its secret.
+- **Opening a link asks the server nothing.** Join takes the one partner place, so the screen
+  says the link works once. The secret is saved before the plan is fetched: if the fetch fails,
+  Join again uses the same place instead of a used link.
+- **Sync** merges ticks and added tasks by latest timestamp. A joined phone whose share is gone
+  removes the shared plan and keeps its own. The inviting phone is told its shared copy ended
+  and keeps its ticks until Stop.
+- **Renewal**: the inviting phone asks once a day, noting the attempt first. Only a `refunded`
+  answer ends the share there, after copying its ticks and added tasks into the phone's own
+  plan. Anything unsure changes nothing.
+- **Leave** tells the server when it can and always forgets the secret. **Stop** needs the
+  server's yes, so it can be retried. Deleting the plan tries Stop or Leave first and never
+  waits more than 5 seconds for it.
+
+The tests (`apps/mobile/test/shareServer.ts`) run the phone against `lib/plan-share.ts` over
+every migration; only the purchase provider is a stand-in.

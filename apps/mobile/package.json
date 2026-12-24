@@ -8,7 +8,7 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.unit.ts",
+    "test": "tsx --experimental-sqlite --test test/*.unit.ts",
     "check": "npm run typecheck && npm test",
     "icons": "node scripts/make-icons.mjs",
     "bundle": "expo export --platform ios --platform android",

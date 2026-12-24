@@ -1,5 +1,5 @@
 import { fullPlanSummary, twoPhonesLink } from '../../../src/sharingSwitch';
-import { phoneSharing, pauseSharing, activePlan } from '../../../src/sharing/runtime';
+import { retryStart, phoneSharing, pauseSharing, activePlan } from '../../../src/sharing/runtime';
 import { sharingDeadline } from '../../../src/sharing/deadline';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import release from '../../../release/config.json';
@@ -13,7 +13,8 @@ import { savedDate } from '../../../src/savedDate';
 import { savedProgress } from '../../../src/savedProgress';
 import { reminderChoice, stopPlanReminders } from '../../../src/localReminders';
 import { phoneArchives } from '../../../src/billing/archiveFiles';
-import { deleteLocalPlan } from '../../../src/deletePlan';
+import { phonePhotos } from '../../../src/keptPhotos';
+import { deleteLocalPlan, removePlanFiles } from '../../../src/deletePlan';
 import { downloadStore } from '../../../src/billing/downloadStore';
 import { openPurchasedFile, purchasedFiles, FILE_MISSING_MESSAGE, type PurchasedFile } from '../../../src/billing/purchasedFiles';
 import { eventStore } from '../../../src/billing/eventStore';
@@ -23,6 +24,7 @@ import { saveCalendar } from '../../../src/calendarOutput';
 import { color, space, type } from '../../../src/theme';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { plainDate } from '@core/dated-plan';
+import { boundedRead } from '../../../src/boundedRead';
 
 const DISCLAIMER_URL = 'https://weddingplannerfree.com/disclaimer';
 
@@ -61,7 +63,7 @@ export default function More() {
   useFocusEffect(useCallback(() => { if (close === '1') setConfirm(true); }, [close]));
   useFocusEffect(useCallback(() => {
     let active = true;
-    Promise.all([savedDate.read(), reminderChoice(), eventStore(AsyncStorage).active(), activePlan(), phoneSharing().then(api => api.read()), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]).then(([d, choice, current, shared, session, ledger, content]) => {
+    boundedRead(() => Promise.all([savedDate.read(), reminderChoice(), eventStore(AsyncStorage).active(), activePlan(), phoneSharing().then(api => api.read()), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]), undefined, retryStart).then(([d, choice, current, shared, session, ledger, content]) => {
       if (active) { setFiles(purchasedFiles(ledger, content)); setSharing(!!shared); setSharedName(shared?.event.name ?? ''); setJoined(session?.role === 'joined'); setDate(d); setEvent(current); setReminders(choice === 'enabled' ? 'On' : 'Off'); }
     }).catch(() => { if (active) setError('Could not read your settings. Reopen this screen to try again.'); });
     return () => { active = false; };
@@ -71,11 +73,11 @@ export default function More() {
     let resume: (() => void) | undefined;
     try {
       resume = await pauseSharing();
-      // The web build (the tap-through preview) has no phone file system, so it never saved purchased files and has none to
-      // clear; expo-file-system throws there, which failed the whole delete (tap-through run 46179363317, 28 Nov 2026).
-      await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => (Platform.OS === 'web' ? Promise.resolve() : phoneArchives.clear()), async () => {
+      // The web build (the tap-through preview) has no phone file system (removePlanFiles).
+      await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => removePlanFiles(Platform.OS, phoneArchives, phonePhotos), async () => {
         const api = await phoneSharing();
-        if ((await api.read())?.role === 'owner') await sharingDeadline(() => api.stop(), 5000);
+        const role = (await api.read())?.role;
+        if (role) await sharingDeadline(() => role === 'owner' ? api.stop() : api.leave(), 5000);
       });
       router.replace('/');
     } catch { setError('Deletion could not finish. Please try again.'); }
@@ -100,7 +102,7 @@ export default function More() {
       {files.ready.map(file => <View key={file.id}>{button(file.label, () => { void openFile(file); })}</View>)}
       {files.missing ? <><Text style={type.sub}>{FILE_MISSING_MESSAGE}</Text><GoButton href="/more/full-plan" label="Restore my purchase ›" /></> : null}
       <Text accessibilityRole="header" style={type.section}>{paid ? 'Your full plan' : 'The full plan'}</Text>
-      {paid ? null : <Text style={type.sub}>{price ? `${price}, paid once` : 'Paid once'}, only if you want it: {fullPlanSummary().short}.</Text>}
+      {paid ? null : <Text style={type.sub}>Add {fullPlanSummary().short}: {price ? `${price}, paid once` : 'paid once'}.</Text>}
       {paid ? null : <GoButton href="/more/full-plan" label="See the full plan ›" />}
       <GoButton href="/payments" label="Payments ›" />
       <GoButton href="/plan/wedding-week" label="Your wedding week ›" />

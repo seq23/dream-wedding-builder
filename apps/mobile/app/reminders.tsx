@@ -29,7 +29,7 @@ export default function Reminders() {
       {button('Turn on reminders ›', () => change(true), busy)}
       {button('Not now ›', () => change(false), busy)}
     </> : <>
-      <Text style={type.body}>{partOfFullPlan(price)}. They are off on the free plan. The free calendar file under More puts the same dates in your own calendar.</Text>
+      <Text style={type.body}>{partOfFullPlan(price)}. The free calendar file under More also puts the same dates in your own calendar.</Text>
       <GoButton href="/more/full-plan" label="See the full plan ›" primary />
       {button('← Back to my plan', goHome)}
     </>}

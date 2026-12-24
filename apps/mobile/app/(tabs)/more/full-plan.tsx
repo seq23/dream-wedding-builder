@@ -10,7 +10,7 @@ import { downloadStore, EXTRA_DOWNLOAD_MESSAGE } from '../../../src/billing/down
 import { dateStore } from '../../../src/weddingDate';
 import { sharingChanged } from '../../../src/sharing/runtime';
 import { PlannedScreen } from '../../../src/ui';
-import { buyButtonLabel, initialChoice, offersFor, priceLine, storeIsAway, OFFER_DETAIL, OFFER_TAG, PRICE_PROMISE, PRICE_WAIT_MS, type ProductId } from '../../../src/billing/offers';
+import { buyButtonLabel, compareLine, initialChoice, offersFor, priceLine, storeIsAway, OFFER_DETAIL, OFFER_TAG, PRICE_PROMISE, PRICE_WAIT_MS, type ProductId } from '../../../src/billing/offers';
 import type { StoreProduct } from '../../../src/billing/provider';
 import { purchases } from '../../../src/billing/current';
 import { defaultEventName, eventNameStore } from '../../../src/billing/eventName';
@@ -19,7 +19,7 @@ import { offerEntitlementsFor, unusedNewEvents } from '../../../src/billing/even
 import { newEventDate } from '../../../src/billing/newEvent';
 import { phoneSharing } from '../../../src/sharing/runtime';
 import { syncReminders } from '../../../src/localReminders';
-import { color, type, space, radius } from '../../../src/theme';
+import { color, type, font, space, radius } from '../../../src/theme';
 import { PREVIEW, PREVIEW_NOTE, RESTORE_AWAY, STORE_AWAY } from '../../../src/build';
 import { PRODUCTS, OFFER_NAME } from '../../../src/billing/offers';
 import { fullPlanLines } from '../../../src/sharingSwitch';
@@ -165,7 +165,7 @@ export default function FullPlan() {
     finally { setSaving(false); }
   }
   return <PlannedScreen route="/more/full-plan">
-    <Text accessibilityRole="header" style={type.title}>{newEvent ? 'A new wedding event' : 'What the full plan adds'}</Text>
+    <Text accessibilityRole="header" style={type.title}>{newEvent ? 'A new wedding event' : 'The planner’s whole system, without the planner’s fee'}</Text>
     <Text style={type.body}>{PRICE_PROMISE}</Text>
     <View style={{ gap: space[2] }}>
       {fullPlanLines().map(line => <Text key={line} style={type.body}>• {line}</Text>)}
@@ -184,12 +184,13 @@ export default function FullPlan() {
       {name.trim() ? <Pressable accessibilityRole="button" disabled={saving} onPress={() => { void saveName(); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{locked ? 'Save the new name ›' : 'Save this name ›'}</Text></Pressable> : null}
     </View> : null}
     {message ? <Text accessibilityRole="status" style={type.sub}>{message}</Text> : null}
-    {offers.map(id => { const price = priceLine({ price: products.find(p => p.id === id)?.price, paid: id === 'dw_new_event' && paidUnused > 0, preview: PREVIEW, away, usd: PRODUCTS[id].priceUsd }); return <Pressable key={id} accessibilityRole="radio" aria-checked={selected === id} onPress={() => setSelected(id)}
+    {offers.map(id => { const offer = { price: products.find(p => p.id === id)?.price, paid: id === 'dw_new_event' && paidUnused > 0, preview: PREVIEW, away, usd: PRODUCTS[id].priceUsd }; const price = priceLine(offer); const compare = compareLine(id, offer); return <Pressable key={id} accessibilityRole="radio" aria-checked={selected === id} onPress={() => setSelected(id)}
       style={{ minHeight: 64, padding: space[3], borderRadius: radius.md, borderWidth: selected === id ? 2 : 1, borderColor: selected === id ? color.blue : color.rule, gap: space[1] }}>
       {OFFER_TAG[id] ? <Text style={[type.label, { color: color.blue }]}>{OFFER_TAG[id]}</Text> : null}
       <Text style={type.button}>{OFFER_NAME[id]}</Text>
       <Text style={type.sub}>{OFFER_DETAIL[id]}</Text>
-      {price ? <Text style={type.sub}>{price}</Text> : null}
+      {price ? <Text style={[type.sub, { fontFamily: font.sansBold }]}>{price}</Text> : null}
+      {compare ? <Text style={type.sub}>{compare}</Text> : null}
     </Pressable>; })}
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: !canBuy }} disabled={!canBuy} onPress={() => { void transact(); }}
       style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center', backgroundColor: color.blue, borderRadius: radius.md, opacity: canBuy ? 1 : 0.5 }}>

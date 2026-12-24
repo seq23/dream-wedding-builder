@@ -1,4 +1,4 @@
-import { activePlan } from '../../../src/sharing/runtime';
+import { retryStart, activePlan } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
 import { useCallback, useState } from 'react';
@@ -15,6 +15,7 @@ import { loadTraditions } from '../../../src/traditionView';
 import { color, radius, space, type } from '../../../src/theme';
 import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
+import { boundedRead } from '../../../src/boundedRead';
 
 export default function Traditions() {
   const sharingRevision = useSharingRevision();
@@ -33,7 +34,7 @@ export default function Traditions() {
     let active = true;
     setReady(false); setLoadFailed(false);
     journeyStore(AsyncStorage).read().then(j => { if (active) setMine(traditionPackFor(j?.answers.tradition)?.id ?? null); }).catch(() => {});
-    Promise.all([loadTraditions(savedProgress.read), activePlan()]).then(([p, plan]) => { if (active) { setShared(plan); setProgress(p); setReady(true); setError(''); } })
+    boundedRead(() => Promise.all([loadTraditions(savedProgress.read), activePlan()]), undefined, retryStart).then(([p, plan]) => { if (active) { setShared(plan); setProgress(p); setReady(true); setError(''); } })
       .catch(() => { if (active) { setLoadFailed(true); setReady(true); setError('Could not read your plan. Return to your plan and try again.'); } });
     return () => { active = false; };
   }, [sharingRevision]));
@@ -57,22 +58,29 @@ export default function Traditions() {
     } catch { setError('Your change could not be saved. Try again.'); }
     finally { setBusy(false); }
   }
-  const button = (label: string, onPress: () => void, primary = false, disabled = false) => <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy || disabled }} disabled={busy || disabled} onPress={onPress}
+  const button = (label: string, onPress: () => void, primary = false, disabled = false, spoken?: string) => <Pressable accessibilityRole="button" accessibilityLabel={spoken} accessibilityState={{ disabled: busy || disabled }} disabled={busy || disabled} onPress={onPress}
     style={{ minHeight: 48, justifyContent: 'center', padding: space[3], borderRadius: radius.md, backgroundColor: primary ? color.blue : color.ivory, opacity: busy || disabled ? 0.5 : 1 }}>
     <Text style={[type.button, { color: primary ? color.onBlue : color.blue }]}>{label}</Text>
   </Pressable>;
+  // One task with its window and, when it has one, its own source. VoiceOver hears which task the link belongs to.
+  const sourced = (task: { text: string; windowId: string; source: string }) => <>
+    <Text style={type.body}>{task.text}</Text>
+    <Text style={type.sub}>{PLAN_WINDOWS.find(w => w.id === task.windowId)?.label}</Text>
+    {task.source ? button('Read the source ›', () => { Linking.openURL(task.source).catch(() => setError('Could not open the source. Try again.')); }, false, false, `Read the source for: ${task.text}`) : null}
+  </>;
   return <PlannedScreen route="/traditions">
     {error ? <Text accessibilityRole="alert" style={type.body}>{error}</Text> : null}
     {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Opening your traditions…</Text> : pack ? <>
       {button('← Back to traditions', () => { setSelected(null); setConfirm(false); setRemoved(null); })}
       <Text accessibilityRole="header" style={type.title}>{pack.name}</Text>
       <Text style={type.body}>Use this optional starting point to discuss the traditions you want to include.</Text>
-      <View style={{ gap: space[2] }}>
+      {fullPack ? <View style={{ gap: space[4] }}>
+        <Text style={type.label}>Tasks in this pack</Text>
+        {fullPack.tasks.map(task => <View key={task.id} style={{ gap: space[2] }}>{sourced(task)}</View>)}
+      </View> : <View style={{ gap: space[2] }}>
         <Text style={type.label}>Free example</Text>
-        <Text style={type.body}>{pack.example.text}</Text>
-        <Text style={type.sub}>{PLAN_WINDOWS.find(w => w.id === pack.example.windowId)?.label}</Text>
-        {button('Read the source ›', () => { Linking.openURL(pack.example.source).catch(() => setError('Could not open the source. Try again.')); })}
-      </View>
+        {sourced(pack.example)}
+      </View>}
       <Text style={type.body}>{shared ? 'This pack is included in your shared full plan.' : `This example is free. The rest of this pack is ${partOfFullPlan(price, 'part')}.`}</Text>
       {button(added ? 'Added' : shared?.packs?.some(p => p.id === pack.id) ? 'Add to my plan' : 'Add free example to my plan', () => { void change('add'); }, !added, added)}
       {added ? <GoButton href="/plan" label="See tasks in my plan ›" /> : null}

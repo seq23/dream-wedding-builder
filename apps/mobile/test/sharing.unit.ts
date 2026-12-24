@@ -4,29 +4,17 @@ import { randomBytes } from 'node:crypto';
 import { decryptPlan, encryptPlan, inviteLink, newShareKey, parseInvite, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
 import { shareClient, ShareConflict } from '../src/sharing/client';
 import { mergeTicks, stampTick, type SharedTicks } from '../src/sharing/ticks';
+import { anon, shareServer } from './shareServer';
 
 const rng = (length: number) => new Uint8Array(randomBytes(length));
 const alice = 'a'.repeat(32), bob = 'b'.repeat(32);
+const buyer = anon(1), someSecret = 'd'.repeat(64);
 function server() {
-  const requests: { url: string; body: string }[] = [];
-  let stored: { ciphertext: string; revision: number } | null = null;
-  const id = 'c'.repeat(64);
+  const real = shareServer();
+  const requests: { url: string; body: string; headers: string }[] = [];
   const transport: typeof fetch = async (input, init) => {
-    const url = String(input);
-    requests.push({ url, body: String(init?.body ?? '') });
-    if (init?.method === 'POST') {
-      stored = { ciphertext: JSON.parse(String(init.body)).ciphertext, revision: 1 };
-      return Response.json({ id, revision: 1 }, { status: 201 });
-    }
-    if (new URL(url).searchParams.get('id') !== id || !stored) return Response.json({ error: 'Shared plan unavailable.' }, { status: 404 });
-    if (init?.method === 'DELETE') { stored = null; return Response.json({ ok: true }); }
-    if (init?.method === 'PUT') {
-      const body = JSON.parse(String(init.body));
-      if (body.revision !== stored.revision) return Response.json({}, { status: 409 });
-      stored = { ciphertext: body.ciphertext, revision: stored.revision + 1 };
-      return Response.json({ revision: stored.revision });
-    }
-    return Response.json(stored);
+    requests.push({ url: String(input), body: String(init?.body ?? ''), headers: JSON.stringify(init?.headers ?? {}) });
+    return real.transport(input, init);
   };
   return { transport, requests };
 }
@@ -43,17 +31,18 @@ test('authenticated encryption uses a fresh nonce and refuses wrong keys and tam
   assert.throws(() => encryptPlan(text, key, () => new Uint8Array(1)), /randomness/);
 });
 
-test('invite key stays in the fragment; server receives ciphertext and capability id only', async () => {
+test('invite key stays in the fragment; server receives ciphertext, never the key', async () => {
   const fake = server(); const client = shareClient(rng, fake.transport);
   const plaintext = JSON.stringify({ event: 'Fictional robot party' });
-  const link = await client.create(plaintext);
+  const { link, secret } = await client.create(plaintext, buyer);
   const invite = inviteLink(link);
   assert.deepEqual(parseInvite(invite), link);
   assert.equal(new URL(invite).searchParams.get('key'), null);
   assert.equal(new URL(invite).hash, `#${link.key}`);
-  assert.equal((await client.read(parseInvite(invite))).plaintext, plaintext);
-  await client.write(link, plaintext, 1);
-  await client.stop(link);
+  assert.ok(!invite.includes(secret));
+  assert.equal((await client.read(parseInvite(invite), secret)).plaintext, plaintext);
+  await client.write(link, secret, plaintext, 1);
+  await client.remove(link, secret);
   for (const request of fake.requests) {
     assert.ok(!request.url.includes('#'));
     assert.ok(!JSON.stringify(request).includes(link.key));
@@ -67,27 +56,30 @@ test('invite key stays in the fragment; server receives ciphertext and capabilit
 test('unknown, wrong-key and stopped links have the same client answer', async () => {
   const fake = server(), client = shareClient(rng, fake.transport);
   const owner = 'Fictional private plan kept on owner phone';
-  const link = await client.create(owner);
-  await assert.rejects(client.read({ ...link, id: 'd'.repeat(64) }), { message: SHARE_UNAVAILABLE });
-  await assert.rejects(client.read({ ...link, key: newShareKey(rng) }), { message: SHARE_UNAVAILABLE });
-  assert.equal((await client.read(link)).plaintext, owner);
-  await client.stop(link);
-  await assert.rejects(client.read(link), { message: SHARE_UNAVAILABLE });
-  await assert.rejects(client.write(link, 'new', 1), { message: SHARE_UNAVAILABLE });
+  const { link, secret } = await client.create(owner, buyer);
+  await assert.rejects(client.read({ ...link, id: 'd'.repeat(64) }, secret), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(client.read({ ...link, key: newShareKey(rng) }, secret), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(client.read(link, someSecret), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(client.write(link, someSecret, 'not yours', 1), { message: SHARE_UNAVAILABLE });
+  assert.equal((await client.read(link, secret)).plaintext, owner);
+  await client.remove(link, secret);
+  await assert.rejects(client.read(link, secret), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(client.write(link, secret, 'new', 1), { message: SHARE_UNAVAILABLE });
 });
 
 test('two phones ticking different tasks keep both after a revision conflict and merge', async () => {
   const fake = server(), client = shareClient(rng, fake.transport);
-  const link = await client.create('{}');
-  const a = await client.read(link), b = await client.read(link);
+  const { link, secret } = await client.create('{}', buyer);
+  const partner = await client.join(link);
+  const a = await client.read(link, secret), b = await client.read(link, partner);
   const first = stampTick(JSON.parse(a.plaintext), 'task-a', true, alice, 10);
   const second = stampTick(JSON.parse(b.plaintext), 'task-b', true, bob, 11);
-  await client.write(link, JSON.stringify(first), a.revision);
-  await assert.rejects(client.write(link, JSON.stringify(second), b.revision), ShareConflict);
-  const latest = await client.read(link);
+  await client.write(link, secret, JSON.stringify(first), a.revision);
+  await assert.rejects(client.write(link, partner, JSON.stringify(second), b.revision), ShareConflict);
+  const latest = await client.read(link, partner);
   const merged = mergeTicks(second, JSON.parse(latest.plaintext));
-  await client.write(link, JSON.stringify(merged), latest.revision);
-  const result = JSON.parse((await client.read(link)).plaintext) as SharedTicks;
+  await client.write(link, partner, JSON.stringify(merged), latest.revision);
+  const result = JSON.parse((await client.read(link, secret)).plaintext) as SharedTicks;
   assert.equal(result['task-a'].done, true);
   assert.equal(result['task-b'].done, true);
   assert.deepEqual(mergeTicks(first, second), mergeTicks(second, first));
@@ -112,29 +104,29 @@ test('accepted boundary plans remain readable and writable; oversized envelopes 
   // XChaCha20-Poly1305: 24-byte nonce + 16-byte tag, then base64.
   const size = Math.floor((limit - overhead) / 4) * 3 - 40;
   const text = 'x'.repeat(size);
-  const link = await client.create(text);
-  assert.equal((await client.read(link)).plaintext, text);
-  assert.equal(await client.write(link, text, 1), 2);
-  assert.equal((await client.read(link)).plaintext, text);
+  const { link, secret } = await client.create(text, buyer);
+  assert.equal((await client.read(link, secret)).plaintext, text);
+  assert.equal(await client.write(link, secret, text, 1), 2);
+  assert.equal((await client.read(link, secret)).plaintext, text);
   const sent = fake.requests.length;
-  await assert.rejects(client.create(text + 'x'), /too large/);
-  await assert.rejects(client.write(link, text + 'x', 2), /too large/);
+  await assert.rejects(client.create(text + 'x', buyer), /too large/);
+  await assert.rejects(client.write(link, secret, text + 'x', 2), /too large/);
   assert.equal(fake.requests.length, sent);
 });
 
 test('oversized writes never leave the phone, and stalled headers or bodies time out', async () => {
   const fake = server(), client = shareClient(rng, fake.transport);
-  await assert.rejects(client.create('x'.repeat(256 * 1024)), /too large/);
+  await assert.rejects(client.create('x'.repeat(256 * 1024), buyer), /too large/);
   assert.equal(fake.requests.length, 0);
   const link = { id: 'c'.repeat(64), key: newShareKey(rng) };
   const stuck: typeof fetch = () => new Promise(() => {});
-  await assert.rejects(shareClient(rng, stuck, 5).read(link), /No connection/);
+  await assert.rejects(shareClient(rng, stuck, 5).read(link, someSecret), /No connection/);
   let cancelled = false;
   const stuckBody: typeof fetch = async () => new Response(new ReadableStream({ cancel() { cancelled = true; } }));
-  await assert.rejects(shareClient(rng, stuckBody, 5).read(link), /No connection/);
+  await assert.rejects(shareClient(rng, stuckBody, 5).read(link, someSecret), /No connection/);
   assert.equal(cancelled, true);
   const oversized: typeof fetch = async () => new Response('x'.repeat(256 * 1024 + 1));
-  await assert.rejects(shareClient(rng, oversized).read(link), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(shareClient(rng, oversized).read(link, someSecret), { message: SHARE_UNAVAILABLE });
 });
 
 
@@ -142,20 +134,20 @@ test('phone responses without streams support sharing and still enforce size and
   const fake = server();
   const phone: typeof fetch = async (url, init) => {
     const response = await fake.transport(url, init);
-    return { ok: response.ok, status: response.status, body: null, text: () => response.text() } as Response;
+    return { ok: response.ok, status: response.status, headers: response.headers, body: null, text: () => response.text() } as Response;
   };
   const client = shareClient(rng, phone);
-  const link = await client.create('Fictional robot wedding');
-  assert.equal((await client.read(link)).plaintext, 'Fictional robot wedding');
-  assert.equal(await client.write(link, 'Updated fictional wedding', 1), 2);
-  assert.equal((await client.read(link)).plaintext, 'Updated fictional wedding');
+  const { link, secret } = await client.create('Fictional robot wedding', buyer);
+  assert.equal((await client.read(link, secret)).plaintext, 'Fictional robot wedding');
+  assert.equal(await client.write(link, secret, 'Updated fictional wedding', 1), 2);
+  assert.equal((await client.read(link, secret)).plaintext, 'Updated fictional wedding');
   const oversized: typeof fetch = async () => ({ ok: true, status: 200, body: null, text: async () => '🌸'.repeat(256 * 1024 / 4 + 1) } as Response);
-  await assert.rejects(shareClient(rng, oversized).read(link), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(shareClient(rng, oversized).read(link, secret), { message: SHARE_UNAVAILABLE });
   // A reply that is not JSON (an error page) shows the same plain sentence, never a parser message.
   const page: typeof fetch = async () => ({ ok: true, status: 200, body: null, text: async () => '<html>busy</html>' } as Response);
-  await assert.rejects(shareClient(rng, page).read(link), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(shareClient(rng, page).read(link, secret), { message: SHARE_UNAVAILABLE });
   const stalled: typeof fetch = async () => ({ ok: true, status: 200, body: null, text: () => new Promise<string>(() => {}) } as Response);
-  await assert.rejects(shareClient(rng, stalled, 5).read(link), /No connection/);
-  await client.stop(link);
-  await assert.rejects(client.read(link), { message: SHARE_UNAVAILABLE });
+  await assert.rejects(shareClient(rng, stalled, 5).read(link, secret), /No connection/);
+  await client.remove(link, secret);
+  await assert.rejects(client.read(link, secret), { message: SHARE_UNAVAILABLE });
 });

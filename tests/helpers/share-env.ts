@@ -12,8 +12,13 @@ export function shareDb(before = '9999') {
   const raw = new DatabaseSync(':memory:');
   for (const f of readdirSync('migrations').filter(f => f.endsWith('.sql') && f < before).sort()) raw.exec(readFileSync(`migrations/${f}`, 'utf8').replace('PRAGMA foreign_keys = ON;', ''));
   const statement = (sql: string, args: unknown[] = []) => {
-    const exec = () => ({ meta: { changes: Number(raw.prepare(sql).run(...args as never[]).changes) } });
-    return { exec, run: async () => exec(), first: async () => (raw.prepare(sql).get(...args as never[]) ?? null) as Record<string, unknown> | null };
+    // D1 binds ?1, ?2 by number. node:sqlite on Node 22.12 (the app's CI) cannot ("column index out of range"),
+    // so each numbered mark becomes a plain one with its own copy of the value.
+    const values: unknown[] = [];
+    const plain = sql.replace(/\?(\d+)/g, (_, n) => { values.push(args[Number(n) - 1]); return '?'; });
+    const bound = (values.length ? values : args) as never[];
+    const exec = () => ({ meta: { changes: Number(raw.prepare(plain).run(...bound).changes) } });
+    return { exec, run: async () => exec(), first: async () => (raw.prepare(plain).get(...bound) ?? null) as Record<string, unknown> | null };
   };
   const db = {
     prepare(sql: string) { return { ...statement(sql), bind: (...args: unknown[]) => statement(sql, args) }; },

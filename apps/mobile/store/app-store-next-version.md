@@ -31,7 +31,7 @@ subscription). No dollar amount is written, so the text stays true when the stor
 | No account, no email; no vendor ads; we never sell your plan | `src/firstScreen.ts` `NO_ACCOUNT_LINE`; `docs/app-privacy.md` |
 | One payment per wedding, never a subscription | `src/billing` (one-time products only; `dw_new_event` for a new wedding) |
 | Free copy of your dated tasks to print or send | `app/(tabs)/more/packet.tsx` |
-| One example task for each tradition free; the steps for your traditions, each with its source, in the full plan | `src/traditionPacks.ts` (`TRADITION_PREVIEWS` one `example` per pack; `parseTraditionPack` refuses a task with no https `source`; `addTraditionExample`) |
+| One example task for each tradition free; the steps for your traditions, each with its source, in the full plan | `src/traditionPacks.ts` (`TRADITION_PREVIEWS` one `example` per pack; `parseTraditionPack` refuses a task with no https `source`; `addTraditionExample`); `app/(tabs)/traditions/index.tsx` (a full-plan buyer sees every task of the pack with its own "Read the source"), held by `test/traditionSources.unit.ts` |
 | Full-plan list (payments, wedding week, packet, all tasks, reminders, traditions) | `src/billing/offers.ts` `fullPlanSummary`; `app/(tabs)/payments`, `app/(tabs)/plan/wedding-week.tsx`, `app/reminders.tsx`, `src/traditionPacks.ts` (the seven names) |
 | Planner + Printables and Day-of kit lines | `store/paid-files.json` `storeText`, held to the private files by `test/promises.unit.ts` |
 | Photos never leave the phone; only their colors are used | `src/journey.ts` (`SentPhoto` holds loves and colors only); `app/feel.tsx` "Photos stay on your phone; only their colors are used." |

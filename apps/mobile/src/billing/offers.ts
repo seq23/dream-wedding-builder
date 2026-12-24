@@ -38,7 +38,7 @@ export const OFFER_DETAIL: Record<ProductId, string> = {
  */
 export const OFFER_TAG: Partial<Record<ProductId, string>> = { dw_planner_printables: 'Everything, one payment' };
 /** The buy screen's opening line, true for every couple who sees it (owners see the extras below it): what she pays for, and what she never pays for. */
-export const PRICE_PROMISE = 'The full plan is paid once for this wedding. No subscription and no trial clock. Your free plan stays free, and moving your date never costs anything.';
+export const PRICE_PROMISE = 'The full plan is one payment for this wedding, even if the date moves. No subscription, no trial clock. Your free plan stays free.';
 /** Nothing is chosen for her: only a new event, the one thing that screen sells, starts selected. */
 export function initialChoice(offers: ProductId[]): ProductId | undefined {
   return offers.length === 1 && offers[0] === 'dw_new_event' ? offers[0] : undefined;
@@ -57,6 +57,13 @@ export const PRICE_WAIT_MS = 8000;
 /** No store key, or prices asked for and none came. A preview has its own note. */
 export function storeIsAway(s: { available: boolean; preview: boolean; failed: boolean; offers: number }): boolean {
   return !s.preview && (!s.available || (s.failed && s.offers > 0));
+}
+/** A price fact set beside ours, never a claim that the app replaces the person. The figure is Joy's 2026 cost
+ *  guide (updated 12 August 2026), the source data/planner-landings.ts names on the site. */
+export const COORDINATOR_COMPARE = 'A day-of coordinator in the US runs about $1,800. This is one payment, for your whole wedding.';
+/** Only under the full plan, and only once our own price is on the screen: the store's, or the preview's list price. */
+export function compareLine(id: ProductId, s: { price?: string; paid: boolean; preview: boolean }): string | null {
+  return id === 'dw_full_plan' && !s.paid && (s.price || s.preview) ? COORDINATOR_COMPARE : null;
 }
 /** The line under an offer. Away with no price: no line, never a price that is not coming. */
 export function priceLine(s: { price?: string; paid: boolean; preview: boolean; away: boolean; usd: number }): string | null {
