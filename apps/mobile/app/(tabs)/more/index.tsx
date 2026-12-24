@@ -13,7 +13,8 @@ import { savedDate } from '../../../src/savedDate';
 import { savedProgress } from '../../../src/savedProgress';
 import { reminderChoice, stopPlanReminders } from '../../../src/localReminders';
 import { phoneArchives } from '../../../src/billing/archiveFiles';
-import { deleteLocalPlan } from '../../../src/deletePlan';
+import { phonePhotos } from '../../../src/keptPhotos';
+import { deleteLocalPlan, removePlanFiles } from '../../../src/deletePlan';
 import { downloadStore } from '../../../src/billing/downloadStore';
 import { openPurchasedFile, purchasedFiles, FILE_MISSING_MESSAGE, type PurchasedFile } from '../../../src/billing/purchasedFiles';
 import { eventStore } from '../../../src/billing/eventStore';
@@ -71,11 +72,11 @@ export default function More() {
     let resume: (() => void) | undefined;
     try {
       resume = await pauseSharing();
-      // The web build (the tap-through preview) has no phone file system, so it never saved purchased files and has none to
-      // clear; expo-file-system throws there, which failed the whole delete (tap-through run 46179363317, 28 Nov 2026).
-      await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => (Platform.OS === 'web' ? Promise.resolve() : phoneArchives.clear()), async () => {
+      // The web build (the tap-through preview) has no phone file system (removePlanFiles).
+      await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => removePlanFiles(Platform.OS, phoneArchives, phonePhotos), async () => {
         const api = await phoneSharing();
-        if ((await api.read())?.role === 'owner') await sharingDeadline(() => api.stop(), 5000);
+        const role = (await api.read())?.role;
+        if (role) await sharingDeadline(() => role === 'owner' ? api.stop() : api.leave(), 5000);
       });
       router.replace('/');
     } catch { setError('Deletion could not finish. Please try again.'); }

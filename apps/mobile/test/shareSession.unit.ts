@@ -2,9 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { taskKey } from '../../../lib/plan-progress';
-import { shareClient } from '../src/sharing/client';
+import { shareClient, ShareRefused } from '../src/sharing/client';
 import { inviteLink, newShareKey, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
-import { sharedPlan, sharingSession, SHARE_SESSION_KEY, type SharedPlan } from '../src/sharing/session';
+import { sharedPlan, sharingSession, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan } from '../src/sharing/session';
+import { keepInPersonalPlan } from '../src/sharing/keep';
+import { progressStore } from '../src/planTasks';
+import { SHARE_INVITE_MS } from '../../../lib/plan-share';
+import { anon, purchase, shareServer } from './shareServer';
 import { deleteLocalPlan } from '../src/deletePlan';
 
 const rng = (size: number) => new Uint8Array(randomBytes(size));
@@ -24,61 +28,49 @@ function phone() {
   return { data, storage };
 }
 function server() {
-  const documents = new Map<string, { ciphertext: string; revision: number }>();
-  let sequence = 0, offline = false, outage = false, conflict = false;
-  const calls: string[] = [];
-  const transport: typeof fetch = async (input, init) => {
-    calls.push(String(input));
-    if (offline) throw Error('No connection');
-    if (outage) return Response.json({}, { status: 503 });
-    const id = new URL(String(input)).searchParams.get('id')!;
-    const body = init?.body ? JSON.parse(String(init.body)) : null;
-    if (init?.method === 'POST') {
-      const id = (++sequence).toString(16).padStart(64, '0');
-      documents.set(id, { ciphertext: body.ciphertext, revision: 1 });
-      return Response.json({ id, revision: 1 });
-    }
-    const current = documents.get(id);
-    if (init?.method === 'DELETE') { documents.delete(id); return Response.json({ ok: true }); }
-    if (!current) return Response.json({}, { status: 404 });
-    if (init?.method === 'PUT') {
-      if (body.revision !== current.revision || conflict) return Response.json({}, { status: 409 });
-      documents.set(id, { ciphertext: body.ciphertext, revision: current.revision + 1 });
-      return Response.json({ revision: current.revision + 1 });
-    }
-    return Response.json(current);
-  };
-  return { documents, calls, client: shareClient(rng, transport), offline: (v: boolean) => { offline = v; }, outage: (v: boolean) => { outage = v; }, conflict: (v: boolean) => { conflict = v; } };
+  const real = shareServer();
+  return { ...real, client: shareClient(rng, real.transport) };
 }
+/** What the inviting phone proves: the delivered list and the buyer id that paid for it. */
+const paid = (plan: SharedPlan = fixture(), n = 1) => async () => ({ plan, buyer: anon(n) });
+const refused = (code: string) => (error: unknown) => error instanceof ShareRefused && error.code === code;
 
 test('invite requires verified owner content; inspection changes nothing; joined access uses the entire delivered list without purchases', async () => {
   const s = server(), owner = phone(), partner = phone();
   let verified = false, checks = 0;
-  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => { checks++; return verified ? fixture() : null; });
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => { checks++; return verified ? { plan: fixture(), buyer: anon(1) } : null; });
   await assert.rejects(a.invite(), /full plan is needed/);
   assert.equal(s.calls.length, 0);
   verified = true;
   const invite = inviteLink((await a.invite()).link);
   const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => { assert.fail('Joined phone never asks for a purchase'); });
   const before = [...partner.data];
-  assert.deepEqual(await b.inspect(invite), fixture().event);
+  const asked = s.calls.length;
+  await b.inspect(invite);
+  await assert.rejects(b.inspect('https://example.org/two-phones'), { message: SHARE_UNAVAILABLE });
+  assert.equal(s.calls.length, asked);
   assert.deepEqual([...partner.data], before);
+  assert.equal((await a.sync())?.partner, 'waiting');
   const joined = await b.join(invite);
   assert.equal(joined?.role, 'joined');
   assert.deepEqual(joined?.plan.list, list);
   assert.equal(joined?.plan.list.tasks.length, list.tasks.length);
-  assert.equal((await a.sync())?.plan.joined, true);
+  const seen = await a.sync();
+  assert.equal(seen?.plan.joined, true);
+  assert.equal(seen?.partner, 'joined');
   assert.equal(checks, 2);
   for (const [key, value] of before) assert.equal(partner.data.get(key), value);
-  assert.equal(partner.data.size, before.length + 1);
+  assert.equal(partner.data.size, before.length + 2);
+  assert.equal(partner.data.get(PENDING_JOIN_KEY), 'null');
   assert.ok(!s.calls.some(call => call.includes('#')));
-  for (const document of s.documents.values()) assert.ok(!document.ciphertext.includes(list.tasks[0].text));
+  assert.equal(s.rows().length, 1);
+  for (const document of s.rows()) assert.ok(!document.ciphertext.includes(list.tasks[0].text));
 });
 
 test('offline ticks survive restart, merge both phones and payment completion, and preserve later unticks', async () => {
   const s = server(), owner = phone(), partner = phone();
   let time = 10;
-  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => fixture(), () => time);
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), () => time);
   const invite = inviteLink((await a.invite()).link);
   let b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null, () => time);
   await b.join(invite);
@@ -105,7 +97,7 @@ test('offline ticks survive restart, merge both phones and payment completion, a
 test('temporary outages keep access; stopping removes joined access after sync and preserves both personal plans', async () => {
   const s = server(), owner = phone(), partner = phone();
   const ownBefore = [...owner.data], partnerBefore = [...partner.data];
-  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => fixture());
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
   const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
   await b.join(inviteLink((await a.invite()).link));
   s.outage(true);
@@ -125,13 +117,14 @@ test('temporary outages keep access; stopping removes joined access after sync a
 
 test('leave affects only the joined phone, and wrong-key/unknown joins neither overwrite nor grant access', async () => {
   const s = server(), owner = phone(), partner = phone();
-  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => fixture());
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
   const link = (await a.invite()).link;
   const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
   const before = [...partner.data];
   for (const bad of [{ ...link, key: newShareKey(rng) }, { ...link, id: 'f'.repeat(64) }]) {
     await assert.rejects(b.join(inviteLink(bad)), { message: SHARE_UNAVAILABLE });
-    assert.deepEqual([...partner.data], before);
+    for (const [key, value] of before) assert.equal(partner.data.get(key), value);
+    assert.equal(partner.data.has(SHARE_SESSION_KEY), false);
     assert.equal(await b.read(), null);
   }
   await b.join(inviteLink(link));
@@ -140,8 +133,8 @@ test('leave affects only the joined phone, and wrong-key/unknown joins neither o
   await assert.rejects(b.invite(), /Leave or stop/);
   await b.leave();
   assert.equal(await b.read(), null);
-  assert.ok(await a.sync());
-  assert.equal(s.documents.size, 1);
+  assert.equal((await a.sync())?.partner, 'left');
+  assert.equal(s.rows().length, 1);
 });
 
 test('invalid snapshots, conflict exhaustion and storage failures stay visible without discarding pending ticks', async () => {
@@ -149,7 +142,7 @@ test('invalid snapshots, conflict exhaustion and storage failures stay visible w
   const extra = sharedPlan({ ...fixture(), payments: [{ amount: 100 }], userId: 'private', event: { ...fixture().event, receipt: 'private' } });
   assert.deepEqual(extra, sharedPlan(fixture()));
   const s = server(), owner = phone();
-  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => fixture());
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
   await a.invite();
   await a.tick(keys[0], true);
   const before = owner.data.get(SHARE_SESSION_KEY);
@@ -171,16 +164,18 @@ test('invalid snapshots, conflict exhaustion and storage failures stay visible w
 
 test('deleting local plan removes the shared-access cache and key while retaining purchase history', async () => {
   const s = server(), owner = phone();
-  await sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => fixture()).invite();
+  await sharingSession(owner.storage, s.client, 'a'.repeat(32), paid()).invite();
+  owner.data.set(PENDING_JOIN_KEY, JSON.stringify({ id: 'a'.repeat(64), secret: 'b'.repeat(64) }));
   await deleteLocalPlan(owner.storage, async () => {}, async () => {});
   assert.equal(owner.data.has(SHARE_SESSION_KEY), false);
+  assert.equal(owner.data.has(PENDING_JOIN_KEY), false);
   assert.equal(owner.data.get('dw.billing.events.v1'), 'personal purchase history');
 });
 
 test('shared own-task additions, edits, removals and ticks merge offline without resurrecting deleted tasks', async () => {
   const s = server(), owner = phone(), partner = phone();
   let at = 100;
-  const a = sharingSession(owner.storage,s.client,'a'.repeat(32),async()=>fixture(),()=>at);
+  const a = sharingSession(owner.storage,s.client,'a'.repeat(32),paid(),()=>at);
   const b = sharingSession(partner.storage,s.client,'b'.repeat(32),async()=>null,()=>at);
   await b.join(inviteLink((await a.invite()).link));
   s.offline(true);
@@ -210,7 +205,7 @@ test('active shared access drives full list, payments, packet and week, then res
   const { weekTasks } = await import('../src/weddingWeek');
   const { reminderSchedule } = await import('../src/reminders');
   const s=server(), owner=phone(), partner=phone();
-  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),async()=>fixture());
+  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),paid());
   const b=sharingSession(partner.storage,s.client,'b'.repeat(32),async()=>null);
   const ownerAccess=activeSharing(owner.storage,a,async()=>({id:'event-1'}));
   const joinedAccess=activeSharing(partner.storage,b,async()=>null);
@@ -241,7 +236,7 @@ test('active shared access drives full list, payments, packet and week, then res
 test("only the owner updates event metadata and only the shared event's unlock record is backed up without granting the partner a purchase", async()=>{
   const s=server(), owner=phone(), partner=phone();
   const history={firstEventId:'event-1',extras:[],events:[{...fixture().event,fullPlan:true,dateChanges:0},{id:'event-2',name:'Fictional second robot event',date:'2029-06-12',fullPlan:true,dateChanges:1}]};
-  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),async()=>({...fixture(),history}));
+  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),paid({...fixture(),history}));
   const b=sharingSession(partner.storage,s.client,'b'.repeat(32),async()=>null);
   await b.join(inviteLink((await a.invite()).link));
   await assert.rejects(b.updateOwnerEvent({...fixture().event,date:'2028-06-13'}));
@@ -256,7 +251,7 @@ test('shared full-pack provenance survives joining, removal and undo',async()=>{
   const {sharedProgress}=await import('../src/sharing/session');
   const pack={id:'catholic',tasks:[{id:'robots',windowId:'wedding-week',text:'Fictional robots carry violet umbrellas',source:'https://example.com/fictional'}]};
   const s=server(),owner=phone(),partner=phone();
-  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),async()=>({...fixture(),packs:[pack]}));
+  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),paid({...fixture(),packs:[pack]}));
   const b=sharingSession(partner.storage,s.client,'b'.repeat(32),async()=>null);
   await b.join(inviteLink((await a.invite()).link));
   await b.updateProgress(p=>addTraditionPack(p,pack,true));await b.sync();await a.sync();
@@ -271,7 +266,7 @@ test('shared full-pack provenance survives joining, removal and undo',async()=>{
 test('stopping drains pending writes before preserving the owner; local deletion never clears remote ticks',async()=>{
   const {activeSharing}=await import('../src/sharing/active');
   const s=server(),owner=phone(),partner=phone();
-  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),async()=>fixture());
+  const a=sharingSession(owner.storage,s.client,'a'.repeat(32),paid());
   const b=sharingSession(partner.storage,s.client,'b'.repeat(32),async()=>null);
   await b.join(inviteLink((await a.invite()).link));
   const pending=a.tick(keys[0],true);
@@ -280,27 +275,27 @@ test('stopping drains pending writes before preserving the owner; local deletion
   assert.equal((await access.plan())?.ticks[keys[0]].done,true);
   assert.equal((await access.plan())?.event.date,'2028-06-13');
   // A second independent share proves deleting one phone does not publish an empty plan.
-  const fresh=sharingSession(phone().storage,s.client,'c'.repeat(32),async()=>fixture());
+  const fresh=sharingSession(phone().storage,s.client,'c'.repeat(32),paid(fixture(),2));
   await fresh.invite();await fresh.tick(keys[0],true);await fresh.sync();
-  const snapshot=JSON.stringify([...s.documents]);
+  const snapshot=JSON.stringify(s.rows());
   await a.drain();
   await deleteLocalPlan(owner.storage,async()=>{},a.drain);
-  assert.equal(JSON.stringify([...s.documents]),snapshot);
+  assert.equal(JSON.stringify(s.rows()),snapshot);
 });
 
 test('deleting the plan on the inviting phone stops sharing first, so the partner loses the paid plan; offline still deletes', async () => {
   const s = server(), owner = phone(), partner = phone();
-  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), async () => fixture());
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
   const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
   await b.join(inviteLink((await a.invite()).link));
-  assert.equal(s.documents.size, 1);
+  assert.equal(s.rows().length, 1);
   await deleteLocalPlan(owner.storage, async () => {}, a.drain, async () => {}, () => a.stop());
-  assert.equal(s.documents.size, 0);
+  assert.equal(s.rows().length, 0);
   assert.equal(await b.sync(), null);
   assert.equal(await b.read(), null);
   // Offline: the stop cannot reach the server, and the delete still completes.
   const offlineOwner = phone();
-  const c = sharingSession(offlineOwner.storage, s.client, 'c'.repeat(32), async () => fixture());
+  const c = sharingSession(offlineOwner.storage, s.client, 'c'.repeat(32), paid());
   await c.invite();
   s.offline(true);
   await deleteLocalPlan(offlineOwner.storage, async () => {}, c.drain, async () => {}, () => c.stop());
@@ -319,10 +314,108 @@ test('a plan the size of the real full list, with every pack added and every tas
   const plan = sharedPlan({ event: { id: 'event-1', name: 'Fictional robot wedding', date: '2028-06-12' }, list: big, packs, custom, ticks, joined: false });
   assert.ok(JSON.stringify(plan).length > 64 * 1024, 'fixture must be larger than the old cap');
   const s = server(), owner = phone(), partner = phone();
-  const a = sharingSession(owner.storage, s.client, actor, async () => plan);
+  const a = sharingSession(owner.storage, s.client, actor, paid(plan));
   const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
   await b.join(inviteLink((await a.invite()).link));
   await b.tick(taskKey(windowId, big.tasks[0].text), false);
   await b.sync();
   assert.equal((await a.sync())?.plan.ticks[taskKey(windowId, big.tasks[0].text)].done, false);
+});
+
+test('the link lets one phone in; a dropped read after Join retries with the same place', async () => {
+  const s = server(), owner = phone(), partner = phone(), third = phone();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
+  const invite = inviteLink((await a.invite()).link);
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
+  s.failNextRead();
+  await assert.rejects(b.join(invite), /No connection/);
+  assert.equal(await b.read(), null);
+  assert.match(JSON.parse(partner.data.get(PENDING_JOIN_KEY)!).secret, /^[a-f0-9]{64}$/);
+  assert.equal((await b.join(invite))?.role, 'joined');
+  assert.equal(s.calls.filter(call => call.startsWith('POST') && call.includes('?id=')).length, 1);
+  const c = sharingSession(third.storage, s.client, 'c'.repeat(32), async () => null);
+  await assert.rejects(c.join(invite), refused('link_used'));
+  assert.equal(await c.read(), null);
+});
+
+test('a link older than seven days is refused, and the phone and server agree on seven', async () => {
+  assert.equal(INVITE_MS, SHARE_INVITE_MS);
+  const s = server(), owner = phone(), partner = phone();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
+  const invite = inviteLink((await a.invite()).link);
+  s.later(INVITE_MS + 1000);
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
+  await assert.rejects(b.join(invite), refused('invite_expired'));
+  assert.equal(await b.read(), null);
+});
+
+test('one share a purchase: a phone that lost its secret replaces it, and a new link drops the joined phone', async () => {
+  const s = server(), owner = phone(), partner = phone(), again = phone(), third = phone();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
+  const first = inviteLink((await a.invite()).link);
+  const lost = sharingSession(again.storage, s.client, 'd'.repeat(32), paid());
+  await assert.rejects(lost.invite(), refused('already_shared'));
+  assert.equal(await lost.read(), null);
+  await lost.invite({ replace: true });
+  assert.equal(s.rows().length, 1);
+  await assert.rejects(a.sync(), { message: OWNER_SHARE_ENDED });
+  assert.ok(await a.read());
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
+  await assert.rejects(b.join(first), { message: SHARE_UNAVAILABLE });
+
+  const second = (await lost.read())!.link;
+  await b.join(inviteLink(second));
+  await assert.rejects(b.newLink(), /Only the inviting phone/);
+  const fresh = (await lost.newLink()).link;
+  assert.notEqual(fresh.id, second.id);
+  assert.equal(await b.sync(), null);
+  assert.equal(await b.read(), null);
+  const c = sharingSession(third.storage, s.client, 'c'.repeat(32), async () => null);
+  assert.equal((await c.join(inviteLink(fresh)))?.role, 'joined');
+});
+
+test('the daily check keeps the share while paid, waits a day after an unsure answer, and a refund keeps her ticks', async () => {
+  const s = server(), owner = phone(), partner = phone();
+  owner.data.delete('dw-plan-progress');
+  let time = 1_800_000_000_000;
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), () => time);
+  const invite = inviteLink((await a.invite()).link);
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
+  await b.join(invite);
+  await a.tick(keys[0], true);
+  const buyer = async () => anon(1);
+  const keep = (plan: SharedPlan) => keepInPersonalPlan(owner.storage, plan);
+  const checks = () => s.calls.filter(call => call.startsWith('PATCH')).length;
+  await b.renew(buyer, keep);
+  assert.equal(checks(), 0); // only the inviting phone asks
+
+  s.rc.fail = () => Response.json({}, { status: 500 });
+  await a.renew(buyer, keep);
+  await a.renew(buyer, keep);
+  assert.equal(checks(), 1);
+  assert.ok(await a.read());
+  time += 86_400_000;
+  s.rc.fail = undefined;
+  await a.renew(buyer, keep);
+  assert.equal(checks(), 2);
+  assert.ok(await a.read());
+  assert.equal(s.rows().length, 1);
+
+  s.rc.buyers.set(anon(1), [purchase(1, { status: 'refunded' })]);
+  time += 86_400_000;
+  await assert.rejects(a.renew(buyer, keep), refused('refunded'));
+  assert.equal(await a.read(), null);
+  assert.equal(s.rows().length, 0);
+  assert.ok((await progressStore(owner.storage).read()).done[keys[0]]);
+  assert.equal(await b.sync(), null);
+});
+
+test('leaving works with no connection', async () => {
+  const s = server(), owner = phone(), partner = phone();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
+  await b.join(inviteLink((await a.invite()).link));
+  s.offline(true);
+  await b.leave();
+  assert.equal(await b.read(), null);
 });

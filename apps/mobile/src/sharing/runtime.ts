@@ -11,7 +11,8 @@ import { sharingDeadline } from './deadline';
 import { restartableStart } from '../restartableStart';
 import { firstOpen } from '../firstOpenTimes';
 import { shareClient } from './client';
-import { sharedPlan, sharingSession, type SharedPlan } from './session';
+import { sharedPlan, sharingSession, type SharedPlan, type VerifiedOwner } from './session';
+import { keepInPersonalPlan } from './keep';
 import { OWNER_PLAN_KEY, activeSharing } from './active';
 const events = eventStore(AsyncStorage);
 const listeners = new Set<() => void>();
@@ -21,7 +22,7 @@ export const sharingChanged = () => { for (const callback of listeners) callback
 const startUp = restartableStart(async beforeWrite => {
     let actor = await AsyncStorage.getItem('dw.sharing.actor.v1');
     if (!actor) { beforeWrite(); actor = bytesToHex(getRandomBytes(16)); await AsyncStorage.setItem('dw.sharing.actor.v1', actor); }
-    return sharingSession(AsyncStorage, shareClient(getRandomBytes), actor, async (): Promise<SharedPlan | null> => {
+    return sharingSession(AsyncStorage, shareClient(getRandomBytes), actor, async (): Promise<VerifiedOwner | null> => {
       const event = await events.active();
       if (!event?.fullPlan || !purchases.available) return null;
       // SDK metadata never grants access. Fetch all content through the verified
@@ -34,10 +35,10 @@ const startUp = restartableStart(async beforeWrite => {
       const custom = Object.fromEntries(progress.custom.map(t => [t.id, { value: t, at: Date.now(), actor: actor! }]));
       const rawOwner = await AsyncStorage.getItem(OWNER_PLAN_KEY);
       const previous = rawOwner ? sharedPlan(JSON.parse(rawOwner)) : null;
-      return { event: { id: event.id, name: event.name, date: event.date }, ...content,
+      return { buyer: snapshot.userId, ...(event.grant ? { event: event.grant } : {}), plan: { event: { id: event.id, name: event.name, date: event.date }, ...content,
         ticks: previous?.event.id === event.id ? previous.ticks : ticks,
         custom: previous?.event.id === event.id ? previous.custom : custom,
-        history: await events.read(), joined: false };
+        history: await events.read(), joined: false } };
     });
 });
 export const phoneSharing = () => startUp.get();
@@ -58,7 +59,11 @@ export function syncSharing() {
   return syncing ??= (async () => {
     const session = await phoneSharing();
     if (await session.read()) {
-      try { await session.sync(); await AsyncStorage.removeItem('dw.sharing.error.v1'); }
+      try {
+        await session.sync();
+        if (purchases.available) await session.renew(() => sharingDeadline(() => purchases.appUserId()), plan => keepInPersonalPlan(AsyncStorage, plan));
+        await AsyncStorage.removeItem('dw.sharing.error.v1');
+      }
       catch (e) { await AsyncStorage.setItem('dw.sharing.error.v1', e instanceof Error ? e.message : 'Could not sync. Your changes are saved on this phone.'); }
       sharingChanged();
       const { syncReminders } = await import('../localReminders');

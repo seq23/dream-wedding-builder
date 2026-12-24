@@ -7,11 +7,29 @@ export class ShareConflict extends Error {}
 export class ShareMissing extends Error {
   constructor() { super(SHARE_UNAVAILABLE); }
 }
-export interface SharedRevision { plaintext: string; revision: number }
+/** The answers the server names (lib/plan-share.ts `code`), in the words this phone shows for them. */
+const REFUSALS = {
+  link_used: 'This link has already been used. Ask your partner for a new one.',
+  invite_expired: 'This link is too old. Ask your partner for a new one.',
+  already_shared: 'This purchase is already sharing a plan. End the old link and send a new one.',
+  not_bought: 'Sharing comes with the full plan. Restore your purchase and try again.',
+  purchase_unchecked: 'Your purchase could not be checked just now. Try again soon.',
+  refunded: 'This purchase was refunded, so sharing has ended. Your ticks are still on this phone.',
+  busy: 'Sharing is busy. Your plan is unchanged. Please try again later.',
+} as const;
+export type ShareCode = keyof typeof REFUSALS;
+export class ShareRefused extends Error {
+  constructor(readonly code: ShareCode) { super(REFUSALS[code]); }
+}
+/** Whether the second phone has joined, as the server last said. */
+export type Partner = 'waiting' | 'joined' | 'left';
+export interface SharedRevision { plaintext: string; revision: number; partner?: Partner }
+/** The secret the server gave this phone: who may read, change or end the share. */
+const SECRET = /^[a-f0-9]{64}$/;
 /** Ciphertext is not proof of purchase. The join coordinator must keep shared
  * access separate from personal purchases, and revoke it on a missing share. */
 export function shareClient(rng: SecureRandom, transport: typeof fetch = fetch, timeoutMs = 15000) {
-  async function request(method: string, id?: string, payload?: object): Promise<Record<string, unknown>> {
+  async function request(method: string, id?: string, payload?: object, auth: { secret?: string; buyer?: string } = {}): Promise<{ data: Record<string, unknown>; headers: Headers }> {
     const body = payload ? JSON.stringify(payload) : undefined;
     if (body && new TextEncoder().encode(body).length > MAX_BYTES) throw Error('Shared plan is too large.');
     // A create must also fit later reads and updates, including the largest
@@ -28,10 +46,12 @@ export function shareClient(rng: SecureRandom, transport: typeof fetch = fetch, 
         (async () => {
           // Construct afresh: never pass an invite URL or its fragment to fetch.
           const url = `${SHARE_ORIGIN}/api/plan-share${id ? `?id=${id}` : ''}`;
-          const response = await transport(url, { method, body, headers: { 'content-type': 'application/json' }, signal: controller.signal, redirect: 'error', credentials: 'omit' });
-          if (response.status === 409) throw new ShareConflict('Read the latest plan and merge before trying again.');
-          if (response.status === 404 || response.status === 410) throw new ShareMissing();
-          if (!response.ok) throw Error(SHARE_UNAVAILABLE);
+          const headers: Record<string, string> = { 'content-type': 'application/json' };
+          if (auth.secret !== undefined) headers['x-share-secret'] = auth.secret;
+          if (auth.buyer !== undefined) headers.authorization = `Bearer ${auth.buyer}`;
+          const response = await transport(url, { method, body, headers, signal: controller.signal, redirect: 'error', credentials: 'omit' });
+          // 404 is final whatever the body says; every other answer is read, for its `code`.
+          if (response.status === 404) throw new ShareMissing();
           let text = ''; let size = 0;
           const decoder = new TextDecoder();
           if (!response.body) {
@@ -50,9 +70,18 @@ export function shareClient(rng: SecureRandom, transport: typeof fetch = fetch, 
             text += decoder.decode();
           }
           let data: unknown;
-          try { data = JSON.parse(text); } catch { throw Error(SHARE_UNAVAILABLE); }
-          if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error(SHARE_UNAVAILABLE);
-          return data as Record<string, unknown>;
+          try { data = JSON.parse(text); } catch { data = undefined; }
+          const object = data && typeof data === 'object' && !Array.isArray(data) ? data as Record<string, unknown> : undefined;
+          if (!response.ok) {
+            const code = object?.code;
+            if (typeof code === 'string' && Object.hasOwn(REFUSALS, code)) throw new ShareRefused(code as ShareCode);
+            if (response.status === 429) throw new ShareRefused('busy');
+            if (response.status === 409) throw new ShareConflict('Read the latest plan and merge before trying again.');
+            if (response.status === 410) throw new ShareMissing();
+            throw Error(SHARE_UNAVAILABLE);
+          }
+          if (!object) throw Error(SHARE_UNAVAILABLE);
+          return { data: object, headers: response.headers };
         })(),
         new Promise<never>((_, reject) => { timer = setTimeout(() => reject(Error('No connection. Try sharing again when you are online.')), timeoutMs); }),
       ]);
@@ -65,29 +94,47 @@ export function shareClient(rng: SecureRandom, transport: typeof fetch = fetch, 
     if (!Number.isSafeInteger(value) || Number(value) < 1) throw Error(SHARE_UNAVAILABLE);
     return Number(value);
   };
+  const secretOf = (value: unknown): string => {
+    if (typeof value !== 'string' || !SECRET.test(value)) throw Error(SHARE_UNAVAILABLE);
+    return value;
+  };
   return {
-    async create(plaintext: string): Promise<ShareLink> {
+    /** Opens a share for the buyer's purchase. `replace` ends the purchase's old share first. */
+    async create(plaintext: string, buyer: string, options: { replace?: boolean; event?: string } = {}): Promise<{ link: ShareLink; secret: string }> {
       const key = newShareKey(rng);
-      const data = await request('POST', undefined, { ciphertext: encryptPlan(plaintext, key, rng) });
+      const { data } = await request('POST', undefined, { ciphertext: encryptPlan(plaintext, key, rng), ...(options.replace ? { replace: true } : {}), ...(options.event ? { event: options.event } : {}) }, { buyer });
       revision(data.revision);
-      return validateLink({ id: typeof data.id === 'string' ? data.id : '', key });
+      return { link: validateLink({ id: typeof data.id === 'string' ? data.id : '', key }), secret: secretOf(data.secret) };
     },
-    async read(link: ShareLink): Promise<SharedRevision> {
+    /** Takes the one partner place. The link is used up once the server answers. */
+    async join(link: ShareLink): Promise<string> {
       validateLink(link);
-      const data = await request('GET', link.id);
-      if (typeof data.ciphertext !== 'string') throw Error(SHARE_UNAVAILABLE);
-      return { plaintext: decryptPlan(data.ciphertext, link.key), revision: revision(data.revision) };
+      return secretOf((await request('POST', link.id)).data.secret);
     },
-    async write(link: ShareLink, plaintext: string, baseRevision: number): Promise<number> {
+    async read(link: ShareLink, secret: string): Promise<SharedRevision> {
+      validateLink(link);
+      const { data, headers } = await request('GET', link.id, undefined, { secret: secretOf(secret) });
+      if (typeof data.ciphertext !== 'string') throw Error(SHARE_UNAVAILABLE);
+      const partner = headers.get('x-share-partner');
+      return { plaintext: decryptPlan(data.ciphertext, link.key), revision: revision(data.revision), ...(partner === 'waiting' || partner === 'joined' || partner === 'left' ? { partner } : {}) };
+    },
+    async write(link: ShareLink, secret: string, plaintext: string, baseRevision: number): Promise<number> {
       validateLink(link); revision(baseRevision);
-      const data = await request('PUT', link.id, { ciphertext: encryptPlan(plaintext, link.key, rng), revision: baseRevision });
+      const { data } = await request('PUT', link.id, { ciphertext: encryptPlan(plaintext, link.key, rng), revision: baseRevision }, { secret: secretOf(secret) });
       const next = revision(data.revision);
       if (next !== baseRevision + 1) throw Error(SHARE_UNAVAILABLE);
       return next;
     },
-    async stop(link: ShareLink): Promise<void> {
+    /** The owner's daily check: the server confirms the purchase and pushes the end date out. */
+    async renew(link: ShareLink, secret: string, buyer: string): Promise<void> {
       validateLink(link);
-      const data = await request('DELETE', link.id);
+      const { data } = await request('PATCH', link.id, undefined, { secret: secretOf(secret), buyer });
+      if (!Number.isSafeInteger(data.expiresAt)) throw Error(SHARE_UNAVAILABLE);
+    },
+    /** The owner's secret deletes the server copy; the partner's ends only the partner's access. */
+    async remove(link: ShareLink, secret: string): Promise<void> {
+      validateLink(link);
+      const { data } = await request('DELETE', link.id, undefined, { secret: secretOf(secret) });
       if (data.ok !== true) throw Error(SHARE_UNAVAILABLE);
     },
   };

@@ -122,6 +122,20 @@ function largestText(c: Ctx, name: string, grows: Match, reopen: () => void, { p
   plan();
 }
 
+/** Swipes until `m` is well on screen. At the largest text size the Plan is longer than the harness's own ten
+ *  scrolls, so tapping a button near its end stopped on "below" (PR 370's gate run). */
+function reach(c: Ctx, m: Match) {
+  let was: number | undefined;
+  for (let k = 0; k < 60; k++) {
+    const e = c.ui.anywhere(m);
+    // In the window between the header and the tab bar, or as far as the page goes (it stopped moving).
+    if (e && ((e.box.y1 >= 120 && e.box.y2 <= 780) || e.box.y1 === was)) return;
+    was = e?.box.y1;
+    const above = e !== undefined && e.box.y1 < 120;
+    c.ui.swipeRaw(8, above ? 250 : 650, above ? 650 : 250);
+  }
+}
+
 export const CHECKS: Record<string, Check> = {
   /** tap-through first-open; review notes 3–4: skip straight to the plan, no preview text or account gate. */
   'first-open': {
@@ -283,6 +297,7 @@ export const CHECKS: Record<string, Check> = {
       openSeeded(c, { [WEDDING_DATE_KEY]: SEED_DATE });
       largestText(c, 'plan-top', FREE_PLAN_HEADER, () => {});
       const toDetails = () => {
+        reach(c, 'Add my guests, place and budget ›');
         c.ui.tap('Add my guests, place and budget ›');
         waitScreen(c, 'Guests, place and budget', 'Details / AI draft screen');
       };
@@ -293,8 +308,10 @@ export const CHECKS: Record<string, Check> = {
         const now = headerBack(c).box;
         // The header pill has no room to grow: a wider Back button is a word cut in half.
         if (now.x2 - now.x1 > back.x2 - back.x1 + 8) miss(c, `Largest text: the header Back button grew from ${back.x2 - back.x1}pt to ${now.x2 - now.x1}pt wide`);
+        reach(c, /^Wedding date: \w/);
         see(c, /^Wedding date: \w/, 'Largest text: the whole date written out');
         c.sim.screenshot(join(c.work, 'details-form-largest-date.png'));
+        reach(c, 'Fill it in from a sentence (free AI) ▾');
         see(c, 'Fill it in from a sentence (free AI) ▾', 'Largest text: the free AI button can be reached');
         c.sim.screenshot(join(c.work, 'details-form-largest-button.png'));
       } });

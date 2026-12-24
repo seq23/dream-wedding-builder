@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deleteLocalPlan, planContentKeys } from '../src/deletePlan';
+import { readFileSync } from 'node:fs';
+import { deleteLocalPlan, planContentKeys, removePlanFiles } from '../src/deletePlan';
+import { photoFiles } from '../src/keptPhotos';
 import { dateStore } from '../src/weddingDate';
 import { buildDatedPlan, lockedPlanRows, progressStore, taskCount } from '../src/planTasks';
 import { addCustomTask, emptyProgress, toggleDone } from '../../../lib/plan-progress';
@@ -95,4 +97,45 @@ test('every storage key in the app is either deleted by Delete my plan or kept o
   const { keptKeys } = await import('../src/deletePlan');
   const missed = [...named].filter(key => !planContentKeys.includes(key) && !keptKeys.includes(key));
   assert.deepEqual(missed, []);
+});
+
+// A phone's files, as far as the photo copies use them.
+function fakeFiles() {
+  const files = new Set<string>(); let folder = false;
+  class Directory { uri = 'file:///docs/dw-journey-photos'; get exists() { return folder; } create() { folder = true; } delete() { folder = false; files.clear(); } }
+  class File {
+    uri: string;
+    constructor(from: string | Directory, name?: string) { this.uri = typeof from === 'string' ? from : `${from.uri}/${name}`; }
+    get exists() { return files.has(this.uri); }
+    async copy(to: File) { if (!folder) throw new Error('no folder'); files.add(to.uri); }
+    delete() { files.delete(this.uri); }
+  }
+  return { files, photos: photoFiles((async () => ({ File, directory: new Directory() })) as never) };
+}
+
+test('photo copies are kept in the app folder, found by name, and removed one at a time or all at once', async () => {
+  const { files, photos } = fakeFiles();
+  assert.equal(await photos.uri('1.jpg'), null);
+  const kept = await photos.keep('file:///tmp/picked.jpg', '1.jpg');
+  assert.equal(kept, 'file:///docs/dw-journey-photos/1.jpg');
+  await photos.keep('file:///tmp/picked2.jpg', '2.jpg');
+  assert.equal(await photos.uri('1.jpg'), kept);
+  await photos.remove('1.jpg');
+  assert.deepEqual([...files], ['file:///docs/dw-journey-photos/2.jpg']);
+  await photos.clear();
+  assert.equal(files.size, 0);
+});
+
+test('deleting the plan removes purchased files and photo copies; the web preview has neither', async () => {
+  const cleared: string[] = [];
+  const archives = { clear: async () => { cleared.push('archives'); } };
+  const photos = { clear: async () => { cleared.push('photos'); } };
+  await removePlanFiles('web', archives, photos);
+  assert.deepEqual(cleared, []);
+  await removePlanFiles('android', archives, photos);
+  assert.deepEqual(cleared, ['archives', 'photos']);
+});
+
+test('"Delete my plan" on the phone hands both file stores to the delete', () => {
+  assert.match(readFileSync('app/(tabs)/more/index.tsx', 'utf8'), /removePlanFiles\(Platform\.OS, phoneArchives, phonePhotos\)/);
 });
