@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { PLAN_WINDOWS } from '@/lib/dated-plan';
+import { SiteA } from '@/components/SiteLink';
 
 // The Dream Wedding binder (design system, 6 Nov 2026): tabs are the checklist's real
 // planning windows and the page holds the free planner's own tasks for that window
@@ -29,7 +30,7 @@ export function BinderTabs({ plannerHref }: { plannerHref: string }) {
       <ul className="grid">
         {win.tasks.map((task) => <li key={task} className="flex min-h-10 items-center gap-3 border-b border-rule py-2 text-[15px] leading-[22px] last:border-b-0"><span aria-hidden="true" className="h-[18px] w-[18px] flex-none rounded-[4px] border-[1.5px] border-midnight-muted" />{task}</li>)}
       </ul>
-      <a href={`${plannerHref}#your-date`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-blue underline underline-offset-4">Date every task from your wedding day ›</a>
+      <SiteA href={`${plannerHref}#your-date`} className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-blue underline underline-offset-4">Date every task from your wedding day ›</SiteA>
     </div>
   </div>;
 }

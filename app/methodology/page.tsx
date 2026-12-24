@@ -8,6 +8,7 @@ import { PlannerCta } from '@/components/PlannerCta';
 import { plannerHref } from '@/lib/planner-seed';
 import { plannerLandings } from '@/data/planner-landings';
 import { budgetReality, emptyPlan } from '@/data/planning';
+import { SiteA } from '@/components/SiteLink';
 
 // "Constraint-first" has been sitting in the planner UI as a throwaway badge
 // since the tool shipped. This page claims it: a named method with a stated
@@ -136,7 +137,7 @@ export default function Methodology() {
 
     <section className="no-print rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">The method applied to specific questions</h2>
-      <div className="mt-5 grid gap-3 md:grid-cols-2">{plannerLandings.map((landing) => <a key={landing.slug} href={canonicalUrl(landing.host, `/${landing.slug}`)} className="rounded-2xl bg-ivory p-4 font-bold leading-6 transition hover:bg-linen">{landing.question} →</a>)}</div>
+      <div className="mt-5 grid gap-3 md:grid-cols-2">{plannerLandings.map((landing) => <SiteA key={landing.slug} href={canonicalUrl(landing.host, `/${landing.slug}`)} className="rounded-2xl bg-ivory p-4 font-bold leading-6 transition hover:bg-linen">{landing.question} →</SiteA>)}</div>
       <Link href={plannerHref({ mode: 'discovery', focus: 'I am overwhelmed' })} className="mt-7 inline-flex rounded-2xl bg-charcoal px-6 py-4 font-bold text-linen">Start with your constraints →</Link>
     </section>
     <PlannerCta label="Start with your constraints →" seed={{ mode: 'discovery', focus: 'I am overwhelmed' }} />

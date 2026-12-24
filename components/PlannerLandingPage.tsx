@@ -1,5 +1,4 @@
 import { budgetShape, budgetArticleFields, BudgetEvidence } from '@/components/seo/BudgetEvidence';
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import type React from 'react';
 import { landingBySlug, type PlannerLanding } from '@/data/planner-landings';
@@ -16,6 +15,7 @@ import { ORGANIZATION_ID } from '@/lib/site-home';
 import { questionHeading } from '@/lib/question-heading';
 import { TraditionLinks } from '@/components/TraditionLinks';
 import { PromoCodeLinks } from '@/components/PromoCodeLinks';
+import { SiteA, SiteLink } from '@/components/SiteLink';
 
 // One renderer, six hand-written records. The records carry genuinely different
 // content - different questions, different answers, different tables - so this is
@@ -111,8 +111,8 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
       <h2 className="mt-3 font-serif text-4xl md:text-5xl">Now answer it for your wedding</h2>
       <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">Everything above is true in general. These three things are only answerable for you:</p>
       <ul className="mt-5 grid gap-3">{landing.plannerAdds.map((item) => <li key={item} className="rounded-2xl bg-linen p-4 leading-7">{item}</li>)}</ul>
-      {landing.categoryContrast && <p className="mt-5 border-l-4 border-charcoal/25 pl-4 leading-7 text-charcoal/70" data-testid="landing-category-contrast">{landing.categoryContrast} <Link href={hrefFrom(landing.host, '/methodology')} className="font-bold underline underline-offset-4">How constraint-first planning differs</Link></p>}
-      <Link href={shape ? `${href}&page_kind=landing&slug=${landing.slug}` : href} data-testid="landing-planner-link" className="mt-7 inline-flex rounded-2xl bg-charcoal px-6 py-4 font-bold text-linen">{landing.ctaLabel}</Link>
+      {landing.categoryContrast && <p className="mt-5 border-l-4 border-charcoal/25 pl-4 leading-7 text-charcoal/70" data-testid="landing-category-contrast">{landing.categoryContrast} <SiteLink href={hrefFrom(landing.host, '/methodology')} className="font-bold underline underline-offset-4">How constraint-first planning differs</SiteLink></p>}
+      <SiteLink href={shape ? `${href}&page_kind=landing&slug=${landing.slug}` : href} data-testid="landing-planner-link" className="mt-7 inline-flex rounded-2xl bg-charcoal px-6 py-4 font-bold text-linen">{landing.ctaLabel}</SiteLink>
       <p className="mt-3 text-xs leading-6 text-midnight-muted">Opens with this page&rsquo;s constraint already entered. If you have used the planner before, your saved answers win — a link can never overwrite work you have already done.</p>
     </section>
     {!shape && <PlannerCta label={landing.ctaLabel} seed={landing.seed} />}
@@ -125,24 +125,24 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
 
     {landing.seeAlso?.length ? <section className="no-print rounded-[12px] border border-charcoal/10 bg-white p-7" data-testid="landing-see-also">
       <h2 className="font-serif text-4xl">Also on this site</h2>
-      <div className="mt-5 grid gap-3 md:grid-cols-2">{landing.seeAlso.map((item) => <Link key={item.path} href={hrefFrom(landing.host, item.path)} className="rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{item.label} →</Link>)}</div>
+      <div className="mt-5 grid gap-3 md:grid-cols-2">{landing.seeAlso.map((item) => <SiteLink key={item.path} href={hrefFrom(landing.host, item.path)} className="rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{item.label} →</SiteLink>)}</div>
     </section> : null}
 
     {related.length > 0 && <section className="no-print rounded-[12px] border border-charcoal/10 bg-white p-7">
       <h2 className="font-serif text-4xl">Related planning questions</h2>
-      <div className="mt-5 grid gap-3 md:grid-cols-2">{related.map((item) => <a key={item.slug} href={canonicalUrl(item.host, `/${item.slug}`)} className="rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{item.question} →</a>)}</div>
+      <div className="mt-5 grid gap-3 md:grid-cols-2">{related.map((item) => <SiteA key={item.slug} href={canonicalUrl(item.host, `/${item.slug}`)} className="rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{item.question} →</SiteA>)}</div>
     </section>}
 
     {product && !shape && <section className="no-print rounded-[12px] bg-charcoal p-7 text-linen md:p-10">
       <p className="text-xs font-bold uppercase tracking-[.22em] text-linen/55">If you want the working file</p>
       <h2 className="mt-3 font-serif text-5xl">{product.name}</h2>
       <p className="mt-4 max-w-3xl text-linen/75">The planner is free and always will be. {product.name} is the working file for the plan it produces — the version you fill in, print, and hand to a vendor.</p>
-      <Link className="mt-6 inline-flex rounded-2xl bg-linen px-6 py-4 font-bold text-charcoal" href={hrefFrom(landing.host, product.route)}>Review {product.name} — ${product.price}</Link>
+      <SiteLink className="mt-6 inline-flex rounded-2xl bg-linen px-6 py-4 font-bold text-charcoal" href={hrefFrom(landing.host, product.route)}>Review {product.name} — ${product.price}</SiteLink>
     </section>}
 
     <footer className="rounded-[12px] border border-charcoal/10 bg-white p-6 text-sm leading-6 text-midnight-muted">{landing.verificationBoundary}</footer>
     {!shape && <PageByline path={`/${landing.slug}`} />}
-    {shape && <><p>What this guide is best for: comparing your own wedding scenarios before you book. <Link href={hrefFrom(landing.host, `${product?.route}?page_kind=landing&slug=${landing.slug}`)}>Review {product?.name} — ${product?.price}</Link></p><BudgetEvidence slug={landing.slug} /></>}
+    {shape && <><p>What this guide is best for: comparing your own wedding scenarios before you book. <SiteLink href={hrefFrom(landing.host, `${product?.route}?page_kind=landing&slug=${landing.slug}`)}>Review {product?.name} — ${product?.price}</SiteLink></p><BudgetEvidence slug={landing.slug} /></>}
     <JsonLd data={[article, faq]} />
   </article>;
 }

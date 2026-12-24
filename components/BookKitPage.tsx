@@ -1,11 +1,11 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import type { BookKit } from '@/lib/book-kits';
 import { suite, suitePacks } from '@/lib/products';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import { hrefFrom } from '@/lib/site-config';
 import { ProductDelivery } from '@/components/ProductDelivery';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SiteLink } from '@/components/SiteLink';
 
 // The product page of a printable kit (most pair with a Kindle book; a kit with no book_slug pairs with the free guide named in FREE_GUIDES). The route renders it only while the kit is on sale
 // (app/products/[slug]/page.tsx); an off-sale kit is unlisted and answers 404.
@@ -28,12 +28,12 @@ export function BookKitPage({ kit }: { kit: BookKit }) {
       <p className="mt-3 font-serif text-2xl italic">{kit.headline}</p>
       <p className="definition mt-5 max-w-2xl text-lg leading-8 text-charcoal/75">{kit.promise}</p>
       <div className="mt-6 flex flex-wrap items-center gap-4"><p className="font-serif text-5xl">${kit.price}</p><p className="text-sm text-midnight-muted">One-time purchase · {kit.pages}-page printable PDF</p></div>
-      {suitePacks.some((pack) => pack.id === kit.id) && <p className="mt-4 font-bold">Also included in the <Link className="underline" href={hrefFrom(kit.domain, '/products/operations-suite')}>${suite.price} Operations Suite</Link>. Buying the suite? You do not need this pack too.</p>}
+      {suitePacks.some((pack) => pack.id === kit.id) && <p className="mt-4 font-bold">Also included in the <SiteLink className="underline" href={hrefFrom(kit.domain, '/products/operations-suite')}>${suite.price} Operations Suite</SiteLink>. Buying the suite? You do not need this pack too.</p>}
       <div className="mt-6 max-w-md">{buy()}</div>
       {kit.book_slug
-        ? <p className="mt-4 text-sm text-midnight-muted">Made for readers of the Kindle book. <Link className="underline" href={hrefFrom(kit.domain, `/amazon/${kit.book_slug}`)}>Book companion page</Link>.</p>
+        ? <p className="mt-4 text-sm text-midnight-muted">Made for readers of the Kindle book. <SiteLink className="underline" href={hrefFrom(kit.domain, `/amazon/${kit.book_slug}`)}>Book companion page</SiteLink>.</p>
         : FREE_GUIDES[kit.id]
-          ? <p className="mt-4 text-sm text-midnight-muted">Pairs with the free guide. <Link className="underline" href={FREE_GUIDES[kit.id].href}>{FREE_GUIDES[kit.id].label}</Link>.</p>
+          ? <p className="mt-4 text-sm text-midnight-muted">Pairs with the free guide. <SiteLink className="underline" href={FREE_GUIDES[kit.id].href}>{FREE_GUIDES[kit.id].label}</SiteLink>.</p>
           : null}
     </section>
     <section><h2 className="font-serif text-4xl">What is inside</h2><ul className="mt-5 grid gap-3 md:grid-cols-2">{kit.includes.map((item) => <li key={item} className="rounded-2xl bg-white p-4">✓ {item}</li>)}</ul><p className="mt-5 max-w-3xl text-charcoal/70">{kit.limits}</p></section>
