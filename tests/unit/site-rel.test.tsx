@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { SiteA, SiteHostProvider, SiteLink } from '@/components/SiteLink';
 import { AppShell } from '@/components/AppShell';
-import { OWN_HOSTS, siteRel } from '@/lib/site-rel';
+import { OWN_HOSTS, siteRel } from '@/components/site-rel';
 import ownership from '@/data/seo/route_ownership.json';
 
 // Owner ruling 24 Dec 2026: links between the owner's own domains say nofollow.

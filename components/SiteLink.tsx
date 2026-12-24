@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
-import { siteRel } from '@/lib/site-rel';
+import { siteRel } from '@/components/site-rel';
 
 // Which of the four domains this page is being served on, set once in app/layout.tsx.
 const Host = createContext('weddingplannerfree.com');

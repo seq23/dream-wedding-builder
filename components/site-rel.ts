@@ -3,7 +3,7 @@
 // other. Links within the same domain stay followed. One Builder serves all four
 // wedding domains, so the answer depends on the domain the page is served on.
 
-// The domains this deployment serves. tests/unit/site-rel.test.ts holds this equal
+// The domains this deployment serves. tests/unit/site-rel.test.tsx holds this equal
 // to data/seo/route_ownership.json without shipping that file to the browser.
 export const OWN_HOSTS = [
   'weddingplannerfree.com',
