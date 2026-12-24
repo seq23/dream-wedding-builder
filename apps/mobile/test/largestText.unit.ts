@@ -1,0 +1,88 @@
+// The iPhone's largest text size cut the header's "Back" in half and showed only a slice of the
+// wedding date (gate pictures of 23 Dec 2026). Each test draws the real component at that size.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
+import { plainDate } from '@core/dated-plan';
+
+type Node = { type: unknown; props: Record<string, any> };
+
+/** Runs a component file with stand-ins for the phone, and returns what it exports. */
+function load(path: string, os: string, fontScale: number, state: unknown[] = []): Record<string, (props: any) => any> {
+  const element = (type: unknown, props: Record<string, any>) => ({ type, props });
+  const fakes: Record<string, unknown> = {
+    'react': { useState: (first: unknown) => { if (!state.length) state.push(first); return [state[0], (next: unknown) => { state[0] = next; }]; }, useEffect: () => {} },
+    'react/jsx-runtime': { jsx: element, jsxs: element, Fragment: 'Fragment' },
+    'react-native': { Platform: { OS: os }, Pressable: 'Pressable', Text: 'Text', BackHandler: {}, useWindowDimensions: () => ({ fontScale }) },
+    '@react-native-community/datetimepicker': 'DateTimePicker',
+    '@core/dated-plan': { plainDate },
+    './theme': { color: {}, type: { button: {} } },
+    './screens': { HOME: '/plan', byRoute: () => ({ back: '/plan' }) },
+    'expo-router': { router: {} },
+  };
+  const module = { exports: {} as Record<string, (props: any) => any> };
+  const js = ts.transpileModule(readFileSync(path, 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
+  new Function('require', 'module', 'exports', js)((name: string) => { if (!(name in fakes)) throw new Error(`no stand-in for ${name}`); return fakes[name]; }, module, module.exports);
+  return module.exports;
+}
+
+const all = (node: any): Node[] => Array.isArray(node) ? node.flatMap(all) : node && typeof node === 'object' ? [node, ...all(node.props?.children)] : [];
+
+test('the header words keep their size on an iPhone, the pill stays a 44 point button that says its name', () => {
+  for (const [name, spoken] of [['BackButton', 'Back'], ['CloseButton', 'Close']]) {
+    const nodes = all(load('src/nav.tsx', 'ios', 3.5)[name]({ route: '/x' }));
+    const button = nodes.find(n => n.type === 'Pressable')!;
+    assert.equal(button.props.accessibilityLabel, spoken);
+    assert.ok(button.props.style.minHeight >= 44 && button.props.style.minWidth >= 44);
+    assert.equal(nodes.find(n => n.type === 'Text')!.props.allowFontScaling, false, name);
+  }
+  assert.equal(all(load('src/nav.tsx', 'android', 2).BackButton({ route: '/x' })).find(n => n.type === 'Text')!.props.allowFontScaling, true);
+});
+
+const DAY = '2027-09-18';
+function picker(os: string, fontScale: number, value: string) {
+  const state: unknown[] = [];
+  const chosen: string[] = [];
+  const draw = () => all(load('src/WeddingDatePicker.tsx', os, fontScale, state).WeddingDatePicker({ value, onChange: (v: string) => chosen.push(v) }));
+  return {
+    chosen,
+    words: () => draw().find(n => n.type === 'Text')?.props.children as string | undefined,
+    button: () => draw().find(n => n.type === 'Pressable')?.props,
+    calendar: () => draw().find(n => n.type === 'DateTimePicker')?.props,
+  };
+}
+
+test('at large text an iPhone writes the whole date out, and a tap opens the calendar', () => {
+  for (const scale of [1.79, 3.5]) {
+    const p = picker('ios', scale, DAY);
+    assert.equal(p.words(), plainDate(DAY));
+    assert.equal(p.button()!.accessibilityLabel, `Wedding date: ${plainDate(DAY)}`);
+    assert.equal(p.calendar(), undefined, 'no pill that would show a slice of it');
+    p.button()!.onPress();
+    assert.equal(p.calendar()!.display, 'inline');
+    p.calendar()!.onChange({}, new Date(2027, 9, 2, 12));
+    assert.deepEqual(p.chosen, ['2027-10-02']);
+    assert.equal(p.calendar(), undefined);
+  }
+});
+
+test('at ordinary text sizes the iPhone keeps its own date control, and an empty date is never filled in', () => {
+  for (const scale of [1, 1.35]) {
+    const set = picker('ios', scale, DAY);
+    assert.equal(set.button(), undefined);
+    assert.equal(set.calendar()!.display, 'default');
+  }
+  for (const scale of [1, 3.5]) {
+    const empty = picker('ios', scale, '');
+    assert.equal(empty.words(), 'Choose wedding date ›');
+    assert.equal(empty.calendar(), undefined);
+    empty.button()!.onPress();
+    assert.equal(empty.calendar()!.display, 'inline');
+    assert.deepEqual(empty.chosen, []);
+  }
+  const droid = picker('android', 1, DAY);
+  assert.equal(droid.words(), plainDate(DAY));
+  droid.button()!.onPress();
+  assert.equal(droid.calendar()!.display, 'default');
+});

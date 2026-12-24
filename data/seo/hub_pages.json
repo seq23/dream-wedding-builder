@@ -319,7 +319,7 @@
       "host": "weddingplannerfree.com",
       "eyebrow": "Printer-first planning page",
       "h1": "Printable wedding checklist",
-      "intro": "A printable wedding checklist is the planning list you print and work from by hand: every task from setting the date to the wedding-week handoff, with a line for who owns it, when it is due and whether it is done. This one prints cleanly from your browser and keeps the critical path on a few pages; the $9 Wedding Checklist PDF is the full 13-page printable packet with an editable tracker.",
+      "intro": "A printable wedding checklist is the planning list you print and work from by hand: every task from setting the date to the wedding-week handoff, with a line for who owns it, when it is due and whether it is done. This one prints cleanly from your browser and prints the task list by itself; the $9 Wedding Checklist PDF is the full 13-page printable packet with an editable tracker.",
       "direct_answer": "Print the checklist, cross out non-applicable tasks, write one owner beside each remaining line, and transfer contract-based dates into your calendar or working tracker. The printout is a control sheet, not a replacement for contracts or vendor instructions.",
       "sections": [
         {
@@ -409,7 +409,7 @@
         },
         {
           "question": "How many pages will it print?",
-          "answer": "The compact version is designed for a small number of pages, although browser, paper, and font settings can change the result."
+          "answer": "The list prints on one page on Letter or A4 with default settings; a larger print scale or font can add a page."
         },
         {
           "question": "Should I write dates on the printable checklist?",
@@ -454,14 +454,15 @@
         {
           "heading": "How do I track deposits and monthly cash needs?",
           "paragraphs": [
-            "A wedding can be under budget overall and still create a cash crunch when several deposits or final payments land in the same month. Group balances by due month and keep a separate line for taxes, service fees, gratuities, delivery, alterations, and returns."
+            "A wedding can be under budget overall and still create a cash crunch when several deposits or final payments land in the same month. Group balances by due month."
           ],
           "bullets": [
             "Monthly amount due",
             "Contributor funds received",
             "Refundable versus nonrefundable payments",
             "Contingency still available",
-            "Receipts and contract links"
+            "Receipts and contract links",
+            "Separate lines for taxes, service fees, gratuities, delivery, alterations, and returns"
           ]
         },
         {
@@ -1504,12 +1505,12 @@
           "heading": "What is the free next step?",
           "paragraphs": [
             "Open the free courthouse wedding checklist and tick off what the book has already walked you through: the licence, the appointment, the witnesses and the paperwork the clerk asks for. Rules differ by county, so confirm each one with your county clerk's office.",
-            "Then open the free wedding planner builder. Enter your date and your must-haves; it builds a dated working plan in your browser. It asks for an email address to open, and you can unsubscribe at any time."
+            "Then open the free wedding planner builder. Enter your date and your must-haves; it builds a dated working plan in your browser. It opens with no account and no email; it asks for your email only if you want the printable copy."
           ],
           "bullets": [
             "Free courthouse wedding checklist, no sign-up",
             "Free micro and courthouse wedding planning guide",
-            "Free wedding planner builder (opens with an email address)",
+            "Free wedding planner builder (no account and no email to open)",
             "Free printable wedding checklist to mark up by hand"
           ]
         },
@@ -1561,7 +1562,7 @@
           ],
           [
             "Free wedding planner builder",
-            "Free with an email",
+            "Free, no account",
             "Date, budget and must-haves in one working plan"
           ],
           [
@@ -1617,11 +1618,11 @@
         {
           "heading": "What is the free next step?",
           "paragraphs": [
-            "Put the vow deadline on your plan. Open the free wedding planner builder, add your date, and give the vows a target date a few weeks before the wedding so there is time to read them aloud and trim them. The builder asks for an email address to open; you can unsubscribe at any time.",
+            "Put the vow deadline on your plan. Open the free wedding planner builder, add your date, and give the vows a target date a few weeks before the wedding so there is time to read them aloud and trim them. The builder opens with no account and no email; it asks for your email only if you want the printable copy.",
             "If you prefer paper, the free printable wedding checklist lets you write a line for the vows, an owner and a date, next to every other task."
           ],
           "bullets": [
-            "Free wedding planner builder (opens with an email address)",
+            "Free wedding planner builder (no account and no email to open)",
             "Free printable wedding checklist",
             "Free wedding day timeline guide, to place the vows in the ceremony"
           ]
@@ -1672,7 +1673,7 @@
           ],
           [
             "Free wedding planner builder",
-            "Free with an email",
+            "Free, no account",
             "Putting the vow deadline on a dated plan"
           ],
           [
@@ -1723,11 +1724,11 @@
           "heading": "What is the free next step?",
           "paragraphs": [
             "Print the free wedding checklist and sit down with the couple. Mark the tasks they want you to own, such as dress fittings, the shower or the wedding-week errands, and write a date beside each one. That one sheet keeps you from guessing what is yours.",
-            "If the couple wants one shared plan, the free wedding planner builder makes a dated working plan in the browser. It asks for an email address to open, and anyone can unsubscribe at any time."
+            "If the couple wants one shared plan, the free wedding planner builder makes a dated working plan in the browser. It opens with no account and no email; it asks for an email only for the printable copy."
           ],
           "bullets": [
             "Free printable wedding checklist, no sign-up",
-            "Free wedding planner builder (opens with an email address)",
+            "Free wedding planner builder (no account and no email to open)",
             "Free wedding day timeline guide for the morning-of schedule"
           ]
         },

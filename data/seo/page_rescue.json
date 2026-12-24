@@ -20,6 +20,9 @@
     "wedding-seating-chart-template"
   ],
   "redirects": {
+    "/questions/wedding-venue-checklist": "/questions/wedding-venue-questions-checklist-pdf",
+    "/questions/wedding-venue-checklist-free": "/questions/wedding-venue-questions-checklist-pdf",
+    "/questions/diy-backyard-wedding-checklist": "/questions/backyard-wedding-checklist-printable",
     "/guides/wedding-seating-chart-for-50-guests": "/guides/wedding-seating-chart-template",
     "/guides/wedding-seating-chart-for-100-guests": "/guides/wedding-seating-chart-template",
     "/guides/wedding-seating-chart-for-150-guests": "/guides/wedding-seating-chart-template",
@@ -157,6 +160,10 @@
       "/zola-promo-code",
       "/joy-wedding-promo-code",
       "/aisle-planner-promo-code",
+      "/appy-couple-promo-code",
+      "/planning-wedding-promo-code",
+      "/weddingwire-promo-code",
+      "/the-knot-alternative",
       "/wedding-without-a-coordinator",
       "/wedding-to-do-list",
       "/nigerian-traditional-and-white-wedding",

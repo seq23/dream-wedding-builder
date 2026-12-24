@@ -192,7 +192,8 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
     expect(gated.filter((v) => v.generation === queue.config.generation).length).toBeGreaterThan(0);
     // Pins her pause holds have no posting order, so "too like the pin just before it" is
     // judged by the run that dates them after the pause; every other check still applies.
-    const held = new Set(queue.config.paused_from ? queue.variants.filter((v) => !v.release_date).map((v) => v.id) : []);
+    const pausedFrom = (rawQueue.config as { paused_from?: string }).paused_from;
+    const held = new Set(pausedFrom ? queue.variants.filter((v) => !v.release_date).map((v) => v.id) : []);
     const issues = await auditQueue(clone(), chicagoDate());
     expect(issues.filter((i) => !(held.has(i.split(':')[0]!) && i.includes('from a pin released just before it')))).toEqual([]);
     // The retired pins, re-dated as if still waiting to post: the gate holds every one, on
@@ -655,7 +656,7 @@ describe('every live search-loop question page becomes a pin (spry brain, 1 Nov 
     expect(skipped).toEqual([]);
     const diy = pages.find((page) => /\bdiy\b/.test(page.query) && /\bpdf\b|printable/.test(page.query));
     expect(diy, 'a live diy question page').toBeDefined();
-    expect(questionPin({ ...diy!, query: 'diy wedding checklist pdf' }, config, 'q-test')!.title).toBe('DIY wedding checklist PDF');
+    expect(questionPin({ ...diy!, query: 'diy wedding checklist pdf', label: undefined }, config, 'q-test')!.title).toBe('DIY wedding checklist PDF');
   });
 });
 
@@ -682,6 +683,16 @@ describe('the account is "Dream Wedding" (her catch 4 Dec 2026: the profile stil
     // The $9 product's own pins still say what it is.
     expect(pinItems.find((p) => p.path === '/products/checklist-pdf')?.title).toMatch(/^Wedding Checklist PDF: /);
     expect(angles['/products/checklist-pdf'][0]).toMatchObject({ eyebrow: 'WEDDING CHECKLIST PDF', title: expect.stringMatching(/^Wedding Checklist PDF: /) });
+  });
+});
+
+describe('her pause of 23 Dec 2026', () => {
+  it('no waiting pin carries a date on or after the pause day, so nothing releases itself', () => {
+    const from = (rawQueue.config as { paused_from?: string }).paused_from;
+    if (!from) return; // the pause was lifted
+    const all = [...queue.variants, ...(queue.questions ?? [])];
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.filter((v) => v.release_date && v.release_date >= from).map((v) => v.id)).toEqual([]);
   });
 });
 

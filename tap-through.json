@@ -55,7 +55,7 @@
           "goto": "/more/full-plan"
         },
         {
-          "see": "What the full plan adds",
+          "see": "The planner’s whole system, without the planner’s fee",
           "id": "plans"
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "tap": "Yes, delete from this phone",
-          "then": "When is your wedding?",
+          "then": "What should your wedding feel like?",
           "id": "deleted"
         },
         {

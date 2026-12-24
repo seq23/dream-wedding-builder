@@ -13,6 +13,7 @@ import { useFullPlanPrice } from '../src/useFullPlanPrice';
 import { WeddingDatePicker } from '../src/WeddingDatePicker';
 import { canSaveDate } from '../src/welcomeStart';
 import { MAX_PHOTOS, pickPhoto, type JourneyPhoto } from '../src/photos';
+import { phonePhotos } from '../src/keptPhotos';
 import { BUDGETS, COLOURS_NOT_SURE, EMPTY_ANSWERS, LOVES, MOODS, READ_FAILED, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, answersToSend, applyPicks, applyTradition, colourView, journeyStore, lateReplaces, pickable, placePicks, quotaNote, readLabel, toggleColour, togglePick, toggleTradition, traditionList, weddingReadClient,
   type JourneyAnswers, type JourneyPick, type ReadReason, type WeddingRead } from '../src/journey';
 import { color, font, radius, space, type } from '../src/theme';
@@ -75,6 +76,9 @@ const Blue = ({ label, onPress, disabled = false }: { label: string; onPress: ()
 const Under = ({ label, onPress }: { label: string; onPress: () => void }) =>
   <Pressable accessibilityRole="button" onPress={onPress} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}><Text style={[type.body, { fontFamily: font.sansBold, textDecorationLine: 'underline' }]}>{label}</Text></Pressable>;
 
+/** What is saved of her photos: the copy's name, never a path (the app's folder moves on an update). */
+const toKeep = (list: JourneyPhoto[]) => list.flatMap(({ uri: _uri, file, ...rest }) => file ? [{ ...rest, file }] : []);
+
 export default function Feel() {
   const client = useMemo(() => weddingReadClient(PREVIEW), []);
   const price = useFullPlanPrice();
@@ -88,21 +92,44 @@ export default function Feel() {
   const [picks, setPicks] = useState<JourneyPick[]>([]);
   const [date, setDate] = useState('');
   const [savedOn, setSavedOn] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   // What the late website answer checks before it replaces the page (see ask()).
   const pageRef = useRef<Page | null>(null);
   const picksRef = useRef<JourneyPick[]>([]);
-  useEffect(() => { pageRef.current = page; picksRef.current = picks; }, [page, picks]);
+  const photosRef = useRef<JourneyPhoto[]>([]);
+  useEffect(() => { pageRef.current = page; picksRef.current = picks; photosRef.current = photos; }, [page, picks, photos]);
   const [askPast, setAskPast] = useState<{ date: string; then: '/plan' | '/more/packet' } | null>(null);
   useEffect(() => {
-    store.read().then(saved => {
-      if (!saved) return;
-      setA(saved.answers); setChosen(true); setPicks(saved.picks);
-      if (saved.read) { setPage({ read: saved.read, reason: saved.reason, remaining: null, limit: 3 }); setStep(2); }
-    }).catch(() => {});
-    savedDate.read().then(d => { setSavedOn(d); if (d && canSaveDate(d)) setDate(d); }).catch(() => {});
+    void (async () => {
+      const saved = await store.read().catch(() => null);
+      const planDate = await savedDate.read().catch(() => null) ?? null;
+      if (saved) {
+        setA(saved.answers); setChosen(true); setPicks(saved.picks);
+        if (saved.read) { setPage({ read: saved.read, reason: saved.reason, remaining: null, limit: 3 }); setStep(2); }
+      }
+      const back = await Promise.all((saved?.photos ?? []).map(async p => {
+        const uri = await phonePhotos.uri(p.file).catch(() => null);
+        return uri ? [{ ...p, uri }] : [];
+      }));
+      // Added to whatever she picked while this was still reading, never over it.
+      const found = back.flat();
+      if (found.length) setPhotos(list => [...found, ...list].slice(0, MAX_PHOTOS));
+      setSavedOn(planDate);
+      // A date picked here but not yet kept in the plan comes back only while the plan's date is the
+      // one it was picked over: a date she has since changed in the plan wins.
+      const picked = saved?.date && saved.date.over === planDate ? saved.date.picked : planDate && canSaveDate(planDate) ? planDate : '';
+      if (picked) setDate(picked);
+      setLoaded(true);
+    })();
   }, []);
+  // Everything she gives here is kept on this phone as she gives it, so leaving the app loses nothing.
+  // Not before the kept answers are back: an early tap must not write over them.
+  useEffect(() => {
+    if (!loaded || !chosen) return;
+    void store.save({ answers: a, read: page?.read ?? null, reason: page?.reason ?? 'no_model', picks, photos: toKeep(photos), date: { picked: date, over: savedOn } }).catch(() => {});
+  }, [loaded, chosen, a, page, picks, photos, date, savedOn]);
   const set = (patch: Partial<JourneyAnswers>) => setA(prev => ({ ...prev, ...patch }));
   // Leaving a step ends editing first, so the box's last letters are kept (flushFields).
   const go = (n: Step) => { void flushFields().then(() => { setError(''); setStep(n); }); };
@@ -125,14 +152,14 @@ export default function Feel() {
       const shown: Page = { read: reply.read, reason: reply.reason, remaining: reply.remaining, limit: reply.limit };
       pageRef.current = shown; picksRef.current = [];
       setPage(shown); setPicks([]); setStep(2);
-      await store.save({ answers: a, read: reply.read, reason: reply.reason, picks: [] }).catch(() => {});
+      await store.save({ answers: a, read: reply.read, reason: reply.reason, picks: [], photos: toKeep(photosRef.current), date: { picked: date, over: savedOn } }).catch(() => {});
       // The website answered after step 2 opened from our fixed lists: its answer replaces that
       // page, but only while the page is still the one shown and she has kept nothing from it.
       void reply.late?.then(later => {
         if (!later?.ok || !lateReplaces(shown, pageRef.current, picksRef.current.length)) return;
         const next: Page = { read: later.read, reason: later.reason, remaining: later.remaining, limit: later.limit };
         pageRef.current = next; setPage(next);
-        void store.save({ answers: a, read: later.read, reason: later.reason, picks: [] }).catch(() => {});
+        void store.save({ answers: a, read: later.read, reason: later.reason, picks: [], photos: toKeep(photosRef.current), date: { picked: date, over: savedOn } }).catch(() => {});
       });
     } catch { setError(READ_FAILED); }
     finally { setBusy(false); }
@@ -147,7 +174,7 @@ export default function Feel() {
       const today = localToday();
       await savedProgress.update(p => applyTradition(applyPicks(p, placePicks(picks, chosenDate, today), a.venueBooked, new Date().toISOString()), a.tradition));
       if (chosenDate !== savedOn) await savedDate.save(chosenDate, today, true);
-      await store.save({ answers: answersToSend(a, chosenDate), read: page?.read ?? null, reason: page?.reason ?? 'no_model', picks });
+      await store.save({ answers: answersToSend(a, chosenDate), read: page?.read ?? null, reason: page?.reason ?? 'no_model', picks, photos: toKeep(photos) });
       // Guests, town and budget she gave here fill the Plan's details, so she never types them twice.
       const details = detailStore(AsyncStorage);
       await details.save(journeyDetails(await details.read().catch(() => ({})), a)).catch(() => {});
@@ -209,7 +236,7 @@ export default function Feel() {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{LOVES.map(l => <Chip key={l} many label={l} on={p.loves.includes(l)} onPress={() => updatePhoto(p.id, { loves: p.loves.includes(l) ? p.loves.filter(x => x !== l) : [...p.loves, l] })} />)}</View>
             <Swatches colours={p.colours.map(hex => ({ hex }))} />
             <Text style={[type.sub, { color: color.midnightMuted }]}>Photos stay on your phone; only the colors are used.</Text>
-            <Under label="Remove this photo" onPress={() => setPhotos(list => list.filter(x => x.id !== p.id))} />
+            <Under label="Remove this photo" onPress={() => { setPhotos(list => list.filter(x => x.id !== p.id)); if (p.file) void phonePhotos.remove(p.file).catch(() => {}); }} />
           </View>
         </View>)}
         {photos.length < MAX_PHOTOS ? <Under label="Add a photo ›" onPress={addPhoto} /> : null}

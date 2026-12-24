@@ -279,7 +279,7 @@ export function metaDescription(html) {
 
 /**
  * A search-loop question page as a pin: the question itself (a real search, from Search
- * Console) is the headline and title; the page's own meta description is the pin
+ * Console, or the page's label where those words would promise a free file) is the headline and title; the page's own meta description is the pin
  * description. Null when the page file is missing or the question cannot be printed whole.
  */
 export function questionPin(page, slConfig, id) {
@@ -287,7 +287,7 @@ export function questionPin(page, slConfig, id) {
   if (!fs.existsSync(file)) return null;
   const html = fs.readFileSync(file, 'utf8');
   const meta = decodeEntities(metaDescription(html)).trim();
-  const q = page.query.trim().replace(/\?*$/, '');
+  const q = (page.label || page.query).trim().replace(/\?*$/, '');
   // Search queries arrive lower-case; print the acronyms a reader expects in capitals.
   const shown = q.replace(/\b(diy|pdf|dj|rsvp|faq)\b/gi, (w) => w.toUpperCase());
   const question = `${shown.charAt(0).toUpperCase()}${shown.slice(1)}${/^(how|what|when|where|why|who|which|can|do|does|is|are|should|will)\b/i.test(q) ? '?' : ''}`;

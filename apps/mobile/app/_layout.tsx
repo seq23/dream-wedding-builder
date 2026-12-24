@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { syncSharing } from '../src/sharing/runtime';
 import { sharingLifecycle } from '../src/sharing/lifecycle';
 import { SHARING } from '../src/sharingSwitch';
-import { AppState, Platform, View } from 'react-native';
+import { AppState, Platform, StatusBar, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
@@ -10,6 +10,7 @@ import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from '@
 import { InstrumentSans_400Regular, InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans';
 import { DMMono_500Medium } from '@expo-google-fonts/dm-mono';
 import { color } from '../src/theme';
+import { barStyleFor } from '../src/statusBar';
 import { rating } from '../src/rating';
 
 // Onboarding (welcome, reminders) draws its own Back and Skip; the tabs carry their own
@@ -28,6 +29,7 @@ export default function Layout() {
   if (!loaded && !fontError) return null;
   return (
     <SafeAreaProvider>
+      <StatusBar barStyle={barStyleFor(color.ivory)} />
       <View style={{ flex: 1, ...(Platform.OS === 'web' ? { width: '100%' as const, maxWidth: 430, alignSelf: 'center' as const } : {}) }}>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.ivory } }} />
     </View>

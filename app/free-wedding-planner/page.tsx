@@ -31,11 +31,13 @@ import { applySeed, planPatchFromSeed, seedFieldLabels } from '@/lib/planner-see
 import { loadSavedPlan, savePlan } from '@/lib/saved-plan';
 import { plainDate } from '@/lib/dated-plan';
 import { DatedPlanView } from '@/components/DatedPlanView';
+import { DateInput } from '@/components/DateInput';
 import { FullPlanCard } from '@/components/FullPlanCard';
 import { AiDraftLabel } from '@/components/AiDraftCard';
 import { WeddingJourney, type JourneyFacts } from '@/components/WeddingJourney';
 import { StepFold } from '@/components/StepFold';
 import { PromoCodeLinks } from '@/components/PromoCodeLinks';
+import { SiteA } from '@/components/SiteLink';
 
 // One job per screen (hostile review, 10 Nov 2026): the sentence or the date, the
 // dated plan, the offer. The detail steps sit below, closed, and open one at a time.
@@ -179,6 +181,8 @@ function BuildPage() {
   const select = (value: string, onChange: (value: string) => void, options: [string, string][], testId?: string) => <select data-testid={testId} value={value} onChange={event => onChange(event.target.value)} className={INPUT}><option value="">Not decided yet</option>{options.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>;
 
   return <div className="mx-auto max-w-3xl space-y-8 pb-24">
+    {/* At least one screen tall, so the promo box below never shows on the first one (review of 349). */}
+    <div className="min-h-[calc(100svh-6rem)] space-y-8">
     {seedReport && <section data-testid="seed-notice" className="rounded-[12px] border border-charcoal/15 bg-white p-5 text-sm leading-6">
       <p className="font-mono text-xs uppercase tracking-[.12em] text-midnight-muted">Started from the page you came from</p>
       {seedReport.applied.length > 0 && <p className="mt-2 font-semibold" data-testid="seed-applied">Filled in for you: {seedReport.applied.map(field => seedFieldLabels[field] ?? String(field)).join(', ')}.</p>}
@@ -194,7 +198,7 @@ function BuildPage() {
     <StepFold id="your-date" defaultOpen className="grid grid-cols-[minmax(0,1fr)] gap-4" label="section" header={<div><h2 className="font-serif text-3xl">Your dated plan.</h2><p className="mt-1 text-sm text-charcoal/65">Your tasks, dated back from your wedding day. No account, no app and no email needed; it saves in this browser by itself.</p></div>}>
       <Card data-testid="wedding-date-card">
         <label className="grid gap-2 text-sm font-semibold" htmlFor="wedding-date">Wedding date
-          <input id="wedding-date" data-testid="wedding-date" type="date" value={plan.weddingDate} onChange={event => patch({ weddingDate: event.target.value })} className="min-h-11 max-w-xs rounded-2xl border border-charcoal/20 bg-white p-3 text-base" />
+          <DateInput id="wedding-date" data-testid="wedding-date" value={plan.weddingDate} onDate={weddingDate => patch({ weddingDate })} className="min-h-11 max-w-xs rounded-2xl border border-charcoal/20 bg-white p-3 text-base" />
         </label>
         <p className="mt-2 text-xs text-midnight-muted">Not sure yet? Pick your best guess; you can change it any time. Saved in this browser only.</p>
         <div className="mt-5 space-y-4"><AiDraftLabel plan={plan} /><DatedPlanView weddingDate={plan.weddingDate} /></div>
@@ -211,7 +215,7 @@ function BuildPage() {
       <dl className="mt-4 grid gap-1 text-sm">
         {([['Date', plan.weddingDate ? plainDate(plan.weddingDate) : '', '#your-date'], ['Guests', plan.guestCount, '#step-0'], ['Place', plan.locations, '#step-0']] as const).map(([label, value, href]) => <div key={label} className="flex items-baseline justify-between gap-3 border-b border-charcoal/10 py-2">
           <dt className="text-midnight-muted">{label}</dt>
-          <dd className="min-w-0 text-right font-semibold [overflow-wrap:anywhere]">{value || <a href={href} className="font-bold text-blue underline underline-offset-4">Add ›</a>}</dd>
+          <dd className="min-w-0 text-right font-semibold [overflow-wrap:anywhere]">{value || <SiteA href={href} className="font-bold text-blue underline underline-offset-4">Add ›</SiteA>}</dd>
         </div>)}
       </dl>
       <p data-testid="plan-readiness" className="mt-3 text-sm text-charcoal/70">{readiness.line} <Link href="/readiness-score" className="font-bold underline underline-offset-4">How this is counted ›</Link></p>
@@ -262,7 +266,7 @@ function BuildPage() {
           {questions.length ? <ol className="grid gap-3">{questions.map((q, index) => <li key={q.id} data-testid={`next-question-${q.id}`} className="rounded-2xl bg-ivory p-4">
             <p className="font-semibold">{index + 1}. {q.question}</p>
             <p className="mt-1 text-sm leading-6 text-charcoal/75">Why: {q.why}</p>
-            <a href={q.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-blue underline underline-offset-4">Settle it ▾</a>
+            <SiteA href={q.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-blue underline underline-offset-4">Settle it ▾</SiteA>
           </li>)}</ol> : <p className="rounded-2xl bg-ivory p-4 font-semibold text-done">Nothing open: every question this list knows how to ask has an answer.</p>}
           <p className="mt-4 text-xs leading-5 text-midnight-muted">This list changes as you fill in the steps. It reads only the plan saved in this browser: what you typed or tapped here, and anything a link filled in.</p>
         </Card>
@@ -370,15 +374,17 @@ function BuildPage() {
 
     {/* Every paid file is reachable from here, each saying plainly what it is. */}
     <section className="rounded-[12px] border border-charcoal/10 bg-white p-5" data-testid="planner-working-files"><h2 className="font-serif text-3xl">When the plan stops changing</h2><p className="mt-2 text-sm leading-6 text-charcoal/70">Files you can edit and hand to other people. All optional: this planner is free and stays free.</p>
-      <div className="mt-4 grid gap-3">{workingFiles.map(file => <a key={file.id} data-testid={`planner-product-${file.id}`} href={file.route} className="rounded-2xl border border-charcoal/10 bg-ivory p-4 transition hover:bg-linen"><span className="block font-bold">{file.name} — ${file.price} ›</span><span className="mt-1 block text-sm leading-6 text-charcoal/65">{file.reason}</span></a>)}</div>
+      <div className="mt-4 grid gap-3">{workingFiles.map(file => <SiteA key={file.id} data-testid={`planner-product-${file.id}`} href={file.route} className="rounded-2xl border border-charcoal/10 bg-ivory p-4 transition hover:bg-linen"><span className="block font-bold">{file.name} — ${file.price} ›</span><span className="mt-1 block text-sm leading-6 text-charcoal/65">{file.reason}</span></SiteA>)}</div>
       <Link href="/shop" className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4">Compare the four wedding planning tools and prices ›</Link>
     </section>
 
     </>}
 
-    <PromoCodeLinks />
-
     <p data-testid="planner-disclaimer" className="text-xs leading-5 text-midnight-muted">{disclaimers.cost} Venue types and ideas here are examples to ask about; no live prices or availability are shown. {disclaimers.professional}</p>
+    </div>
+
+    {/* Below the planner and its small print: it competed with step 1 on the first phone screen (review of 349). */}
+    <PromoCodeLinks />
   </div>;
 }
 

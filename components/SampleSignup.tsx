@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import Link from 'next/link';
 import { UNSUBSCRIBE_NOTE } from '@/lib/builder-signup';
+import { SiteLink } from '@/components/SiteLink';
 import { ConversionAnalytics } from '@/components/ConversionAnalytics';
 import { TURNSTILE_SITE_KEY } from '@/lib/turnstile';
 
@@ -86,7 +86,7 @@ export function SampleSignup({ heading = 'Try 3 pages of the checklist free', pr
       <div ref={widget} data-testid="sample-turnstile" className="min-h-[65px]" />
       {error ? <p role="alert" className="text-sm font-semibold text-red-700">{error}</p> : null}
       <button data-testid="sample-submit" disabled={busy} className="min-h-12 rounded-2xl bg-charcoal px-6 py-3 font-bold text-linen disabled:opacity-60" type="submit">{busy ? 'Sending…' : 'Email me the free sample →'}</button>
-      <p className="text-xs leading-5 text-midnight-muted">{UNSUBSCRIBE_NOTE} See the <Link className="underline" href={privacyHref}>privacy page</Link>.</p>
+      <p className="text-xs leading-5 text-midnight-muted">{UNSUBSCRIBE_NOTE} See the <SiteLink className="underline" href={privacyHref}>privacy page</SiteLink>.</p>
     </form>}
   </section>;
 }

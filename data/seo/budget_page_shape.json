@@ -4,19 +4,60 @@
     "faqs": [
       {
         "question": "How should I organize wedding budget categories?",
-        "answer": "Group costs by the agreement you will pay, then use subcategories where they clarify a decision. Keep venue, catering, attire, photography, decor, entertainment, transport and stationery separate. Put taxes, delivery and service charges beside the relevant quote so they remain visible when you compare vendors."
+        "answer": "Group costs by the agreement you will pay, then use subcategories where they clarify a decision. Give each service, such as venue or catering, its own category. Put taxes, delivery and service charges beside the relevant quote so they remain visible when you compare vendors."
       },
       {
         "question": "How do I track deposits and family contributions?",
-        "answer": "Record a deposit once as a payment against the full contract, with its date and receipt. Track a promised family contribution separately from funds already received. Compare money available in each due month with the payments scheduled for that month before treating a contribution as spendable cash."
+        "answer": "Record a deposit once as a payment against the full contract, with its date and receipt. Track a promised family contribution separately from funds already received. Compare money available in each due month with the payments scheduled for that month before treating a contribution as spendable cash.",
+        "steps": [
+          "Record a deposit once as a payment against the full contract, with its date and receipt.",
+          "Track a promised family contribution separately from funds already received.",
+          "Compare money available in each due month with the payments scheduled for that month before treating a contribution as spendable cash."
+        ]
       },
       {
         "question": "What should I check before using a budget template?",
-        "answer": "Check whether formulas include newly added rows, whether paid amounts reduce balances correctly and whether dates survive import into your spreadsheet application. Keep the original estimate alongside the signed amount. Replace sample values with your own quotes and save a copy before changing formulas or categories."
+        "answer": "Check that formulas include newly added rows. Check that paid amounts reduce balances correctly. Check that dates survive import into your spreadsheet application. Keep the original estimate alongside the signed amount. Replace sample values with your own quotes and save a copy before changing formulas or categories.",
+        "steps": [
+          "Check that formulas include newly added rows.",
+          "Check that paid amounts reduce balances correctly.",
+          "Check that dates survive import into your spreadsheet application.",
+          "Keep the original estimate alongside the signed amount.",
+          "Replace sample values with your own quotes and save a copy before changing formulas or categories."
+        ]
       }
     ],
     "published": "2026-07-30",
-    "updated": "2026-11-02"
+    "updated": "2026-12-24",
+    "quick_answer_blocks": [
+      {
+        "lead": "Give every vendor one row with five numbers:",
+        "items": [
+          "The estimate",
+          "The contracted amount",
+          "What is paid",
+          "What is left",
+          "The date the next payment is due"
+        ]
+      },
+      {
+        "lead": "Add lines for these, because they are where budgets go over:",
+        "items": [
+          "Tax",
+          "Service charges",
+          "Tips",
+          "Delivery",
+          "Alterations"
+        ]
+      },
+      {
+        "lead": "There are two ways to start:",
+        "items": [
+          "Free: the Wedding Planner Free planner, which dates your payments from your wedding date.",
+          "Editable: the $12 workbook previewed below."
+        ]
+      }
+    ]
   },
   "wedding-cost-per-guest": {
     "definition": "Wedding cost per guest is the total cost within a stated scope divided by the number of guests in that scope. It is a comparison measure, rather than a vendor quote: fixed costs stay in the total while food, drinks and other attendance-dependent costs can change with the final headcount.",
@@ -99,7 +140,12 @@
     "faqs": [
       {
         "question": "How do I calculate the unpaid wedding balance?",
-        "answer": "Subtract verified payments from the current agreed total for each vendor, then add the unpaid balances. Keep a disputed amount visible rather than silently deleting it. Check the result against the vendor statement and update the agreement total when a change order is accepted, so the subtraction uses current commitments."
+        "answer": "Subtract verified payments from the current agreed total for each vendor, then add the unpaid balances. Keep a disputed amount visible rather than silently deleting it. Check the result against the vendor statement and update the agreement total when a change order is accepted, so the subtraction uses current commitments.",
+        "steps": [
+          "Subtract verified payments from the current agreed total for each vendor, then add the unpaid balances.",
+          "Keep a disputed amount visible rather than silently deleting it.",
+          "Check the result against the vendor statement and update the agreement total when a change order is accepted, so the subtraction uses current commitments."
+        ]
       },
       {
         "question": "Why does my calculator show money left when bills are due?",
@@ -107,13 +153,24 @@
       },
       {
         "question": "How do I test a wedding budget formula?",
-        "answer": "Use a copy of the sheet and enter a simple example you can calculate by hand. Confirm that a payment reduces the balance once, that a new expense row enters the total and that blank inputs do not hide missing quotes. Restore real figures only after those checks behave as expected."
+        "answer": "Use a copy of the sheet and enter a simple example you can calculate by hand. Confirm that a payment reduces the balance once, that a new expense row enters the total and that blank inputs do not hide missing quotes. Restore real figures only after those checks behave as expected.",
+        "steps": [
+          "Use a copy of the sheet and enter a simple example you can calculate by hand.",
+          "Confirm that a payment reduces the balance once, that a new expense row enters the total and that blank inputs do not hide missing quotes.",
+          "Restore real figures only after those checks behave as expected."
+        ]
       }
     ],
     "published": "2026-08-27",
-    "updated": "2026-12-13",
+    "updated": "2026-12-24",
+    "quick_answer_steps": [
+      "Start with the confirmed total from every contributor.",
+      "Subtract the fixed commitments that do not scale with guests.",
+      "Divide what remains by the guest ceiling to get a real per-guest allowance.",
+      "Only then compare that figure against the quotes in front of you, because a quote is evidence and an average is not."
+    ],
     "section_headings": {
-      "Calculate downward from what exists": "How do you calculate a wedding budget downward from what you can spend?",
+      "Calculate downward from what exists":"How do you calculate a wedding budget downward from what you can spend?",
       "Separate fixed costs from per-guest costs before dividing": "Why should you separate fixed costs from per-guest costs before dividing?",
       "Add the three lines that are usually missing": "Which three hidden lines are usually missing from a wedding budget calculation?",
       "Test the answer against a lower guest count": "How do you test your wedding budget against a lower guest count?"
@@ -128,14 +185,20 @@
         ["Contract additions", "Sales tax, service charge, overtime rates, gratuities", "Scales on subtotal or hours", "Read exact percentages from the written contract and add them before comparing totals"]
       ],
       "note": "Re-run the downward calculation at two lower guest counts before signing catering contracts to see how much headroom a smaller list creates."
-    }
+    },
+    "example_steps": [
+      "A couple confirms a total, then lists fixed costs: venue hire, photography, attire, officiant, and stationery design.",
+      "Subtracting the fixed block from the total leaves the money available for everything that scales.",
+      "Divided by a guest ceiling of one hundred, that remainder becomes a per-guest allowance they can hold a catering quote against directly.",
+      "The first quote exceeds it once service charge is added, so the ceiling is tested at eighty before the contract is signed rather than after."
+    ]
   },
   "wedding-budget-spreadsheet-categories": {
     "definition": "Wedding budget spreadsheet categories are groups of related expenses used to compare a spending plan with quotes and payments. They help couples spot omitted charges, assign each vendor to a clear place and preserve useful detail without counting the same expense in both a main category and a subcategory.",
     "faqs": [
       {
         "question": "Which wedding budget categories should I start with?",
-        "answer": "Start with the services your wedding actually needs: venue, food and drinks, photography, attire, flowers, entertainment, stationery and transport. Add separate lines for charges omitted from a headline quote. Remove unused categories rather than assigning money to services you do not plan to book, and keep a place for unresolved expenses."
+        "answer": "Start with the categories in the table on this page and keep the ones for services your wedding actually needs. Add separate lines for charges omitted from a headline quote. Remove unused categories rather than assigning money to services you do not plan to book, and keep a place for unresolved expenses."
       },
       {
         "question": "Where should taxes and service charges go?",
@@ -147,6 +210,29 @@
       }
     ],
     "published": "2026-07-10",
-    "updated": "2026-11-02"
+    "updated": "2026-12-23",
+    "quick_answer": "First, set up the major categories shown in the table below; then add subcategories only when they improve control.",
+    "table": {
+      "heading": "Which wedding budget categories go in the spreadsheet?",
+      "headers": ["Category", "What goes in it", "Check before you record the figure"],
+      "rows": [
+        ["Venue", "Room or site hire and the hours it covers", "Which hours, setup time and cleaning the quote includes"],
+        ["Food and beverage", "Meals, drinks, cake and the staff who serve them", "Whether the price is per guest and what headcount it uses"],
+        ["Photography", "Photo and video coverage, albums and prints", "Coverage hours, delivery date and the rate for extra time"],
+        ["Attire", "Dress, suits, shoes, accessories and alterations", "Whether alterations and pressing are quoted separately"],
+        ["Flowers and decor", "Bouquets, ceremony pieces, centerpieces and signs", "Delivery, installation and pickup of rented pieces"],
+        ["Entertainment", "DJ, band, ceremony musicians and their equipment", "Set times, breaks and the overtime rate"],
+        ["Stationery", "Save-the-dates, invitations, programs and postage", "Print quantity and the postage for each mailing"],
+        ["Transportation", "Cars and shuttles for you and your guests", "Minimum hours, waiting time and pickup points"],
+        ["Lodging", "Rooms you pay for, including the night before", "Cutoff date and any unsold-room charge in the block"],
+        ["Ceremony", "Officiant, marriage license and ceremony site fee", "License rules and fees with the issuing office"],
+        ["Gifts", "Wedding party gifts, family thank-yous and favors", "Order date and shipping time"],
+        ["Beauty", "Hair, makeup and trial appointments", "Price per person, trial cost and travel fee"],
+        ["Rentals", "Chairs, tables, linens, place settings, tents and power", "What the venue already provides, so nothing is counted twice"],
+        ["Taxes and fees", "Permits and charges that no single vendor line carries", "A vendor's own tax and service charge stay beside that vendor"],
+        ["Contingency", "Money held for changes and costs you did not foresee", "Move it into a named category when you spend it"]
+      ],
+      "note": "Delete a category your wedding does not use. Record a deposit as a payment against its vendor, not as a new expense."
+    }
   }
 }

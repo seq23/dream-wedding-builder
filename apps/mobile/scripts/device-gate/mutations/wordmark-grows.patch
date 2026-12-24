@@ -1,0 +1,14 @@
+# check: first-open
+# breaks: the wordmark grows with the system text size and runs off the right edge
+diff --git a/apps/mobile/src/Logo.tsx b/apps/mobile/src/Logo.tsx
+--- a/apps/mobile/src/Logo.tsx
++++ b/apps/mobile/src/Logo.tsx
+@@ -6,7 +6,7 @@ import { color, font } from './theme';
+ // blue in front, then "Dream Wedding" with "BUILDER" beneath.
+ // The wordmark grows with the system text size only this far: at the biggest sizes it ran off the
+ // right edge of the first screen.
+-const WORDMARK_MAX_SCALE = 1.5;
++const WORDMARK_MAX_SCALE = 10;
+
+ export function Logo({ size = 30 }: { size?: number }) {
+   const u = size / 64;

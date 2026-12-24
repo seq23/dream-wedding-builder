@@ -5,9 +5,11 @@
 reordered shots; the promotional text and the Google Play listing (title, short text, description, 8 shots) were changed
 on 11 Dec 2026 and read back. English only: the app ships no other language.
 
+**23 Dec 2026: 1.0.3 carries them.** No app code changed since build 18; the build exists because Apple takes new keywords, description and screenshots only with a new version. What's New is in `store/app-store-release-notes.json`, the pictures are `store/app-store/dream-wedding-01.png` to `10.png`.
+
 **18 Dec 2026: tradition wording added (text only, no app change).** The promotional text goes live on iOS now (no new version
 needed). The first description paragraph and the keywords (Hindu, Jewish, Catholic, nikah, Muslim, Mexican, Chinese replace
-schedule, day of, payments, small, courthouse and seating) ship with the NEXT version, because 1.0.2 is in review.
+schedule, day of, payments, small, courthouse and seating) ship with 1.0.3 (1.0.2 was in review when they were written).
 No search-score data exists for the new keywords (the 11 Dec scoring covered the old list); they follow the seven pack names.
 The app dates tradition steps in its plan windows (a year out to wedding week); the text never says day-by-day or multi-day in the app.
 
@@ -29,7 +31,7 @@ subscription). No dollar amount is written, so the text stays true when the stor
 | No account, no email; no vendor ads; we never sell your plan | `src/firstScreen.ts` `NO_ACCOUNT_LINE`; `docs/app-privacy.md` |
 | One payment per wedding, never a subscription | `src/billing` (one-time products only; `dw_new_event` for a new wedding) |
 | Free copy of your dated tasks to print or send | `app/(tabs)/more/packet.tsx` |
-| One example task for each tradition free; the steps for your traditions, each with its source, in the full plan | `src/traditionPacks.ts` (`TRADITION_PREVIEWS` one `example` per pack; `parseTraditionPack` refuses a task with no https `source`; `addTraditionExample`) |
+| One example task for each tradition free; the steps for your traditions, each with its source, in the full plan | `src/traditionPacks.ts` (`TRADITION_PREVIEWS` one `example` per pack; `parseTraditionPack` refuses a task with no https `source`; `addTraditionExample`); `app/(tabs)/traditions/index.tsx` (a full-plan buyer sees every task of the pack with its own "Read the source"), held by `test/traditionSources.unit.ts` |
 | Full-plan list (payments, wedding week, packet, all tasks, reminders, traditions) | `src/billing/offers.ts` `fullPlanSummary`; `app/(tabs)/payments`, `app/(tabs)/plan/wedding-week.tsx`, `app/reminders.tsx`, `src/traditionPacks.ts` (the seven names) |
 | Planner + Printables and Day-of kit lines | `store/paid-files.json` `storeText`, held to the private files by `test/promises.unit.ts` |
 | Photos never leave the phone; only their colors are used | `src/journey.ts` (`SentPhoto` holds loves and colors only); `app/feel.tsx` "Photos stay on your phone; only their colors are used." |
@@ -66,7 +68,7 @@ bride,bridal,to do,timeline,diy,elopement,engaged,hindu,jewish,catholic,nikah,mu
 
 Planning a Hindu, Jewish, Catholic or nikah wedding, or a Mexican or Chinese tea ceremony? A checklist dated to your day, with sourced steps. Free to start, no account.
 
-## Description (≤ 4000) — 3,024 characters
+## Description (≤ 4000) — 3,044 characters
 
 Dream Wedding is a wedding planner and wedding checklist app for couples planning their own wedding without paying a wedding planner, including weddings with Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican or Chinese tea ceremony traditions. Give your wedding date and get a wedding checklist dated to your day: what to do now, what comes next, and what to catch up on if your date is close. Free to download and use with no account and no email, with one example task for each tradition. The full plan adds a wedding budget tracker, payment by payment, and the steps for your traditions, each with its source, and is one payment per wedding, never a subscription.
 
@@ -86,7 +88,7 @@ The full plan is one payment, no subscription:
 • The printable hand-over packet with payments and contacts.
 • Every task from the Wedding Checklist PDF dated to your day, reminders for your dated tasks, and the common steps for your traditions (Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican, Chinese tea ceremony).
 
-Planner + Printables adds the printable checklist, budget, timeline and seating planners. The Day-of kit adds the day's run sheet to print.
+Planner + Printables adds the printable checklist, budget, timeline and seating planners. The Day-of kit adds the day's run sheet and a handoff sheet to print.
 
 Who it is for: brides and couples planning a DIY wedding, a small wedding, an elopement or a courthouse wedding, and anyone who just got engaged and wants a wedding to-do list and timeline without signing up for a vendor site.
 

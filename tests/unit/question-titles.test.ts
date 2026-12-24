@@ -13,7 +13,9 @@ describe('a shortened question title keeps its question mark', () => {
   });
 
   it('every promo page title still asks a question', () => {
-    expect(promoCodePages.length).toBe(4);
-    for (const page of promoCodePages) expect(documentTitle(page.title).absolute, page.slug).toMatch(/promo code\?/);
+    // The alternative page answers a different search, so it asks no promo-code question.
+    const asked = promoCodePages.filter((page) => page.kind !== 'alternative');
+    expect(asked.length).toBeGreaterThanOrEqual(4);
+    for (const page of asked) expect(documentTitle(page.title).absolute, page.slug).toMatch(/promo code\?/);
   });
 });

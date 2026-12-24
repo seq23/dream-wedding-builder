@@ -2,16 +2,16 @@
 // walked by AXe through every journey in tap-through.json and apps/mobile/store/review-notes.md.
 // Each check starts from a clean install and expects what the app's own modules define, never copied strings.
 // Throws AppFail when the app does the wrong thing, TestError when the harness or Simulator could not do its part.
-import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   type Check, type Ctx, type Layout,
-  SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words,
+  type Match, SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words, pause,
 } from '@seq23/device-gate';
 import { PLAN_WINDOWS } from '@core/dated-plan';
 import { TABS } from '../../src/screens';
 import { NO_ACCOUNT_LINE } from '../../src/firstScreen';
-import { PREVIEW_NOTE, STORE_AWAY, partOfFullPlan } from '../../src/build';
+import { PREVIEW_NOTE, RESTORE_AWAY, STORE_AWAY, partOfFullPlan } from '../../src/build';
 import {
   OFFER_NAME, OFFER_TAG, PRICE_PROMISE, PRODUCTS, buyButtonLabel, offersFor,
   type ProductId,
@@ -24,6 +24,7 @@ import { MOODS, SEASONS, SETTINGS, readLabel } from '../../src/journey';
 import { REPORT_ADDRESS } from '../../src/reportAnswer';
 import { TRADITION_PREVIEWS } from '../../src/traditionPacks';
 import { packetFileName } from '../../src/packet';
+import { FIRST_OPEN_KEY } from '../../src/firstOpenTimes';
 
 /** Every tab label as iOS reads it (React Navigation appends ", tab, N of M" by default). */
 export const LAYOUT: Layout = {
@@ -51,6 +52,35 @@ function openFresh(c: Ctx) {
   waitScreen(c, 'What should your wedding feel like?', 'Feel step 1 (first launch)', 90_000);
 }
 
+/** The first screen, the one with the wordmark, at the biggest accessibility text size: a picture for a person
+ *  and the wordmark inside the screen's 402 pt. Nothing is saved yet, so a restart lands on it again. */
+function firstScreenLargest(c: Ctx) {
+  const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
+  const restart = () => { c.sim.terminate(); c.sim.launch(); waitScreen(c, 'What should your wedding feel like?', 'Feel step 1 after a restart', 90_000); };
+  const height = () => { const e = c.ui.anywhere(NO_ACCOUNT_LINE); return e ? e.box.y2 - e.box.y1 : 0; };
+  const before = height();
+  if (!before) throw new TestError('first screen: the no-account line is not there to measure the text size by');
+  try {
+    size('accessibility-extra-extra-extra-large');
+    restart();
+    for (let s = 0; height() < before * 1.5; s++) {
+      if (s === 30) fail(`first screen: the text did not grow at the largest size (${before} pt high before, ${height()} pt after)`);
+      pause(1_000);
+    }
+    pause(2_000);
+    c.sim.screenshot(join(c.work, 'first-screen-largest.png'));
+    const mark = c.ui.anywhere('Dream Wedding Builder');
+    // Held at 1.5x it is two short lines, about 57 pt tall; uncapped it is twice that and runs off the right.
+    if (!mark || mark.box.x2 > 402 || mark.box.y2 - mark.box.y1 > 70) {
+      fail(`Largest text: the wordmark is not held to its size (${mark ? `${mark.box.y2 - mark.box.y1} pt tall, ends at ${mark.box.x2} pt of 402` : 'not found'})`);
+    }
+  } finally {
+    size('large');
+    pause(2_000);
+    restart();
+  }
+}
+
 /** Clean install with @react-native-async-storage legacy manifest seeded before launch
  *  (same storage format used by .github/workflows/ios-iap-shots.yml). */
 function openSeeded(c: Ctx, entries: Record<string, string>, readyText: string | RegExp = FREE_PLAN_HEADER) {
@@ -63,13 +93,76 @@ function openSeeded(c: Ctx, entries: Record<string, string>, readyText: string |
   waitScreen(c, readyText, 'Plan screen (seeded)', 90_000);
 }
 
-/** Taps the stack header's "Back" button (sits above the scroll region, so tapped directly). */
-function tapHeaderBack(c: Ctx) {
+/** The stack header's "Back" button (sits above the scroll region, so read and tapped directly). */
+function headerBack(c: Ctx) {
   const b = c.ui.tree().find(e => e.text === 'Back' && e.box.y2 < 200);
   if (!b) throw new TestError(`no header "Back" button on screen (it says: ${words(c.ui.tree())})`);
-  const p = center(b.box);
+  return b;
+}
+
+function tapHeaderBack(c: Ctx) {
+  const p = center(headerBack(c).box);
   c.log(`tap header Back at ${p.x},${p.y}`);
   c.ui.tapPoint(p.x, p.y, 'header-back');
+}
+
+/** What the app noted about this opening's reads (read names and milliseconds), into the run log. */
+function logOpenTimes(c: Ctx) {
+  try {
+    const manifest = join(c.sim.container(), 'Library', 'Application Support', c.sim.ids.bundleId, 'RCTAsyncLocalStorage_V1', 'manifest.json');
+    c.log(`first-open ms ${JSON.parse(readFileSync(manifest, 'utf8'))[FIRST_OPEN_KEY] ?? 'not written'}`);
+  } catch { c.log('first-open ms could not be read'); }
+}
+
+/** Pictures of this screen at the biggest accessibility text size, for a person to read; the size is put back.
+ *  An app already open keeps its old text size on the Simulator until it starts again (ApprovalPrep gate run
+ *  51571322500, Dream Wedding 51572034885), so the app is started again and `reopen` walks back to the screen.
+ *  Nothing is pictured until `grows`, a line of the screen's own text, is half as tall again; `pages` pictures, one
+ *  swipe apart. `whole` asserts on the screen while the text is still that big. The size is put back and the app
+ *  started again on the Plan, so the caller walks back to where it was. */
+function largestText(c: Ctx, name: string, grows: Match, reopen: () => void, { pages = 2, whole }: { pages?: number; whole?: () => void } = {}) {
+  const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
+  const height = () => { const e = c.ui.anywhere(grows); return e ? e.box.y2 - e.box.y1 : 0; };
+  const restart = () => { c.sim.terminate(); c.sim.launch(); };
+  const plan = () => waitScreen(c, 'Your plan', `${name}: the Plan after starting the app again`, 90_000);
+  const before = height();
+  if (!before) throw new TestError(`${name}: "${String(grows)}" is not on the screen to measure the text size by`);
+  try {
+    size('accessibility-extra-extra-extra-large');
+    restart();
+    plan();
+    reopen();
+    for (let s = 0; height() < before * 1.5; s++) {
+      if (s === 30) fail(`${name}: the text did not grow at the largest size (${before} pt high before, ${height()} pt after a restart and 30 s)`);
+      pause(1_000);
+    }
+    pause(2_000);
+    for (let n = 1; n <= pages; n++) {
+      if (n > 1) c.ui.swipeRaw(8, 650, 250);
+      pause(1_000);
+      c.sim.screenshot(join(c.work, `${name}-largest-${n}.png`));
+    }
+    whole?.();
+  } finally {
+    size('large');
+    pause(2_000);
+    restart();
+  }
+  plan();
+}
+
+/** Swipes until `m` is well on screen. At the largest text size the Plan is longer than the harness's own ten
+ *  scrolls, so tapping a button near its end stopped on "below" (PR 370's gate run). */
+function reach(c: Ctx, m: Match) {
+  let was: number | undefined;
+  for (let k = 0; k < 60; k++) {
+    const e = c.ui.anywhere(m);
+    // In the window between the header and the tab bar, or as far as the page goes (it stopped moving).
+    if (e && ((e.box.y1 >= 120 && e.box.y2 <= 780) || e.box.y1 === was)) return;
+    was = e?.box.y1;
+    const above = e !== undefined && e.box.y1 < 120;
+    c.ui.swipeRaw(8, above ? 250 : 650, above ? 650 : 250);
+  }
 }
 
 export const CHECKS: Record<string, Check> = {
@@ -81,10 +174,14 @@ export const CHECKS: Record<string, Check> = {
       want(c, NO_ACCOUNT_LINE, 'Feel step 1: no-account line');
       absent(c, /^Preview only|This is a preview of the app/i, 'Feel step 1: no preview text on store build');
       absent(c, /sign in|log in|create (an )?account|password/i, 'Feel step 1: no account or sign-in');
+      firstScreenLargest(c);
       c.ui.tap('I already know what I want. Just give me my plan ›');
       waitScreen(c, 'When is it?', 'Feel step 4 (date)');
       c.ui.tap(/I don.t have a date yet ›/);
-      waitScreen(c, FREE_PLAN_HEADER, 'Plan screen after skipping journey');
+      // 90 s: a first opening measured 33.9 s and 34.2 s (run 51543926043, attempts 1 and 2) and 22.4 s
+      // (run 51519510195); later openings under 0.5 s, main green under 0.5 s; default 30 s. Cause not proven.
+      waitScreen(c, FREE_PLAN_HEADER, 'Plan screen after skipping journey', 90_000);
+      logOpenTimes(c);
       want(c, PLAN_WINDOWS[0].label, 'Plan screen shows first planning window');
       absent(c, /^Preview only|This is a preview of the app/i, 'Plan screen: no preview text on store build');
       return `First open shows no-account line and no preview/sign-in; skip reaches Plan (${FREE_PLAN_HEADER})`;
@@ -191,7 +288,7 @@ export const CHECKS: Record<string, Check> = {
       openSeeded(c, { [WEDDING_DATE_KEY]: SEED_DATE });
       c.ui.tab(TAB_MORE);
       c.ui.tap('See the full plan ›');
-      waitScreen(c, 'What the full plan adds', 'Paywall screen');
+      waitScreen(c, 'The planner’s whole system, without the planner’s fee', 'Paywall screen');
       want(c, PRICE_PROMISE, 'Paywall: price promise');
       for (const line of fullPlanLines()) want(c, new RegExp(escapeRe(line)), `Paywall: feature "${line}"`);
       for (const id of offersFor([])) {
@@ -206,6 +303,20 @@ export const CHECKS: Record<string, Check> = {
       absent(c, PREVIEW_NOTE, 'Paywall: store build never shows preview note');
       want(c, 'Terms', 'Paywall: Terms link');
       want(c, 'Privacy', 'Paywall: Privacy link');
+      absent(c, /Loading the price/, 'Paywall: no loading line once the store is known to be away');
+      absent(c, /day-of coordinator/, 'Paywall: no price comparison while our own price is not on the screen');
+      want(c, 'Try again', 'Paywall: Try again while the store is away');
+      c.sim.screenshot(join(c.work, 'paywall.png'));
+      c.ui.tap(/I already bought this: restore it/);
+      waitScreen(c, RESTORE_AWAY, 'Paywall: Restore says why it cannot run with the store away');
+      largestText(c, 'paywall', PRICE_PROMISE, () => {
+        c.ui.tab(TAB_MORE);
+        c.ui.tap('See the full plan ›');
+        waitScreen(c, 'The planner’s whole system, without the planner’s fee', 'Paywall at the largest size');
+      }, { pages: 4, whole: () => {
+        see(c, /I already bought this: restore it/, 'Largest text: Restore can be reached');
+        c.sim.screenshot(join(c.work, 'paywall-largest-buttons.png'));
+      } });
       return `Paywall shows promise, ${fullPlanLines().length} features, unpaid offers (${offersFor([]).map(id => OFFER_NAME[id]).join(', ')}), Terms & Privacy`;
     },
   },
@@ -215,13 +326,39 @@ export const CHECKS: Record<string, Check> = {
     min: 14,
     run(c) {
       openSeeded(c, { [WEDDING_DATE_KEY]: SEED_DATE });
-      c.ui.tap('Add my guests, place and budget ›');
-      waitScreen(c, 'Guests, place and budget', 'Details / AI draft screen');
+      largestText(c, 'plan-top', FREE_PLAN_HEADER, () => {});
+      const toDetails = () => {
+        reach(c, 'Add my guests, place and budget ›');
+        c.ui.tap('Add my guests, place and budget ›');
+        waitScreen(c, 'Guests, place and budget', 'Details / AI draft screen');
+      };
+      toDetails();
+      c.sim.screenshot(join(c.work, 'details-form.png'));
+      const back = headerBack(c).box;
+      largestText(c, 'details-form', /^What you add here shows on the tasks/, toDetails, { pages: 3, whole: () => {
+        const now = headerBack(c).box;
+        // The header pill has no room to grow: a wider Back button is a word cut in half.
+        if (now.x2 - now.x1 > back.x2 - back.x1 + 8) miss(c, `Largest text: the header Back button grew from ${back.x2 - back.x1}pt to ${now.x2 - now.x1}pt wide`);
+        reach(c, /^Wedding date: \w/);
+        see(c, /^Wedding date: \w/, 'Largest text: the whole date written out');
+        c.sim.screenshot(join(c.work, 'details-form-largest-date.png'));
+        reach(c, 'Fill it in from a sentence (free AI) ▾');
+        see(c, 'Fill it in from a sentence (free AI) ▾', 'Largest text: the free AI button can be reached');
+        c.sim.screenshot(join(c.work, 'details-form-largest-button.png'));
+      } });
+      toDetails();
       c.ui.tap('Fill it in from a sentence (free AI) ▾');
       const consentBox = see(c, /Send my sentence to a free AI model outside the app/, 'AI draft consent box');
-      if (consentBox.value === '1') miss(c, 'AI draft consent box defaulted to checked (must start off)');
+      if (!/\bunchecked\b/.test(consentBox.value)) miss(c, `AI draft consent box must start unchecked (it says "${consentBox.value}")`);
       c.ui.type('Describe your wedding', 'TEST 120 guests in Austin next October with a 25000 budget');
-      c.ui.tap(/Send my sentence to a free AI model outside the app/);
+      // Five taps, each one has to take: a consent box that eats a tap leaves Send grey and nothing sent.
+      const CONSENT = /Send my sentence to a free AI model outside the app/;
+      for (let n = 1; n <= 5; n++) {
+        c.ui.tap(CONSENT);
+        const on = /\bchecked\b/.test(see(c, CONSENT, 'AI draft consent box').value);
+        if (on !== (n % 2 === 1)) miss(c, `AI draft consent box: tap ${n} left it ${on ? 'ticked' : 'unticked'}`);
+      }
+      c.sim.screenshot(join(c.work, 'consent-ticked.png'));
       c.ui.tap('Send for a free draft');
       waitScreen(c, 'Check your draft', 'AI draft review screen', 60_000);
       want(c, /Drafted by a free AI model\.|Filled from your sentence without AI\./, 'Draft screen: AI/rules attribution line');
@@ -250,6 +387,11 @@ export const CHECKS: Record<string, Check> = {
       tapHeaderBack(c);
       waitScreen(c, 'Change my guests, place and budget ›', 'Plan screen with saved draft details');
       want(c, /120 guests|Austin|\$25,000/i, 'Plan screen shows applied draft note on tasks');
+      // Close and reopen: what she saved is still there.
+      c.sim.terminate();
+      c.sim.launch();
+      waitScreen(c, 'Change my guests, place and budget ›', 'Plan screen after reopening keeps the details', 60_000);
+      want(c, /120 guests|Austin|\$25,000/i, 'Saved details are still on the tasks after reopening');
       return `AI draft returned and marked; Report this answer showed "${reported?.text.slice(0, 80) ?? ''}"; draft saved and applied to Plan`;
     },
   },
@@ -264,7 +406,7 @@ export const CHECKS: Record<string, Check> = {
       c.ui.tap('Delete my plan from this phone');
       waitScreen(c, 'Delete this plan from this phone?', 'Delete confirmation');
       c.ui.tap('Yes, delete from this phone');
-      waitScreen(c, 'When is your wedding?', 'Welcome screen after delete');
+      waitScreen(c, 'What should your wedding feel like?', 'Delete lands on the same first screen as a new install');
 
       // Relaunch from cold start: deleted date must route back to Feel step 1, not the old Plan.
       c.sim.terminate();
@@ -307,7 +449,7 @@ export const CHECKS: Record<string, Check> = {
       want(c, 'Your full plan', 'More: owner heading');
       absent(c, 'See the full plan ›', 'More: unpaid full-plan button hidden for owner');
       c.ui.tap('Add printables to my plan ›');
-      waitScreen(c, 'What the full plan adds', 'Owner extras screen');
+      waitScreen(c, 'The planner’s whole system, without the planner’s fee', 'Owner extras screen');
       for (const id of offersFor(['full_plan'])) {
         want(c, new RegExp(escapeRe(OFFER_NAME[id])), `Owner extras: offer "${OFFER_NAME[id]}"`);
       }
@@ -398,6 +540,18 @@ export const CHECKS: Record<string, Check> = {
       want(c, 'Arrival: 10:00 AM · If late: TEST Maid of Honor', 'Saved contact details in Wedding week');
       want(c, /TEST Florist · \$1,250\.00/, 'Wedding week Envelopes includes saved payment');
       tapHeaderBack(c);
+
+      // A full-plan buyer sees each tradition task with its own source (the store line's "each with its source").
+      const toPack = () => {
+        c.ui.tab(TAB_TRADITIONS);
+        waitScreen(c, 'Traditions', 'Traditions tab (unlocked owner)');
+        c.ui.tap(TRADITION_PREVIEWS[0].name);
+        waitScreen(c, 'Tasks in this pack', 'Tradition pack (unlocked owner)');
+      };
+      toPack();
+      want(c, 'TEST tradition task', 'Tradition pack: the delivered task is listed');
+      want(c, /Read the source/, 'Tradition pack: the task has its source link');
+      largestText(c, 'tradition-pack', 'TEST tradition task', toPack);
 
       // 3. Printable Packet PDF: export via "Print or send ›", verify %PDF- on disk & iOS Share Sheet opens and closes.
       c.ui.tab(TAB_MORE);

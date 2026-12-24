@@ -116,18 +116,6 @@
   },
   "runs": [
     {
-      "at": "2026-11-14",
-      "outcome": "QUEUE_EMPTY",
-      "refreshed": 0,
-      "queued": 0
-    },
-    {
-      "at": "2026-11-15",
-      "outcome": "QUEUE_EMPTY",
-      "refreshed": 0,
-      "queued": 0
-    },
-    {
       "at": "2026-11-16",
       "outcome": "QUEUE_EMPTY",
       "refreshed": 0,
@@ -294,7 +282,19 @@
       "outcome": "NONE_PASSED_GUARDS",
       "refreshed": 0,
       "queued": 0
+    },
+    {
+      "at": "2026-12-23",
+      "outcome": "NONE_PASSED_GUARDS",
+      "refreshed": 0,
+      "queued": 0
+    },
+    {
+      "at": "2026-12-24",
+      "outcome": "NONE_PASSED_GUARDS",
+      "refreshed": 0,
+      "queued": 0
     }
   ],
-  "updated_at": "2026-12-22"
+  "updated_at": "2026-12-24"
 }

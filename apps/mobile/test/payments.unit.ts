@@ -63,7 +63,7 @@ test('payment loading ends failed or stalled refreshes and ignores late storage 
   let finish!: (value: typeof state) => void;
   const stalled = new Promise<typeof state>(resolve => { finish = resolve; });
   let applied = false;
-  const result = loadPayments(() => stalled, 5).then(value => { applied = true; return value; });
+  const result = loadPayments(() => stalled, [5, 5]).then(value => { applied = true; return value; });
   await assert.rejects(result, /READ_TIMEOUT/);
   finish(state);
   await assert.rejects(result, /READ_TIMEOUT/);

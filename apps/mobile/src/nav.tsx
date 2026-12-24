@@ -13,13 +13,17 @@ export function goBack(route: string) {
   else router.replace((s.back ?? HOME) as Href);
 }
 
+// The iPhone's header pill does not grow, so words that grow are cut in half inside it. Its words
+// keep their size there, as the tab names do (React Navigation turns scaling off for those).
+const HEADER_WORDS_SCALE = Platform.OS !== 'ios';
+
 export function BackButton({ route }: { route: string }) {
   const s = byRoute(route);
   if (!s.back) return null;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => goBack(route)} hitSlop={8}
       style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingRight: 12 }}>
-      <Text style={[type.button, { color: color.blue }]}>← Back</Text>
+      <Text allowFontScaling={HEADER_WORDS_SCALE} style={[type.button, { color: color.blue }]}>← Back</Text>
     </Pressable>
   );
 }
@@ -28,7 +32,7 @@ export function CloseButton({ route }: { route: string }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={() => goBack(route)} hitSlop={8}
       style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingRight: 12 }}>
-      <Text style={[type.button, { color: color.midnight }]}>✕ Close</Text>
+      <Text allowFontScaling={HEADER_WORDS_SCALE} style={[type.button, { color: color.midnight }]}>✕ Close</Text>
     </Pressable>
   );
 }

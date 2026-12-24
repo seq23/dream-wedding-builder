@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Linking, Platform, Pressable, Text, View } from 'react-native';
 import { TypingBox, flushFields, useTypedState } from '../../../src/TypingBox';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -10,7 +10,7 @@ import { downloadStore, EXTRA_DOWNLOAD_MESSAGE } from '../../../src/billing/down
 import { dateStore } from '../../../src/weddingDate';
 import { sharingChanged } from '../../../src/sharing/runtime';
 import { PlannedScreen } from '../../../src/ui';
-import { buyButtonLabel, initialChoice, offersFor, OFFER_DETAIL, OFFER_TAG, PRICE_PROMISE, type ProductId } from '../../../src/billing/offers';
+import { buyButtonLabel, compareLine, initialChoice, offersFor, priceLine, storeIsAway, OFFER_DETAIL, OFFER_TAG, PRICE_PROMISE, PRICE_WAIT_MS, type ProductId } from '../../../src/billing/offers';
 import type { StoreProduct } from '../../../src/billing/provider';
 import { purchases } from '../../../src/billing/current';
 import { defaultEventName, eventNameStore } from '../../../src/billing/eventName';
@@ -19,8 +19,8 @@ import { offerEntitlementsFor, unusedNewEvents } from '../../../src/billing/even
 import { newEventDate } from '../../../src/billing/newEvent';
 import { phoneSharing } from '../../../src/sharing/runtime';
 import { syncReminders } from '../../../src/localReminders';
-import { color, type, space, radius } from '../../../src/theme';
-import { PREVIEW, PREVIEW_NOTE, STORE_AWAY } from '../../../src/build';
+import { color, type, font, space, radius } from '../../../src/theme';
+import { PREVIEW, PREVIEW_NOTE, RESTORE_AWAY, STORE_AWAY } from '../../../src/build';
 import { PRODUCTS, OFFER_NAME } from '../../../src/billing/offers';
 import { fullPlanLines } from '../../../src/sharingSwitch';
 import { REVIEW_BUTTON, REVIEW_LINK, REVIEW_MESSAGES, redeemReviewCode, reviewCodeAllowed, reviewWindowOpen } from '../../../src/billing/review';
@@ -30,6 +30,8 @@ export default function FullPlan() {
   const { newEvent: requestedNewEvent, date: requestedDate } = useLocalSearchParams<{ newEvent?: string; date?: string }>();
   const newEvent = requestedNewEvent === '1';
   const [products, setProducts] = useState<StoreProduct[]>([]);
+  const [pricesFailed, setPricesFailed] = useState(false);
+  const offering = useRef('default');
   const [offers, setOffers] = useState<ProductId[]>([]);
   const [selected, setSelected] = useState<ProductId>();
   const [name, setName, nameNow] = useTypedState('');
@@ -51,9 +53,16 @@ export default function FullPlan() {
   const [webExpanded, setWebExpanded] = useState(false);
   const [webNote, setWebNote] = useState('');
   const [webCode, setWebCode, webCodeNow] = useTypedState('');
+  // Prices only: asked on open, after a purchase and by Try again. No answer in PRICE_WAIT_MS is "the store is away".
+  async function loadPrices(isActive = () => true) {
+    setPricesFailed(false); setProducts([]);
+    const catalog = await checkoutCatalog(purchases, offering.current, PRICE_WAIT_MS);
+    if (!isActive()) return;
+    setProducts(catalog.products); setPricesFailed(!catalog.products.length);
+  }
   useFocusEffect(useCallback(() => {
     let active = true;
-    setLoaded(false); setProducts([]); setError(''); setMessage(''); setReviewWindow(false); setWebWindow(false); setWebNote('');
+    setLoaded(false); setProducts([]); setPricesFailed(false); setError(''); setMessage(''); setReviewWindow(false); setWebWindow(false); setWebNote('');
     const timeout = setTimeout(() => {
       active = false;
       setError('Your event took too long to load. Close this screen and try again.');
@@ -69,15 +78,14 @@ export default function FullPlan() {
         if (webCodeAllowed(Platform.OS, purchases.available, draft.locked, newEvent)) void webCodeOpen().then(open => { if (active) setWebWindow(open); });
         if (ledger.purchasedExtras?.some(extra => !ledger.extras.includes(extra))) setMessage(EXTRA_DOWNLOAD_MESSAGE);
         // Event details are ready: Restore does not depend on store prices.
-        const catalog = await checkoutCatalog(purchases, next[0] === 'dw_new_event' ? 'new_event' : event?.fullPlan ? 'after_unlock' : 'default');
-        if (!active) return;
-        setProducts(catalog.products);
-        if (catalog.error) setError(catalog.error);
+        offering.current = next[0] === 'dw_new_event' ? 'new_event' : event?.fullPlan ? 'after_unlock' : 'default';
+        await loadPrices(() => active);
       }).catch(() => { clearTimeout(timeout); if (active) setError('Could not read your event. Close this screen and try again.'); });
     return () => { active = false; clearTimeout(timeout); };
   }, [newEvent]));
   async function transact(kind: 'buy' | 'restore' | 'review' | 'web' = 'buy') {
     const restore = kind !== 'buy';
+    if (kind === 'restore' && !purchases.available) { setMessage(''); setError(RESTORE_AWAY); return; }
     setSaving(true); setBuying(!restore); setError(''); setMessage(''); setReviewNote(''); setWebNote('');
     try {
       // The name box hands up its last letters before the store sheet reads it.
@@ -130,9 +138,8 @@ export default function FullPlan() {
       if (event) setName(event.name);
       setOffers(offersFor(offerEntitlementsFor(ledger, event?.id ?? '')));
       setSelected(undefined);
-      setProducts([]);
-      try { setProducts(await checkoutRead(() => purchases.products('after_unlock'))); }
-      catch { setMessage('Your full plan is saved. Reopen this screen to load store prices for extras.'); }
+      offering.current = 'after_unlock';
+      await loadPrices();
     } catch (e) {
       const text = e instanceof Error ? e.message : 'Could not check your purchase. Restore and try again.';
       // A review-code message sits right under "Use this code", like a buying message under the buy button.
@@ -143,6 +150,7 @@ export default function FullPlan() {
   // An event already paid for and not started needs no store price: it is not charged again.
   const prepaid = selected === 'dw_new_event' && paidUnused > 0;
   const canBuy = purchases.available && loaded && !saving && !!selected && offers.includes(selected) && (prepaid || products.some(p => p.id === selected));
+  const away = storeIsAway({ available: purchases.available, preview: PREVIEW, failed: pricesFailed, offers: offers.length });
   async function saveName() {
     setSaving(true); setError(''); setMessage('');
     try {
@@ -157,12 +165,16 @@ export default function FullPlan() {
     finally { setSaving(false); }
   }
   return <PlannedScreen route="/more/full-plan">
-    <Text accessibilityRole="header" style={type.title}>{newEvent ? 'A new wedding event' : 'What the full plan adds'}</Text>
+    <Text accessibilityRole="header" style={type.title}>{newEvent ? 'A new wedding event' : 'The planner’s whole system, without the planner’s fee'}</Text>
     <Text style={type.body}>{PRICE_PROMISE}</Text>
     <View style={{ gap: space[2] }}>
       {fullPlanLines().map(line => <Text key={line} style={type.body}>• {line}</Text>)}
     </View>
-    {!purchases.available ? <Text accessibilityRole="status" style={type.sub}>{PREVIEW ? PREVIEW_NOTE : STORE_AWAY}</Text> : null}
+    {PREVIEW && !purchases.available ? <Text accessibilityRole="status" style={type.sub}>{PREVIEW_NOTE}</Text> : null}
+    {away ? <View>
+      <Text accessibilityRole="status" style={type.sub}>{STORE_AWAY}</Text>
+      <Pressable accessibilityRole="button" onPress={() => { void loadPrices(); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>Try again</Text></Pressable>
+    </View> : null}
     {newEvent ? <Text style={type.body}>A new event is a new full plan, paid once, with its own name and date. Everything you have ticked and added stays on this phone.</Text> : null}
     {newEvent && paidUnused > 0 ? <Text accessibilityRole="status" style={type.body}>You have already paid for this event. Starting it costs nothing more.</Text> : null}
     {loaded ? <View style={{ gap: space[2] }}>
@@ -172,20 +184,21 @@ export default function FullPlan() {
       {name.trim() ? <Pressable accessibilityRole="button" disabled={saving} onPress={() => { void saveName(); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{locked ? 'Save the new name ›' : 'Save this name ›'}</Text></Pressable> : null}
     </View> : null}
     {message ? <Text accessibilityRole="status" style={type.sub}>{message}</Text> : null}
-    {offers.map(id => <Pressable key={id} accessibilityRole="radio" aria-checked={selected === id} onPress={() => setSelected(id)}
+    {offers.map(id => { const offer = { price: products.find(p => p.id === id)?.price, paid: id === 'dw_new_event' && paidUnused > 0, preview: PREVIEW, away, usd: PRODUCTS[id].priceUsd }; const price = priceLine(offer); const compare = compareLine(id, offer); return <Pressable key={id} accessibilityRole="radio" aria-checked={selected === id} onPress={() => setSelected(id)}
       style={{ minHeight: 64, padding: space[3], borderRadius: radius.md, borderWidth: selected === id ? 2 : 1, borderColor: selected === id ? color.blue : color.rule, gap: space[1] }}>
       {OFFER_TAG[id] ? <Text style={[type.label, { color: color.blue }]}>{OFFER_TAG[id]}</Text> : null}
       <Text style={type.button}>{OFFER_NAME[id]}</Text>
       <Text style={type.sub}>{OFFER_DETAIL[id]}</Text>
-      <Text style={type.sub}>{id === 'dw_new_event' && paidUnused > 0 ? 'Already paid' : products.find(p => p.id === id)?.price ?? (PREVIEW ? `$${PRODUCTS[id].priceUsd.toFixed(2)}, paid once` : 'Loading the price…')}</Text>
-    </Pressable>)}
+      {price ? <Text style={[type.sub, { fontFamily: font.sansBold }]}>{price}</Text> : null}
+      {compare ? <Text style={type.sub}>{compare}</Text> : null}
+    </Pressable>; })}
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: !canBuy }} disabled={!canBuy} onPress={() => { void transact(); }}
       style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center', backgroundColor: color.blue, borderRadius: radius.md, opacity: canBuy ? 1 : 0.5 }}>
-      <Text style={[type.button, { color: color.onBlue }]}>{buyButtonLabel({ available: purchases.available, preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' })}</Text>
+      <Text style={[type.button, { color: color.onBlue }]}>{buyButtonLabel({ available: purchases.available && (!away || prepaid), preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' })}</Text>
     </Pressable>
     {/* Any message about buying sits right under the button she tapped, never scrolled away. */}
     {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
-    {purchases.available ? <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || !loaded }} disabled={saving || !loaded} onPress={() => { void transact('restore'); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>I already bought this: restore it ›</Text></Pressable> : null}
+    {!PREVIEW ? <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || !loaded }} disabled={saving || !loaded} onPress={() => { void transact('restore'); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>I already bought this: restore it ›</Text></Pressable> : null}
     {reviewWindow && !locked ? (reviewExpanded ? <View style={{ gap: space[2] }}>
       <Text style={type.subhead}>App review code</Text>
       <TypingBox accessibilityLabel="App review code" placeholder="10 digits" placeholderTextColor={color.midnightMuted} keyboardType="number-pad" maxLength={10}

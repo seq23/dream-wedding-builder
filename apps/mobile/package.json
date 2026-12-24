@@ -8,7 +8,7 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.unit.ts",
+    "test": "tsx --experimental-sqlite --test test/*.unit.ts",
     "check": "npm run typecheck && npm test",
     "icons": "node scripts/make-icons.mjs",
     "bundle": "expo export --platform ios --platform android",
@@ -58,6 +58,7 @@
     "glob": "^14.0.6",
     "minimatch": "^11.0.8",
     "node-forge": "^1.4.4",
+    "plist": "^5.0.1",
     "terser": "^5.51.3",
     "ws@7": "^7.5.14",
     "ws@8": "^8.23.0"

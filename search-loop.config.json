@@ -2,7 +2,7 @@
   "schema": "search-loop-config-v1",
   "site": "weddingplannerfree.com",
   "base_url": "https://weddingplannerfree.com",
-  "site_name": "Wedding Checklist PDF",
+  "site_name": "Wedding Planner Free",
   "publisher": {
     "name": "Dream Wedding Builder",
     "url": "https://weddingplannerfree.com/"
@@ -43,7 +43,7 @@
     "priority_topics": 7
   },
   "action": {
-    "label": "Open the free wedding planner (free with your email)",
+    "label": "Open the free wedding planner (no account needed)",
     "url": "https://weddingplannerfree.com/free-wedding-planner"
   },
   "allowed_link_targets": [
@@ -92,8 +92,8 @@
       "width": 1200,
       "height": 630
     },
-    "header_html": "<header class=\"site-header\"><script type=\"application/ld+json\" data-entity=\"data/seo/entity.json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://weddingplannerfree.com/#organization\",\"name\":\"Dream Wedding Builder\",\"url\":\"https://weddingplannerfree.com/\",\"logo\":\"https://weddingplannerfree.com/icon-512.png\",\"description\":\"Dream Wedding Builder publishes wedding planning guides and editable planning files across four single-purpose sites: a checklist, a budget spreadsheet, a seating chart and a timeline.\",\"sameAs\":[\"https://www.pinterest.com/weddingchecklistpdf/\",\"https://www.instagram.com/dreamweddingbuilder/\",\"https://www.tiktok.com/@dreamweddingbuilder\"]},{\"@type\":\"Organization\",\"@id\":\"https://weddingplannerfree.com/#site\",\"name\":\"Wedding Checklist PDF\",\"url\":\"https://weddingplannerfree.com/\",\"logo\":\"https://weddingplannerfree.com/icon-512.png\",\"description\":\"Wedding Checklist PDF publishes wedding planning checklist guides and sells a $9 editable checklist with a 13-page printable packet.\",\"parentOrganization\":{\"@id\":\"https://weddingplannerfree.com/#organization\"}}]}</script><a class=\"brand\" href=\"https://weddingplannerfree.com/\">Wedding Checklist PDF</a><nav aria-label=\"Primary\"><a href=\"https://weddingplannerfree.com/questions\">Planning questions</a><a href=\"https://weddingplannerfree.com/guides\">Guides</a><a href=\"https://weddingplannerfree.com/shop\">Shop</a><a href=\"https://weddingplannerfree.com/about\">About</a></nav></header>",
-    "footer_html": "<footer class=\"site-footer\"><p>By <a href=\"https://weddingplannerfree.com/about\" rel=\"author\">Dream Wedding Builder</a>, a Spry Labs company. Planning guidance only; every wedding, venue and contract differs.</p><p><a href=\"https://weddingplannerfree.com/about\">About</a> · <a href=\"https://weddingplannerfree.com/questions\">All planning questions</a> · <a href=\"https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet\">Budget spreadsheet</a> · <a href=\"https://weddingtimelinetemplate.com/wedding-timeline-template\">Timeline template</a> · <a href=\"https://weddingseatingchartmaker.com/wedding-seating-chart\">Seating chart maker</a></p></footer>"
+    "header_html": "<header class=\"site-header\"><script type=\"application/ld+json\" data-entity=\"data/seo/entity.json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://weddingplannerfree.com/#organization\",\"name\":\"Dream Wedding Builder\",\"url\":\"https://weddingplannerfree.com/\",\"logo\":\"https://weddingplannerfree.com/icon-512.png\",\"description\":\"Dream Wedding Builder publishes wedding planning guides and editable planning files across four single-purpose sites: a checklist, a budget spreadsheet, a seating chart and a timeline.\",\"sameAs\":[\"https://www.pinterest.com/weddingchecklistpdf/\",\"https://www.instagram.com/dreamweddingbuilder/\",\"https://www.tiktok.com/@dreamweddingbuilder\"]},{\"@type\":\"Organization\",\"@id\":\"https://weddingplannerfree.com/#site\",\"name\":\"Wedding Planner Free\",\"url\":\"https://weddingplannerfree.com/\",\"logo\":\"https://weddingplannerfree.com/icon-512.png\",\"description\":\"Wedding Planner Free publishes wedding planning checklist guides and sells a $9 editable checklist with a 13-page printable packet.\",\"parentOrganization\":{\"@id\":\"https://weddingplannerfree.com/#organization\"}}]}</script><a class=\"brand\" href=\"https://weddingplannerfree.com/\">Wedding Planner Free</a><nav aria-label=\"Primary\"><a href=\"https://weddingplannerfree.com/questions\">Planning questions</a><a href=\"https://weddingplannerfree.com/guides\">Guides</a><a href=\"https://weddingplannerfree.com/shop\">Shop</a><a href=\"https://weddingplannerfree.com/about\">About</a></nav></header>",
+    "footer_html": "<footer class=\"site-footer\"><p>By <a href=\"https://weddingplannerfree.com/about\" rel=\"author\">Dream Wedding Builder</a>, a Spry Labs company. Planning guidance only; every wedding, venue and contract differs.</p><p><a href=\"https://weddingplannerfree.com/about\">About</a> · <a href=\"https://weddingplannerfree.com/questions\">All planning questions</a> · <a href=\"https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet\" rel=\"nofollow\">Budget spreadsheet</a> · <a href=\"https://weddingtimelinetemplate.com/wedding-timeline-template\" rel=\"nofollow\">Timeline template</a> · <a href=\"https://weddingseatingchartmaker.com/wedding-seating-chart\" rel=\"nofollow\">Seating chart maker</a></p></footer>"
   },
   "related": {
     "max_pages_per_new_page": 2,
@@ -252,6 +252,15 @@
       ]
     }
   ],
+  "gate": {
+    "banned_patterns": [
+      "\\bfree\\b(?:\\s+(?!general\\b)[\\w-]+){0,4}\\s+pdf\\b",
+      "\\bdownloadable\\b",
+      "\\bfree\\s+(?:to\\s+)?download\\b",
+      "\\bfree\\b(?:\\s+(?!general\\b)[\\w-]+){0,5}\\s+printable\\b",
+      "\\bfree\\s+printable\\b[^.]{0,60}\\btimeline\\b"
+    ]
+  },
   "product": {
     "name": "Dream Wedding Builder",
     "checked_at": "2026-11-27 from https://weddingplannerfree.com/free-wedding-planner, the pricing links on the site and the spry brain (13 Nov blend)",
@@ -269,7 +278,8 @@
       "Dream Wedding has no app in the App Store or Google Play today.",
       "Dream Wedding is not a vendor marketplace: it does not book vendors, show vendor prices or availability, or send vendor ads.",
       "Dream Wedding is not a wedding website builder or a gift registry.",
-      "Dream Wedding has no monthly subscription."
+      "Dream Wedding has no monthly subscription.",
+      "Dream Wedding has no free PDF and no free file: the Wedding Checklist PDF costs $9. Free are the online planner and a short general checklist you can print from your browser at /printable-wedding-checklist."
     ],
     "sources": [
       {

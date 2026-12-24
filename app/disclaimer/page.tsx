@@ -3,6 +3,7 @@ import { seoMetadata } from '@/lib/seo';
 import { PARENT_HOST } from '@/lib/site-config';
 import { disclaimers } from '@/data/disclaimers';
 import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
+import { SiteA } from '@/components/SiteLink';
 
 // One section per legal trip wire for the website, the three tool sites and the app
 // (the defense record, 13 Nov 2026). Each line says what the software does today; the
@@ -102,9 +103,9 @@ export default function Disclaimer() {
 
       <p className="mt-10 leading-7 text-charcoal/70">These boundaries apply to the free planning tools and to every paid product and the app alike. The paid files are organisational structure — checklists, budget lines, schedules, guest records and kits — not quotes, contracts, or professional advice: <Link className="underline underline-offset-4" href="/shop">see what each wedding tool contains</Link>.</p>
       <p className="mt-6 text-sm leading-6 text-midnight-muted">
-        See also the <a className="underline underline-offset-4" href="https://weddingplannerfree.com/terms">terms of use</a>, the{' '}
-        <a className="underline underline-offset-4" href="https://weddingplannerfree.com/privacy">privacy policy</a> and the{' '}
-        <a className="underline underline-offset-4" href="https://weddingplannerfree.com/refund-policy">refund policy</a>.
+        See also the <SiteA className="underline underline-offset-4" href="https://weddingplannerfree.com/terms">terms of use</SiteA>, the{' '}
+        <SiteA className="underline underline-offset-4" href="https://weddingplannerfree.com/privacy">privacy policy</SiteA> and the{' '}
+        <SiteA className="underline underline-offset-4" href="https://weddingplannerfree.com/refund-policy">refund policy</SiteA>.
       </p>
       <p className="mt-4 text-sm leading-6 text-midnight-muted">Dream Wedding is made by {LEGAL_ENTITY_FIRST_MENTION}. Mail: {LEGAL_CONTACT}</p>
     </article>

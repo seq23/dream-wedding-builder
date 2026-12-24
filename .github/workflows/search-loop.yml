@@ -2,7 +2,7 @@ name: Search Loop
 
 # The shared search growth engine (seq23/search-loop, pinned exactly @v1.22.0: the shared model plan picks the free model), owner ruling 1 Nov 2026:
 # find easy wedding-planning searches weekly, publish one gated page per search
-# daily as public/questions/<slug>.html (served at weddingplannerfree.com/questions/<slug>),
+# on the publishing days as public/questions/<slug>.html (served at weddingplannerfree.com/questions/<slug>),
 # check every page at 2/4/8 weeks and 90 days, strengthen / undo / merge, and
 # upload the weekly report artifact "search-loop-week". One config covers all four
 # wedding domains (search-loop.config.json). New pages publish straight away and are
@@ -10,8 +10,15 @@ name: Search Loop
 # the refresh lane in full-safe-autonomy.yml keeps working the old guides.
 # Global throttle: gh variable set SEARCH_LOOP_MODE --body slow -R seq23/search-loop
 on:
+  # AT MOST 3 NEW PAGES A WEEK ACROSS THE FOUR DOMAINS (owner ruling 23 Dec 2026: "approve the other 5 of 7
+  # things in the plan"). The engine has no weekly cap, only max_per_day (1), so the week is capped here:
+  # it publishes on 2 days and only checks on the other 5. The third page of the week belongs to the
+  # authority lane (data/cadence/policy.json new_pages_per_week: 1, full-safe-autonomy.yml).
+  # Held by tests/unit/search-loop-pace.test.ts. Way back: one daily "11 6 * * *" entry, stage 'auto'.
   schedule:
-    - cron: "11 6 * * *"  # America/Chicago, all year
+    - cron: "11 6 * * 1,4"  # Monday and Thursday: may publish (America/Chicago, all year)
+      timezone: America/Chicago
+    - cron: "11 6 * * 0,2,3,5,6"  # the other days: check the pages that exist, never publish
       timezone: America/Chicago
   # A change to the engine's config or routing is checked on the PR (search-loop v1.12.0
   # stage validate: config + model-routing checks only, no network, no model call; peace-be-still
@@ -25,7 +32,7 @@ on:
       stage:
         description: "auto | find | build | check"
         required: false
-        default: auto
+        default: check
         type: string
 
 permissions:
@@ -37,11 +44,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # However a run is started (schedule, hand start, re-run), it may not pass the week's 2 search pages.
+  week:
+    runs-on: ubuntu-latest
+    outputs:
+      stage: ${{ steps.cap.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # a re-run keeps its old commit, so count on today's default branch; a pull request reads its own
+          ref: ${{ github.event_name != 'pull_request' && github.event.repository.default_branch || '' }}
+      - id: cap
+        env:
+          WANTED: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || (github.event.schedule == '11 6 * * 1,4' && 'auto') || 'check' }}
+        run: |
+          stage="$(node scripts/seo/search_loop_week_cap.mjs "$WANTED")"
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
   search-loop:
+    needs: week
     uses: seq23/search-loop/.github/workflows/search-loop.yml@v1.22.0
     with:
       engine_ref: v1.22.0
-      stage: ${{ github.event_name == 'pull_request' && 'validate' || inputs.stage || 'auto' }}
+      stage: ${{ needs.week.outputs.stage }}
       commit_command: bash .github/scripts/search_loop_commit.sh
       gsc_site_secret: GSC_SITE_URL_CHECKLIST
     secrets:

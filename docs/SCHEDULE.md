@@ -11,7 +11,7 @@ schedule); see the notes below for what moved.
 | Entity Backlink Watch | `entity-backlink-watch.yml` | Thu 07:40 CT | `40 7 * * 4` |
 | Full Safe Autonomy | `full-safe-autonomy.yml` | every day 05:17 CT | `17 5 * * *` |
 | Pinterest drip (daily questions + refill; metrics on Saturdays) | `pinterest-drip.yml` | daily 07:20 CT | `20 7 * * *` |
-| Search Loop (shared engine, /questions/ pages) | `search-loop.yml` | every day 06:11 CT | `11 6 * * *` |
+| Search Loop (shared engine, /questions/ pages) | `search-loop.yml` | Mon and Thu 06:11 CT may publish; the other days 06:11 CT only check | `11 6 * * 1,4` and `11 6 * * 0,2,3,5,6` |
 | Search Intelligence - Observe Diagnose Repair Retest | `search-intelligence.yml` | every day 06:41 CT | `41 6 * * *` |
 | Bounded Self-Healing | `self-heal.yml` | Wed 10:10 CT | `10 10 * * 3` |
 | Spry Labs weekly summary | `spry-weekly-summary.yml` | Wed 07:53 CT | `53 7 * * 3` |
@@ -34,3 +34,4 @@ schedule); see the notes below for what moved.
   Dream Wedding's week to the 08:15 "Spry Labs weekly" email from Boss OS. No email from this repo.
 - Search Loop joined every day 06:11 CT (1 Nov 2026): the shared engine seq23/search-loop finds, publishes and checks
   /questions/ pages on weddingplannerfree.com, between Full Safe Autonomy (05:17) and Search Intelligence (06:41).
+- Search Loop slowed (owner ruling, 23 Dec 2026): at most 3 new pages a week across the four wedding domains. The search loop may publish on Monday and Thursday (1 page a day) and only checks on the other days; a hand start or re-run turns into a check once the week (Monday to Sunday, Central) has 2 search pages (`scripts/seo/search_loop_week_cap.mjs`). The third page is the authority lane's.

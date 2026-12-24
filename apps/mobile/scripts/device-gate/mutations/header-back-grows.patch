@@ -1,0 +1,15 @@
+# check: ai-draft-report
+# breaks: the header Back label grows with the system text size and is cut in its pill
+diff --git a/apps/mobile/src/nav.tsx b/apps/mobile/src/nav.tsx
+index 43eab6f0..9277d62c 100644
+--- a/apps/mobile/src/nav.tsx
++++ b/apps/mobile/src/nav.tsx
+@@ -15,7 +15,7 @@ export function goBack(route: string) {
+ 
+ // The iPhone's header pill does not grow, so words that grow are cut in half inside it. Its words
+ // keep their size there, as the tab names do (React Navigation turns scaling off for those).
+-const HEADER_WORDS_SCALE = Platform.OS !== 'ios';
++const HEADER_WORDS_SCALE = true;
+ 
+ export function BackButton({ route }: { route: string }) {
+   const s = byRoute(route);

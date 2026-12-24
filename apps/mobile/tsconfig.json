@@ -14,6 +14,9 @@
       "@/lib/*": [
         "../../lib/*"
       ],
+      "@/product-builds/*": [
+        "../../product-builds/*"
+      ],
       "@/data/*": [
         "../../data/*"
       ]

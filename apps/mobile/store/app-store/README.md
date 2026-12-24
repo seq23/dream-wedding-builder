@@ -27,3 +27,14 @@ plan ("Your wedding checklist, dated to your day."), 2 the Payments tab ("Your w
 screens are the same real screens, cut from the old 1-5 and framed again by `scripts/store-shots/compose.mjs` with these
 captions. Google Play's phone-1..8 are now the App Store shots 1, 2, 3, 4, 6, 7, 9 and 10 scaled to 1080 wide and cut to
 1920 tall, so both stores lead with the same three.
+
+## Shots 8, 9 and 10 with no price on screen (24 Dec 2026)
+
+A price inside a screenshot is refused by App Store guideline 2.3.7, so these three (and Play phone-7 and phone-8, made
+from 9 and 10) were taken again with no amount on screen. Nothing is edited out of a picture. 8 and 9 come from a web
+build without the preview flag, where no store answers and the app prints "paid once" with no figure; on a phone where
+the store answers, those lines also carry the price. 10 is the offer screen at 360 CSS wide, where the price sits below
+the fold. 8 is the traditions screen as it is before buying, so it shows the free examples and no sources; the sources
+show once the full plan is bought. The way to take them, and the check that refuses a price, are at the
+top of `scripts/store-shots/capture.mjs`. The `play` board in `storyboard.json` is the older mapping: Play phone-7 and
+phone-8 are App Store 9 and 10 scaled to 1080 wide and cut to 1920 tall, as above.

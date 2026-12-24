@@ -48,4 +48,7 @@ test('every file a paid product names is in the archive it delivers', () => {
   assert.deepEqual(unbacked('dw_printables_topup', 'Files to print: checklist PDF, guest RSVP tracker'), ['guest RSVP tracker']);
   assert.deepEqual(unbacked('dw_printables_topup', 'a contact list'), ['a contact list']);
   assert.deepEqual(unbacked('dw_day_of_kit', 'venue comparison'), ['venue comparison']);
+  // The handoff sheet is listed for the day-of kit alone.
+  assert.deepEqual(unbacked('dw_day_of_kit', 'a handoff sheet'), []);
+  assert.deepEqual(unbacked('dw_printables_topup', 'a handoff sheet'), ['a handoff sheet']);
 });

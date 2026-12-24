@@ -35,7 +35,7 @@ export type LimitDB = {
   prepare(sql: string): { bind(...v: unknown[]): { run(): Promise<unknown>; first(): Promise<Row | null> }; run(): Promise<unknown> };
 };
 
-async function sha256(value: string): Promise<string> {
+export async function sha256(value: string): Promise<string> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }

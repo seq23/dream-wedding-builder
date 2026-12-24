@@ -43,12 +43,14 @@ The scheduled GitHub workflow uses the already-supported GSC service-account sec
 
 ## Shared search engine (/questions/), from 1 Nov 2026
 
-Owner ruling 1 Nov 2026: the shared engine `seq23/search-loop` (pinned `@v1`) runs here daily
-(`.github/workflows/search-loop.yml`, 06:11 CT). One config, `search-loop.config.json`, covers all
+Owner ruling 1 Nov 2026: the shared engine `seq23/search-loop` runs here daily
+(`.github/workflows/search-loop.yml`, 06:11 CT). Since 23 Dec 2026 (her ruling: at most 3 new pages a
+week) it may publish only on Monday and Thursday and only checks existing pages on the other days; the
+week's third page is the authority lane's. One config, `search-loop.config.json`, covers all
 four domains: pages are static files `public/questions/<slug>.html`, canonical on
 weddingplannerfree.com at `/questions/<slug>`, and may link to any of the four hosts. Every page
 ends in the one action, the Wedding Checklist PDF checkout (`/products/checklist-pdf#look-inside`).
-Pace starts at 10/day (+5/week while most are indexed, cap 30); no approval step; no health gate.
+One new page per publishing day at most (`cap.max_per_day`); no approval step; no health gate.
 
 - **Linked, never orphaned:** the `/questions` hub (`app/questions/page.tsx`) lists every live page
   from the engine's ledger `data/search-loop/pages.json`, and is linked from every page's footer;

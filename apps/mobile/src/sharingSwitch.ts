@@ -6,7 +6,7 @@ export const SHARING = process.env.EXPO_PUBLIC_DW_SHARING === '1';
 
 /** What the full plan adds, as listed on the full-plan (paywall) screen. */
 export function fullPlanLines(sharing: boolean = SHARING): string[] {
-  const lines = ['Payments and the final-payment schedule', 'Your wedding-week sheet, with who to call', 'The printable hand-over packet with payments and contacts', 'Every tradition pack', 'Reminders for your dated tasks'];
+  const lines = ['Every payment with its due date, and the total still owed', 'Your wedding-week sheet: who to call and the payment envelopes', 'A printable hand-over packet, with payments and contacts for whoever helps', 'Every tradition pack', 'A 9:00 reminder the morning each set of tasks begins'];
   return sharing ? [...lines, 'A second phone for your partner'] : lines;
 }
 

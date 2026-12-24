@@ -22,7 +22,7 @@
     ],
     "dw_day_of_kit": [
       "Run sheet, contact list and day-of checklists",
-      "The Day-of kit adds the day's run sheet to print."
+      "The Day-of kit adds the day's run sheet and a handoff sheet to print."
     ]
   },
   "promises": {
@@ -117,6 +117,12 @@
           "DWB-DAYOF-001_v1.0.0.pdf",
           "DWB-DAYOF-001_v1.0.0.xlsx"
         ]
+      },
+      {
+        "says": "handoff sheet",
+        "files": [
+          "DWB-HANDOFF-001_v1.0.0.pdf"
+        ]
       }
     ]
   },
@@ -189,9 +195,9 @@
       ]
     },
     "day_of_kit": {
-      "key": "app/day-of-kit-v2.zip",
-      "bytes": 44435,
-      "sha256": "8c2cee6185410403fac360cb3a762e703177e5fb39d600d56592648d1656699c",
+      "key": "app/day-of-kit-v3.zip",
+      "bytes": 44176,
+      "sha256": "3c9fa2219d1f666d5c8f7c4c9fe4ae8f301e336b18969e187064520fa0c5658d",
       "files": [
         {
           "name": "DWB-TIMELINE-001_starter_v2.0.0.csv",
@@ -220,8 +226,8 @@
         },
         {
           "name": "DWB-HANDOFF-001_v1.0.0.pdf",
-          "bytes": 18089,
-          "sha256": "6685bce4320ecaf441a67dfe16c178adac08ef1d4dda47540fa78173ffcbde00"
+          "bytes": 17774,
+          "sha256": "0a79094c3cb54f93c1824e61a26763111db5ae74feb7736d7cb7312ce89a6219"
         }
       ]
     }

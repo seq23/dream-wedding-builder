@@ -5,7 +5,9 @@ Manual: needs reportlab. Writes $DW_PRODUCTS_DIR/product-builds/releases/DWB-HAN
 prints must match download_manifest.json and book_kits.json. Then `npm run release:package` makes
 products/day-of-handoff-pack/current.zip the same way as every other product.
 The PDF is a paid product: it is never committed. Example names in it are invented.
-Usage: python scripts/products/build_handoff_pack.py
+Usage: python scripts/products/build_handoff_pack.py         the website's PDF
+       python scripts/products/build_handoff_pack.py --app   the app's PDF, in product-builds/app
+The app buyer has no order email and no share link, so the app's copy tells them to print and hand out pages.
 """
 import hashlib, os, sys
 from pathlib import Path
@@ -26,6 +28,8 @@ IVORY = Color(250 / 255, 247 / 255, 242 / 255)
 RULE = Color(0.78, 0.78, 0.82)
 SOFT = Color(0.42, 0.43, 0.5)
 TOTAL = 12
+LAST_WEB = "The handoff link and final checks"
+LAST_APP = "Copies and final checks"
 
 
 def header(c, n, kicker, title, intro=None):
@@ -114,7 +118,7 @@ def checks(c, y, items, x=M, size=10, gap=19):
     return y
 
 
-def build(path):
+def build(path, app=False):
     c = canvas.Canvas(str(path), pagesize=letter, invariant=1)  # same bytes on every build
     c.setTitle("The Day-of Handoff and Cue Pack")
     c.setAuthor("Wedding Planner Free")
@@ -130,7 +134,7 @@ def build(path):
     c.drawString(M, H - 205, "and Cue Pack")
     c.setFont("Helvetica", 15)
     c.drawString(M, H - 245, "Everything your coordinator, MC and DJ need,")
-    c.drawString(M, H - 265, "on paper and in one read-only link.")
+    c.drawString(M, H - 265, "on paper." if app else "on paper and in one read-only link.")
     c.setStrokeColor(Color(1, 1, 1))
     c.setFont("Helvetica-Bold", 11)
     y = H - 360
@@ -145,7 +149,7 @@ def build(path):
     # 2 How to use
     y = header(c, 2, "Start here", "How to use this pack", [
         "Fill it in at your final planning meeting, two to three weeks out. Print the final copy one week out.",
-        "Give each person only the pages they need. The handoff link (page 12) carries the same lists online."])
+        "Give each person only the pages they need." + ("" if app else " The handoff link (page 12) carries the same lists online.")])
     y = table(c, y, [("Page", .12), ("What it is", .44), ("Give it to", .44)], filled=[
         ("3", "Run of show", "Coordinator, MC, DJ, photographer"),
         ("4", "Contact sheet", "Coordinator, MC"),
@@ -155,7 +159,7 @@ def build(path):
         ("9", "Music: must play and do not play", "DJ or band"),
         ("10", "Say each name right", "MC, DJ, officiant"),
         ("11", "Emergency kit and backup plans", "Coordinator, one family point person"),
-        ("12", "The handoff link and final checks", "You"),
+        ("12", LAST_APP if app else LAST_WEB, "You"),
     ])
     y -= 26
     para(c, y, ["Three rules that keep the day calm:",
@@ -295,16 +299,22 @@ def build(path):
     table(c, y, [("If this happens", .34), ("Who handles it", .26), ("The plan", .4)], rows=6)
     c.showPage()
 
-    # 12 Link and final checks
-    y = header(c, 12, "For you", "The handoff link and final checks")
-    y = para(c, y, ["Your purchase includes the day-of handoff builder. Open it from the button in your order email.",
-                    "Fill in the run of show, contacts, names and music lists once, then press Make my share link.",
-                    "Send that link to your coordinator, MC and DJ. They open it on a phone with no account,",
-                    "and it reads exactly like these pages. To change something, edit and send a new link."], lead=16)
-    y -= 8
-    y = para(c, y, ["Anyone who has the link can read everything on it, including phone numbers.",
-                    "Send it only to the people who need it, by text or email, not on social media."],
-             font="Helvetica-Bold", size=10, color=BLUE, lead=15)
+    # 12 Copies (app) or the share link (web), then final checks
+    y = header(c, 12, "For you", LAST_APP if app else LAST_WEB)
+    if app:
+        y = para(c, y, ["Print this pack from your phone and fill it in by hand.",
+                        "Print three copies: coordinator, MC and DJ. Page 2 lists who gets which pages,",
+                        "and page 11 also goes to one family point person."], lead=16)
+        y -= 8
+    else:
+        y = para(c, y, ["Your purchase includes the day-of handoff builder. Open it from the button in your order email.",
+                        "Fill in the run of show, contacts, names and music lists once, then press Make my share link.",
+                        "Send that link to your coordinator, MC and DJ. They open it on a phone with no account,",
+                        "and it reads exactly like these pages. To change something, edit and send a new link."], lead=16)
+        y -= 8
+        y = para(c, y, ["Anyone who has the link can read everything on it, including phone numbers.",
+                        "Send it only to the people who need it, by text or email, not on social media."],
+                 font="Helvetica-Bold", size=10, color=BLUE, lead=15)
     y -= 18
     para(c, y, ["One week out"], font="Helvetica-Bold", size=12, color=BLUE)
     y = checks(c, y - 22, [
@@ -313,8 +323,8 @@ def build(path):
         "The MC has read every name out loud to you once",
         "The DJ has the cue sheet and both music lists",
         "Tip and payment envelopes are filled, sealed and labelled",
-        "Three printed copies: coordinator, MC, family point person",
-        "The handoff link is sent and each person has opened it",
+        "Printed copies for the coordinator, MC and DJ, and page 11 for your family point person" if app else "Three printed copies: coordinator, MC, family point person",
+        "Each person has their pages and has read them" if app else "The handoff link is sent and each person has opened it",
         "Your phone goes to someone else for the day"], gap=21)
     c.showPage()
     c.save()
@@ -325,8 +335,10 @@ def sha(p):
 
 
 if __name__ == "__main__":
-    REL.mkdir(parents=True, exist_ok=True)
-    pdf = REL / PDF_NAME
-    build(pdf)
+    app = "--app" in sys.argv[1:]
+    dest = OUT / "product-builds/app" if app else REL  # never over the website's file
+    dest.mkdir(parents=True, exist_ok=True)
+    pdf = dest / PDF_NAME
+    build(pdf, app)
     print(f"pdf {pdf} sha256={sha(pdf)}")
     sys.exit(0)

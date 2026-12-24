@@ -2,7 +2,7 @@ import { savedProgress } from '../../../src/savedProgress';
 import { sharingDetails } from '../../../src/sharing/details';
 import { SHARED_PAYMENTS_KEY } from '../../../src/sharing/active';
 import { taskKey, toggleDone } from '@core/plan-progress';
-import { activePlan } from '../../../src/sharing/runtime';
+import { activePlan, retryStart } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
 import { useState, useCallback } from 'react';
@@ -50,7 +50,7 @@ export default function Payments() {
         ? await sharingDetails(AsyncStorage,SHARED_PAYMENTS_KEY,plan.event.id,()=>({own:[],edits:{}} as PaymentState)).read()
         : await store.read();
       return { d,plan,progress,s };
-    }).then(({d,plan,progress,s}) => {
+    }, undefined, retryStart).then(({d,plan,progress,s}) => {
       if (active) {
         setDraft(current => refreshPaymentDraft(current, plan ? `shared:${plan.event.id}` : 'local'));
         setShared(plan); setDate(d); setState(s); setDone(progress.done); setReady(true);
@@ -84,8 +84,8 @@ export default function Payments() {
   return <PlannedScreen route="/payments">
     {error ? <Text accessibilityRole="alert" style={[type.body,{color:color.redPen}]}>{error}</Text> : null}
     {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : !preview && !shared ? <>
-      <Text style={type.title}>Your payment schedule</Text><Text style={type.body}>{partOfFullPlan(price)}. It adds every payment with its date, your own payments, and a running total still owed.</Text>
-      {locked.map(r=><Text key={r.id} style={type.body}>🔒 {r.text} · {plainDate(r.date)}</Text>)}
+      <Text style={type.title}>Your payment schedule</Text><Text style={type.body}>Know what is due to each vendor before its date passes: every payment with its date, your own payments, and a running total still owed. {partOfFullPlan(price)}.</Text>
+      {locked.map(r=><Text key={r.id} style={type.body}>🔒 {r.text} · {r.overdue ? 'Do now' : plainDate(r.date)}</Text>)}
       <GoButton href="/more/full-plan" label="See the full plan ›" />
     </> : <>
       {shared ? <Text style={type.sub}>Payment amounts saved on this phone</Text> : <Text style={type.body}>Sample of a paid screen. Payments are {partOfFullPlan(price, 'part')}. The two vendors below are made up so you can try it.</Text>}

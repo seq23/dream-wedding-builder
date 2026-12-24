@@ -179,3 +179,59 @@ describe('cadence gate: engine-owned URLs are outside the freshness rule', () =>
     expect(r.report.blocking.join(' ')).toMatch(/published_into_refresh_debt: 1 URL/);
   });
 });
+
+// The weekly cap and its dated exception (24 Dec 2026). Each case is a way the cap could be passed by accident.
+describe('cadence gate: the weekly cap and a dated exception', () => {
+  const fresh = (name: string) => ({ loc: `https://example.com/${name}`, lastmod: '2026-12-24' });
+  const pages = [...Array.from({ length: 6 }, (_, i) => fresh(`old-${i}`)), fresh('one'), fresh('two'), fresh('three')];
+  const known = pages.slice(0, 6).map((p) => p.loc);
+  const capped = { ...POLICY, new_pages_per_week: 1 };
+  const EXCEPTION = { date: '2026-12-24', reason: 'owner lifted the limit', paths: ['/one', '/two', '/three'] };
+  const gate = (dated_exceptions: object[] | undefined, today = '2026-12-24') => {
+    const dir = fixture(pages, known);
+    fs.writeFileSync(path.join(dir, 'data/cadence/policy.json'), JSON.stringify({ ...capped, dated_exceptions }));
+    return run(dir, today, ['--merge-gate']);
+  };
+
+  it('three new pages over a cap of one block', () => {
+    const r = gate(undefined);
+    expect(r.status).toBe(1);
+    expect(r.report.blocking).toEqual([expect.stringContaining('weekly_cap: 3 URLs')]);
+  });
+
+  it('a dated, reasoned exception lets exactly its pages through and says so', () => {
+    for (const today of ['2026-12-24', '2026-12-31']) {
+      const r = gate([EXCEPTION], today);
+      expect(r.status, today).toBe(0);
+      expect(r.report.warnings).toContainEqual(expect.stringMatching(/^dated_exception: 3 new URL\(s\).+owner lifted the limit/));
+    }
+  });
+
+  it('a page the exception does not name still counts against the cap', () => {
+    const r = gate([{ ...EXCEPTION, paths: ['/one'] }]);
+    expect(r.status).toBe(1);
+    expect(r.report.blocking[0]).toContain('weekly_cap: 2 URLs');
+  });
+
+  it.each([
+    ['a day before its date', EXCEPTION, '2026-12-23'],
+    ['8 days after its date', EXCEPTION, '2027-01-01'],
+    ['no reason', { ...EXCEPTION, reason: ' ' }, '2026-12-24'],
+    ['no date', { ...EXCEPTION, date: undefined }, '2026-12-24'],
+    ['an unreadable date', { ...EXCEPTION, date: 'blitz week' }, '2026-12-24'],
+  ])('an exception with %s excuses nothing', (_what, entry, today) => {
+    const r = gate([entry], today);
+    expect(r.status).toBe(1);
+    expect(r.report.blocking[0]).toContain('weekly_cap: 3 URLs');
+  });
+
+  it('the repo’s own policy keeps the cap at one a week, and each exception has a date, a reason and named pages', () => {
+    const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cadence/policy.json'), 'utf8'));
+    expect(real.new_pages_per_week).toBe(1);
+    for (const entry of real.dated_exceptions) {
+      expect(entry.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(entry.reason.length).toBeGreaterThan(20);
+      expect(entry.paths.length).toBeGreaterThan(0);
+    }
+  });
+});

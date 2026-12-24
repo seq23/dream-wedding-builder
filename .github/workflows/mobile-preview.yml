@@ -20,7 +20,7 @@ jobs:
   check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
     defaults:
@@ -37,12 +37,15 @@ jobs:
           cache: npm
           cache-dependency-path: apps/mobile/package-lock.json
       - run: npm ci --no-audit --no-fund
+      # The two-phone tests run the real sharing server (lib/plan-share.ts), which needs the site's packages.
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+        working-directory: .
       - run: npm run check
   preview:
     if: github.ref == 'refs/heads/main'
     environment: reviewed-main
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
       url: ${{ steps.hosted.outputs.url }}
     defaults:
@@ -59,6 +62,9 @@ jobs:
           cache: npm
           cache-dependency-path: apps/mobile/package-lock.json
       - run: npm ci --no-audit --no-fund
+      # The two-phone tests run the real sharing server (lib/plan-share.ts), which needs the site's packages.
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+        working-directory: .
       - run: npm run check
       - run: node --test scripts/preview/host.unit.mjs
       # Only the preview build is a preview: the flag points the app at staging (PR #324), so it must

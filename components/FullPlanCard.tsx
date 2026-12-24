@@ -6,10 +6,10 @@
 // from the private task list through /api/health/full-plan and is never typed. If that
 // count cannot be read, the card says the same thing without a number.
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { PLAN_WINDOWS } from '@/lib/dated-plan';
 import { productById } from '@/lib/products';
 import { listedStores } from '@/lib/app-stores';
+import { SiteA, SiteLink } from '@/components/SiteLink';
 
 export const FREE_TASK_COUNT = PLAN_WINDOWS.reduce((n, w) => n + w.tasks.length, 0);
 
@@ -36,11 +36,11 @@ export function FullPlanCard() {
     <p className="font-serif text-2xl leading-tight">The Wedding Checklist: every task, dated and ready to print</p>
     <p className="mt-2 text-sm leading-6 text-charcoal/70" data-testid="full-plan-line">Your free plan dates {FREE_TASK_COUNT} core tasks. The Wedding Checklist (${pdf.price}) dates {counts ? `${counts.total} tasks` : 'every task'} from your wedding day, with wedding week{counts?.payments ? ` and ${counts.payments} payment tasks` : ' and final payments'}, and a suggested owner for each. It opens right after you pay, with the checklist files.</p>
     <div className="mt-4 grid gap-3">
-      <Link href={pdf.route} className="rounded-2xl bg-blue px-6 py-4 text-center font-bold text-white">Get the {pdf.name} — ${pdf.price} ›</Link>
-      <Link href={bundle.route} className="rounded-2xl border-2 border-charcoal px-6 py-3 text-center font-bold">Get the {bundle.name} — ${bundle.price} ›</Link>
+      <SiteLink href={pdf.route} className="rounded-2xl bg-blue px-6 py-4 text-center font-bold text-white">Get the {pdf.name} — ${pdf.price} ›</SiteLink>
+      <SiteLink href={bundle.route} className="rounded-2xl border-2 border-charcoal px-6 py-3 text-center font-bold">Get the {bundle.name} — ${bundle.price} ›</SiteLink>
     </div>
     {/* The settled end of the free plan (6 Nov 2026): the PDF and bundle, plus "Get the full plan in the app". */}
     {/* A link, not badges: the page footer already carries the one App Store badge Apple allows per layout. */}
-    {listedStores().length ? <p data-testid="full-plan-app" className="mt-4 text-center text-sm leading-6 text-charcoal/70">Every task dated, your payments and reminders on your phone, one payment per wedding. <a href="https://weddingplannerfree.com/app" className="font-bold text-blue underline underline-offset-4">Get the full plan in the app ›</a></p> : null}
+    {listedStores().length ? <p data-testid="full-plan-app" className="mt-4 text-center text-sm leading-6 text-charcoal/70">Every task dated, your payments and reminders on your phone, one payment per wedding. <SiteA href="https://weddingplannerfree.com/app" className="font-bold text-blue underline underline-offset-4">Get the full plan in the app ›</SiteA></p> : null}
   </div>;
 }
