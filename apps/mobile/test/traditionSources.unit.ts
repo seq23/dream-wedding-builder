@@ -9,6 +9,7 @@ import { PLAN_WINDOWS } from '@core/dated-plan';
 import { emptyProgress } from '@core/plan-progress';
 import * as packsModule from '../src/traditionPacks';
 import { loadTraditions } from '../src/traditionView';
+import { boundedRead } from '../src/boundedRead';
 
 const { TRADITION_PREVIEWS, parseTraditionPack } = packsModule;
 type Pack = packsModule.TraditionPack;
@@ -46,7 +47,8 @@ async function openScreen(plan: { packs?: Pack[] } | null) {
     '@react-native-async-storage/async-storage': {},
     '@core/dated-plan': { PLAN_WINDOWS },
     '@core/plan-progress': { emptyProgress },
-    '../../../src/sharing/runtime': { activePlan: async () => plan },
+    '../../../src/sharing/runtime': { activePlan: async () => plan, retryStart: () => {} },
+    '../../../src/boundedRead': { boundedRead },
     '../../../src/sharing/useSharing': { useSharingRevision: () => 0 },
     '../../../src/journey': { journeyStore: () => ({ read: async () => null }), traditionPackFor: () => null },
     '../../../src/ui': { PlannedScreen: 'PlannedScreen', GoButton: 'GoButton' },

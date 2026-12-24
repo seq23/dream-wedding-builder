@@ -422,3 +422,15 @@ test('leaving works with no connection', async () => {
   await b.leave();
   assert.equal(await b.read(), null);
 });
+
+test('a phone that cannot keep the new link takes the server copy back down', async () => {
+  const s = server(), owner = phone();
+  let full = true;
+  const storage = { ...owner.storage, async setItem(key: string, value: string) { if (full) throw Error('storage full'); await owner.storage.setItem(key, value); } };
+  const inviting = sharingSession(storage, s.client, 'a'.repeat(32), paid());
+  await assert.rejects(inviting.invite(), /storage full/);
+  assert.equal(s.rows().length, 0);
+  full = false;
+  await inviting.invite();
+  assert.equal(s.rows().length, 1);
+});
