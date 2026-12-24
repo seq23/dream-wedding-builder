@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { lastmodFor } from '@/lib/lastmod';
 import { canonicalUrl, isCanonicalHost, PARENT_HOST, type SiteHost } from '@/lib/site-config';
 import { siteOrganizationId } from '@/lib/site-home';
+import { SiteLink } from '@/components/SiteLink';
 
 /**
  * The visible byline, and the matching JSON-LD author, for the pages built from
@@ -52,7 +52,7 @@ export function bylineWebPageNode(host: string, path: string) {
 export function PageByline({ path }: { path: string }) {
   const updated = lastmodFor(path);
   return <p className="text-sm leading-6 text-midnight-muted">
-    By <Link href={ABOUT_URL} rel="author" className="font-semibold underline decoration-charcoal/20 underline-offset-4">{PUBLISHER_NAME}</Link>
+    By <SiteLink href={ABOUT_URL} rel="author" className="font-semibold underline decoration-charcoal/20 underline-offset-4">{PUBLISHER_NAME}</SiteLink>
     {' '}· Publisher: Dream Wedding Builder, a Spry Labs company.
     {updated ? <> · Updated <time dateTime={updated}>{updated}</time></> : null}
   </p>;

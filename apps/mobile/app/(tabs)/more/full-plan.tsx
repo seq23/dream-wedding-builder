@@ -25,6 +25,7 @@ import { PRODUCTS, OFFER_NAME } from '../../../src/billing/offers';
 import { fullPlanLines } from '../../../src/sharingSwitch';
 import { REVIEW_BUTTON, REVIEW_LINK, REVIEW_MESSAGES, redeemReviewCode, reviewCodeAllowed, reviewWindowOpen } from '../../../src/billing/review';
 import { WEB_UNLOCK_BUTTON, WEB_UNLOCK_LINK, WEB_UNLOCK_MESSAGES, cleanWebCode, redeemWebCode, showWebCode, webCodeAllowed, webCodeOpen } from '../../../src/billing/webUnlock';
+import { StatusText } from '../../../src/StatusText';
 const phoneCheckout = checkout(AsyncStorage, purchases, downloadStore(AsyncStorage), () => bytesToHex(getRandomBytes(16)));
 export default function FullPlan() {
   const { newEvent: requestedNewEvent, date: requestedDate } = useLocalSearchParams<{ newEvent?: string; date?: string }>();
@@ -170,20 +171,20 @@ export default function FullPlan() {
     <View style={{ gap: space[2] }}>
       {fullPlanLines().map(line => <Text key={line} style={type.body}>• {line}</Text>)}
     </View>
-    {PREVIEW && !purchases.available ? <Text accessibilityRole="status" style={type.sub}>{PREVIEW_NOTE}</Text> : null}
+    {PREVIEW && !purchases.available ? <StatusText style={type.sub}>{PREVIEW_NOTE}</StatusText> : null}
     {away ? <View>
-      <Text accessibilityRole="status" style={type.sub}>{STORE_AWAY}</Text>
+      <StatusText style={type.sub}>{STORE_AWAY}</StatusText>
       <Pressable accessibilityRole="button" onPress={() => { void loadPrices(); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>Try again</Text></Pressable>
     </View> : null}
     {newEvent ? <Text style={type.body}>A new event is a new full plan, paid once, with its own name and date. Everything you have ticked and added stays on this phone.</Text> : null}
-    {newEvent && paidUnused > 0 ? <Text accessibilityRole="status" style={type.body}>You have already paid for this event. Starting it costs nothing more.</Text> : null}
+    {newEvent && paidUnused > 0 ? <StatusText style={type.body}>You have already paid for this event. Starting it costs nothing more.</StatusText> : null}
     {loaded ? <View style={{ gap: space[2] }}>
       <Text style={type.subhead}>{locked ? 'Your wedding’s name' : 'Name this wedding (optional)'}</Text>
       <TypingBox accessibilityLabel="Name this wedding (optional)" placeholder={defaultName || 'Our wedding'} placeholderTextColor={color.midnightMuted} value={name} onChangeText={value => { setName(value); setMessage(''); }} maxLength={140} editable={!saving} style={[type.body, { borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, padding: space[3] }]} />
       <Text style={type.sub}>{locked ? 'The name goes on your full plan and the printed packet. Change it any time.' : `The name goes on your full plan and the printed packet. Leave it empty and it is called “${defaultName || 'Our wedding'}”. You can change it any time, before or after you buy.`}</Text>
       {name.trim() ? <Pressable accessibilityRole="button" disabled={saving} onPress={() => { void saveName(); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{locked ? 'Save the new name ›' : 'Save this name ›'}</Text></Pressable> : null}
     </View> : null}
-    {message ? <Text accessibilityRole="status" style={type.sub}>{message}</Text> : null}
+    {message ? <StatusText style={type.sub}>{message}</StatusText> : null}
     {offers.map(id => { const offer = { price: products.find(p => p.id === id)?.price, paid: id === 'dw_new_event' && paidUnused > 0, preview: PREVIEW, away, usd: PRODUCTS[id].priceUsd }; const price = priceLine(offer); const compare = compareLine(id, offer); return <Pressable key={id} accessibilityRole="radio" aria-checked={selected === id} onPress={() => setSelected(id)}
       style={{ minHeight: 64, padding: space[3], borderRadius: radius.md, borderWidth: selected === id ? 2 : 1, borderColor: selected === id ? color.blue : color.rule, gap: space[1] }}>
       {OFFER_TAG[id] ? <Text style={[type.label, { color: color.blue }]}>{OFFER_TAG[id]}</Text> : null}

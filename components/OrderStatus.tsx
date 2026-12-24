@@ -2,6 +2,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { products, suite } from '@/lib/products';
 import { AppCodeOffer } from './AppCodeOffer';
+import { SiteA } from '@/components/SiteLink';
 
 type Status = { status: string; message: string; product_name?: string; email?: string; download_url?: string | null; plan_url?: string | null; handoff_url?: string | null; closeout_token?: string | null; app_code_token?: string | null };
 export function OrderStatus({ sessionId }: { sessionId: string }) {
@@ -45,7 +46,7 @@ export function AfterPurchase({ bought }: { bought?: string }) {
   return <div data-testid="after-purchase" className="mt-7 border-t border-charcoal/10 pt-6">
     <p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Planning the rest</p>
     <p className="mt-2 leading-7 text-charcoal/70">The same planning system covers the other parts of the wedding. Each is a one-time purchase.</p>
-    <ul className="mt-4 grid gap-3 md:grid-cols-3">{others.map((p) => <li key={p.id}><a className="block rounded-2xl bg-ivory p-4 font-bold" href={p.canonical_url}>{p.name} — ${p.price} →</a></li>)}</ul>
+    <ul className="mt-4 grid gap-3 md:grid-cols-3">{others.map((p) => <li key={p.id}><SiteA className="block rounded-2xl bg-ivory p-4 font-bold" href={p.canonical_url}>{p.name} — ${p.price} →</SiteA></li>)}</ul>
   </div>;
 }
 
