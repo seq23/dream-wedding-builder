@@ -490,7 +490,7 @@
       "faqs": [
         {
           "question": "What should a wedding seating chart template include?",
-          "answer": "One row per guest, with the household they were invited under, an RSVP state, a table identifier, a meal selection, a dietary restriction and allergy severity, an accessibility note, and a guest type that separates adult, child, and vendor meals. Those are the fields a caterer and a venue will ask for, and holding them in the template is what stops the chart, the escort cards, and the catering count from disagreeing."
+          "answer": "One row per guest, with their household, RSVP state, table identifier, meal selection, dietary restriction and allergy severity, accessibility note, and guest type (adult, child, or vendor meal). Caterers and venues ask for these fields, and keeping them together stops the chart, escort cards, and catering count from disagreeing."
         },
         {
           "question": "Should each row be a guest or a household?",
@@ -551,7 +551,7 @@
         {
           "heading": "Separate fixed costs from per-guest costs before dividing",
           "paragraphs": [
-            "Venue hire, photography, attire, officiant, stationery design, and most décor cost the same whether sixty or a hundred and twenty people attend. Catering, bar, rentals, favours, and stationery printing scale directly with the count.",
+            "Fixed costs stay the same whether sixty or a hundred and twenty people attend, while per-guest costs scale directly with the count.",
             "Dividing the whole budget by the guest count mixes the two and produces a per-guest allowance that is too generous, which is why the catering quote so often arrives looking affordable and the total does not. Subtract the fixed block first, then divide."
           ],
           "bullets": [
@@ -575,7 +575,14 @@
           "heading": "Test the answer against a lower guest count",
           "paragraphs": [
             "The single most powerful lever in a wedding budget is the guest ceiling, because it moves every per-guest line at once. Running the calculation at two lower counts turns an abstract argument about the list into a number, and it is far easier to have that conversation before catering is contracted than after.",
-            "Replace illustrations with written quotes, signed contracts, invoices, tax or service-charge terms, and verified payment records as they arrive, and keep the original estimate beside the contracted figure so the variance stays visible."
+            "Replace illustrations with the records below as they arrive, and keep the original estimate beside the contracted figure so the variance stays visible."
+          ],
+          "bullets": [
+            "Written quotes",
+            "Signed contracts",
+            "Invoices",
+            "Tax or service-charge terms",
+            "Verified payment records"
           ]
         }
       ],

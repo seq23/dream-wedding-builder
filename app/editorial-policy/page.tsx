@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { seoMetadata } from '@/lib/seo';
 import { canonicalUrl, hrefFrom, PARENT_HOST, productForHost, type SiteHost } from '@/lib/site-config';
@@ -6,6 +5,7 @@ import { homePathFor, ORGANIZATION, siteHome, siteOrganizationId } from '@/lib/s
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { supportEmail } from '@/lib/products';
+import { SiteA, SiteLink } from '@/components/SiteLink';
 
 // Why this page exists: the authority audit of 30 Oct 2026 found no editorial
 // policy on any of the four hosts. An engine deciding whether to cite a page weighs
@@ -69,7 +69,7 @@ export default async function EditorialPolicy() {
     {product ? <section className="rounded-[12px] bg-linen p-7 md:p-9">
       <h2 className="font-serif text-4xl">How the {product.name} is built</h2>
       <p className="mt-4 leading-7 text-charcoal/70">{product.promise}</p>
-      <p className="mt-4 leading-7 text-charcoal/70">It is a one-time ${product.price} purchase. Every preview image on its page is generated from the file you would actually receive, watermarked, so what you see is what you get. The full file list is on the <Link href={hrefFrom(host, product.route)} className="font-bold underline underline-offset-4">{product.name} page</Link>.</p>
+      <p className="mt-4 leading-7 text-charcoal/70">It is a one-time ${product.price} purchase. Every preview image on its page is generated from the file you would actually receive, watermarked, so what you see is what you get. The full file list is on the <SiteLink href={hrefFrom(host, product.route)} className="font-bold underline underline-offset-4">{product.name} page</SiteLink>.</p>
     </section> : null}
 
     <section className="rounded-[12px] bg-white p-7 md:p-9">
@@ -84,7 +84,7 @@ export default async function EditorialPolicy() {
 
     <section className="rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">Corrections</h2>
-      <p className="mt-4 leading-7 text-charcoal/70">If a figure is wrong, or a file does not contain what its page says it contains, write to <a href={`mailto:${supportEmail}`} className="font-bold underline underline-offset-4">{supportEmail}</a>. It gets fixed at the source, so every page that uses it is corrected at once. More about the publisher is on the <a href={canonicalUrl(PARENT_HOST, '/about')} className="font-bold underline underline-offset-4">About page</a>.</p>
+      <p className="mt-4 leading-7 text-charcoal/70">If a figure is wrong, or a file does not contain what its page says it contains, write to <a href={`mailto:${supportEmail}`} className="font-bold underline underline-offset-4">{supportEmail}</a>. It gets fixed at the source, so every page that uses it is corrected at once. More about the publisher is on the <SiteA href={canonicalUrl(PARENT_HOST, '/about')} className="font-bold underline underline-offset-4">About page</SiteA>.</p>
     </section>
     <JsonLd data={page} />
   </article>;

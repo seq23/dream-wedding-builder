@@ -150,9 +150,12 @@
   "wedding-day-timeline-template": {
     "definition": "A wedding day timeline template is an editable schedule with fields for activity, start, finish, location and owner. It turns ceremony and venue constraints into instructions that other people can follow. Its role-specific views show each supplier their own arrivals, dependencies and releases while preserving a single master schedule.",
     "published": "2026-08-27",
-    "updated": "2026-11-03",
+    "updated": "2026-12-24",
     "fields": [],
-    "sections": []
+    "sections": [],
+    "section_headings": {
+      "Five fields per row, or it is not a template": "Which five fields does every timeline row need?"
+    }
   },
   "wedding-rehearsal-timeline": {
     "definition": "A wedding rehearsal timeline is the order for practising ceremony positions, movement and handoffs before the wedding. It identifies who cues each entrance, where participants wait and how readings or rings move between people. Its purpose is to resolve uncertainty in the ceremony itself before participants leave for the rehearsal dinner.",

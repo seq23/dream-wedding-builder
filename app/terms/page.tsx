@@ -2,6 +2,7 @@ import { seoMetadata } from '@/lib/seo';
 import { PARENT_HOST } from '@/lib/site-config';
 import Link from 'next/link';
 import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
+import { SiteA } from '@/components/SiteLink';
 
 // Prices and contents are never written here: each product page and the app's store
 // sheet show them before payment (data/products/product_catalog.json, the store price).
@@ -52,7 +53,7 @@ export default function Page() {
 
       <h2 className={H2}>Refunds</h2>
       <p className={P}>
-        Website purchases follow the <a className="underline underline-offset-4" href="https://weddingplannerfree.com/refund-policy">digital product refund policy</a>.
+        Website purchases follow the <SiteA className="underline underline-offset-4" href="https://weddingplannerfree.com/refund-policy">digital product refund policy</SiteA>.
         App purchases are refunded through the store you paid: Apple under its own rules (we cannot refund an App Store purchase ourselves), and Google Play through your Google Play order history.
       </p>
 
@@ -61,7 +62,7 @@ export default function Page() {
         Product outputs are organizational aids and must be verified against actual contracts, provider requirements, local
         rules, safety obligations, dietary information, accessibility needs, and professional advice. AI answers come from
         free AI models, are labelled as AI, and can be wrong. Tradition and marriage-licence content is general information.
-        The full list of limits is on the <a className="underline underline-offset-4" href="https://weddingplannerfree.com/disclaimer">disclaimer</a> page.
+        The full list of limits is on the <SiteA className="underline underline-offset-4" href="https://weddingplannerfree.com/disclaimer">disclaimer</SiteA> page.
       </p>
 
       <h2 className={H2}>Fair use of the free tools</h2>

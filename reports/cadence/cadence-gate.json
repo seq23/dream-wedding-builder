@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "policy_source": "data/cadence/policy.json",
   "lane": "publish",
-  "urls": 82,
-  "dated": 82,
+  "urls": 86,
+  "dated": 86,
   "undated": 0,
   "stale_over_window": 2,
-  "stale_pct": 2.4,
-  "fresh_within_30d": 58,
-  "lastmod_within_7d": 29,
-  "new_since_last_run": 0,
+  "stale_pct": 2.3,
+  "fresh_within_30d": 65,
+  "lastmod_within_7d": 48,
+  "new_since_last_run": 3,
   "ledger_initialised": true,
   "maintainable_ceiling": 13,
   "policy": {
@@ -19,6 +19,17 @@
     "new_pages_per_week": 1,
     "refresh_capacity_per_week": 1,
     "require_lastmod": true,
+    "dated_exceptions": [
+      {
+        "date": "2026-12-24",
+        "reason": "owner lifted the weekly limit for this blitz, as relayed by the coordinator: \"yes - u r always allowed to adju the page limits to suit a blitz or special need or whatever\"",
+        "paths": [
+          "/appy-couple-promo-code",
+          "/planning-wedding-promo-code",
+          "/weddingwire-promo-code"
+        ]
+      }
+    ],
     "_why": "13 weeks is the point where pages become markedly more likely to lose AI citations, and recency is the strongest single correlate of being cited. The ceiling is refresh capacity times that window: publish faster than the library can be maintained and the tail ages out of citability.",
     "_capacity_source": "scripts/cadence/derive_capacity.mjs - see reports/cadence/capacity-derivation.json",
     "_capacity_derivation": {
@@ -32,11 +43,12 @@
     }
   },
   "refreshes_needed": 0,
-  "projected_stale_pct": 2.4,
+  "projected_stale_pct": 2.3,
   "blocking": [],
   "hold": null,
   "warnings": [
-    "library_over_ceiling: 82 pages against a ceiling of 13 (1 substantive refreshes per week held inside 91 days). 69 pages cannot be kept current at this capacity."
+    "dated_exception: 3 new URL(s) sit outside the weekly cap of 1 (2026-12-24: owner lifted the weekly limit for this blitz, as relayed by the coordinator: \"yes - u r always allowed to adju the page limits to suit a blitz or special need or whatever\"): /appy-couple-promo-code, /planning-wedding-promo-code, /weddingwire-promo-code",
+    "library_over_ceiling: 86 pages against a ceiling of 13 (1 substantive refreshes per week held inside 91 days). 73 pages cannot be kept current at this capacity."
   ],
   "status": "CLEAR"
 }

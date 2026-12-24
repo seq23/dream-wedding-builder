@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { AppShell } from '@/components/AppShell';
+import { SiteHostProvider } from '@/components/SiteLink';
 import { apexHost, isCanonicalHost, PARENT_HOST } from '@/lib/site-config';
 import { siteDirectory } from '@/lib/site-directory';
 import { beaconPayload, CF_BEACON_SRC, webAnalyticsToken } from '@/lib/web-analytics';
@@ -80,7 +81,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* First in the body on purpose: an engine reads the first Organization it
             finds, and this is the one with the logo and the sameAs profiles. */}
         {frame ? <JsonLd data={frame} /> : null}
-        <AppShell siteHost={siteHost} directory={siteDirectory(siteHost)}>{children}</AppShell>
+        {/* Every SiteA / SiteLink below reads the domain it is served on from here. */}
+        <SiteHostProvider host={siteHost}>
+          <AppShell siteHost={siteHost} directory={siteDirectory(siteHost)}>{children}</AppShell>
+        </SiteHostProvider>
       </body>
     </html>
   );

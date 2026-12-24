@@ -93,6 +93,7 @@ export const RIVAL_FACT_WARN_AGE_DAYS = 7;
 const READ = '19 Dec 2026';
 const READ_TODAY = '22 Dec 2026';
 const READ_23 = '23 Dec 2026';
+const READ_24 = '24 Dec 2026';
 
 const joyFacts: RivalFact[] = [
   { text: 'On 19 Dec 2026 we saw a banner on Joy’s home page offering “Up to 25% off all Save the Dates and Invitations”. On 23 Dec 2026 we saw no percentage-off banner there.', sourceLabel: 'withjoy.com', sourceUrl: 'https://withjoy.com/', read: READ_23 },
@@ -122,6 +123,30 @@ const knotLabels: RivalFact[] = [
 const aisleFacts: RivalFact[] = [
   { text: 'Aisle Planner’s pricing page lists software for wedding professionals from $54.99 to $244.99 a month, with a “free 30-day trial” that needs a credit card and “Save 10% Annually”.', sourceLabel: 'aisleplanner.com/pricing', sourceUrl: 'https://www.aisleplanner.com/pricing', read: READ_TODAY },
   { text: 'Aisle Planner’s home page says it is “Built for Every Event Professional”.', sourceLabel: 'aisleplanner.com', sourceUrl: 'https://www.aisleplanner.com/', read: READ_TODAY }
+];
+
+const appyFacts: RivalFact[] = [
+  { text: 'Appy Couple’s pricing page lists its “Website + App + Digital Invites Package” at “$99 per year or $12 a month”.', sourceLabel: 'appycouple.com/pricing', sourceUrl: 'https://www.appycouple.com/pricing/', read: READ_24 },
+  { text: 'The same page says: “Custom domains are an additional cost. (Most domains cost US19.99/annually.)”', sourceLabel: 'appycouple.com/pricing', sourceUrl: 'https://www.appycouple.com/pricing/', read: READ_24 }
+];
+
+const planningWeddingFacts: RivalFact[] = [
+  { text: 'planning.wedding’s pricing page lists premium as a “One-time payment $29 per project”, not a subscription.', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_24 },
+  { text: 'The same page says the $29 premium adds unlimited tables, chairs and charts, high-resolution PDF export of the seating chart and supplies, advanced wedding website features such as templates and animations, and up to 1000 photos.', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_24 },
+  { text: 'Its free Basic plan lists a guest list, RSVPs and invitations, a wedding website, a checklist, a budget and a seating chart (up to 5 tables, 3 rows of chairs).', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_24 },
+  { text: 'It offers premium at no cost to couples “in a challenging financial situation” who reach out to them.', sourceLabel: 'planning.wedding/pricing', sourceUrl: 'https://planning.wedding/pricing', read: READ_24 }
+];
+
+const weddingWireFacts: RivalFact[] = [
+  { text: 'WeddingWire’s App Store listing shows the app as free, with no in-app purchases listed.', sourceLabel: 'App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id316565575', read: READ_24 },
+  { text: 'WeddingWire’s home page says “Start planning your wedding with us, it’s free!”', sourceLabel: 'weddingwire.com', sourceUrl: 'https://www.weddingwire.com/', read: READ_24 },
+  { text: 'WeddingWire’s “Deals for Weddings” page lists vendor discounts, some of them for WeddingWire couples. We saw no promo code on it.', sourceLabel: 'weddingwire.com/promotions', sourceUrl: 'https://www.weddingwire.com/promotions', read: READ_24 }
+];
+
+/** The two App Store privacy labels behind WeddingWire's headline, the rival's first. */
+const weddingWireLabels: RivalFact[] = [
+  { text: 'WeddingWire’s App Store privacy label lists, under “Data Used to Track You”: “Contact Info”, “User Content”, “Identifiers”, “Usage Data” and “Diagnostics”. The label says: “The following data may be used to track you across apps and websites owned by other companies”.', sourceLabel: 'WeddingWire’s listing', sourceUrl: 'https://apps.apple.com/us/app/id316565575', read: READ_24 },
+  { text: 'Our app’s App Store privacy label has no “Data Used to Track You” section.', sourceLabel: 'ours', sourceUrl: 'https://apps.apple.com/us/app/id6834891267', read: READ_24 }
 ];
 
 const knotAlternativeFacts: RivalFact[] = [
@@ -198,6 +223,79 @@ export const promoCodePages: PromoCodePage[] = [
     audienceLine: 'Aisle Planner’s paid plans are for wedding pros; if you’re a couple, this is the free one.',
     faqs: [
       { question: 'Is there an Aisle Planner promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list Aisle Planner codes, and we are not affiliated with Aisle Planner. What we have is a free wedding planner for couples.' },
+      { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
+    ]
+  },
+  {
+    slug: 'appy-couple-promo-code',
+    rival: 'Appy Couple',
+    title: 'Appy Couple promo code? Plan for $0',
+    headline: 'Your wedding plan is $0 here. Appy Couple is $99 a year.',
+    headlineFact: appyFacts[0],
+    firstLine: 'Free, no account, no email. Appy Couple publishes no code we could find.',
+    firstScreenNote: 'Their $99 is a website, app and invites package. No Appy Couple code found 24 Dec 2026.',
+    description: 'Your dated wedding plan is $0, no account, no email. Appy Couple publishes a $99 a year price and no code we could find (24 Dec 2026).',
+    showPlans: true,
+    directoryLabel: 'Appy Couple promo code: a free planner instead',
+    rivalFacts: appyFacts,
+    factsHeading: 'What Appy Couple costs',
+    discountsLead: 'From Appy Couple’s own pricing page:',
+    codeSearch: { read: READ_24, looked: [
+      { label: 'Appy Couple’s pricing page', url: 'https://www.appycouple.com/pricing/', saw: 'no code shown' },
+      { label: 'Appy Couple’s home page', url: 'https://www.appycouple.com/', saw: 'no code shown' },
+      { label: 'The coupon sites promocodes.com and shopper.com', saw: 'they list offers that Appy Couple’s own pages do not show, so we repeat none' }
+    ] },
+    faqs: [
+      { question: 'Is there an Appy Couple promo code on this page?', answer: 'We found none published by Appy Couple on 24 Dec 2026, and your $0 plan here needs none. Dream Wedding doesn’t sell, issue or list Appy Couple codes and is not affiliated with Appy Couple.' },
+      { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
+    ]
+  },
+  {
+    slug: 'planning-wedding-promo-code',
+    rival: 'planning.wedding',
+    title: 'planning.wedding promo code? $9.99 plan',
+    headline: 'Full plan $9.99 once. planning.wedding premium: $29.',
+    headlineFact: planningWeddingFacts[0],
+    firstLine: 'Free, no account, no email. planning.wedding publishes no code we could find.',
+    firstScreenNote: 'Their $29, also one-time, adds unlimited seating charts. No planning.wedding code found 24 Dec 2026.',
+    description: 'Full wedding plan $9.99 once; planning.wedding premium is $29. Start free, no account. planning.wedding publishes no code we could find (24 Dec 2026).',
+    showPlans: true,
+    directoryLabel: 'planning.wedding promo code: a free planner instead',
+    rivalFacts: planningWeddingFacts,
+    factsHeading: 'What planning.wedding costs',
+    discountsLead: 'From planning.wedding’s own pricing page:',
+    codeSearch: { read: READ_24, looked: [
+      { label: 'planning.wedding’s pricing page', url: 'https://planning.wedding/pricing', saw: 'no code shown' },
+      { label: 'planning.wedding’s home page', url: 'https://planning.wedding/', saw: 'no code shown' },
+      { label: 'The coupon site greenpromocode.com', saw: 'it lists codes that planning.wedding’s own pages do not show, so we repeat none' }
+    ] },
+    faqs: [
+      { question: 'Is there a planning.wedding promo code on this page?', answer: 'We found none published by planning.wedding on 24 Dec 2026, and you can start your plan here free without one. Dream Wedding doesn’t sell, issue or list planning.wedding codes and is not affiliated with planning.wedding.' },
+      { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
+    ]
+  },
+  {
+    slug: 'weddingwire-promo-code',
+    rival: 'WeddingWire',
+    title: 'WeddingWire promo code? $0 plan',
+    headline: 'WeddingWire’s app lists 5 kinds of data used to track you. Ours lists 0.',
+    firstLine: 'Your dated plan is $0: no code, no account, no email.',
+    firstScreenNote: `No WeddingWire code on its home or deals page, ${READ_24}.`,
+    labelSources: weddingWireLabels,
+    description: 'Your dated wedding plan costs $0: no code to hunt for, no account and no email. No current WeddingWire code found on 24 Dec 2026.',
+    directoryLabel: 'WeddingWire promo code: a free planner instead',
+    rivalFacts: [weddingWireLabels[0], ...weddingWireFacts, weddingWireLabels[1]],
+    factsHeading: 'What WeddingWire costs, where its deals are, and the two privacy labels',
+    discountsLead: 'From WeddingWire’s own home page, deals page and App Store listing. WeddingWire is free, so there is no plan price for a code to cut:',
+    showPlans: true,
+    codeSearch: { read: READ_24, looked: [
+      { label: 'WeddingWire’s home page', url: 'https://www.weddingwire.com/', saw: 'no code shown' },
+      { label: 'WeddingWire’s “Deals for Weddings” page', url: 'https://www.weddingwire.com/promotions', saw: 'vendor discounts, no WeddingWire promo code' },
+      { label: 'WeddingWire’s App Store listing', url: 'https://apps.apple.com/us/app/id316565575', saw: 'no code shown' },
+      { label: 'WeddingWire’s Black Friday article', url: 'https://www.weddingwire.com/wedding-ideas/black-friday-wedding-deals', saw: 'dated November 2022; its old invitation codes are not repeated here' }
+    ] },
+    faqs: [
+      { question: 'Is there a WeddingWire promo code on this page?', answer: 'We found no current one published by WeddingWire on 24 Dec 2026, and your $0 plan here needs none. Dream Wedding doesn’t sell, issue or list WeddingWire codes and is not affiliated with WeddingWire.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
     ]
   },
