@@ -155,3 +155,31 @@ appId: com.weddingchecklistpdf.dreamwedding
     env:
       NAME: 06-plan
       N: "18"
+- openLink: dreamwedding:///more/packet
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "A copy to print or send.*"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 07-print
+      N: "6"
+- openLink: dreamwedding:///more/full-plan
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: ".*without the planner.s fee.*"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 08-price
+      N: "10"
