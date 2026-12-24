@@ -2,43 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-22T19:11:13.149Z",
+  "generated_at": "2026-12-24T18:41:19.019Z",
   "state": "slow",
-  "published": 5,
-  "indexed": 14,
+  "published": 4,
+  "indexed": 13,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 629,
+  "ai_bot_hits": 553,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
-  "merged": 0,
+  "merged": 3,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "kevin the wedding planner prices",
-      "strengthen": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-17"
-    },
-    {
-      "query": "micro wedding planning checklist",
-      "strengthen": "https://weddingplannerfree.com/micro-wedding-planning",
-      "matched_by": "same wording",
-      "at": "2026-12-17"
-    },
-    {
-      "query": "backyard wedding planning checklist",
-      "strengthen": "https://weddingplannerfree.com/questions/diy-backyard-wedding-checklist",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-17"
-    },
-    {
-      "query": "free wedding planning checklist excel",
-      "strengthen": "https://weddingplannerfree.com/free-wedding-planner",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-17"
-    },
     {
       "query": "printable wedding checklist free pdf",
       "strengthen": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
@@ -66,13 +42,12 @@
   ],
   "cap": {
     "max_live_pages": 48,
-    "live": 30,
-    "room": 18,
+    "live": 27,
+    "room": 21,
     "why": "up from 43 to 48: Google impressions 1316 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-24..2026-11-20: the site had no impressions before 2026-11-21)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "BUILD distinct gate: 1 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
     "CHECK runs weekly in mode=slow; last ran 2026-12-21"
   ],
   "lanes": {
@@ -184,7 +159,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 4
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 2 row(s)",
@@ -273,5 +248,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/51145403519"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/51645610731"
 }

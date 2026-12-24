@@ -186,6 +186,13 @@
       "week": "2026-W51",
       "misses": 6,
       "rejected": 0
+    },
+    {
+      "at": "2026-12-24T18:41:19.019Z",
+      "status": "read",
+      "week": "2026-W51",
+      "misses": 6,
+      "rejected": 0
     }
   ]
 }
