@@ -13,6 +13,17 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: phone-320, size: 640x1136}
+          - {name: phone-360, size: 720x1280}
+          - {name: phone-390, size: 780x1688}
+          - {name: tablet, size: 1668x2388}
+    env:
+      NAME: ${{ matrix.name }}
+      SIZE: ${{ matrix.size }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,6 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: The app as main has it today
+        run: git checkout c6cee4c3 -- apps/mobile
       - run: npm ci --no-audit --no-fund
         working-directory: apps/mobile
       - run: npx expo prebuild --platform android --no-install
@@ -33,7 +46,7 @@ jobs:
         run: |
           ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/before.apk"
-          git -C "$GITHUB_WORKSPACE" checkout a01e7e94ed4cf54d4922375c99d6eed94b13a897 -- apps/mobile/app apps/mobile/src
+          git -C "$GITHUB_WORKSPACE" checkout 602dd84e3145293b53fc4bd17248d2e836b1f159 -- apps/mobile/app apps/mobile/src
           ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/after.apk"
       - name: Install Maestro
@@ -54,6 +67,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: look-tablet
+          name: look-${{ matrix.name }}
           path: ${{ runner.temp }}/look
           retention-days: 7

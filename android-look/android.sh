@@ -9,7 +9,7 @@ one() {
   echo "== $1 font_scale=$(adb shell settings get system font_scale | tr -d '\r')"
   bash android-look/walk.sh "$OUT/$1"
 }
-# 834x1194dp: the width of an 11-inch iPad.
-adb shell wm size 1668x2388; adb shell wm density 320
-one tablet-normal 1.0
-one tablet-largest 2.0
+# Density 320 is two pixels to the point, so SIZE is twice the screen's width and height.
+adb shell wm size "$SIZE"; adb shell wm density 320
+one "$NAME-normal" 1.0
+one "$NAME-largest" 2.0
