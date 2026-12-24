@@ -31,6 +31,7 @@ import { applySeed, planPatchFromSeed, seedFieldLabels } from '@/lib/planner-see
 import { loadSavedPlan, savePlan } from '@/lib/saved-plan';
 import { plainDate } from '@/lib/dated-plan';
 import { DatedPlanView } from '@/components/DatedPlanView';
+import { DateInput } from '@/components/DateInput';
 import { FullPlanCard } from '@/components/FullPlanCard';
 import { AiDraftLabel } from '@/components/AiDraftCard';
 import { WeddingJourney, type JourneyFacts } from '@/components/WeddingJourney';
@@ -194,7 +195,7 @@ function BuildPage() {
     <StepFold id="your-date" defaultOpen className="grid grid-cols-[minmax(0,1fr)] gap-4" label="section" header={<div><h2 className="font-serif text-3xl">Your dated plan.</h2><p className="mt-1 text-sm text-charcoal/65">Your tasks, dated back from your wedding day. No account, no app and no email needed; it saves in this browser by itself.</p></div>}>
       <Card data-testid="wedding-date-card">
         <label className="grid gap-2 text-sm font-semibold" htmlFor="wedding-date">Wedding date
-          <input id="wedding-date" data-testid="wedding-date" type="date" value={plan.weddingDate} onChange={event => patch({ weddingDate: event.target.value })} className="min-h-11 max-w-xs rounded-2xl border border-charcoal/20 bg-white p-3 text-base" />
+          <DateInput id="wedding-date" data-testid="wedding-date" value={plan.weddingDate} onDate={weddingDate => patch({ weddingDate })} className="min-h-11 max-w-xs rounded-2xl border border-charcoal/20 bg-white p-3 text-base" />
         </label>
         <p className="mt-2 text-xs text-midnight-muted">Not sure yet? Pick your best guess; you can change it any time. Saved in this browser only.</p>
         <div className="mt-5 space-y-4"><AiDraftLabel plan={plan} /><DatedPlanView weddingDate={plan.weddingDate} /></div>

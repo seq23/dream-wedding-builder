@@ -1,6 +1,7 @@
 // The paywall never charges twice for something already owned (docs/APP_PLAN.md, task 8).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { FULL_PLAN_PRICE_USD } from '@core/app-price';
 import { OFFER_DETAIL, OFFER_TAG, PRICE_PROMISE, PRODUCTS, buyButtonLabel, buyLabel, initialChoice, offersFor, type Entitlement } from '../src/billing/offers';
 
 test('finding 1: a couple with nothing sees the full plan first, nothing is chosen for her, and the button names her pick and price', () => {
@@ -61,4 +62,9 @@ test('the bundle nudge claims no saving, sits only on the bundle, and chooses no
 
 test('the price line names no figure: prices come from the store', () => {
   assert.doesNotMatch(PRICE_PROMISE, /\$|\d/);
+});
+
+test('the price the site prints is the price the app sells: full plan and new event', () => {
+  assert.equal(PRODUCTS.dw_full_plan.priceUsd, FULL_PLAN_PRICE_USD);
+  assert.equal(PRODUCTS.dw_new_event.priceUsd, FULL_PLAN_PRICE_USD);
 });
