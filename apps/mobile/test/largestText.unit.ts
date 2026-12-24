@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import ts from 'typescript';
 import { plainDate } from '@core/dated-plan';
+import { keepArrow } from '../src/arrow';
 
 type Node = { type: unknown; props: Record<string, any> };
 
@@ -17,6 +18,7 @@ function load(path: string, os: string, fontScale: number, state: unknown[] = []
     'react-native': { Platform: { OS: os }, Pressable: 'Pressable', Text: 'Text', View: 'View', BackHandler: {}, useWindowDimensions: () => ({ fontScale }) },
     '@react-native-community/datetimepicker': 'DateTimePicker',
     '@core/dated-plan': { plainDate },
+    './arrow': { keepArrow },
     './theme': { color: {}, font: {}, type: { button: {} } },
     './screens': { HOME: '/plan', byRoute: () => ({ back: '/plan' }) },
     'expo-router': { router: {} },
@@ -75,7 +77,7 @@ test('at ordinary text sizes the iPhone keeps its own date control, and an empty
   }
   for (const scale of [1, 3.5]) {
     const empty = picker('ios', scale, '');
-    assert.equal(empty.words(), 'Choose wedding date ›');
+    assert.equal(empty.words(), 'Choose wedding date\u00a0›');
     assert.equal(empty.calendar(), undefined);
     empty.button()!.onPress();
     assert.equal(empty.calendar()!.display, 'inline');

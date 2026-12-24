@@ -14,6 +14,7 @@ import { type Paper, type PacketInput, type PacketWeek } from '../../../src/pack
 import { preparePacketOutput } from '../../../src/packetOutput';
 import { rating } from '../../../src/rating';
 import { color, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { useStacked } from '../../../src/stack';
 const preview = process.env.EXPO_PUBLIC_DW_PREVIEW === '1';
 import { partOfFullPlan } from '../../../src/build';
@@ -64,6 +65,6 @@ export default function Packet() {
     </View>
     {Platform.OS === 'web' ? <Text style={type.sub}>Your browser opens printing. Choose Save as PDF to keep a file, and match the paper size above.</Text> : null}
     {error ? <Text accessibilityRole="alert" style={{color:color.redPen}}>{error}</Text> : null}
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { void send(); }} style={{ minHeight:48, alignItems:'center', justifyContent:'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor:color.blue, opacity:busy ? 0.5 : 1 }}><Text style={[type.button,{color:color.onBlue, textAlign:'center'}]}>{busy ? 'Preparing your copy…' : 'Print or send ›'}</Text></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel={busy ? 'Preparing your copy…' : 'Print or send ›'} accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { void send(); }} style={{ minHeight:48, alignItems:'center', justifyContent:'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor:color.blue, opacity:busy ? 0.5 : 1 }}><Text style={[type.button,{color:color.onBlue, textAlign:'center'}]}>{keepArrow(busy ? 'Preparing your copy…' : 'Print or send ›')}</Text></Pressable>
   </PlannedScreen>;
 }

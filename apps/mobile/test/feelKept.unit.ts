@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { Script } from 'node:vm';
 import ts from 'typescript';
 import * as journey from '../src/journey';
+import { keepArrow } from '../src/arrow';
 import * as welcomeStart from '../src/welcomeStart';
 import * as firstScreen from '../src/firstScreen';
 import * as datedPlan from '@core/dated-plan';
@@ -85,7 +86,7 @@ async function open(ph: Phone, fontScale = 1) {
     } },
     '../src/StepBar': { StepBar: 'StepBar' },
     '../src/draftReview': {},
-    '../src/theme': { color: {}, font: {}, radius: {}, space: [], type: {} },
+    '../src/theme': { color: {}, font: {}, radius: {}, space: [], type: {} }, '../src/arrow': { keepArrow },
   };
   const js = ts.transpileModule(readFileSync(resolve('app/feel.tsx'), 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
   const output = { exports: {} as any };

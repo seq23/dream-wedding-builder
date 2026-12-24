@@ -10,6 +10,7 @@ import { emptyProgress } from '@core/plan-progress';
 import * as packsModule from '../src/traditionPacks';
 import { loadTraditions } from '../src/traditionView';
 import { boundedRead } from '../src/boundedRead';
+import { keepArrow } from '../src/arrow';
 
 const { TRADITION_PREVIEWS, parseTraditionPack } = packsModule;
 type Pack = packsModule.TraditionPack;
@@ -55,7 +56,7 @@ async function openScreen(plan: { packs?: Pack[] } | null) {
     '../../../src/savedProgress': { savedProgress: { read: async () => emptyProgress() } },
     '../../../src/traditionPacks': packsModule,
     '../../../src/traditionView': { loadTraditions },
-    '../../../src/theme': { color: {}, radius: {}, space: {}, type: {} },
+    '../../../src/theme': { color: {}, radius: {}, space: {}, type: {} }, '../../../src/arrow': { keepArrow },
     '../../../src/build': { partOfFullPlan: () => 'part of the full plan' },
     '../../../src/useFullPlanPrice': { useFullPlanPrice: () => null },
     '../../../src/StatusText': { StatusText: 'Text' },
@@ -68,7 +69,7 @@ async function openScreen(plan: { packs?: Pack[] } | null) {
   focused = true;
   effects.forEach(run => run());
   await new Promise(resolve => setImmediate(resolve));
-  const links = () => all(draw()).filter(n => n.type === 'Pressable' && words(n).includes('Read the source ›'));
+  const links = () => all(draw()).filter(n => n.type === 'Pressable' && words(n).includes(keepArrow('Read the source ›')));
   const press = (name: string) => all(draw()).find(n => n.type === 'Pressable' && words(n).some(w => w.startsWith(name)))!.props.onPress();
   return { opened, links, press, words: () => words(draw()) };
 }

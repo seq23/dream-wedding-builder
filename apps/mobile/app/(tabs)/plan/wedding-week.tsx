@@ -18,6 +18,7 @@ import { hasFullPlan } from '../../../src/localReminders';
 import { paymentRows, paymentsStore, SAMPLE_PAYMENTS, type Payment } from '../../../src/payments';
 import { weekTasks, weekEnvelopes, weekStore, withWho, type WeekDetails, type Contact } from '../../../src/weddingWeek';
 import { color, type } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { plainDate } from '@core/dated-plan';
 import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
@@ -58,7 +59,7 @@ export default function WeddingWeek() {
     return ()=>{active=false; void flushWho();}; },[sharingRevision]));
   async function save(next: WeekDetails) { setBusy(true); try {if(shared) await sharingDetails(AsyncStorage,SHARED_WEEK_KEY,shared.event.id,()=>({who:{},contacts:[]} as WeekDetails)).save(next); else await store.save(next);setDetails(next);setContact(null);setError('');} catch {setError('Could not save. Try again.');} finally {setBusy(false);} }
   async function tick(key:string) {setBusy(true);try {setProgress(await savedProgress.update(p=>toggleDone(p,key,new Date().toISOString())));}catch{setError('Could not save your tick. Try again.');}finally{setBusy(false);}}
-  const button=(label:string,action:()=>void)=><Pressable accessibilityRole="button" disabled={busy} onPress={action} style={{minHeight:48,justifyContent:'center'}}><Text style={[type.button,{color:color.blue}]}>{label}</Text></Pressable>;
+  const button=(label:string,action:()=>void)=><Pressable accessibilityRole="button" accessibilityLabel={label} disabled={busy} onPress={action} style={{minHeight:48,justifyContent:'center'}}><Text style={[type.button,{color:color.blue}]}>{keepArrow(label)}</Text></Pressable>;
   const field=(label:string,value:string,change:(v:string)=>void)=><View><Text style={type.sub}>{label}</Text><TypingBox accessibilityLabel={label} value={value} onChangeText={change} editable={!busy} maxLength={140} style={[type.body,{borderWidth:1,borderColor:color.rule,padding:12}]} /></View>;
   const tasks=weekTasks(shared?.list ?? (preview?SAMPLE_PAYMENTS:null),date,progress,allowed||preview);
   return <PlannedScreen route="/plan/wedding-week">

@@ -3,6 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link, router, type Href } from 'expo-router';
 import { color, radius, space, type } from './theme';
+import { keepArrow } from './arrow';
 import { byRoute, onboardingLeft } from './screens';
 import { BackButton, useBackKeys } from './nav';
 import { Logo } from './Logo';
@@ -39,8 +40,8 @@ export function PlannedScreen({ route, children, scrollKey }: { route: string; c
 
 function TextButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={8} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center' }}>
-      <Text style={[type.button, { color: color.blue }]}>{label}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={8} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center' }}>
+      <Text style={[type.button, { color: color.blue }]}>{keepArrow(label)}</Text>
     </Pressable>
   );
 }
@@ -51,8 +52,8 @@ const buttonStyle = (primary: boolean) => ({ minHeight: 48, borderRadius: radius
 export function GoButton({ href, label, primary = false }: { href: string; label: string; primary?: boolean }) {
   return (
     <Link href={href as Href} asChild>
-      <Pressable accessibilityRole="button" style={buttonStyle(primary)}>
-        <Text style={[type.button, { color: primary ? color.onBlue : color.midnight }]}>{label}</Text>
+      <Pressable accessibilityRole="button" accessibilityLabel={label} style={buttonStyle(primary)}>
+        <Text style={[type.button, { color: primary ? color.onBlue : color.midnight }]}>{keepArrow(label)}</Text>
       </Pressable>
     </Link>
   );

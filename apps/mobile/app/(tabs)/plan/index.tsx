@@ -25,6 +25,7 @@ import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { hasFullPlan, reminderChoice, syncReminders } from '../../../src/localReminders';
 import { shouldOffer } from '../../../src/reminders';
 import { color, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { isPick, journeyStore, type SavedJourney } from '../../../src/journey';
 import { phoneMetrics } from '../../../src/phoneMetrics';
 const AFTER_KEY = 'dw.after-wedding.kept.v1';
@@ -142,9 +143,9 @@ export default function Plan() {
       {blocks.startHere.length ? <View><Text accessibilityRole="header" style={type.section}>Start here · {blocks.startHere.length}</Text><Text style={type.sub}>These came before you began. Do the ones that still apply to you.</Text>
         {choosing ? <>
           {blocks.startHere.map(pick)}
-          <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || !choosing.length }} disabled={saving || !choosing.length} onPress={() => { void markDone(choosing); }}
+          <Pressable accessibilityRole="button" accessibilityLabel={choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done'} accessibilityState={{ disabled: saving || !choosing.length }} disabled={saving || !choosing.length} onPress={() => { void markDone(choosing); }}
             style={{ minHeight: 48, marginTop: space[2], justifyContent: 'center', alignItems: 'center', paddingHorizontal: space[4], paddingVertical: space[2], borderRadius: 10, backgroundColor: color.blue, opacity: choosing.length ? 1 : 0.5 }}>
-            <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done'}</Text>
+            <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{keepArrow(choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done')}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => setChoosing(null)} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>Cancel</Text></Pressable>
         </> : <>
