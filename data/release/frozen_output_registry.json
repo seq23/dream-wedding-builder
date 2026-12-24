@@ -37,8 +37,8 @@
     },
     "/guides/wedding-budget-calculator": {
       "slug": "wedding-budget-calculator",
-      "sha256": "cf3e7a945124813b2331971f0b1bc0834ecc8d7bd61facc8142231af0bef4d94",
-      "blob": "data/release/frozen_accepted_outputs/cf3e7a945124813b2331971f0b1bc0834ecc8d7bd61facc8142231af0bef4d94.json.gz"
+      "sha256": "14261a2ec2c73bc318c54d4bce07d4eb0e04b49380da0a702f1228ef1812d983",
+      "blob": "data/release/frozen_accepted_outputs/14261a2ec2c73bc318c54d4bce07d4eb0e04b49380da0a702f1228ef1812d983.json.gz"
     },
     "/guides/wedding-day-timeline-template": {
       "slug": "wedding-day-timeline-template",

@@ -82,7 +82,7 @@
       "source": "app/free-wedding-planner/page.tsx"
     },
     "/guides": {
-      "lastmod": "2026-12-13",
+      "lastmod": "2026-12-23",
       "source": "app/guides/page.tsx + newest listed guide"
     },
     "/guides/bridal-shower-checklist": {
@@ -110,11 +110,11 @@
       "source": "data/seo/consolidated_decisions.json#/guides/rehearsal-dinner-timeline"
     },
     "/guides/wedding-budget-calculator": {
-      "lastmod": "2026-12-13",
+      "lastmod": "2026-12-23",
       "source": "data/seo/budget_page_shape.json#wedding-budget-calculator"
     },
     "/guides/wedding-budget-spreadsheet-categories": {
-      "lastmod": "2026-11-07",
+      "lastmod": "2026-12-23",
       "source": "data/seo/budget_page_shape.json#wedding-budget-spreadsheet-categories"
     },
     "/guides/wedding-budget-template": {

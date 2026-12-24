@@ -562,8 +562,12 @@
         },
         {
           "heading": "Add the three lines that are usually missing",
+          "list": [
+            "Tax and service charge are applied on top of a catering subtotal and are set by contract, not by preference.",
+            "Overtime is priced per hour in most venue and supplier agreements and is triggered by the timeline running late, which is a foreseeable risk rather than an accident.",
+            "Gratuities are a real outflow whether or not they are contractual."
+          ],
           "paragraphs": [
-            "Tax and service charge are applied on top of a catering subtotal and are set by contract, not by preference. Overtime is priced per hour in most venue and supplier agreements and is triggered by the timeline running late, which is a foreseeable risk rather than an accident. Gratuities are a real outflow whether or not they are contractual.",
             "A calculator that returns a total without these three understates the commitment by the exact amount that surprises people at the end. Read the tax and service-charge terms out of the contract rather than assuming a figure, and hold overtime as a named contingency line."
           ]
         },
