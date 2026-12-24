@@ -44,6 +44,10 @@
  * 41057861308 (30 Oct 2026) went red on 53% stale pages against a 20% tolerance.
  * Every other blocking condition still blocks in the merge gate.
  *
+ * The weekly cap stays where refresh capacity puts it. For a one-off the owner approves (a blitz), policy
+ * "dated_exceptions" lists { date, reason, paths }: only those exact paths sit outside the cap, only for
+ * EXCEPTION_DAYS from that date, only with a written reason, and every use is printed as a warning.
+ *
  * Usage: node cadence_gate.js [--json] [--policy path] [--merge-gate]
  */
 'use strict';
@@ -115,8 +119,23 @@ const ceiling = policy.refresh_capacity_per_week * Math.floor(policy.refresh_win
 const blocking = [];
 const warnings = [];
 
-if (ledgerExists && newUrls.length > policy.new_pages_per_week) {
-  blocking.push(`weekly_cap: ${newUrls.length} URLs are new since the last run, cap is ${policy.new_pages_per_week} per week`);
+// A dated exception names its pages: nothing is excused by count, by pattern or without a reason, and
+// after EXCEPTION_DAYS it excuses nothing, so a forgotten entry cannot quietly raise the cap.
+const EXCEPTION_DAYS = 7;
+const excused = new Map();
+for (const entry of Array.isArray(policy.dated_exceptions) ? policy.dated_exceptions : []) {
+  const age = ageDays(entry?.date);
+  const reason = typeof entry?.reason === 'string' ? entry.reason.trim() : '';
+  if (!(age >= 0 && age <= EXCEPTION_DAYS) || !reason || !Array.isArray(entry.paths)) continue;
+  for (const p of entry.paths) excused.set(p, `${entry.date}: ${reason}`);
+}
+const overCap = newUrls.filter((u) => excused.has(pathOf(u)));
+const counted = newUrls.filter((u) => !excused.has(pathOf(u)));
+if (ledgerExists && counted.length > policy.new_pages_per_week) {
+  blocking.push(`weekly_cap: ${counted.length} URLs are new since the last run, cap is ${policy.new_pages_per_week} per week`);
+}
+if (ledgerExists && overCap.length) {
+  warnings.push(`dated_exception: ${overCap.length} new URL(s) sit outside the weekly cap of ${policy.new_pages_per_week} (${[...new Set(overCap.map((u) => excused.get(pathOf(u))))].join('; ')}): ${overCap.map(pathOf).join(', ')}`);
 }
 // A gate that examined nothing has proved nothing. Zero sitemap URLs is the
 // inert state this gate's predecessor sat in for weeks reporting CLEAR.
