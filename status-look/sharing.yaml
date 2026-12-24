@@ -1,0 +1,27 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- openLink: "dreamwedding:///more/sharing"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Invite my partner"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Send the link"
+    direction: DOWN
+    timeout: 90000
+- takeScreenshot: ${NAME}-1-before-tap
+- tapOn: "Send the link"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "The full plan is needed to invite your partner.*"
+    timeout: 60000
+- takeScreenshot: ${NAME}-2-after-tap

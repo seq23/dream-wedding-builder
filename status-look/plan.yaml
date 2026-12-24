@@ -1,0 +1,29 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- openLink: "dreamwedding:///more/full-plan"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "The store is not answering right now.*"
+    timeout: 60000
+- takeScreenshot: ${NAME}-1-store-away
+- scrollUntilVisible:
+    element: "I already bought this: restore it.*"
+    direction: DOWN
+    timeout: 90000
+- tapOn: "I already bought this: restore it.*"
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-2-after-restore
+- scrollUntilVisible:
+    element: "We could not reach the store.*"
+    direction: UP
+    timeout: 60000
+- takeScreenshot: ${NAME}-3-restore-answer

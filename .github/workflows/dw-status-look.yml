@@ -1,0 +1,78 @@
+name: Android status crash proof (temporary branch)
+
+# Temporary proof only: the role test goes red on each broken fix, and release builds of the app before
+# and after are tapped on an emulator. No secrets, no store access, no build uploaded.
+on:
+  push:
+    branches: [tmp/android-status-look]
+
+permissions:
+  contents: read
+
+jobs:
+  mutate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+      - run: npm ci --no-audit --no-fund
+        working-directory: apps/mobile
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Break each fix, the test must go red
+        run: python3 -I status-look/mutate.py "$PWD/apps/mobile"
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      EXPO_PUBLIC_DW_SHARING: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: The app as main has it today
+        run: git checkout c6cee4c3 -- apps/mobile/app apps/mobile/src
+      - run: npm ci --no-audit --no-fund
+        working-directory: apps/mobile
+      - run: npx expo prebuild --platform android --no-install
+        working-directory: apps/mobile
+      - name: Release APKs, before and after
+        working-directory: apps/mobile/android
+        run: |
+          build() { ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet || ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet; }
+          build
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/before.apk"
+          git -C "$GITHUB_WORKSPACE" checkout 99d07c6b0f911d13a49e15cf167a298ee33a8b55 -- apps/mobile/app apps/mobile/src
+          build
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/after.apk"
+      - name: Install Maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash && echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Tap the three places
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash status-look/run.sh "${{ runner.temp }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: status-look
+          path: ${{ runner.temp }}/look
+          retention-days: 7

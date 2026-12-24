@@ -1,0 +1,42 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- openLink: "dreamwedding:///traditions"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "These packs are optional.*"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Catholic.*"
+    direction: DOWN
+    timeout: 90000
+- tapOn: "Catholic.*"
+- scrollUntilVisible:
+    element: "Add free example to my plan"
+    direction: DOWN
+    timeout: 90000
+- tapOn: "Add free example to my plan"
+- scrollUntilVisible:
+    element: "Remove this pack"
+    direction: DOWN
+    timeout: 90000
+- tapOn: "Remove this pack"
+- scrollUntilVisible:
+    element: "Yes, remove this pack"
+    direction: DOWN
+    timeout: 90000
+- tapOn: "Yes, remove this pack"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Untouched tasks removed.*"
+    direction: DOWN
+    timeout: 90000
+- takeScreenshot: ${NAME}-1-removed
