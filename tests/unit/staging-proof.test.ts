@@ -159,7 +159,7 @@ describe('npm run prove:staging', () => {
       ? stripeWebhook(new NextRequest(url, { method: 'POST', headers: init.headers, body: init.body as string }))
       : worker.fetch(new Request(url, init), env as never, { waitUntil: () => {} })) as unknown as typeof fetch;
     const mark = (run: string) => { raw.exec(proof.markTestSql(run)); };
-    return { raw, resend, run: (processEnv: Record<string, string>) => proof.prove(processEnv, { base: HOST, fetchImpl, smokeImpl, mark, run: 'abc123' }) };
+    return { raw, resend, run: (processEnv: Record<string, string>, over: { mark?: (run: string) => void } = {}) => proof.prove(processEnv, { base: HOST, fetchImpl, smokeImpl, mark, run: 'abc123', ...over }) };
   };
   const states = (lines: { name: string; state: string }[], state: string) => lines.filter(l => l.state === state).map(l => l.name);
 
@@ -198,12 +198,8 @@ describe('npm run prove:staging', () => {
   });
 
   it('fails when the order could not be marked a test', async () => {
-    host();
-    const lines = await proof.prove(keys, {
-      base: HOST, smokeImpl, run: 'abc123', mark: () => { throw new Error('wrangler down'); },
-      fetchImpl: (async () => new Response(JSON.stringify({ received: true }), { status: 200 })) as unknown as typeof fetch
-    });
-    expect(states(lines, 'FAILED')).toContain('test order marked as a test');
+    const lines = await host().run(keys, { mark: () => { throw new Error('wrangler down'); } });
+    expect(states(lines, 'FAILED')).toEqual(['test order marked as a test']);
     expect(proof.exitCode(lines)).toBe(1);
   });
 
