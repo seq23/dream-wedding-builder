@@ -24,7 +24,7 @@ import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { hasFullPlan, reminderChoice, syncReminders } from '../../../src/localReminders';
 import { shouldOffer } from '../../../src/reminders';
-import { color, space, type } from '../../../src/theme';
+import { color, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
 import { isPick, journeyStore, type SavedJourney } from '../../../src/journey';
 import { phoneMetrics } from '../../../src/phoneMetrics';
 const AFTER_KEY = 'dw.after-wedding.kept.v1';
@@ -125,7 +125,7 @@ export default function Plan() {
       {!shared ? <Pressable accessibilityRole="button" accessibilityLabel={journey?.read ? `Your wedding: ${journey.read.headline}` : 'Describe your wedding'} onPress={() => router.push('/feel')}
         style={{ gap: 4, padding: space[3], borderRadius: 10, borderWidth: 1, borderColor: color.rule, backgroundColor: color.ivoryRaised }}>
         <Text style={type.label}>Your wedding</Text>
-        <Text style={[type.title, { fontSize: 22, lineHeight: 26 }]}>{journey?.read ? journey.read.headline : 'What should your wedding feel like?'}</Text>
+        <Text style={[type.title, { fontSize: 22, lineHeight: 26 }]} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{journey?.read ? journey.read.headline : 'What should your wedding feel like?'}</Text>
         <Text style={[type.button, { color: color.blue }]}>{journey?.read ? `${journey.picks.length ? `${journey.picks.length} kept · ` : ''}Your wedding ›` : 'Describe my wedding ›'}</Text>
       </Pressable> : null}
       <Text style={type.body}>{plan.headline}</Text>
@@ -143,8 +143,8 @@ export default function Plan() {
         {choosing ? <>
           {blocks.startHere.map(pick)}
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || !choosing.length }} disabled={saving || !choosing.length} onPress={() => { void markDone(choosing); }}
-            style={{ minHeight: 48, marginTop: space[2], justifyContent: 'center', alignItems: 'center', borderRadius: 10, backgroundColor: color.blue, opacity: choosing.length ? 1 : 0.5 }}>
-            <Text style={[type.button, { color: color.onBlue }]}>{choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done'}</Text>
+            style={{ minHeight: 48, marginTop: space[2], justifyContent: 'center', alignItems: 'center', paddingHorizontal: space[4], paddingVertical: space[2], borderRadius: 10, backgroundColor: color.blue, opacity: choosing.length ? 1 : 0.5 }}>
+            <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done'}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => setChoosing(null)} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>Cancel</Text></Pressable>
         </> : <>

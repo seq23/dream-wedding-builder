@@ -12,7 +12,7 @@ import { GoButton, PlannedScreen } from '../../../src/ui';
 import { savedProgress } from '../../../src/savedProgress';
 import { TRADITION_PREVIEWS, addTraditionPack, addTraditionExample, hasTraditionPack, removeTraditionPack, restoreTraditionTasks } from '../../../src/traditionPacks';
 import { loadTraditions } from '../../../src/traditionView';
-import { color, radius, space, type } from '../../../src/theme';
+import { color, radius, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
 import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { boundedRead } from '../../../src/boundedRead';
@@ -73,7 +73,7 @@ export default function Traditions() {
     {error ? <Text accessibilityRole="alert" style={type.body}>{error}</Text> : null}
     {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Opening your traditions…</Text> : pack ? <>
       {button('← Back to traditions', () => { setSelected(null); setConfirm(false); setRemoved(null); })}
-      <Text accessibilityRole="header" style={type.title}>{pack.name}</Text>
+      <Text accessibilityRole="header" style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{pack.name}</Text>
       <Text style={type.body}>Use this optional starting point to discuss the traditions you want to include.</Text>
       {fullPack ? <View style={{ gap: space[4] }}>
         <Text style={type.label}>Tasks in this pack</Text>
@@ -94,7 +94,7 @@ export default function Traditions() {
       </View> : null}
       {removed ? <View><StatusText style={type.body}>Untouched tasks removed. Ticked or edited tasks stay.</StatusText>{removed.length ? button('Undo removal', () => { void change('undo'); }) : null}</View> : null}
     </> : <>
-      <Text accessibilityRole="header" style={type.title}>Traditions</Text>
+      <Text accessibilityRole="header" style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>Traditions</Text>
       <Text style={type.body}>These packs are optional. Add their tasks to your plan at the right time.</Text>
       <Text style={type.sub}>General information. Customs differ by family, faith community and place; your officiant and families have the final word.</Text>
       {!shared ? <Text style={type.sub}>One example from each pack is free. The full packs are {partOfFullPlan(price, 'part')}.</Text> : null}

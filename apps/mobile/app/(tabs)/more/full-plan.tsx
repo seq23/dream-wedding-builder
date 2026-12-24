@@ -19,7 +19,8 @@ import { offerEntitlementsFor, unusedNewEvents } from '../../../src/billing/even
 import { newEventDate } from '../../../src/billing/newEvent';
 import { phoneSharing } from '../../../src/sharing/runtime';
 import { syncReminders } from '../../../src/localReminders';
-import { color, type, font, space, radius } from '../../../src/theme';
+import { color, type, font, space, radius, TITLE_MAX_SCALE } from '../../../src/theme';
+import { useStacked } from '../../../src/stack';
 import { PREVIEW, PREVIEW_NOTE, RESTORE_AWAY, STORE_AWAY } from '../../../src/build';
 import { PRODUCTS, OFFER_NAME } from '../../../src/billing/offers';
 import { fullPlanLines } from '../../../src/sharingSwitch';
@@ -28,6 +29,7 @@ import { WEB_UNLOCK_BUTTON, WEB_UNLOCK_LINK, WEB_UNLOCK_MESSAGES, cleanWebCode, 
 import { StatusText } from '../../../src/StatusText';
 const phoneCheckout = checkout(AsyncStorage, purchases, downloadStore(AsyncStorage), () => bytesToHex(getRandomBytes(16)));
 export default function FullPlan() {
+  const stacked = useStacked();
   const { newEvent: requestedNewEvent, date: requestedDate } = useLocalSearchParams<{ newEvent?: string; date?: string }>();
   const newEvent = requestedNewEvent === '1';
   const [products, setProducts] = useState<StoreProduct[]>([]);
@@ -166,7 +168,7 @@ export default function FullPlan() {
     finally { setSaving(false); }
   }
   return <PlannedScreen route="/more/full-plan">
-    <Text accessibilityRole="header" style={type.title}>{newEvent ? 'A new wedding event' : 'The planner’s whole system, without the planner’s fee'}</Text>
+    <Text accessibilityRole="header" style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{newEvent ? 'A new wedding event' : 'The planner’s whole system, without the planner’s fee'}</Text>
     <Text style={type.body}>{PRICE_PROMISE}</Text>
     <View style={{ gap: space[2] }}>
       {fullPlanLines().map(line => <Text key={line} style={type.body}>• {line}</Text>)}
@@ -194,8 +196,8 @@ export default function FullPlan() {
       {compare ? <Text style={type.sub}>{compare}</Text> : null}
     </Pressable>; })}
     <Pressable accessibilityRole="button" accessibilityState={{ disabled: !canBuy }} disabled={!canBuy} onPress={() => { void transact(); }}
-      style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center', backgroundColor: color.blue, borderRadius: radius.md, opacity: canBuy ? 1 : 0.5 }}>
-      <Text style={[type.button, { color: color.onBlue }]}>{buyButtonLabel({ available: purchases.available && (!away || prepaid), preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' })}</Text>
+      style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor: color.blue, borderRadius: radius.md, opacity: canBuy ? 1 : 0.5 }}>
+      <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{buyButtonLabel({ available: purchases.available && (!away || prepaid), preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' })}</Text>
     </Pressable>
     {/* Any message about buying sits right under the button she tapped, never scrolled away. */}
     {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
@@ -224,7 +226,7 @@ export default function FullPlan() {
     </View> : <Pressable accessibilityRole="button" onPress={() => setWebExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
       <Text style={[type.sub, { color: color.midnightMuted }]}>{WEB_UNLOCK_LINK}</Text>
     </Pressable>) : null}
-    <View style={{ flexDirection: 'row', gap: space[4] }}>
+    <View style={{ flexDirection: stacked ? 'column' : 'row', gap: space[4] }}>
       <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/terms')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Terms</Text></Pressable>
       <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/privacy')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Privacy</Text></Pressable>
     </View>

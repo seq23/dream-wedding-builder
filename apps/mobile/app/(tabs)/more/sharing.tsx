@@ -10,7 +10,7 @@ import { inviteLink, SHARE_UNAVAILABLE } from '../../../src/sharing/crypto';
 import { SHARED_PAYMENTS_NOTE } from '../../../src/sharing/details';
 import { ShareRefused } from '../../../src/sharing/client';
 import { INVITE_MS, type ShareSession } from '../../../src/sharing/session';
-import { color, type, space } from '../../../src/theme';
+import { color, type, space, TITLE_MAX_SCALE } from '../../../src/theme';
 import { plainDate } from '@core/dated-plan';
 import { boundedRead } from '../../../src/boundedRead';
 import { StatusText } from '../../../src/StatusText';
@@ -70,7 +70,7 @@ function SharingScreen() {
   return <PlannedScreen route="/more/sharing">
     {error ? <Text accessibilityRole="alert" style={type.body}>{error}</Text> : null}
     {!ready ? <Text style={type.body}>Opening sharing…</Text> : session ? <>
-      <Text style={type.title}>{session.role === 'owner' ? 'Sharing is on' : 'Shared with you'}</Text>
+      <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{session.role === 'owner' ? 'Sharing is on' : 'Shared with you'}</Text>
       <Text style={type.body}>{session.plan.event.name} · {session.plan.event.date ? plainDate(session.plan.event.date) : 'No date yet'}</Text>
       <Text style={type.sub}>{session.role === 'owner' ? `${partner} · ` : ''}Last updated {new Date(session.syncedAt).toLocaleTimeString()}</Text>
       <Text style={type.body}>Ticks catch up when both phones are online. {SHARED_PAYMENTS_NOTE}</Text>
@@ -83,12 +83,12 @@ function SharingScreen() {
       </> : button('Leave this plan', () => void action('leave'))}
       <GoButton href="/plan" label="Back to my plan ›" />
     </> : invited ? <>
-      <Text style={type.title}>Join your partner’s plan</Text>
+      <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>Join your partner’s plan</Text>
       <Text style={type.body}>You will see the same tasks, and who is paid and when. {SHARED_PAYMENTS_NOTE} Ticks show on both phones. No account and nothing more to pay. The link works once, so join on the phone you will use.</Text>
       {button('Join this plan', () => void action('join'), true)}
       {button('Not now', () => router.replace('/plan'))}
     </> : invite ? <GoButton href="/plan" label="Back to my plan ›" /> : <>
-      <Text style={type.title}>Invite my partner</Text><Text style={type.body}>Both phones show the same plan. {SHARED_PAYMENTS_NOTE} No account and nothing more to pay.</Text>
+      <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>Invite my partner</Text><Text style={type.body}>Both phones show the same plan. {SHARED_PAYMENTS_NOTE} No account and nothing more to pay.</Text>
       <Text style={type.body}>Whoever opens the link first joins your plan, so send it only to your partner. It works once, for 7 days. Joining needs a connection; ticks catch up later.</Text>
       {taken ? button('End the old link and send a new one', () => void action('replace'), true) : button('Send the link', () => void action('invite'), true)}
       <GoButton href="/more/full-plan" label="See the full plan ›" />

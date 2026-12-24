@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
-import { space, type } from '../src/theme';
+import { space, type, TITLE_MAX_SCALE } from '../src/theme';
 
 type Node = { type: unknown; props: Record<string, any> };
 const all = (node: any): Node[] => Array.isArray(node) ? node.flatMap(all) : node && typeof node === 'object' ? [node, ...all(node.props?.children)] : [];
@@ -66,7 +66,8 @@ test('at the normal text size the four names stay in one row on every phone, und
 test('the word "wedding" in the first headline fits an iPhone SE and up at the largest text', () => {
   const source = readFileSync('app/feel.tsx', 'utf8');
   const size = Number(source.match(/const h1 = \{[^}]*fontSize: (\d+)/)![1]);
-  const cap = Number(source.match(/const headline = \{[^}]*maxFontSizeMultiplier: ([\d.]+)/)![1]);
+  assert.match(source, /const headline = \{[^}]*maxFontSizeMultiplier: TITLE_MAX_SCALE \}/);
+  const cap = TITLE_MAX_SCALE;
   assert.match(source, /<Text \{\.\.\.headline\}>What should your wedding feel like\?/);
   for (const width of WIDTHS.filter(w => w >= 375)) assert.ok(2.96 * size * Math.min(3.57, cap) <= width - 2 * space[4], `${width}`);
   assert.ok(cap >= 2, 'Android\'s largest text is never cut short');
@@ -75,8 +76,8 @@ test('the word "wedding" in the first headline fits an iPhone SE and up at the l
 // The same font at 26 points: "Reminders" is 3.7 of its size wide.
 test('the word "Reminders" fits an iPhone SE at the largest text', () => {
   const source = readFileSync('app/reminders.tsx', 'utf8');
-  const cap = Number(source.match(/maxFontSizeMultiplier=\{([\d.]+)\}>Reminders</)![1]);
-  assert.ok(3.7 * type.title.fontSize * cap <= 375 - 2 * space[4]);
+  assert.match(source, /maxFontSizeMultiplier=\{TITLE_MAX_SCALE\}>Reminders</);
+  assert.ok(3.7 * type.title.fontSize * TITLE_MAX_SCALE <= 375 - 2 * space[4]);
 });
 
 test('the first screen draws this step bar', () => {

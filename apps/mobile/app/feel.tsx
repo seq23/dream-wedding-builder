@@ -6,6 +6,7 @@ import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlannedScreen } from '../src/ui';
 import { StepBar } from '../src/StepBar';
+import { useStacked } from '../src/stack';
 import { ReportAnswer } from '../src/ReportAnswerLink';
 import { PREVIEW, partOfFullPlan } from '../src/build';
 import { savedDate } from '../src/savedDate';
@@ -17,7 +18,7 @@ import { MAX_PHOTOS, pickPhoto, type JourneyPhoto } from '../src/photos';
 import { phonePhotos } from '../src/keptPhotos';
 import { BUDGETS, COLOURS_NOT_SURE, EMPTY_ANSWERS, LOVES, MOODS, READ_FAILED, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, answersToSend, applyPicks, applyTradition, colourView, journeyStore, lateReplaces, pickable, placePicks, quotaNote, readLabel, toggleColour, togglePick, toggleTradition, traditionList, weddingReadClient,
   type JourneyAnswers, type JourneyPick, type ReadReason, type WeddingRead } from '../src/journey';
-import { color, font, radius, serifFoot, space, type } from '../src/theme';
+import { color, font, radius, serifFoot, space, type, TITLE_MAX_SCALE } from '../src/theme';
 import { detailStore, journeyDetails } from '../src/draftReview';
 import { localToday, plainDate } from '@core/dated-plan';
 import { dateCheck } from '../src/welcomeStart';
@@ -33,7 +34,7 @@ const mono = { fontFamily: font.mono, fontSize: 12, letterSpacing: 0.9, textTran
 const h1 = { fontFamily: font.serif, fontSize: 33, lineHeight: 37, color: color.midnight, ...serifFoot };
 // The biggest headline stops growing at 2.4 times: past that a word like "wedding" is wider than
 // an iPhone SE and breaks mid-word. Everything else keeps growing with the phone's setting.
-const headline = { accessibilityRole: 'header' as const, style: h1, maxFontSizeMultiplier: 2.4 };
+const headline = { accessibilityRole: 'header' as const, style: h1, maxFontSizeMultiplier: TITLE_MAX_SCALE };
 const h2 = { fontFamily: font.serif, fontSize: 23, lineHeight: 27, color: color.midnight, ...serifFoot };
 const box = { borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, backgroundColor: color.ivoryRaised, padding: space[3] };
 const input = [type.body, { minHeight: 48, paddingHorizontal: space[3], borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, backgroundColor: color.ivoryRaised, color: color.midnight }];
@@ -67,8 +68,8 @@ const Swatches = ({ colours }: { colours: { name?: string; hex: string }[] }) =>
     <View key={`${c.hex}-${i}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}><View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: c.hex, borderWidth: 1, borderColor: color.rule }} />{c.name ? <Text style={type.sub}>{c.name}</Text> : null}</View>)}</View>;
 const Blue = ({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) =>
   <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
-    style={{ minHeight: 52, justifyContent: 'center', alignItems: 'center', backgroundColor: color.blue, borderRadius: 12, opacity: disabled ? 0.4 : 1 }}>
-    <Text style={[type.button, { color: color.onBlue, fontSize: 17 }]}>{label}</Text>
+    style={{ minHeight: 52, justifyContent: 'center', alignItems: 'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor: color.blue, borderRadius: 12, opacity: disabled ? 0.4 : 1 }}>
+    <Text style={[type.button, { color: color.onBlue, fontSize: 17, textAlign: 'center' }]}>{label}</Text>
   </Pressable>;
 const Under = ({ label, onPress }: { label: string; onPress: () => void }) =>
   <Pressable accessibilityRole="button" onPress={onPress} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}><Text style={[type.body, { fontFamily: font.sansBold, textDecorationLine: 'underline' }]}>{label}</Text></Pressable>;
@@ -78,6 +79,7 @@ const toKeep = (list: JourneyPhoto[]) => list.flatMap(({ uri: _uri, file, ...res
 
 export default function Feel() {
   const client = useMemo(() => weddingReadClient(PREVIEW), []);
+  const stacked = useStacked();
   const price = useFullPlanPrice();
   const [step, setStep] = useState<Step>(1);
   const [a, setA, answersNow] = useTypedState<JourneyAnswers>(EMPTY_ANSWERS);
@@ -197,11 +199,11 @@ export default function Feel() {
         <Text {...headline}>What should your wedding feel like?</Text>
         <Text style={type.body}>{NO_ACCOUNT_LINE}</Text>
       </View>
-      <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 10 }}>
+      <View accessibilityRole="radiogroup" style={{ flexDirection: stacked ? 'column' : 'row', gap: 10 }}>
         {([['idea', 'I have an idea', 'Say it in your own words'], ['dk', 'I don’t know yet', 'Tap a few things you like']] as const).map(([id, title, sub]) => {
           const on = chosen && a.path === id;
           return <Pressable key={id} accessibilityRole="radio" aria-checked={on} accessibilityLabel={title} onPress={() => { set({ path: id }); setChosen(true); }}
-            style={{ flex: 1, gap: 4, padding: 14, borderRadius: 12, borderWidth: on ? 3 : 1.5, borderColor: on ? color.blue : color.rule, backgroundColor: color.ivoryRaised }}>
+            style={{ flex: stacked ? undefined : 1, gap: 4, padding: 14, borderRadius: 12, borderWidth: on ? 3 : 1.5, borderColor: on ? color.blue : color.rule, backgroundColor: color.ivoryRaised }}>
             <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: on ? 6 : 1.5, borderColor: on ? color.blue : color.midnightMuted, marginBottom: 4 }} />
             <Text style={type.subhead}>{title}</Text><Text style={[type.sub, { color: color.midnightMuted }]}>{sub}</Text>
           </Pressable>;
@@ -226,9 +228,9 @@ export default function Feel() {
       </Row> : null}
       {chosen ? <View style={{ gap: space[2] }}>
         <Text style={mono}>Photos you love (optional, up to 3)</Text>
-        {photos.map((p, i) => <View key={p.id} style={[box, { flexDirection: 'row', gap: 10 }]}>
+        {photos.map((p, i) => <View key={p.id} style={[box, { flexDirection: stacked ? 'column' : 'row', gap: 10 }]}>
           <Image accessibilityLabel={`Your photo ${i + 1}`} source={{ uri: p.uri }} style={{ width: 72, height: 72, borderRadius: 8 }} />
-          <View style={{ flex: 1, gap: space[2] }}>
+          <View style={{ flex: stacked ? undefined : 1, gap: space[2] }}>
             <Text style={[type.sub, { color: color.midnightMuted }]}>What do you love in it?</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{LOVES.map(l => <Chip key={l} many label={l} on={p.loves.includes(l)} onPress={() => updatePhoto(p.id, { loves: p.loves.includes(l) ? p.loves.filter(x => x !== l) : [...p.loves, l] })} />)}</View>
             <Swatches colours={p.colours.map(hex => ({ hex }))} />
@@ -257,7 +259,7 @@ export default function Feel() {
         <Tick label="Yes, send my answers to the free AI model" on={aiOk} onPress={() => setAiOk(v => !v)} />
       </View> : null}
       {err}
-      {busy ? <View style={{ flexDirection: 'row', gap: space[2], alignItems: 'center' }}><ActivityIndicator color={color.blue} /><Text style={type.body}>Reading your wedding. This takes a few seconds.</Text></View> : null}
+      {busy ? <View style={{ flexDirection: 'row', gap: space[2], alignItems: 'center' }}><ActivityIndicator color={color.blue} /><Text style={[type.body, { flexShrink: 1 }]}>Reading your wedding. This takes a few seconds.</Text></View> : null}
       <Blue label={busy ? 'Reading your wedding…' : 'Continue · step 1 of 4 ›'} onPress={ask} disabled={!chosen || busy} />
       <Under label="I already know what I want. Just give me my plan ›" onPress={() => go(4)} />
     </> : null}
