@@ -21,7 +21,7 @@ export function TraditionLinks({ host, slug }: { host: string; slug: string }) {
     </section>
     <section className="no-print rounded-[12px] bg-charcoal p-7 text-linen md:p-10" data-testid="tradition-app-cta">
       <p className="text-xs font-bold uppercase tracking-[.22em] text-linen/55">In the Dream Wedding app</p>
-      <h2 className="mt-3 font-serif text-4xl md:text-5xl">The {here.label} Tradition Pack, dated from your wedding day</h2>
+      <h2 className="mt-3 font-serif text-4xl md:text-5xl">What does the {here.label} Tradition Pack date for you?</h2>
       <p className="mt-4 max-w-3xl leading-7 text-linen/75">The app adds the sourced {here.label} tasks to the same dated plan as your venue, vendors and payments, so the tradition's tasks sit in the same time windows as the rest of your list. Every task names its source. You can try one free task from each pack first.</p>
       <StoreBadges testId="tradition-store-badges" className="mt-6" />
     </section>

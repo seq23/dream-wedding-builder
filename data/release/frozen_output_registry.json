@@ -32,13 +32,13 @@
     },
     "/guides/wedding-seating-chart-template": {
       "slug": "wedding-seating-chart-template",
-      "sha256": "a1cba48e44e18c6307dfa9aa9175fc3bead21d57ba5b374caac5b0815eb8059f",
-      "blob": "data/release/frozen_accepted_outputs/a1cba48e44e18c6307dfa9aa9175fc3bead21d57ba5b374caac5b0815eb8059f.json.gz"
+      "sha256": "8e40ea8f7a6ebf633de28d16673d4db45fb88bcab2280c570c3b9730742064b3",
+      "blob": "data/release/frozen_accepted_outputs/8e40ea8f7a6ebf633de28d16673d4db45fb88bcab2280c570c3b9730742064b3.json.gz"
     },
     "/guides/wedding-budget-calculator": {
       "slug": "wedding-budget-calculator",
-      "sha256": "14261a2ec2c73bc318c54d4bce07d4eb0e04b49380da0a702f1228ef1812d983",
-      "blob": "data/release/frozen_accepted_outputs/14261a2ec2c73bc318c54d4bce07d4eb0e04b49380da0a702f1228ef1812d983.json.gz"
+      "sha256": "cfead6b371fa1e33e1dfd6631041684f19788e0ad1aaf28f4428619c529c72e1",
+      "blob": "data/release/frozen_accepted_outputs/cfead6b371fa1e33e1dfd6631041684f19788e0ad1aaf28f4428619c529c72e1.json.gz"
     },
     "/guides/wedding-day-timeline-template": {
       "slug": "wedding-day-timeline-template",

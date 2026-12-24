@@ -70,7 +70,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
         its answer to drive a click cannot be cited, and being citable is the
         entire reason this page exists. */}
     <section className="rounded-[12px] bg-linen p-7 md:p-9" data-testid="landing-direct-answer">
-      <h2 className="font-serif text-4xl">{shape ? "Quick answer" : "The short answer"}</h2>
+      <h2 className="font-serif text-4xl">{shape ? "Quick answer: what should you know first?" : "What is the short answer?"}</h2>
       {landing.directAnswer.map((paragraph) => <p key={paragraph} className="mt-4 text-lg leading-8 text-charcoal/75">{paragraph}</p>)}
     </section>
 
@@ -100,7 +100,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     </section>)}
 
     {landing.sources?.length ? <section className="rounded-[12px] border border-charcoal/10 bg-white p-7" data-testid="landing-sources">
-      <h2 className="font-serif text-3xl">Sources</h2>
+      <h2 className="font-serif text-3xl">Where do these facts come from?</h2>
       <ul className="mt-4 grid gap-2 text-sm leading-6">{landing.sources.map((source) => <li key={source.url}><a href={source.url} rel="noopener" className="underline underline-offset-4 [overflow-wrap:anywhere]">{source.label}</a> <span className="text-charcoal/55">· {source.note ?? `read ${source.read}`}</span></li>)}</ul>
     </section> : null}
 
@@ -108,7 +108,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
         stated as three specific things rather than a promise. */}
     <section className="no-print rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-10" data-testid="landing-planner-cta">
       <p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">No account, no app · your plan stays in your browser</p>
-      <h2 className="mt-3 font-serif text-4xl md:text-5xl">Now answer it for your wedding</h2>
+      <h2 className="mt-3 font-serif text-4xl md:text-5xl">How do you answer it for your wedding?</h2>
       <p className="mt-4 max-w-3xl leading-7 text-charcoal/70">Everything above is true in general. These three things are only answerable for you:</p>
       <ul className="mt-5 grid gap-3">{landing.plannerAdds.map((item) => <li key={item} className="rounded-2xl bg-linen p-4 leading-7">{item}</li>)}</ul>
       {landing.categoryContrast && <p className="mt-5 border-l-4 border-charcoal/25 pl-4 leading-7 text-charcoal/70" data-testid="landing-category-contrast">{landing.categoryContrast} <SiteLink href={hrefFrom(landing.host, '/methodology')} className="font-bold underline underline-offset-4">How constraint-first planning differs</SiteLink></p>}
@@ -119,7 +119,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
 
     {landing.slug === 'zola-vs-the-knot' && <PromoCodeLinks />}
 
-    <section id={shape ? "budget-faq" : "landing-faq"}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">Frequently asked questions</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details open key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
+    <section id={shape ? "budget-faq" : "landing-faq"}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">Which questions do couples ask most?</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details open key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
 
     <TraditionLinks host={landing.host} slug={landing.slug} />
 
@@ -129,13 +129,13 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
     </section> : null}
 
     {related.length > 0 && <section className="no-print rounded-[12px] border border-charcoal/10 bg-white p-7">
-      <h2 className="font-serif text-4xl">Related planning questions</h2>
+      <h2 className="font-serif text-4xl">Which planning questions come next?</h2>
       <div className="mt-5 grid gap-3 md:grid-cols-2">{related.map((item) => <SiteA key={item.slug} href={canonicalUrl(item.host, `/${item.slug}`)} className="rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{item.question} →</SiteA>)}</div>
     </section>}
 
     {product && !shape && <section className="no-print rounded-[12px] bg-charcoal p-7 text-linen md:p-10">
       <p className="text-xs font-bold uppercase tracking-[.22em] text-linen/55">If you want the working file</p>
-      <h2 className="mt-3 font-serif text-5xl">{product.name}</h2>
+      <h2 className="mt-3 font-serif text-5xl">What does the {product.name} working file add?</h2>
       <p className="mt-4 max-w-3xl text-linen/75">The planner is free and always will be. {product.name} is the working file for the plan it produces — the version you fill in, print, and hand to a vendor.</p>
       <SiteLink className="mt-6 inline-flex rounded-2xl bg-linen px-6 py-4 font-bold text-charcoal" href={hrefFrom(landing.host, product.route)}>Review {product.name} — ${product.price}</SiteLink>
     </section>}
