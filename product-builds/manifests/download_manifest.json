@@ -201,11 +201,11 @@
     {
       "product_id": "closeout-kit",
       "sku": "DWB-CLOSEOUT-001",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "files": [
         {
-          "path": "DWB-CLOSEOUT-001_v1.0.0.pdf",
-          "sha256": "e675590a256121670d69336d438e922ad5937317dd3f110aeb8580d128664378",
+          "path": "DWB-CLOSEOUT-001_v1.0.1.pdf",
+          "sha256": "e84b638026d03bcdddf40537c400f1b15c9d6b89414760d0a0c616e49f1c23c2",
           "content_type": "application/pdf",
           "delivery": "private-r2-required"
         }

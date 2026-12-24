@@ -158,15 +158,15 @@
     {
       "product_id": "closeout-kit",
       "sku": "DWB-CLOSEOUT-001",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "r2_key": "products/closeout-kit/current.zip",
       "bucket": "dream-wedding-builder-products",
       "local_path": "product-builds/r2/products/closeout-kit/current.zip",
-      "bytes": 10999,
-      "sha256": "f5b248fa73175ba729dc80b73994e2d4b6b290426e3b65b3d5991a9396bf3b16",
+      "bytes": 10911,
+      "sha256": "6d266cd11a65e5a1119080b6d62b91cb9f0ccb97939e24b36ee57cfc2261c675",
       "file_count": 1,
       "files": [
-        "DWB-CLOSEOUT-001_v1.0.0.pdf"
+        "DWB-CLOSEOUT-001_v1.0.1.pdf"
       ]
     }
   ]
