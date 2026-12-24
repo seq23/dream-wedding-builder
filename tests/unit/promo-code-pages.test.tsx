@@ -8,6 +8,7 @@ vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('notFound'
 
 import { PromoCodePage } from '@/components/PromoCodePage';
 import { promoCodePages, disclosureLine, APP_FULL_PLAN, agedRivalClaims, brokenRivalClaims, warnAgedRivalClaims, readDateMs } from '@/data/promo-code-pages';
+import { FULL_PLAN_PRICE_USD } from '@/lib/app-price';
 import { productById } from '@/lib/products';
 import { labelFor } from '@/lib/site-directory';
 import { documentTitle } from '@/lib/seo';
@@ -203,7 +204,8 @@ describe('promo-code pages', () => {
 
   it('the full-plan price and lines on the page are the app’s own, with partner sharing off', () => {
     const app = (file: string) => readFileSync(`apps/mobile/src/${file}`, 'utf8');
-    expect(app('billing/offers.ts')).toContain(`dw_full_plan: { priceUsd: ${APP_FULL_PLAN.priceUsd},`);
+    expect(APP_FULL_PLAN.priceUsd).toBe(FULL_PLAN_PRICE_USD); // the app's one price constant (lib/app-price.ts)
+    expect(app('billing/offers.ts')).toContain('dw_full_plan: { priceUsd: FULL_PLAN_PRICE_USD,');
     const list = app('sharingSwitch.ts').split('\n').find((line) => line.trim().startsWith('const lines = ['))!;
     expect(list.split("'").filter((_, i) => i % 2 === 1)).toEqual(APP_FULL_PLAN.adds);
   });
