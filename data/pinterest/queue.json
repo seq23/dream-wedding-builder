@@ -16243,15 +16243,15 @@
       "seq": 0,
       "path": "/questions/diy-wedding-planning-checklist-printable",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "DIY wedding planning\nchecklist printable",
+      "headline": "DIY wedding planning\nchecklist",
       "subline": "The short answer + next steps",
-      "title": "DIY wedding planning checklist printable",
-      "description": "Get a free DIY wedding planning checklist printable to keep your timeline, budget, and seating chart organized from engagement to the big day.",
+      "title": "DIY wedding planning checklist",
+      "description": "A DIY wedding planning checklist by month, week and day. No file to download here; our online planner dates your tasks for free.",
       "layout": "band-top",
       "palette": "ivory",
       "topic": "checklist",
       "search": [
-        "diy wedding planning checklist printable"
+        "diy wedding planning checklist"
       ],
       "art": "/pinterest/topic-art/checklist-v4-3.jpg",
       "generation": "dw-v3",
@@ -16260,14 +16260,14 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 192196,
+        "length": 185583,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "DIY wedding planning",
-              "checklist printable"
+              "DIY wedding",
+              "planning checklist"
             ],
             "fit": true,
             "ink": "#2B2622",
@@ -16287,7 +16287,7 @@
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#564C43",
@@ -16298,7 +16298,7 @@
           "layout": "band-top",
           "photo_fraction": 0.725,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-18"
@@ -16373,15 +16373,15 @@
       "seq": 0,
       "path": "/questions/destination-wedding-planning-checklist-pdf",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "Destination wedding\nplanning checklist\nPDF",
+      "headline": "Destination wedding\nplanning checklist",
       "subline": "The short answer + next steps",
-      "title": "Destination wedding planning checklist PDF",
-      "description": "Plan your destination wedding with a free PDF checklist, timeline, and travel guide. Keep your guests organized and manage every step.",
+      "title": "Destination wedding planning checklist",
+      "description": "A destination wedding checklist: venues abroad, guest travel, legal steps and local vendors. No file here; our online planner is free.",
       "layout": "band-top",
       "palette": "ivory",
       "topic": "destination",
       "search": [
-        "destination wedding planning checklist pdf"
+        "destination wedding planning checklist"
       ],
       "art": "/pinterest/topic-art/destination-v3-1.jpg",
       "generation": "dw-v3",
@@ -16390,19 +16390,18 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 135871,
+        "length": 134960,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "Destination",
-              "wedding planning",
-              "checklist PDF"
+              "Destination wedding",
+              "planning checklist"
             ],
             "fit": true,
             "ink": "#2B2622",
-            "ground": "#F4F3F0"
+            "ground": "#F5F4F0"
           },
           {
             "role": "subline",
@@ -16412,24 +16411,24 @@
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F4F3F0"
+            "ground": "#F5F4F0"
           },
           {
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#564C43",
-            "ground": "#F4F3F0"
+            "ground": "#F5F4F0"
           }
         ],
         "shape": {
           "layout": "band-top",
-          "photo_fraction": 0.661,
+          "photo_fraction": 0.725,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-18"
@@ -16439,15 +16438,15 @@
       "seq": 0,
       "path": "/questions/wedding-coordinator-checklist-pdf",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "Wedding coordinator\nchecklist PDF",
+      "headline": "Wedding coordinator\nchecklist",
       "subline": "The short answer + next steps",
-      "title": "Wedding coordinator checklist PDF",
-      "description": "Get a free wedding coordinator checklist PDF to run your own day smoothly. Master timelines, set up vendors, and keep every detail on track without hiring help.",
+      "title": "Wedding coordinator checklist",
+      "description": "A day-of coordinator checklist: setup times, vendor arrivals, ceremony cues and packing. No file here; our online planner is free.",
       "layout": "band-low",
       "palette": "champagne",
       "topic": "coordinator",
       "search": [
-        "wedding coordinator checklist pdf"
+        "wedding coordinator checklist"
       ],
       "art": "/pinterest/topic-art/coordinator-v4-3.jpg",
       "generation": "dw-v3",
@@ -16456,14 +16455,14 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 382990,
+        "length": 380791,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "Wedding coordinator",
-              "checklist PDF"
+              "Wedding",
+              "coordinator checklist"
             ],
             "fit": true,
             "ink": "#2E2A22",
@@ -16483,7 +16482,7 @@
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#564C3C",
@@ -16494,7 +16493,7 @@
           "layout": "band-low",
           "photo_fraction": 0.725,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-18"
@@ -16504,15 +16503,15 @@
       "seq": 0,
       "path": "/questions/free-printable-wedding-planning-checklist-and-timeline",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "Free printable\nwedding planning\nchecklist and\ntimeline",
+      "headline": "Free wedding\nchecklist and\ntimeline",
       "subline": "The short answer + next steps",
-      "title": "Free printable wedding planning checklist and timeline",
-      "description": "Organize your wedding with a free printable checklist and timeline. Follow concrete steps from engagement to the big day with this practical planning guide.",
+      "title": "Free wedding checklist and timeline",
+      "description": "Plan your checklist and timeline with our free online planner, or print a short general checklist from your browser. The full PDF is $9.",
       "layout": "band-top",
       "palette": "ivory",
       "topic": "checklist",
       "search": [
-        "free printable wedding planning checklist and timeline"
+        "free wedding checklist and timeline"
       ],
       "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "generation": "dw-v3",
@@ -16521,14 +16520,13 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 143424,
+        "length": 137912,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "Free printable",
-              "wedding planning",
+              "Free wedding",
               "checklist and timeline"
             ],
             "fit": true,
@@ -16549,7 +16547,7 @@
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#564C43",
@@ -16558,9 +16556,9 @@
         ],
         "shape": {
           "layout": "band-top",
-          "photo_fraction": 0.661,
+          "photo_fraction": 0.725,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-18"
@@ -16570,15 +16568,15 @@
       "seq": 0,
       "path": "/questions/beach-wedding-checklist-pdf",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "Beach wedding\nchecklist PDF",
+      "headline": "Beach wedding\nchecklist",
       "subline": "The short answer + next steps",
-      "title": "Beach wedding checklist PDF",
-      "description": "Plan your coastal celebration with a free beach wedding checklist PDF. Get a timeline, seating layout, and permit guide for sand-bound events.",
+      "title": "Beach wedding checklist",
+      "description": "A beach wedding checklist: sand permits, wind, tides, seating and guest comfort. No file here; our online planner is free to use.",
       "layout": "band-frame",
       "palette": "sage",
       "topic": "checklist",
       "search": [
-        "beach wedding checklist pdf"
+        "beach wedding checklist"
       ],
       "art": "/pinterest/topic-art/checklist-v4-4.jpg",
       "generation": "dw-v3",
@@ -16587,14 +16585,14 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 199307,
+        "length": 196585,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
               "Beach wedding",
-              "checklist PDF"
+              "checklist"
             ],
             "fit": true,
             "ink": "#24302A",
@@ -16614,7 +16612,7 @@
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#46524A",
@@ -16625,7 +16623,7 @@
           "layout": "band-frame",
           "photo_fraction": 0.643,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-18"
@@ -16700,15 +16698,15 @@
       "seq": 0,
       "path": "/questions/outdoor-wedding-checklist-pdf",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "Outdoor wedding\nchecklist PDF",
+      "headline": "Outdoor wedding\nchecklist: weather\nand permits",
       "subline": "The short answer + next steps",
-      "title": "Outdoor wedding checklist PDF",
-      "description": "Get a free outdoor wedding checklist PDF for your nature ceremony. Covers weather plans, seating, power, permits, and permits for any open site.",
+      "title": "Outdoor wedding checklist: weather and permits",
+      "description": "An outdoor wedding checklist: weather plans, seating, power and permits for any open site. No file here; our online planner is free.",
       "layout": "band-low",
       "palette": "champagne",
       "topic": "checklist",
       "search": [
-        "outdoor wedding checklist pdf"
+        "outdoor wedding checklist: weather and permits"
       ],
       "art": "/pinterest/topic-art/checklist-v4-1.jpg",
       "generation": "dw-v3",
@@ -16717,14 +16715,15 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 129112,
+        "length": 130766,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
               "Outdoor wedding",
-              "checklist PDF"
+              "checklist: weather",
+              "and permits"
             ],
             "fit": true,
             "ink": "#2E2A22",
@@ -16744,7 +16743,7 @@
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#564C3C",
@@ -16753,9 +16752,9 @@
         ],
         "shape": {
           "layout": "band-low",
-          "photo_fraction": 0.725,
+          "photo_fraction": 0.661,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-19"
@@ -16765,15 +16764,15 @@
       "seq": 0,
       "path": "/questions/backyard-wedding-checklist-printable",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "Backyard wedding\nchecklist printable",
+      "headline": "Backyard wedding\nchecklist",
       "subline": "The short answer + next steps",
-      "title": "Backyard wedding checklist printable",
-      "description": "Get a free backyard wedding checklist printable to plan your home ceremony. Cover power, permits, seating, and weather backup plans simply.",
+      "title": "Backyard wedding checklist",
+      "description": "A backyard wedding checklist for planning your home ceremony. Cover power, permits, seating, parking and weather backup plans before guests arrive.",
       "layout": "band-frame",
       "palette": "champagne",
       "topic": "checklist",
       "search": [
-        "backyard wedding checklist printable"
+        "backyard wedding checklist"
       ],
       "art": "/pinterest/topic-art/checklist-v4-5.jpg",
       "generation": "dw-v3",
@@ -16782,14 +16781,14 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 189644,
+        "length": 183733,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
-              "Backyard wedding",
-              "checklist printable"
+              "Backyard",
+              "wedding checklist"
             ],
             "fit": true,
             "ink": "#2E2A22",
@@ -16809,7 +16808,7 @@
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#564C3C",
@@ -16820,7 +16819,7 @@
           "layout": "band-frame",
           "photo_fraction": 0.643,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-20"
@@ -16830,15 +16829,15 @@
       "seq": 0,
       "path": "/questions/free-wedding-checklist-pdf",
       "eyebrow": "WEDDING PLANNING Q&A",
-      "headline": "Free wedding\nchecklist PDF",
+      "headline": "Free wedding\nchecklist",
       "subline": "The short answer + next steps",
-      "title": "Free wedding checklist PDF",
-      "description": "Get a free wedding checklist PDF to plan your own big day without a paid planner. Clear timelines, tasks and seating chart steps included.",
+      "title": "Free wedding checklist",
+      "description": "What is free for your wedding checklist: our online planner and a short general list you print from your browser. The full PDF is $9.",
       "layout": "band-frame",
       "palette": "blush",
       "topic": "checklist",
       "search": [
-        "free wedding checklist pdf"
+        "free wedding checklist"
       ],
       "art": "/pinterest/topic-art/checklist-v4-3.jpg",
       "generation": "dw-v3",
@@ -16847,14 +16846,14 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 175226,
+        "length": 172642,
         "text": [
           {
             "role": "headline",
             "size": 104,
             "lines": [
               "Free wedding",
-              "checklist PDF"
+              "checklist"
             ],
             "fit": true,
             "ink": "#3A2828",
@@ -16874,7 +16873,7 @@
             "role": "brand",
             "size": 25,
             "lines": [
-              "Wedding Checklist PDF"
+              "Dream Wedding"
             ],
             "fit": true,
             "ink": "#5E4844",
@@ -16885,7 +16884,7 @@
           "layout": "band-frame",
           "photo_fraction": 0.643,
           "bands": 1,
-          "brand": "Wedding Checklist PDF"
+          "brand": "Dream Wedding"
         }
       },
       "release_date": "2026-11-21"
@@ -17287,7 +17286,7 @@
       "headline": "Wedding planning\nchecklist template",
       "subline": "The short answer + next steps",
       "title": "Wedding planning checklist template",
-      "description": "Use a clear wedding planning checklist template to track tasks, timelines, and seating. Get organized with our free tools and downloadable PDF options.",
+      "description": "Use a clear wedding planning checklist template to track tasks, timelines and seating. Our online planner is free; the full checklist PDF costs $9.",
       "layout": "band-low",
       "palette": "ivory",
       "topic": "checklist",
@@ -17301,7 +17300,7 @@
         "type": "image/jpeg",
         "width": 1000,
         "height": 1500,
-        "length": 235515,
+        "length": 236053,
         "text": [
           {
             "role": "headline",

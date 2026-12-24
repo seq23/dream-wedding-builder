@@ -22,6 +22,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import path from 'node:path';
 
 import { isComplete } from '../../lib/authority-complete.mjs';
@@ -34,6 +35,10 @@ const HUBS = 'data/seo/hub_pages.json';
 const CATALOG = 'data/products/product_catalog.json';
 const OWNERSHIP = 'data/seo/route_ownership.json';
 const OUT = 'data/seo/lastmod_ledger.json';
+// The promo and alternative pages are drawn from one data file, so their words change while their route file
+// does not. Node reads the types away itself: the search-loop commit runs this script with nothing installed.
+const PROMO = 'data/promo-code-pages.ts';
+const promoPages = (source) => new Function(`${stripTypeScriptTypes(source).replace(/^export /gm, '')}\nreturn promoCodePages;`)();
 
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
@@ -97,8 +102,8 @@ function blobAt(commit, file) {
  * Returns null when the current content appears in no commit, which means it is
  * uncommitted.
  */
-function lastChanged(file, extract) {
-  const current = fingerprint(extract(readJson(file)));
+function lastChanged(file, extract, parse = JSON.parse) {
+  const current = fingerprint(extract(parse(fs.readFileSync(path.join(root, file), 'utf8'))));
   if (current === null) return null;
   const commits = history(file);
   let answer = null;
@@ -106,7 +111,7 @@ function lastChanged(file, extract) {
     const blob = blobAt(commit.hash, file);
     if (blob === null) break;
     let parsed;
-    try { parsed = JSON.parse(blob); } catch { break; }
+    try { parsed = parse(blob); } catch { break; }
     if (fingerprint(extract(parsed)) !== current) break;
     answer = commit.date;
   }
@@ -169,13 +174,19 @@ if (fs.existsSync(path.join(root, 'app/questions/page.tsx'))) {
 
 // Everything else route_ownership.json publishes, backed by its own source file.
 const routeFile = (pathname) => (pathname === '/' ? 'app/page.tsx' : `app/${pathname.replace(/^\//, '')}/page.tsx`);
+const promoSlugs = new Set(promoPages(fs.readFileSync(path.join(root, PROMO), 'utf8')).map((page) => page.slug));
 for (const route of ownership.routes ?? []) {
   if (entries[route.path]) continue;
   // Page file only. A layout is shared chrome, not this route's content, and for
   // /free-wedding-planner and /photos the layout exists solely to hold metadata a client component
   // cannot export - dating the route from it would say those pages changed on the
   // day their canonical tag was added.
-  record(route.path, fileLastChanged(routeFile(route.path)), routeFile(route.path));
+  const file = routeFile(route.path);
+  const slug = route.path.slice(1);
+  if (!promoSlugs.has(slug)) { record(route.path, fileLastChanged(file), file); continue; }
+  const shell = fileLastChanged(file);
+  const words = lastChanged(PROMO, (pages) => pages.find((page) => page.slug === slug), promoPages);
+  record(route.path, shell && words ? newest(shell, words) : null, `${file} + ${PROMO}#slug=${slug}`);
 }
 
 // Authored definitions, subject-specific sections and evidence are visible content.

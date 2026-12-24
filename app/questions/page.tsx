@@ -27,7 +27,7 @@ export default function Questions() {
   const collection = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${CANONICAL}#collection`,
     url: CANONICAL, name: TITLE, description: DESCRIPTION,
-    hasPart: pages.map((page) => ({ '@type': 'WebPage', url: canonicalUrl(PARENT_HOST, page.route), name: page.query }))
+    hasPart: pages.map((page) => ({ '@type': 'WebPage', url: canonicalUrl(PARENT_HOST, page.route), name: page.label }))
   };
   return <div className="mx-auto max-w-4xl space-y-10">
     <JsonLd data={collection} />
@@ -38,7 +38,7 @@ export default function Questions() {
       <p className="mt-5 text-lg leading-8 text-charcoal/70">Each answer starts with the short version, then the detail, a few general sources to read further, and the questions couples ask next. New answers are added as couples search for them.</p>
     </header>
     {pages.length > 0
-      ? <ul className="grid gap-3 md:grid-cols-2">{pages.map((page) => <li key={page.route}><a href={page.route} className="block rounded-[12px] border border-charcoal/10 bg-white p-5 font-bold first-letter:uppercase">{page.query} →</a></li>)}</ul>
+      ? <ul className="grid gap-3 md:grid-cols-2">{pages.map((page) => <li key={page.route}><a href={page.route} className="block rounded-[12px] border border-charcoal/10 bg-white p-5 font-bold first-letter:uppercase">{page.label} →</a></li>)}</ul>
       : <p className="rounded-[12px] border border-charcoal/10 bg-white p-5 text-charcoal/70">The first answers are being written. Until then, the <Link href="/guides" className="underline underline-offset-4">planning guides</Link> cover the same ground in depth.</p>}
     <SampleSignup/>
     <section className="rounded-[12px] bg-charcoal p-7 text-linen md:p-10">

@@ -1,4 +1,5 @@
-// The four "<rival> promo code" pages (panel 19 Dec 2026). Each test names the failure it catches.
+// The "<rival> promo code" and "<rival> alternative" pages (panels 19 and 22 Dec 2026). Each test names the failure it catches.
+import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -6,7 +7,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'weddi
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('notFound'); }, usePathname: () => '/', useRouter: () => ({ push() {} }), useSearchParams: () => new URLSearchParams() }));
 
 import { PromoCodePage } from '@/components/PromoCodePage';
-import { promoCodePages, disclosureLine, staleRivalFacts, readDateMs } from '@/data/promo-code-pages';
+import { promoCodePages, disclosureLine, APP_FULL_PLAN, agedRivalClaims, brokenRivalClaims, warnAgedRivalClaims, readDateMs } from '@/data/promo-code-pages';
 import { productById } from '@/lib/products';
 import { labelFor } from '@/lib/site-directory';
 import { documentTitle } from '@/lib/seo';
@@ -29,18 +30,23 @@ function text(markup: string): string {
   return out.split('&#x27;').join('’').split('&#39;').join('’').replace(/\s+/g, ' ');
 }
 const jsonLd = (markup: string) => [...markup.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => { const v = JSON.parse(m[1]); return Array.isArray(v) ? v : [v]; });
-const SLUGS = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
+const FIRST_FOUR = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo-code', 'aisle-planner-promo-code'];
+// Added from the 22 Dec 2026 panel: this one also says where we looked and what $9.99 once adds.
+const ADDED = ['the-knot-alternative'];
+const SLUGS = [...FIRST_FOUR, ...ADDED];
+const LOOKED = ['the-knot-promo-code'];
 // The panel's table (22 Dec 2026); The Knot takes the "$0 and 60 seconds" line until the owner says otherwise.
 const ZERO = { h1: 'Skip the code: $0 and 60 seconds to your dated wedding plan.', first: 'No account, and no email needed to see it.' };
 const PANEL: Record<string, { h1: string; first: string }> = {
   'the-knot-promo-code': ZERO,
   'zola-promo-code': ZERO,
   'joy-wedding-promo-code': { h1: 'Skip the code: 0 accounts, 60 seconds, one dated wedding plan.', first: 'Joy’s planning tools are free too. Ours starts without signing up.' },
-  'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' }
+  'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' },
+  'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'A free alternative that starts with no account. The Knot’s app is free too.' }
 };
 
 describe('promo-code pages', () => {
-  it('has exactly the four panel pages', () => {
+  it('has exactly the five pages published so far (three more are held for the weekly limit)', () => {
     expect(promoCodePages.map((p) => p.slug).sort()).toEqual([...SLUGS].sort());
   });
 
@@ -80,10 +86,12 @@ describe('promo-code pages', () => {
     expect(promoCodePages.find((p) => p.slug === 'aisle-planner-promo-code')!.headlineFact!.text).toContain('$54.99');
   });
 
-  it.each(SLUGS)('%s: says nothing about a rival tracking its users, and never sets our price beside theirs', (slug) => {
-    const t = text(html(slug));
-    expect(t).not.toMatch(/track(s|ed|ing)?\b|sells? your data|spam/i);
-    expect(t).not.toContain('$9.99');
+  it.each(SLUGS)('%s: says nothing about a rival tracking its users', (slug) => {
+    expect(text(html(slug))).not.toMatch(/track(s|ed|ing)?\b|sells? your data|spam/i);
+  });
+
+  it.each(FIRST_FOUR)('%s: never sets our price beside theirs', (slug) => {
+    expect(text(html(slug))).not.toContain('$9.99');
   });
 
   it.each(SLUGS)('%s: the button lands on the date step of the free planner, not on the quiz', (slug) => {
@@ -91,16 +99,38 @@ describe('promo-code pages', () => {
     expect(link).toMatch(/href="[^"]*\/free-wedding-planner#your-date"/);
   });
 
-  it('every rival fact has an https source and a read date no older than 60 days; an old or unreadable one fails', () => {
-    const day = Date.UTC(2026, 11, 22);
-    expect(staleRivalFacts(day)).toEqual([]);
-    expect(staleRivalFacts(day + 57 * 86_400_000)).toEqual([]);
-    expect(staleRivalFacts(day + 90 * 86_400_000).length).toBeGreaterThan(0);
+  it('a rival claim with no https source, or an unreadable or future date, fails', () => {
+    const day = Date.UTC(2026, 11, 23);
+    expect(brokenRivalClaims(day)).toEqual([]);
+    expect(brokenRivalClaims(Date.now())).toEqual([]);
     expect(Number.isNaN(readDateMs('last week'))).toBe(true);
-    const unreadable = [{ ...promoCodePages[1], rivalFacts: [{ ...promoCodePages[1].rivalFacts[0], read: 'last week' }] }];
-    expect(staleRivalFacts(day, unreadable).length).toBe(1);
-    const unsourced = [{ ...promoCodePages[1], rivalFacts: [{ ...promoCodePages[1].rivalFacts[0], sourceUrl: '' }] }];
-    expect(staleRivalFacts(day, unsourced).length).toBe(1);
+    const zola = promoCodePages[1];
+    const fact = (change: object) => [{ ...zola, rivalFacts: [{ ...zola.rivalFacts[0], ...change }] }];
+    for (const change of [{ read: 'last week' }, { read: '24 Dec 2026' }, { sourceUrl: '' }, { sourceUrl: 'http://zola.com' }, { sourceUrl: undefined }]) {
+      expect(brokenRivalClaims(day, fact(change)), JSON.stringify(change)).toHaveLength(1);
+    }
+    const search = { ...zola, rivalFacts: [], codeSearch: { read: 'last week', looked: [] } };
+    expect(brokenRivalClaims(day, [search])).toEqual(['zola-promo-code: where we looked for a code']);
+    const table = { ...zola, rivalFacts: [], comparison: { read: '23 Dec 2026', sourceLabel: 'x', sourceUrl: '', rows: [] } };
+    expect(brokenRivalClaims(day, [table])).toEqual(['zola-promo-code: side-by-side table']);
+  });
+
+  it('an old rival claim warns with its page and date, and never fails for age alone', () => {
+    const read = Date.UTC(2026, 11, 19);
+    const days = (n: number) => read + n * 86_400_000;
+    const zola = [promoCodePages[1]];
+    expect(agedRivalClaims(days(7), zola)).toEqual([]);
+    expect(agedRivalClaims(days(8), zola)[0]).toMatch(/^zola-promo-code: ".+" was read 19 Dec 2026, 8 days ago\./);
+    // A code-search row with its own date is checked like any other claim.
+    const row = { ...promoCodePages[1], rivalFacts: [], codeSearch: { read: '23 Dec 2026', looked: [{ label: 'a place', saw: 'x', read: '19 Dec 2026' }] } };
+    expect(agedRivalClaims(days(8), [row])).toEqual([expect.stringContaining('"a place" was read 19 Dec 2026')]);
+    expect(brokenRivalClaims(days(400))).toEqual([]);
+    const printed: string[] = [];
+    warnAgedRivalClaims(days(400), (line) => printed.push(line));
+    for (const slug of SLUGS) expect(printed.join('\n')).toContain(`::warning title=Rival fact due a re-read::${slug}: `);
+    for (const what of ['where we looked for a code', 'side-by-side table']) expect(printed.join('\n')).toContain(what);
+    // The real run: what is due today shows up in the CI log.
+    warnAgedRivalClaims(Date.now());
   });
 
   it('the rendered rival facts show their source link and read date', () => {
@@ -111,20 +141,45 @@ describe('promo-code pages', () => {
     }
   });
 
-  it('The Knot page states only what its App Store listing showed (its website was unreadable)', () => {
+  it('The Knot page’s list of facts is what its App Store listing showed', () => {
     const knot = promoCodePages.find((p) => p.slug === 'the-knot-promo-code')!;
     expect(knot.rivalFacts.map((f) => f.sourceUrl)).toEqual(['https://apps.apple.com/us/app/id457941553']);
     expect(knot.rivalFacts[0].text).not.toMatch(/\$\d/);
   });
 
-  it.each(SLUGS)('%s: no Coupon schema, offers only for our own planner ($0) and PDF (catalog price), no code shown', (slug) => {
+  // The only codes any page may print: quoted from the rival's own page on 23 Dec 2026.
+  const QUOTED: Record<string, string> = { 'zola-promo-code': 'TINSEL50', 'the-knot-promo-code': 'CYBER50' };
+
+  it('a quoted rival code always carries the day we saw it and "not tested by us"', () => {
+    for (const [slug, code] of Object.entries(QUOTED)) {
+      const page = promoCodePages.find((p) => p.slug === slug)!;
+      const said = [...page.rivalFacts.map((f) => f.text), ...page.faqs.map((f) => f.answer), ...(page.codeSearch?.looked.map((p) => p.saw) ?? [])].filter((line) => line.includes(code));
+      expect(said.length, slug).toBeGreaterThan(1);
+      for (const line of said) {
+        expect(line).toContain('23 Dec 2026');
+        expect(line).toContain('not tested by us');
+      }
+    }
+    for (const line of [promoCodePages[1].rivalFacts[0].text, promoCodePages[1].faqs[0].answer]) expect(line).toContain('holiday cards only');
+  });
+
+  it('a Joy banner we no longer saw is told as what we saw on each day', () => {
+    const banner = promoCodePages.find((p) => p.slug === 'joy-wedding-promo-code')!.rivalFacts[0];
+    expect(banner.text).toMatch(/^On 19 Dec 2026 we saw .+25% off.+On 23 Dec 2026 we saw no percentage-off banner there\.$/);
+    expect(banner.read).toBe('23 Dec 2026');
+    expect(text(html('joy-wedding-promo-code'))).not.toContain('banner reads');
+  });
+
+  it.each(SLUGS)('%s: no Coupon schema, offers only for our own planner ($0) and PDF (catalog price), no code but a quoted one', (slug) => {
     const markup = html(slug);
     const nodes = jsonLd(markup);
     expect(JSON.stringify(nodes)).not.toMatch(/Coupon|DiscountOffer|promoCode|discountCode/i);
     const offers = nodes.filter((n) => n['@type'] === 'Product');
     expect(offers.map((n) => n.offers.price)).toEqual(['0', String(productById('checklist-pdf')!.price)]);
     // no coupon-looking token ("SAVE20", "CODE: XYZ") anywhere a person reads
-    expect(text(markup)).not.toMatch(/\b[A-Z]{3,}[0-9]{2,}\b|\bcode:\s*[A-Z0-9]{4,}/);
+    const seen = text(markup);
+    expect([...new Set(seen.match(/\b[A-Z]{3,}[0-9]{2,}\b/g) ?? [])]).toEqual(QUOTED[slug] ? [QUOTED[slug]] : []);
+    expect(seen).not.toMatch(/\bcode:\s*[A-Z0-9]{4,}/);
   });
 
   it.each(SLUGS)('%s: the PDF price on the page is the catalog price', (slug) => {
@@ -136,7 +191,7 @@ describe('promo-code pages', () => {
 
   it.each(SLUGS)('%s: never offers invitations, a registry or a website as ours, and never says live or available now', (slug) => {
     const t = text(html(slug));
-    expect(t).toContain('We don’t sell invitations, a registry or a wedding website');
+    expect(t).toContain(slug === 'the-knot-alternative' ? 'We don’t do invitations, a registry or a wedding website' : 'We don’t sell invitations, a registry or a wedding website');
     expect(t).not.toMatch(/available now|\blive now\b|\bnow live\b/i);
     expect(t).not.toMatch(/we (offer|sell|have) (an? )?(invitations|registry|wedding website)(?!,)/i);
   });
@@ -144,6 +199,107 @@ describe('promo-code pages', () => {
   it('Aisle Planner says its paid plans are for wedding pros; the others do not borrow that line', () => {
     expect(text(html('aisle-planner-promo-code'))).toContain('paid plans are for wedding pros');
     expect(text(html('zola-promo-code'))).not.toContain('paid plans are for wedding pros');
+  });
+
+  it('the full-plan price and lines on the page are the app’s own, with partner sharing off', () => {
+    const app = (file: string) => readFileSync(`apps/mobile/src/${file}`, 'utf8');
+    expect(app('billing/offers.ts')).toContain(`dw_full_plan: { priceUsd: ${APP_FULL_PLAN.priceUsd},`);
+    const list = app('sharingSwitch.ts').split('\n').find((line) => line.trim().startsWith('const lines = ['))!;
+    expect(list.split("'").filter((_, i) => i % 2 === 1)).toEqual(APP_FULL_PLAN.adds);
+  });
+
+  it.each(ADDED)('%s: what $9.99 adds is the app’s own price and paywall list, with no partner sharing', (slug) => {
+    const block = html(slug).match(/<section[^>]*data-testid="promo-plans"[\s\S]*?<\/section>/)![0];
+    const t = text(block);
+    expect(t).toContain(`The full plan is $${APP_FULL_PLAN.priceUsd}`);
+    expect(t).toContain('once for one wedding, bought in the app, with no subscription');
+    expect([...block.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]).trim())).toEqual(APP_FULL_PLAN.adds);
+    expect(t).toContain('full plan has no seating chart, guest website or RSVPs');
+    expect(text(html(slug))).not.toMatch(/partner|second phone|shar(e|ing)/i);
+    expect(block).toMatch(/data-testid="promo-planner-link-bottom"[^>]*href="[^"]*\/free-wedding-planner#your-date"|href="[^"]*\/free-wedding-planner#your-date"[^>]*data-testid="promo-planner-link-bottom"/);
+  });
+
+  it.each(LOOKED)('%s: says where we looked for a code, dated, and what each place showed', (slug) => {
+    const page = promoCodePages.find((p) => p.slug === slug)!;
+    const t = text(html(slug).match(/<section[^>]*data-testid="promo-looked"[\s\S]*?<\/section>/)![0]);
+    expect(t).toContain('Read 22 Dec 2026');
+    expect(page.codeSearch!.looked.length).toBeGreaterThan(1);
+    for (const place of page.codeSearch!.looked) expect(t).toContain(place.saw);
+    for (const place of page.codeSearch!.looked) if (place.url) expect(html(slug)).toContain(`href="${place.url}"`);
+  });
+
+  it('the alternative page compares side by side, sourced and dated, and drops the code question', () => {
+    const markup = html('the-knot-alternative');
+    expect(markup).not.toContain('data-testid="promo-looked"');
+    const block = markup.match(/<section[^>]*data-testid="promo-compare"[\s\S]*?<\/section>/)![0];
+    expect(block).toContain('href="https://apps.apple.com/us/app/id457941553"');
+    expect(text(block)).toContain('read 23 Dec 2026');
+    const rows = [...block.matchAll(/<tr[^>]*><th scope="row"[^>]*>([\s\S]*?)<\/th><td[^>]*>([\s\S]*?)<\/td><td[^>]*>([\s\S]*?)<\/td><\/tr>/g)].map((m) => m.slice(1).map((cell) => text(cell).trim()));
+    const ours = Object.fromEntries(rows.map(([what, , mine]) => [what, mine]));
+    // What our app does not do is said, in the same table as what theirs does.
+    for (const what of ['Digital invitations', 'Registry', 'Wedding website', 'Finding vendors']) expect(ours[what], what).toBe('No');
+    expect(ours['Guest list and RSVPs']).toContain('no RSVPs');
+    expect(ours['Seating chart']).toBe('Not in the full plan');
+    expect(ours.Price).toContain(`$${APP_FULL_PLAN.priceUsd} once`);
+  });
+
+  it('the two The Knot pages link each other in words that read', () => {
+    const related = (slug: string) => text(html(slug).match(/<a [^>]*data-testid="promo-related"[^>]*>([\s\S]*?)<\/a>/)![1]).trim();
+    expect(related('the-knot-promo-code')).toBe('The Knot alternative: our free planner');
+    expect(related('the-knot-alternative')).toBe('The Knot promo code: what we found');
+  });
+
+  it.each(SLUGS)('%s: on the first screen the button and the not-affiliated line come before the price source and note', (slug) => {
+    const header = html(slug).split('</header>')[0];
+    const at = (testId: string) => header.indexOf(`data-testid="${testId}"`);
+    expect(at('promo-planner-link')).toBeGreaterThan(at('promo-first-line'));
+    expect(at('promo-disclosure')).toBeGreaterThan(at('promo-planner-link'));
+    for (const later of ['promo-headline-source', 'promo-first-note']) if (at(later) > -1) expect(at(later), later).toBeGreaterThan(at('promo-disclosure'));
+  });
+
+  it('The Knot’s promo code article is told as it loaded on 23 Dec, and no page still says it refused us', () => {
+    const article = promoCodePages.find((p) => p.slug === 'the-knot-promo-code')!.codeSearch!.looked.find((p) => p.url?.includes('theknot.com/content'))!;
+    expect(article.saw).toMatch(/partner brands.+CYBER50, had ended on 1 Dec 2026/);
+    expect(article.read).toBe('23 Dec 2026');
+    expect(text(html('the-knot-promo-code'))).toContain('unless a line names another day');
+    expect(text(html('zola-promo-code'))).not.toContain('unless a line names another day');
+    for (const slug of SLUGS) expect(text(html(slug)), slug).not.toMatch(/403|refused our request|haven’t read its current offers/);
+  });
+
+  it('where the rival does more than we do, the first screen or the plan note says so', () => {
+    expect(text(html('the-knot-alternative'))).toContain('The Knot does more with guests and invitations.');
+  });
+
+  it('a heading promises discounts only where the list holds one', () => {
+    const heading = (slug: string) => text(html(slug).match(/<section[^>]*data-testid="promo-discounts"[\s\S]*?<\/h2>/)![0]).trim();
+    expect(heading('zola-promo-code')).toBe('What we read on Zola’s own pages');
+    expect(heading('the-knot-promo-code')).toBe('What we read in The Knot’s App Store listing');
+    expect(heading('joy-wedding-promo-code')).toBe('What we read on Joy’s own pages');
+    expect(text(html('joy-wedding-promo-code'))).not.toContain('own discounts are');
+    expect(text(html('joy-wedding-promo-code'))).toContain('20% Registry Completion Discount');
+    expect(promoCodePages.find((p) => p.slug === 'joy-wedding-promo-code')!.title).toContain('Joy wedding promo code');
+  });
+
+  it('no page prints a doubled word where a rival name starts with The', () => {
+    for (const slug of SLUGS) expect(text(html(slug)), slug).not.toMatch(/\bthe the\b/i);
+    expect(text(html('the-knot-alternative'))).toContain('The column for The Knot is from');
+  });
+
+  it('the Updated date is never older than the newest read a page quotes', () => {
+    const paths = (ledger as { paths: Record<string, { lastmod: string }> }).paths;
+    for (const page of promoCodePages) {
+      const reads = [...page.rivalFacts.map((f) => f.read), ...(page.comparison ? [page.comparison.read] : []), ...(page.codeSearch?.looked.flatMap((r) => (r.read ? [r.read] : [])) ?? [])];
+      const newestRead = new Date(Math.max(...reads.map((r) => readDateMs(r)!))).toISOString().slice(0, 10);
+      expect(paths[`/${page.slug}`].lastmod >= newestRead, `${page.slug}: Updated ${paths[`/${page.slug}`].lastmod}, quotes a ${newestRead} read`).toBe(true);
+    }
+  });
+
+  it('no two pages answer the same search, and the two The Knot pages link to each other', () => {
+    const searches = promoCodePages.map((p) => `${p.rival}/${p.kind ?? 'promo code'}`);
+    expect(new Set(searches).size).toBe(searches.length);
+    expect(new Set(promoCodePages.map((p) => p.title)).size).toBe(promoCodePages.length);
+    expect(html('the-knot-alternative')).toMatch(/href="[^"]*\/the-knot-promo-code"/);
+    expect(html('the-knot-promo-code')).toMatch(/href="[^"]*\/the-knot-alternative"/);
   });
 
   it('title and description stay inside the lengths seoMetadata accepts', () => {
@@ -161,12 +317,12 @@ describe('promo-code pages', () => {
     const paths = (ledger as { paths: Record<string, { source: string }> }).paths;
     for (const slug of SLUGS) {
       expect(owned.has(`/${slug}`), slug).toBe(true);
-      expect(paths[`/${slug}`]?.source, slug).toBe(`app/${slug}/page.tsx`);
+      expect(paths[`/${slug}`]?.source, slug).toBe(`app/${slug}/page.tsx + data/promo-code-pages.ts#slug=${slug}`);
       expect(labelFor(`/${slug}`), slug).toBeTruthy();
     }
   });
 
-  it('the served sitemap.xml and llms.txt each list all four pages', async () => {
+  it('the served sitemap.xml and llms.txt each list every page', async () => {
     const llms = await import('@/app/llms.txt/route');
     const sitemap = await import('@/app/sitemap.xml/route');
     const req = (url: string) => new Request(url, { headers: { host: 'weddingplannerfree.com' } }) as never;

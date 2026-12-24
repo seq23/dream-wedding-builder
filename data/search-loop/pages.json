@@ -1260,7 +1260,8 @@
       ],
       "indexnow_at": "2026-11-12",
       "inspected_at": "2026-12-21",
-      "indexed": false
+      "indexed": false,
+      "label": "beach wedding checklist"
     },
     {
       "slug": "free-printable-wedding-planning-checklist-and-timeline",
@@ -1358,7 +1359,8 @@
       "extra_queries": [
         "wedding planning checklist free printable",
         "printable wedding checklist free pdf"
-      ]
+      ],
+      "label": "free wedding checklist and timeline"
     },
     {
       "slug": "wedding-coordinator-checklist-pdf",
@@ -1457,7 +1459,8 @@
         "wedding coordinator checklist"
       ],
       "inspected_at": "2026-12-21",
-      "indexed": false
+      "indexed": false,
+      "label": "wedding coordinator checklist"
     },
     {
       "slug": "destination-wedding-planning-checklist-pdf",
@@ -1555,7 +1558,8 @@
       "indexnow_at": "2026-11-15",
       "inspected_at": "2026-12-09",
       "indexed": true,
-      "indexed_at": "2026-12-09"
+      "indexed_at": "2026-12-09",
+      "label": "destination wedding planning checklist"
     },
     {
       "slug": "complete-checklist-for-wedding-planning",
@@ -1746,7 +1750,8 @@
       ],
       "inspected_at": "2026-12-09",
       "indexed": true,
-      "indexed_at": "2026-12-09"
+      "indexed_at": "2026-12-09",
+      "label": "diy wedding planning checklist"
     },
     {
       "slug": "outdoor-wedding-checklist-printable",
@@ -1844,7 +1849,8 @@
       },
       "indexnow_at": "2026-11-18",
       "inspected_at": "2026-12-21",
-      "indexed": false
+      "indexed": false,
+      "label": "outdoor wedding checklist: guests and backup plans"
     },
     {
       "slug": "wedding-venue-questions-checklist-pdf",
@@ -1931,7 +1937,8 @@
       "indexnow_at": "2026-11-19",
       "inspected_at": "2026-12-09",
       "indexed": true,
-      "indexed_at": "2026-12-09"
+      "indexed_at": "2026-12-09",
+      "label": "wedding venue questions checklist"
     },
     {
       "slug": "outdoor-wedding-checklist-pdf",
@@ -2020,11 +2027,13 @@
       "indexnow_at": "2026-11-20",
       "inspected_at": "2026-12-15",
       "indexed": true,
-      "indexed_at": "2026-12-15"
+      "indexed_at": "2026-12-15",
+      "label": "outdoor wedding checklist: weather and permits"
     },
     {
       "slug": "backyard-wedding-checklist-printable",
       "query": "backyard wedding checklist printable",
+      "label": "backyard wedding checklist",
       "lane": "can_be_one",
       "priority": "wedding planning checklist",
       "score": 40,
@@ -2209,7 +2218,8 @@
       ],
       "inspected_at": "2026-12-15",
       "indexed": true,
-      "indexed_at": "2026-12-15"
+      "indexed_at": "2026-12-15",
+      "label": "free wedding checklist"
     },
     {
       "slug": "diy-backyard-wedding-checklist",

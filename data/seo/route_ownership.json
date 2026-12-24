@@ -423,6 +423,12 @@
       "indexable": true
     },
     {
+      "path": "/the-knot-alternative",
+      "host": "weddingplannerfree.com",
+      "type": "landing",
+      "indexable": true
+    },
+    {
       "path": "/wedding-without-a-coordinator",
       "host": "weddingplannerfree.com",
       "type": "landing",

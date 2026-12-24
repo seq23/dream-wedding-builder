@@ -27,7 +27,7 @@ export const ROUTE_SEGMENTS = [
   'name-change-after-marriage', 'nigerian-traditional-and-white-wedding', 'nikah-wedding-planning-checklist',
   'og.png', 'order', 'pack', 'photos', 'pinfeed', 'pinfeed.xml', 'printable-wedding-checklist', 'privacy',
   'products', 'questions', 'readiness-score', 'refund-policy', 'robots.txt', 'shop', 'site.webmanifest',
-  'sitemap.xml', 'terms', 'the-knot-promo-code', 'two-phones', 'wedding-alcohol-calculator',
+  'sitemap.xml', 'terms', 'the-knot-alternative', 'the-knot-promo-code', 'two-phones', 'wedding-alcohol-calculator',
   'wedding-budget-spreadsheet', 'wedding-budget-tradeoffs', 'wedding-checklist', 'wedding-checklist-pdf',
   'wedding-contract-checklist', 'wedding-cost-per-guest', 'wedding-guest-list-template', 'wedding-mc-script',
   'wedding-planner-cost', 'wedding-planning-checklist', 'wedding-planning-reality-check',

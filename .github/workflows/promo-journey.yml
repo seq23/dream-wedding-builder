@@ -1,6 +1,6 @@
 name: Promo-code and print journeys
 
-# The four "<rival> promo code" pages promise "a $0 wedding plan in 60 seconds, no account" in their H1.
+# The "<rival> promo code" and "alternative" pages promise "a $0 wedding plan in 60 seconds, no account" in their H1.
 # This walks that journey in a real phone-sized browser, and prints the two "to print" question pages and the printable checklist page. It runs on pull requests that touch those pages
 # or the planner they send people to; there is no schedule on purpose.
 on:
@@ -8,6 +8,8 @@ on:
     paths:
       - 'app/*-promo-code/**'
       - 'components/PromoCodePage.tsx'
+      - 'components/PromoCodeLinks.tsx'
+      - 'app/the-knot-alternative/**'
       - 'data/promo-code-pages.ts'
       - 'components/DatedPlanView.tsx'
       - 'components/WeddingJourney.tsx'
