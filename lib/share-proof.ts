@@ -7,6 +7,8 @@ export type ShareEnv = UnlockEnv & {
   /** Sharing has its own sandbox switch: APP_SANDBOX_PURCHASES can be on for store review,
    * and that must not let a free test purchase open a share on the live service. */
   APP_SHARING_SANDBOX?: string;
+  /** The signing secret used before the last replacement: docs/app-sharing-secret.md. */
+  DOWNLOAD_SIGNING_SECRET_PREVIOUS?: string;
 };
 
 /** What the server itself confirmed about one buyer. Every purchase is a keyed hash; raw ids never leave here. */
@@ -17,6 +19,8 @@ export interface Proof {
   events: Map<string, string>;
   /** Purchases clearly refunded. */
   refunded: Map<string, 'full' | 'event'>;
+  /** The same purchases as the previous signing secret hashed them: old hash to the one used now. */
+  renamed: Map<string, string>;
   /** A source could not be read, so "not found" here is not "did not buy". */
   incomplete: boolean;
 }
@@ -35,11 +39,16 @@ function unchecked(stop: string): null {
 /** Asks RevenueCat (and, for web buyers and store reviewers, the same records the app unlock uses) what this
  * buyer paid for. null = couldn't check. Nothing the phone says about its purchases is read. */
 export async function shareProof(id: string, env: ShareEnv, upstream: typeof fetch, now: number): Promise<Proof | null> {
-  const proof: Proof = { full: [], events: new Map(), refunded: new Map(), incomplete: false };
+  const proof: Proof = { full: [], events: new Map(), refunded: new Map(), renamed: new Map(), incomplete: false };
   if (!env.REVENUECAT_SECRET) return unchecked('REVENUECAT_SECRET_MISSING');
   if (env.APP_PURCHASES_ENABLED !== 'true') return unchecked('DW_STORE_NOT_SET_UP');
   if (!env.DOWNLOAD_SIGNING_SECRET) return unchecked('APP_DELIVERY_NOT_CONFIGURED');
-  const hash = (...parts: string[]) => purchaseHash(env.DOWNLOAD_SIGNING_SECRET!, ...parts);
+  const previous = env.DOWNLOAD_SIGNING_SECRET_PREVIOUS;
+  const hash = async (...parts: string[]) => {
+    const current = await purchaseHash(env.DOWNLOAD_SIGNING_SECRET!, ...parts);
+    if (previous) proof.renamed.set(await purchaseHash(previous, ...parts), current);
+    return current;
+  };
   const read = await readPurchases(id, env.REVENUECAT_SECRET, upstream);
   if (read.state === 'key_rejected') return unchecked('REVENUECAT_KEY_REJECTED');
   if (read.state === 'unreadable' || (read.state === 'read' && !read.listed)) return unchecked('REVENUECAT_UNREADABLE');

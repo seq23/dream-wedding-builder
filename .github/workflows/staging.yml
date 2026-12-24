@@ -16,6 +16,8 @@ on:
       - package-lock.json
       - migrations/**
       - lib/staging-guard.ts
+      - lib/staging-jobs.ts
+      - lib/resend.ts
       - scripts/deploy/**
       - .github/workflows/staging.yml
   workflow_dispatch:

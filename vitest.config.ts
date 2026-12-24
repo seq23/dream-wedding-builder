@@ -12,4 +12,8 @@ import path from 'node:path';
 // tests and has to work out that none of them is this repo's. Excluding generated
 // output is the same rule the rest of the repo follows: it is never read and never
 // edited (31 Oct 2026).
-export default defineConfig({ oxc: { jsx: { runtime: 'automatic', importSource: 'react' } }, test: { environment: 'node', exclude: ['**/node_modules/**', 'tests/e2e/**', '.next/**', '.open-next/**'] }, resolve: { alias: { '@': path.resolve(__dirname, '.') } } });
+export default defineConfig({ oxc: { jsx: { runtime: 'automatic', importSource: 'react' } }, test: { environment: 'node', exclude: ['**/node_modules/**', 'tests/e2e/**', '.next/**', '.open-next/**'] }, resolve: { alias: [
+  // worker.ts imports the build's output; tests use a stub.
+  { find: /^\.\/\.open-next\/worker\.js$/, replacement: path.resolve(__dirname, 'tests/helpers/open-next-worker.stub.ts') },
+  { find: '@', replacement: path.resolve(__dirname, '.') }
+] } });
