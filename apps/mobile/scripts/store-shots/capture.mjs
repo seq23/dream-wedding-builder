@@ -6,12 +6,19 @@
 // The preview's own "sample"/"switched off" notes are hidden (a store build never shows them), and on paid screens the
 // offer button too, as for shot 5: the shot shows what a couple with the Full plan sees. Example vendors, dates and
 // contacts are typed into the preview's own storage: role names only, no invented couple, no real business.
-//   node scripts/store-shots/capture.mjs <out dir> [preview url]
+//
+// NO PRICE IN SHOTS 8, 9 AND 10 (24 Dec 2026, Apple guideline 2.3.7). Nothing is edited out of a picture:
+// - 8 and 9 come from a web build WITHOUT the preview flag (`npx expo export --platform web`, served with every path
+//   falling back to index.html). No store answers there, so the app itself prints "paid once" with no figure.
+// - 10 comes from the preview on a 360-wide screen (a common Android width, where the tab names still fit), at a scale that makes the
+//   same 1176 x 2160, and where the price on the offer card sits below the fold.
+// A shot marked noPrice is refused (PRICE_IN_VIEW) when any amount is on screen.
+//   node scripts/store-shots/capture.mjs <out dir> <release web url> [preview url]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 
-const out = process.argv[2], U = process.argv[3] || 'https://dream-wedding-app-preview.pages.dev';
-if (!out) { console.error('usage: capture.mjs <out dir> [preview url]'); process.exit(2); }
+const out = process.argv[2], RELEASE = process.argv[3], U = process.argv[4] || 'https://dream-wedding-app-preview.pages.dev';
+if (!out || !RELEASE) { console.error('usage: capture.mjs <out dir> <release web url> [preview url]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const got = [], missed = [];
 const b = await chromium.launch({ channel: 'chrome' });
@@ -41,17 +48,24 @@ const HIDE = (paid) => {
     for (const el of hits) (el.closest('[role=link],[role=button],a') || el).style.display = 'none';
   }
 };
-async function capture(set, w, h) {
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 3 });
+async function capture(set, w, h, base = U, scale = 3) {
+  if (!set.length) return;
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale });
   const p = await ctx.newPage();
-  await p.goto(U + '/feel', { waitUntil: 'networkidle' }); await p.evaluate(SEED);
+  await p.goto(base + '/feel', { waitUntil: 'networkidle' }); await p.evaluate(SEED);
   for (const s of set) {
     try {
-      await p.goto(U + s.route, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+      await p.goto(base + s.route, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
       if (s.then) await s.then(p);
       await p.evaluate(HIDE, !!s.paid); await p.waitForTimeout(400);
       const left = await p.evaluate(() => [/^Sample of a paid screen/, /buying is switched off/, /^Preview only/].filter((re) => [...document.querySelectorAll('body *')].some((e) => e.offsetParent && !e.children.length && re.test((e.innerText || '').trim()))).map(String));
       if (left.length) throw Error(`PREVIEW_NOTE_SHOWS ${left.join(' ')}`);
+      if (s.noPrice) {
+        const seen = await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => !e.children.length && /[$€£]\s?\d/.test(e.textContent || ''))
+          .filter((e) => { const r = e.getBoundingClientRect(); return e.offsetParent && r.top < innerHeight && r.bottom > 0; }).map((e) => e.textContent.trim().slice(0, 60)));
+        if (seen.length) throw Error(`PRICE_IN_VIEW ${seen.join(' | ')}`);
+        if (!(await p.locator('body').innerText()).includes(s.noPrice)) throw Error(`WRONG_SCREEN no "${s.noPrice}"`);
+      }
       await p.screenshot({ path: `${out}/${s.name}.png` });
       fs.writeFileSync(`${out}/${s.name}.txt`, await p.locator('body').innerText());
       got.push(s.name); console.log('SHOT', s.name);
@@ -75,12 +89,18 @@ const SCREENS = [
     Object.assign(d.style, { minHeight: '48px', display: 'flex', alignItems: 'center', fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: '16px', lineHeight: '20px', color: 'rgb(39, 71, 217)' });
     input.replaceWith(d);
   }) },
-  { name: 'traditions', route: '/traditions' },
-  { name: 'print-copy', route: '/more/packet' },
-  { name: 'full-plan', route: '/more/full-plan' },
+  { name: 'traditions', route: '/traditions', release: true, noPrice: 'Muslim nikah' },
+  { name: 'print-copy', route: '/more/packet', release: true, noPrice: 'Print or send' },
+  { name: 'full-plan', route: '/more/full-plan', small: true, noPrice: 'What the full plan adds' },
 ];
-await capture(SCREENS, 392, 720);
-await capture(SCREENS.filter((s) => ['wedding-week', 'date-moves', 'full-plan'].includes(s.name)).map((s) => ({ ...s, name: `play-${s.name}` })), 360, 640);
+// ONLY=traditions,print-copy retakes just those.
+const only = (process.env.ONLY || '').split(',').filter(Boolean);
+const want = SCREENS.filter((s) => !only.length || only.includes(s.name));
+await capture(want.filter((s) => !s.release && !s.small), 392, 720);
+await capture(want.filter((s) => s.release), 392, 720, RELEASE);
+// 360 x 661 at 3.268 is exactly 1176 x 2160, the size compose.mjs asks for.
+await capture(want.filter((s) => s.small), 360, 661, U, 3.268);
+await capture(want.filter((s) => ['wedding-week', 'date-moves', 'full-plan'].includes(s.name)).map((s) => ({ ...s, name: `play-${s.name}` })), 360, 640);
 await b.close();
 console.log(`captured ${got.length}${missed.length ? `; MISSED: ${missed.join(', ')}` : ''}`);
 process.exit(got.length && !missed.length ? 0 : 1);
