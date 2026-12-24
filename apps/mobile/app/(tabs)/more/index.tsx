@@ -1,5 +1,5 @@
 import { fullPlanSummary, twoPhonesLink } from '../../../src/sharingSwitch';
-import { phoneSharing, pauseSharing, activePlan } from '../../../src/sharing/runtime';
+import { retryStart, phoneSharing, pauseSharing, activePlan } from '../../../src/sharing/runtime';
 import { sharingDeadline } from '../../../src/sharing/deadline';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import release from '../../../release/config.json';
@@ -24,6 +24,7 @@ import { saveCalendar } from '../../../src/calendarOutput';
 import { color, space, type } from '../../../src/theme';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { plainDate } from '@core/dated-plan';
+import { boundedRead } from '../../../src/boundedRead';
 
 const DISCLAIMER_URL = 'https://weddingplannerfree.com/disclaimer';
 
@@ -62,7 +63,7 @@ export default function More() {
   useFocusEffect(useCallback(() => { if (close === '1') setConfirm(true); }, [close]));
   useFocusEffect(useCallback(() => {
     let active = true;
-    Promise.all([savedDate.read(), reminderChoice(), eventStore(AsyncStorage).active(), activePlan(), phoneSharing().then(api => api.read()), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]).then(([d, choice, current, shared, session, ledger, content]) => {
+    boundedRead(() => Promise.all([savedDate.read(), reminderChoice(), eventStore(AsyncStorage).active(), activePlan(), phoneSharing().then(api => api.read()), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]), undefined, retryStart).then(([d, choice, current, shared, session, ledger, content]) => {
       if (active) { setFiles(purchasedFiles(ledger, content)); setSharing(!!shared); setSharedName(shared?.event.name ?? ''); setJoined(session?.role === 'joined'); setDate(d); setEvent(current); setReminders(choice === 'enabled' ? 'On' : 'Off'); }
     }).catch(() => { if (active) setError('Could not read your settings. Reopen this screen to try again.'); });
     return () => { active = false; };

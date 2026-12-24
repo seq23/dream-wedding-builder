@@ -274,6 +274,7 @@ export const CHECKS: Record<string, Check> = {
       want(c, 'Terms', 'Paywall: Terms link');
       want(c, 'Privacy', 'Paywall: Privacy link');
       absent(c, /Loading the price/, 'Paywall: no loading line once the store is known to be away');
+      absent(c, /day-of coordinator/, 'Paywall: no price comparison while our own price is not on the screen');
       want(c, 'Try again', 'Paywall: Try again while the store is away');
       c.sim.screenshot(join(c.work, 'paywall.png'));
       c.ui.tap(/I already bought this: restore it/);

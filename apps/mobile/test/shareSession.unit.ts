@@ -388,6 +388,9 @@ test('the daily check keeps the share while paid, waits a day after an unsure an
   const checks = () => s.calls.filter(call => call.startsWith('PATCH')).length;
   await b.renew(buyer, keep);
   assert.equal(checks(), 0); // only the inviting phone asks
+  await a.renew(buyer, keep);
+  assert.equal(checks(), 0); // making the link proved the purchase today
+  time += 86_400_000;
 
   s.rc.fail = () => Response.json({}, { status: 500 });
   await a.renew(buyer, keep);

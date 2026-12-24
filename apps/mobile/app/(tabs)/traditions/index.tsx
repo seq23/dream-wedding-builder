@@ -1,4 +1,4 @@
-import { activePlan } from '../../../src/sharing/runtime';
+import { retryStart, activePlan } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
 import { useCallback, useState } from 'react';
@@ -15,6 +15,7 @@ import { loadTraditions } from '../../../src/traditionView';
 import { color, radius, space, type } from '../../../src/theme';
 import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
+import { boundedRead } from '../../../src/boundedRead';
 
 export default function Traditions() {
   const sharingRevision = useSharingRevision();
@@ -33,7 +34,7 @@ export default function Traditions() {
     let active = true;
     setReady(false); setLoadFailed(false);
     journeyStore(AsyncStorage).read().then(j => { if (active) setMine(traditionPackFor(j?.answers.tradition)?.id ?? null); }).catch(() => {});
-    Promise.all([loadTraditions(savedProgress.read), activePlan()]).then(([p, plan]) => { if (active) { setShared(plan); setProgress(p); setReady(true); setError(''); } })
+    boundedRead(() => Promise.all([loadTraditions(savedProgress.read), activePlan()]), undefined, retryStart).then(([p, plan]) => { if (active) { setShared(plan); setProgress(p); setReady(true); setError(''); } })
       .catch(() => { if (active) { setLoadFailed(true); setReady(true); setError('Could not read your plan. Return to your plan and try again.'); } });
     return () => { active = false; };
   }, [sharingRevision]));

@@ -4,7 +4,7 @@ import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-rou
 import { sharingControlsShown } from '../../../src/sharingSwitch';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlannedScreen, GoButton } from '../../../src/ui';
-import { phoneSharing, sharedAccess, sharingChanged } from '../../../src/sharing/runtime';
+import { retryStart, phoneSharing, sharedAccess, sharingChanged } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import { inviteLink, SHARE_UNAVAILABLE } from '../../../src/sharing/crypto';
 import { SHARED_PAYMENTS_NOTE } from '../../../src/sharing/details';
@@ -12,6 +12,7 @@ import { ShareRefused } from '../../../src/sharing/client';
 import { INVITE_MS, type ShareSession } from '../../../src/sharing/session';
 import { color, type, space } from '../../../src/theme';
 import { plainDate } from '@core/dated-plan';
+import { boundedRead } from '../../../src/boundedRead';
 // Sharing off (src/sharingSwitch.ts): no Send the link, Join or Stop controls; back to More.
 export default function Sharing() {
   return sharingControlsShown() ? <SharingScreen /> : <Redirect href="/more" />;
@@ -26,13 +27,14 @@ function SharingScreen() {
   const [error, setError] = useState(''), [confirm, setConfirm] = useState(false);
   useFocusEffect(useCallback(() => {
     let active = true;
-    (async () => {
+    boundedRead(async () => {
       const api = await phoneSharing();
       const current = await api.read();
       if (invite && !current) await api.inspect(invite);
-      const failure = await AsyncStorage.getItem('dw.sharing.error.v1');
+      return { current, failure: await AsyncStorage.getItem('dw.sharing.error.v1') };
+    }, undefined, retryStart).then(({ current, failure }) => {
       if (active) { setSession(current); setInvited(!!invite && !current); setReady(true); setError(failure ?? ''); }
-    })().catch(e => { if (active) { setReady(true); setError(e instanceof Error ? e.message : SHARE_UNAVAILABLE); } });
+    }).catch(e => { if (active) { setReady(true); setError(e?.message === 'READ_TIMEOUT' ? 'Could not open sharing. Reopen this screen to try again.' : e instanceof Error ? e.message : SHARE_UNAVAILABLE); } });
     return () => { active = false; };
   }, [invite, revision]));
   async function action(kind: 'invite' | 'replace' | 'resend' | 'newLink' | 'join' | 'stop' | 'leave' | 'sync') {

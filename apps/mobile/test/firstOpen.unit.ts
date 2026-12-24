@@ -146,3 +146,15 @@ test('the launch screen, the Plan tab and Payments all read with a limit and beg
   assert.match(source('app/(tabs)/payments/index.tsx'), /\}, undefined, retryStart\)/);
   assert.match(source('src/sharing/runtime.ts'), /beforeWrite\(\); actor = /);
 });
+
+test('every other screen with a loading line gives up too, and begins a stuck start-up again', () => {
+  const traditions = source('app/(tabs)/traditions/index.tsx');
+  assert.match(traditions, /boundedRead\(\(\) => Promise\.all\(\[loadTraditions[^\n]+?\]\), undefined, retryStart\)/);
+  const week = source('app/(tabs)/plan/wedding-week.tsx');
+  assert.match(week, /boundedRead\(\(\) => Promise\.all\(\[savedDate\.read\(\)[^\n]+?as const; \}\), undefined, retryStart\)/);
+  assert.match(week, /!ready\?\(error\?null:<Text[^>]*>Opening your wedding week…/);
+  const sharing = source('app/(tabs)/more/sharing.tsx');
+  assert.match(sharing, /boundedRead\(async \(\) => \{[\s\S]+?\}, undefined, retryStart\)/);
+  assert.match(sharing, /message === 'READ_TIMEOUT' \? 'Could not open sharing\./);
+  assert.match(source('app/(tabs)/more/index.tsx'), /boundedRead\(\(\) => Promise\.all\(\[savedDate\.read\(\)[^\n]+?\]\), undefined, retryStart\)/);
+});
