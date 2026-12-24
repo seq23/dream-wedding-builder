@@ -58,6 +58,7 @@ async function openScreen(plan: { packs?: Pack[] } | null) {
     '../../../src/theme': { color: {}, radius: {}, space: {}, type: {} },
     '../../../src/build': { partOfFullPlan: () => 'part of the full plan' },
     '../../../src/useFullPlanPrice': { useFullPlanPrice: () => null },
+    '../../../src/StatusText': { StatusText: 'Text' },
   };
   const module = { exports: {} as { default: () => Node } };
   const js = ts.transpileModule(readFileSync('app/(tabs)/traditions/index.tsx', 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
