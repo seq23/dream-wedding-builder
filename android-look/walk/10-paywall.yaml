@@ -1,0 +1,10 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- tapOn: {text: "Don.t Allow", optional: true}
+- scrollUntilVisible:
+    element: "See the full plan.*"
+    direction: DOWN
+    centerElement: true
+    timeout: 90000
+- tapOn: "See the full plan.*"
+- waitForAnimationToEnd
