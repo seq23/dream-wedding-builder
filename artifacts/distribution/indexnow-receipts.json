@@ -10,7 +10,7 @@
       "key_source": "public/indexnow-key.txt",
       "prepared_url_count": 4,
       "submitted_url_count": 4,
-      "submitted_at": "2026-12-23T18:09:26.037Z",
+      "submitted_at": "2026-12-24T17:52:01.319Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -24,7 +24,7 @@
       "key_source": "public/indexnow-key.txt",
       "prepared_url_count": 6,
       "submitted_url_count": 6,
-      "submitted_at": "2026-12-23T18:09:26.676Z",
+      "submitted_at": "2026-12-24T17:52:01.620Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -38,7 +38,7 @@
       "key_source": "public/indexnow-key.txt",
       "prepared_url_count": 4,
       "submitted_url_count": 4,
-      "submitted_at": "2026-12-23T18:09:27.142Z",
+      "submitted_at": "2026-12-24T17:52:02.207Z",
       "claims_indexed": false,
       "citation_proof": false
     },
@@ -50,9 +50,9 @@
       "http_status": 200,
       "error": null,
       "key_source": "public/indexnow-key.txt",
-      "prepared_url_count": 72,
-      "submitted_url_count": 72,
-      "submitted_at": "2026-12-23T18:09:27.644Z",
+      "prepared_url_count": 76,
+      "submitted_url_count": 76,
+      "submitted_at": "2026-12-24T17:52:02.480Z",
       "claims_indexed": false,
       "citation_proof": false
     }
