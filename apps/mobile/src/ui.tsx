@@ -17,7 +17,7 @@ export function PlannedScreen({ route, children, scrollKey }: { route: string; c
   useBackKeys(route);
   const onboarding = s.kind === 'onboarding';
   const body = (
-    <ScrollView ref={scroller} contentContainerStyle={{ padding: space[4], gap: space[4] }}>
+    <ScrollView ref={scroller} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: space[4], gap: space[4] }}>
       {onboarding ? (
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 44 }}>
           {/* The journey's first screen always carries the brand; its steps have their own Back links. */}
@@ -56,4 +56,14 @@ export function GoButton({ href, label, primary = false }: { href: string; label
       </Pressable>
     </Link>
   );
+}
+
+/** A tick with its words: the whole row is the tap target and the box is drawn at a normal size. */
+export function CheckRow({ label, checked, disabled, onPress }: { label: string; checked: boolean; disabled?: boolean; onPress: () => void }) {
+  return <Pressable accessibilityRole="checkbox" aria-checked={checked} disabled={disabled} onPress={onPress} style={{ minHeight: 48, flexDirection: 'row', alignItems: 'flex-start', gap: space[3], paddingVertical: space[2] }}>
+    <View style={{ width: 24, height: 24, marginTop: 2, borderRadius: 4, borderWidth: 2, borderColor: color.blue, backgroundColor: checked ? color.blue : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+      {checked ? <View style={{ width: 6, height: 12, marginTop: -3, borderRightWidth: 2, borderBottomWidth: 2, borderColor: color.onBlue, transform: [{ rotate: '45deg' }] }} /> : null}
+    </View>
+    <Text style={[type.body, { flex: 1 }]}>{label}</Text>
+  </Pressable>;
 }

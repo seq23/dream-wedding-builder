@@ -33,6 +33,7 @@ function mountBox() {
     if (id === 'react') return hooks;
     if (id === 'react/jsx-runtime') return jsx;
     if (id === 'react-native') return { TextInput };
+    if (id === './theme') return { color: {} };
     throw new Error(`unexpected import ${id}`);
   }, output, output.exports);
   const find = (node: any): any => !node || typeof node !== 'object' ? null : node.type === TextInput ? node : [node.props?.children].flat(9).map(find).find(Boolean) ?? null;

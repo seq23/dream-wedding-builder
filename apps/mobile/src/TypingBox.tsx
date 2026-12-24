@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TextInput, type TextInputProps } from 'react-native';
+import { color } from './theme';
 
 /** Every text box in the app. The phone's box owns the text (uncontrolled, `defaultValue`): the app
  * never writes text back into it while she types. A controlled `value` on a screen that re-renders on
@@ -55,7 +56,7 @@ export function TypingBox({ value, onChangeText, clean, onBlur, onEndEditing, on
     openBoxes.add(me);
     return () => { openBoxes.delete(me); };
   }, []);
-  return <TextInput {...rest} key={box.n} ref={input as never} defaultValue={box.text} onChangeText={raw => hand(cleaned(raw))}
+  return <TextInput placeholderTextColor={color.midnightMuted} {...rest} key={box.n} ref={input as never} defaultValue={box.text} onChangeText={raw => hand(cleaned(raw))}
     onFocus={e => { focused.current = true; onFocus?.(e); }}
     onEndEditing={e => { settle(e?.nativeEvent?.text); onEndEditing?.(e); }}
     onBlur={e => { settle((e?.nativeEvent as { text?: unknown } | undefined)?.text); onBlur?.(e); }} />;

@@ -52,6 +52,19 @@ export function buyLabel(name: string, price: string | undefined): string {
  * The one buy button's words. While the store's payment sheet is open the
  * chosen offer shows busy; "Choose one above" only when nothing is chosen.
  */
+/** How long the paywall waits for store prices before it says the store is away. */
+export const PRICE_WAIT_MS = 8000;
+/** No store key, or prices asked for and none came. A preview has its own note. */
+export function storeIsAway(s: { available: boolean; preview: boolean; failed: boolean; offers: number }): boolean {
+  return !s.preview && (!s.available || (s.failed && s.offers > 0));
+}
+/** The line under an offer. Away with no price: no line, never a price that is not coming. */
+export function priceLine(s: { price?: string; paid: boolean; preview: boolean; away: boolean; usd: number }): string | null {
+  if (s.paid) return 'Already paid';
+  if (s.price) return s.price;
+  if (s.preview) return `$${s.usd.toFixed(2)}, paid once`;
+  return s.away ? null : 'Loading the price…';
+}
 export function buyButtonLabel(s: {
   available: boolean; preview: boolean; selected?: ProductId; name: string; price?: string;
   buying: boolean; storeName: string;
