@@ -1,0 +1,10 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- tapOn: {text: "Don.t Allow", optional: true}
+- scrollUntilVisible:
+    element: "I don.t have a date yet ›"
+    direction: DOWN
+    centerElement: true
+    timeout: 90000
+- tapOn: "I don.t have a date yet ›"
+- waitForAnimationToEnd

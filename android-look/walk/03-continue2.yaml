@@ -1,0 +1,14 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- tapOn: {text: "Don.t Allow", optional: true}
+- scrollUntilVisible:
+    element: "Continue · step 2 of 4 ›"
+    direction: DOWN
+    centerElement: true
+    timeout: 90000
+- tapOn: "Continue · step 2 of 4 ›"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Continue · step 3 of 4 ›"
+    direction: DOWN
+    timeout: 90000
