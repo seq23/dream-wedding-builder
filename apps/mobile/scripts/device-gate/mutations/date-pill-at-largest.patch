@@ -1,15 +1,15 @@
 # check: ai-draft-report
 # breaks: at the largest text the wedding date stays in the fixed date pill and only a slice shows
 diff --git a/apps/mobile/src/WeddingDatePicker.tsx b/apps/mobile/src/WeddingDatePicker.tsx
-index dc22374c..4e018d10 100644
+index b9dd88d7..ae4633c3 100644
 --- a/apps/mobile/src/WeddingDatePicker.tsx
 +++ b/apps/mobile/src/WeddingDatePicker.tsx
-@@ -14,7 +14,7 @@ export function WeddingDatePicker({ value, onChange, label = 'Wedding date' }: {
+@@ -15,7 +15,7 @@ export function WeddingDatePicker({ value, onChange, label = 'Wedding date' }: {
    // Where the calendar opens when she has no date yet; it becomes her date only when she picks it.
    const date = value ? new Date(value + 'T12:00:00') : new Date(new Date().getFullYear() + 1, new Date().getMonth(), new Date().getDate(), 12);
    // Android always writes the date out and opens its calendar on a tap; an iPhone does the same at large text.
 -  const written = Platform.OS === 'android' || fontScale > PILL_MAX_SCALE;
 +  const written = Platform.OS === 'android';
    return <>
-     {written || (!value && !open) ? <Pressable accessibilityRole="button" accessibilityLabel={value ? `${label}: ${plainDate(value)}` : `Choose ${label.toLowerCase()}`} onPress={() => setOpen(!open)} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{value ? plainDate(value) : `Choose ${label.toLowerCase()} ›`}</Text></Pressable> : null}
+     {written || (!value && !open) ? <Pressable accessibilityRole="button" accessibilityLabel={value ? `${label}: ${plainDate(value)}` : `Choose ${label.toLowerCase()}`} onPress={() => setOpen(!open)} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{keepArrow(value ? plainDate(value) : `Choose ${label.toLowerCase()} ›`)}</Text></Pressable> : null}
      {open || (!written && value) ? <DateTimePicker accessibilityLabel={label} mode="date" value={date} display={Platform.OS === 'ios' && (!value || written) ? 'inline' : 'default'} onChange={(_event, selected) => {

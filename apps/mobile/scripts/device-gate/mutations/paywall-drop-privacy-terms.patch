@@ -1,13 +1,14 @@
 # check: paywall
 # breaks: Paywall omits the Terms and Privacy links
 diff --git a/apps/mobile/app/(tabs)/more/full-plan.tsx b/apps/mobile/app/(tabs)/more/full-plan.tsx
+index 99eb91d8..e4bbadb4 100644
 --- a/apps/mobile/app/(tabs)/more/full-plan.tsx
 +++ b/apps/mobile/app/(tabs)/more/full-plan.tsx
-@@ -210,9 +210,5 @@ export default function FullPlan() {
+@@ -227,9 +227,5 @@ export default function FullPlan() {
      </View> : <Pressable accessibilityRole="button" onPress={() => setWebExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
        <Text style={[type.sub, { color: color.midnightMuted }]}>{WEB_UNLOCK_LINK}</Text>
      </Pressable>) : null}
--    <View style={{ flexDirection: 'row', gap: space[4] }}>
+-    <View style={{ flexDirection: stacked ? 'column' : 'row', gap: space[4] }}>
 -      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/terms')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Terms</Text></Pressable>
 -      <Pressable accessibilityRole="link" onPress={() => Linking.openURL('https://weddingplannerfree.com/privacy')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={type.sub}>Privacy</Text></Pressable>
 -    </View>
