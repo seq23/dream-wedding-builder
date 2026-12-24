@@ -63,17 +63,22 @@ function openSeeded(c: Ctx, entries: Record<string, string>, readyText: string |
   waitScreen(c, readyText, 'Plan screen (seeded)', 90_000);
 }
 
-/** Taps the stack header's "Back" button (sits above the scroll region, so tapped directly). */
-function tapHeaderBack(c: Ctx) {
+/** The stack header's "Back" button (sits above the scroll region, so read and tapped directly). */
+function headerBack(c: Ctx) {
   const b = c.ui.tree().find(e => e.text === 'Back' && e.box.y2 < 200);
   if (!b) throw new TestError(`no header "Back" button on screen (it says: ${words(c.ui.tree())})`);
-  const p = center(b.box);
+  return b;
+}
+
+function tapHeaderBack(c: Ctx) {
+  const p = center(headerBack(c).box);
   c.log(`tap header Back at ${p.x},${p.y}`);
   c.ui.tapPoint(p.x, p.y, 'header-back');
 }
 
-/** Pictures of this screen at the biggest accessibility text size, for a person to read; the size is put back. */
-function largestText(c: Ctx, name: string) {
+/** Pictures of this screen at the biggest accessibility text size, for a person to read; the size is put back.
+ *  `whole` asserts on the screen while the text is still that big. */
+function largestText(c: Ctx, name: string, whole?: () => void) {
   const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
   size('accessibility-extra-extra-extra-large');
   try {
@@ -82,6 +87,7 @@ function largestText(c: Ctx, name: string) {
     c.ui.swipeRaw(8, 650, 250);
     pause(1_000);
     c.sim.screenshot(join(c.work, `${name}-largest-2.png`));
+    whole?.();
   } finally {
     size('large');
     pause(2_000);
@@ -240,7 +246,13 @@ export const CHECKS: Record<string, Check> = {
       c.ui.tap('Add my guests, place and budget ›');
       waitScreen(c, 'Guests, place and budget', 'Details / AI draft screen');
       c.sim.screenshot(join(c.work, 'details-form.png'));
-      largestText(c, 'details-form');
+      const back = headerBack(c).box;
+      largestText(c, 'details-form', () => {
+        const now = headerBack(c).box;
+        // The header pill has no room to grow: a wider Back button is a word cut in half.
+        if (now.x2 - now.x1 > back.x2 - back.x1 + 8) miss(c, `Largest text: the header Back button grew from ${back.x2 - back.x1}pt to ${now.x2 - now.x1}pt wide`);
+        want(c, /^Wedding date: \w/, 'Largest text: the whole date written out');
+      });
       c.ui.tap('Fill it in from a sentence (free AI) ▾');
       const consentBox = see(c, /Send my sentence to a free AI model outside the app/, 'AI draft consent box');
       if (!/\bunchecked\b/.test(consentBox.value)) miss(c, `AI draft consent box must start unchecked (it says "${consentBox.value}")`);
