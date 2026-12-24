@@ -125,7 +125,7 @@ const traditionLandings: PlannerLanding[] = [
       'The table below works back from an example wedding day so you can see the order. Treat it as a shape, not a rule: your parish sets the real dates.'
     ],
     table: {
-      caption: `An example plan, worked back from ${dated(0)}`,
+      caption: `What does a plan worked back from ${dated(0)} look like?`,
       columns: ['When', 'Example date', 'What to do'],
       rows: [
         ['9 months before', dated(270), 'Call the parish priest to begin marriage preparation and ask which dates are open (the US bishops’ conference suggests six to nine months ahead).'],
@@ -141,7 +141,7 @@ const traditionLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the sources say',
+        heading: 'What do the sources say?',
         paragraphs: ['Each line names its source; the full list with links is under Sources.'],
         bullets: [
           'Timing: the US Conference of Catholic Bishops says to contact your parish priest six to nine months before the wedding; a Catholic planning guide says US dioceses ask for a preparation period of six months to a year.',
@@ -153,14 +153,14 @@ const traditionLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What varies, and who decides',
+        heading: 'What varies, and who decides it?',
         paragraphs: [
           'Dioceses and parishes set their own preparation, forms and deadlines, and the examples above come from named dioceses and national sites rather than from yours. Your priest or deacon decides which readings, music and options your parish allows. This page is planning help, not church law or a ruling on your case.'
         ]
       }
     ],
     steps: {
-      heading: 'Three tasks you can do tonight',
+      heading: 'Which three tasks can you do tonight?',
       intro: 'None needs an account or the app.',
       items: [
         'Write the date you are aiming for and two backups, and check that none falls on Good Friday or Holy Saturday.',
@@ -208,7 +208,7 @@ const traditionLandings: PlannerLanding[] = [
       'The table works back from an example wedding day so you can see the order. Your families’ own order always wins.'
     ],
     table: {
-      caption: `An example plan, worked back from ${dated(0)}`,
+      caption: `What does a plan worked back from ${dated(0)} look like?`,
       columns: ['When', 'Example date', 'What to do'],
       rows: [
         ['4 months before', dated(120), 'Ask both families which customs they keep and agree the date together; one account has the groom’s family propose dates and the bride’s family choose.'],
@@ -235,14 +235,14 @@ const traditionLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What varies, and who decides',
+        heading: 'What varies, and who decides it?',
         paragraphs: [
           'Families decide which elders are served, in what order, who hosts and how the gifts are returned. Some accounts describe older customs, such as each family hosting its own feast, that many families no longer keep. This page is planning help, not a ruling on what is correct for your family.'
         ]
       }
     ],
     steps: {
-      heading: 'Three tasks you can do tonight',
+      heading: 'Which three tasks can you do tonight?',
       intro: 'None needs an account or the app.',
       items: [
         'Write down which relatives you expect to serve tea, with their names in the form your family uses, and send the list to a parent to correct.',
@@ -287,7 +287,7 @@ const traditionLandings: PlannerLanding[] = [
       'The table works back from an example wedding day. Most clergy meet couples several times, so your officiant’s own schedule will set the real one.'
     ],
     table: {
-      caption: `An example plan, worked back from ${dated(0)}`,
+      caption: `What does a plan worked back from ${dated(0)} look like?`,
       columns: ['When', 'Example date', 'What to do'],
       rows: [
         ['9 months before', dated(270), 'Contact your rabbi, cantor or other officiant and ask which dates are open. Check the date against Shabbat, festivals, High Holy Days and days of mourning.'],
@@ -303,7 +303,7 @@ const traditionLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the sources say',
+        heading: 'What do the sources say?',
         paragraphs: ['Each line names its source; the full list with links is under Sources.'],
         bullets: [
           'Officiant: a rabbi, cantor or other educated Jewish professional can officiate, and most US states need a recognized clergy member (My Jewish Learning).',
@@ -315,14 +315,14 @@ const traditionLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What varies, and who decides',
+        heading: 'What varies, and who decides it?',
         paragraphs: [
           'Denomination, community and clergy all shape what is done and who may do it, from the witnesses to the tisch to the length of yichud. Your officiant is the authority on your ceremony. This page is planning help, not a ruling on Jewish law.'
         ]
       }
     ],
     steps: {
-      heading: 'Three tasks you can do tonight',
+      heading: 'Which three tasks can you do tonight?',
       intro: 'None needs an account or the app.',
       items: [
         'Write down two or three possible dates and check each against the Jewish calendar, then send them to your officiant with a question about availability.',
@@ -331,11 +331,11 @@ const traditionLandings: PlannerLanding[] = [
       ]
     },
     faqs: [
-      { question: 'Can we marry on a Saturday?', answer: 'Weddings are traditionally not held on Shabbat itself. Some clergy officiate on Saturday before sundown, and many couples marry on Saturday at sundown and begin with havdalah. Ask your officiant (Reform Judaism).' },
-      { question: 'Who can sign our ketubah?', answer: 'Traditionally the witnesses are observant Jewish men who are not related to the couple. Reform, Reconstructionist and some Conservative rabbis accept women as witnesses. Check with your rabbi or cantor (Reform Judaism).' },
-      { question: 'What is an aufruf?', answer: 'An optional celebration in the synagogue before the wedding, where the couple is called to the Torah for an aliyah and receives a blessing. A kiddush lunch often follows (My Jewish Learning).' },
-      { question: 'What is the difference between the ketubah and the marriage license?', answer: 'The ketubah is a Jewish marriage document signed by witnesses. The civil license comes from the county clerk where you marry; requirements vary by state, so apply well before the day (Reform Judaism checklist).' },
-      { question: 'Do all Jewish weddings follow the same order?', answer: 'No. Customs differ by denomination and community, and an officiant may add or leave out things like the tisch or the length of yichud. Treat this page as a list of questions to bring to yours.' }
+      { question: 'Can we marry on a Saturday?', answer: 'Weddings are traditionally not held on Shabbat itself. Some clergy officiate on Saturday before sundown, and many couples marry on Saturday at sundown and begin with havdalah. Ask your officiant (Reform Judaism). Havdalah is the short ceremony that closes Shabbat, so check when sundown falls on your date before you set a ceremony time.' },
+      { question: 'Who can sign our ketubah?', answer: 'Traditionally the witnesses are observant Jewish men who are not related to the couple. Reform, Reconstructionist and some Conservative rabbis accept women as witnesses. Check with your rabbi or cantor (Reform Judaism). Reform guidance allows witnesses of any gender, 13 or older, usually Jewish and often unrelated to the couple.' },
+      { question: 'What is an aufruf?', answer: 'An optional celebration in the synagogue before the wedding, where the couple is called to the Torah for an aliyah and receives a blessing. A kiddush lunch often follows (My Jewish Learning). In Reform, Reconstructionist and most Conservative synagogues the bride is usually called up too, so ask yours how it does this.' },
+      { question: 'What is the difference between the ketubah and the marriage license?', answer: 'The ketubah is a Jewish marriage document signed by witnesses. The civil license comes from the county clerk where you marry; requirements vary by state, so apply well before the day (Reform Judaism checklist). The ketubah does not replace the license, so plan for both and ask your officiant when each one is signed.' },
+      { question: 'Do all Jewish weddings follow the same order?', answer: 'No. Customs differ by denomination and community, and an officiant may add or leave out things like the tisch or the length of yichud. Treat this page as a list of questions to bring to yours. Once you know which customs apply, write each into your timeline.' }
     ],
     plannerAdds: [
       'Adds the Jewish tradition steps to your plan, each with its source, dated from your wedding day.',
@@ -372,7 +372,7 @@ const traditionLandings: PlannerLanding[] = [
       'The table works back from an example wedding day. Your priest and elders set the real order; this is a shape to check with them.'
     ],
     table: {
-      caption: `An example plan, worked back from ${dated(0)}`,
+      caption: `What does a plan worked back from ${dated(0)} look like?`,
       columns: ['When', 'Example date', 'What to do'],
       rows: [
         ['9 months before', dated(270), 'Ask your families which ceremonies and which language they follow, then contact the priest or temple. Ask how the day and the muhurtham are chosen.'],
@@ -388,7 +388,7 @@ const traditionLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the sources say',
+        heading: 'What do the sources say?',
         paragraphs: ['Each line names its source; the full list with links is under Sources.'],
         bullets: [
           'The ceremony: the Hindu American Foundation’s primer describes welcoming the groom, the Ganesha and Kalash pujas, the bride escorted to the mandap, the exchange of garlands, kanya pratigrahan (the bride’s parents present her), the lighting of the sacred fire, the seven steps (saptapadi), sindoor and mangalsutra, and blessings, with vidai as an option.',
@@ -399,14 +399,14 @@ const traditionLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What varies, and who decides',
+        heading: 'What varies, and who decides it?',
         paragraphs: [
           'Hindu weddings differ widely by region, language, community and family, and the names above are not used the same way everywhere. Your priest and elders decide the order and the auspicious time. The sources name no US marriage-license steps for Hindu weddings, so ask your county clerk what the license needs and your priest whether they can sign it. This page is planning help, not a ruling on ritual.'
         ]
       }
     ],
     steps: {
-      heading: 'Three tasks you can do tonight',
+      heading: 'Which three tasks can you do tonight?',
       intro: 'None needs an account or the app.',
       items: [
         'Ask a parent which pre-wedding events your family holds, in the order they happen, and write the list down with a day beside each.',
@@ -454,7 +454,7 @@ const traditionLandings: PlannerLanding[] = [
       'The table works back from an example wedding day. Your imam sets the real requirements.'
     ],
     table: {
-      caption: `An example plan, worked back from ${dated(0)}`,
+      caption: `What does a plan worked back from ${dated(0)} look like?`,
       columns: ['When', 'Example date', 'What to do'],
       rows: [
         ['8 weeks before', dated(56), 'Contact the imam or center. Ask their lead time, whether premarital counseling is required, and what ID and documents they need.'],
@@ -469,7 +469,7 @@ const traditionLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the sources say',
+        heading: 'What do the sources say?',
         paragraphs: ['Each line names its source; the full list with links is under Sources.'],
         bullets: [
           'Witnesses: two Muslim witnesses are required, and the Islamic Foundation and the Worcester Islamic Center specify male witnesses; some centers do not supply witnesses (Islamic Center of Orlando, Islamic Foundation, Worcester Islamic Center, Islamic Center of Riverside).',
@@ -482,14 +482,14 @@ const traditionLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What varies, and who decides',
+        heading: 'What varies, and who decides it?',
         paragraphs: [
           'Centers, schools of thought and families all set different requirements, from counseling to the number of days’ notice. Your imam is the authority on your nikah, and your county clerk on the license. This page is planning help, not a religious ruling or legal advice.'
         ]
       }
     ],
     steps: {
-      heading: 'Three tasks you can do tonight',
+      heading: 'Which three tasks can you do tonight?',
       intro: 'None needs an account or the app.',
       items: [
         'Find your mosque or center’s nikah page and note its lead time, its fees if it lists any, and whether it asks for counseling.',
@@ -536,7 +536,7 @@ const traditionLandings: PlannerLanding[] = [
       'The sources we read give no fixed planning timeline for a Mexican wedding, so the table below borrows the usual Catholic windows and adds the customs. It is a shape to check with your priest and your family.'
     ],
     table: {
-      caption: `An example plan, worked back from ${dated(0)}`,
+      caption: `What does a plan worked back from ${dated(0)} look like?`,
       columns: ['When', 'Example date', 'What to do'],
       rows: [
         ['9 months before', dated(270), 'Call the parish to begin marriage preparation (the US bishops’ conference suggests six to nine months ahead) and ask which dates are open.'],
@@ -551,7 +551,7 @@ const traditionLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the sources say',
+        heading: 'What do the sources say?',
         paragraphs: ['Each line names its source; the full list with links is under Sources.'],
         bullets: [
           'Padrinos: sponsors take on symbols such as the ring, lazo, cushions, veil, arras, Bible or bouquet, or help with costs such as the hall, mariachi or food (Chicago Catholic, Cortland).',
@@ -563,14 +563,14 @@ const traditionLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What varies, and who decides',
+        heading: 'What varies, and who decides it?',
         paragraphs: [
           'Regions, families and parishes differ, and the customs above are also kept by Hispanic communities beyond Mexico. Your priest decides what the Mass includes and where. This page is planning help, not church law or a ruling on your case.'
         ]
       }
     ],
     steps: {
-      heading: 'Three tasks you can do tonight',
+      heading: 'Which three tasks can you do tonight?',
       intro: 'None needs an account or the app.',
       items: [
         'List the roles you would like padrinos and madrinas to take and a person you could ask for each, in the order you would ask them.',
@@ -1066,7 +1066,7 @@ export const plannerLandings: PlannerLanding[] = [
       'Pick on the thing you need most: a registry and wedding website, a vendor search, or a dated plan. If what you need is a dated plan and paper you can hand to whoever runs the day, you do not need an account for it.'
     ],
     table: {
-      caption: 'Zola and The Knot side by side (read 21 November 2026)',
+      caption: 'How did Zola and The Knot compare on 21 November 2026?',
       columns: ['', 'Zola', 'The Knot'],
       rows: [
         ['Who owns it', 'Zola, Inc.; The Knot Worldwide agreed to buy it (Reuters, 14 Oct 2026, unconfirmed by the companies)', 'The Knot Worldwide, which also owns WeddingWire and, since July 2024, Simply Eloped'],
@@ -1079,7 +1079,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'Where Dream Wedding fits, and where it does not',
+        heading: 'Where does Dream Wedding fit, and where does it not?',
         paragraphs: [
           'Dream Wedding is a dated wedding plan, not a registry, wedding website or RSVP service, so if you need those, Zola or The Knot is the better choice for that part. What it does: the plan is free with no account, every task gets a real date from your wedding date, and the printable packet is made for the friend or parent running your day. The paid files are one-time purchases, and we never sell your plan or your email.'
         ]
@@ -1087,9 +1087,9 @@ export const plannerLandings: PlannerLanding[] = [
     ],
     faqs: [
       { question: 'Is The Knot buying Zola?', answer: 'Reuters reported on 14 October 2026, citing two people familiar with the deal, that The Knot Worldwide agreed to buy Zola, subject to regulatory clearance, with Zola run as a standalone brand. The companies declined to comment, so treat it as reported, not confirmed.' },
-      { question: 'Is Zola free?', answer: 'Its planning tools are free, with limits. Zola’s own help page says the seating chart is free for up to 15 guests and Premium adds more, and card gifts to cash funds carry a 2.5% handling fee.' },
+      { question: 'Is Zola free?', answer: 'Its planning tools are free, with limits. Zola’s own help page says the seating chart is free for up to 15 guests and Premium adds more, and card gifts to cash funds carry a 2.5% handling fee. Check both limits before you build a guest list or a cash fund there.' },
       { question: 'Does Zola have an Android app?', answer: 'No. Zola’s own post, “An update on the Zola Android app”, says the Android app shut down on 1 January 2023 and accounts stay on the Zola website, which works in a phone browser. The iPhone app was not affected.' },
-      { question: 'Do I need an account to plan a wedding?', answer: 'Not for a dated checklist. Dream Wedding’s free plan opens with no account. You need accounts for a registry or a wedding website, which Dream Wedding does not offer.' }
+      { question: 'Do I need an account to plan a wedding?', answer: 'Not for a dated checklist. Dream Wedding’s free plan opens with no account. You need accounts for a registry or a wedding website, which Dream Wedding does not offer. The free plan dates every task from your wedding date and prints a packet for whoever runs the day.' }
     ],
     plannerAdds: [
       'A dated plan from your wedding date, with no account and no vendor marketplace.',

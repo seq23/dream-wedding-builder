@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: dream-wedding-authority
+  group: dream-wedding-repairs
   cancel-in-progress: false
 jobs:
   authority:

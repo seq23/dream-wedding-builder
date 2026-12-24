@@ -5,6 +5,7 @@ import { canonicalUrl, PARENT_HOST } from '@/lib/site-config';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlannerCta } from '@/components/PlannerCta';
+import { PageByline, bylineWebPageNode } from '@/components/seo/PageByline';
 import { plannerHref } from '@/lib/planner-seed';
 import { plannerLandings } from '@/data/planner-landings';
 import { budgetReality, emptyPlan } from '@/data/planning';
@@ -61,6 +62,13 @@ const limits = [
   'The method has no opinion on taste: it checks only whether what you want is consistent with what you have fixed. The free planner’s first step does suggest directions and ideas from what you tell it; they are suggestions to keep or ignore.'
 ];
 
+const faqs = [
+  { question: 'What is constraint-first wedding planning?', answer: 'It is a method that records the facts you have already fixed, such as guest count, region, date, format and the priorities you refuse to cut, before any budget figure, venue or vendor is chosen. Each later decision is then tested against those facts instead of against a published average.' },
+  { question: 'How is it different from a wedding budget calculator?', answer: 'A budget calculator estimates what a wedding costs and stops there. Constraint-first planning starts from the question that follows, which is what to change when the cost does not fit. It uses the priorities you marked as protected to decide where the cuts should start and what to leave alone.' },
+  { question: 'Do I need a budget before I start?', answer: 'No. A hard ceiling, a comfortable range and not knowing yet are three different planning states, and each can be recorded. Guest count, region, season, format and the things you would keep on half the budget come first, because all of them shape what the wedding will cost.' },
+  { question: 'Will the method tell me what vendors charge?', answer: 'No. This site claims no live vendor pricing or availability, and every figure it produces is a published planning benchmark or a calculation from your own inputs. Treat each number as a starting point until a written quote replaces it, and verify it before you book or buy.' }
+];
+
 export default function Methodology() {
   const definedTerm = {
     '@context': 'https://schema.org',
@@ -93,7 +101,7 @@ export default function Methodology() {
         category claim is defensible and quotable; "better than <brand>" is
         neither, and it would not survive being quoted back at us. */}
     <section className="rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-9" data-testid="methodology-contrast">
-      <h2 className="font-serif text-4xl">What this is instead of</h2>
+      <h2 className="font-serif text-4xl">What does this method replace?</h2>
       <p className="mt-5 font-serif text-3xl leading-tight md:text-4xl">{CONTRAST}</p>
       <div className="mt-6 grid gap-3">
         <p className="rounded-2xl bg-ivory p-4 leading-7">A wedding budget calculator answers <em>&ldquo;what does a wedding for 80 guests cost&rdquo;</em> and stops. Every one of them stops there, because a cost estimate is the whole product.</p>
@@ -109,14 +117,14 @@ export default function Methodology() {
     </section>
 
     <section className="rounded-[12px] bg-linen p-7 md:p-9">
-      <h2 className="font-serif text-4xl">Why it is not budget-first</h2>
+      <h2 className="font-serif text-4xl">Why is it not budget-first?</h2>
       <p className="mt-4 text-base leading-7 text-charcoal/70">Nearly every wedding tool starts by asking for a budget. For a couple who has planned a wedding before, that is a reasonable opening question. For everyone else it is unanswerable, and the number they invent to get past the screen becomes the anchor they then defend for a year — negotiating against a figure they made up rather than against what they actually want.</p>
       <p className="mt-4 text-base leading-7 text-charcoal/70">Constraint-first inverts the order. The facts a couple has already committed to — how many people, roughly where, roughly when, what kind of event, and what they will not cut — are knowable on the day of the engagement and are the actual determinants of cost. The budget is an output of those, not an input to them.</p>
       <p className="mt-4 text-base leading-7 text-charcoal/70">The practical consequence is that two couples can receive the same quote and correctly reach opposite decisions, because the quote is judged against their constraints rather than against a national average. A method that produces one right answer for everybody is answering a question about the market, not about a wedding.</p>
     </section>
 
     <section className="rounded-[12px] bg-white p-7 md:p-9">
-      <h2 className="font-serif text-4xl md:text-5xl">The procedure</h2>
+      <h2 className="font-serif text-4xl md:text-5xl">What are the steps in order?</h2>
       <ol className="mt-5 grid gap-3">{steps.map((step, index) => <li key={step.name} className="grid grid-cols-[2rem_1fr] gap-3 rounded-2xl bg-ivory p-4">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-charcoal text-sm font-bold text-linen">{index + 1}</span>
         <span><strong className="block leading-7">{step.name}</strong><span className="mt-1 block leading-7 text-charcoal/70">{step.body}</span></span>
@@ -124,24 +132,31 @@ export default function Methodology() {
     </section>
 
     <section className="rounded-[12px] bg-white p-7 md:p-9">
-      <h2 className="font-serif text-4xl md:text-5xl">What the method does not do</h2>
+      <h2 className="font-serif text-4xl md:text-5xl">What does the method not do?</h2>
       <p className="mt-4 text-base leading-7 text-charcoal/70">A named method that lists no limits is marketing. These are the boundaries.</p>
       <ul className="mt-5 grid gap-3">{limits.map((limit) => <li key={limit} className="rounded-2xl bg-ivory p-4 leading-7">{limit}</li>)}</ul>
     </section>
 
     <section className="rounded-[12px] bg-white p-7 md:p-9">
-      <h2 className="font-serif text-4xl md:text-5xl">How the method is measured</h2>
+      <h2 className="font-serif text-4xl md:text-5xl">How is the method measured?</h2>
       <p className="mt-4 text-base leading-7 text-charcoal/70">The planner reports a readiness score, which is a count of how many of the method&rsquo;s inputs have been answered — not a judgement on the plan. The full rubric, including every input, its weight, and what a given percentage means, is published at <Link href="/readiness-score" className="font-bold underline underline-offset-4">the readiness score rubric</Link>.</p>
     </section>
 
     <section className="no-print rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-9">
-      <h2 className="font-serif text-4xl">The method applied to specific questions</h2>
+      <h2 className="font-serif text-4xl">Which questions does the method answer?</h2>
       <div className="mt-5 grid gap-3 md:grid-cols-2">{plannerLandings.map((landing) => <a key={landing.slug} href={canonicalUrl(landing.host, `/${landing.slug}`)} className="rounded-2xl bg-ivory p-4 font-bold leading-6 transition hover:bg-linen">{landing.question} →</a>)}</div>
       <Link href={plannerHref({ mode: 'discovery', focus: 'I am overwhelmed' })} className="mt-7 inline-flex rounded-2xl bg-charcoal px-6 py-4 font-bold text-linen">Start with your constraints →</Link>
     </section>
     <PlannerCta label="Start with your constraints →" seed={{ mode: 'discovery', focus: 'I am overwhelmed' }} />
 
+    <section id="methodology-faq" className="rounded-[12px] bg-white p-7 md:p-9">
+      <h2 className="font-serif text-4xl md:text-5xl">Which questions do couples ask most?</h2>
+      <div className="mt-5 grid gap-4">{faqs.map((item) => <details open key={item.question} className="rounded-2xl bg-ivory p-5"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div>
+    </section>
+
     <footer className="rounded-[12px] border border-charcoal/10 bg-white p-6 text-sm leading-6 text-midnight-muted">Every figure produced by this method is a planning benchmark or a calculation from your own inputs, never a quote. No live vendor pricing or availability is claimed. Verify before booking or purchasing.</footer>
-    <JsonLd data={[definedTerm, howTo]} />
+    <PageByline path="/methodology" />
+    <JsonLd data={[definedTerm, howTo, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }]} />
+    <JsonLd data={bylineWebPageNode(PARENT_HOST, '/methodology')} />
   </article>;
 }
