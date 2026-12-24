@@ -10,11 +10,12 @@
 import { HANDOFF_PRODUCT_IDS, handoffUrlFor } from './day-of-handoff';
 import { FULL_PLAN_PRODUCT_IDS } from './full-plan';
 import { productById } from './products';
+import { resendFetch, type ResendGuardEnv } from './resend';
 
 export const DEFAULT_FROM = 'Dream Wedding Builder <orders@mail.weddingplannerfree.com>';
 export const DEFAULT_REPLY_TO = 'info@weddingplannerfree.com';
 
-export type DeliveryEnv = {
+export type DeliveryEnv = ResendGuardEnv & {
   DB?: any;
   RESEND_API_KEY?: string;
   APP_FROM_EMAIL?: string;
@@ -87,7 +88,7 @@ export async function sendDeliveryEmail(
   let response: Response;
   let payload: any = {};
   try {
-    response = await fetchImpl('https://api.resend.com/emails', {
+    response = await resendFetch(env, {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -97,7 +98,7 @@ export async function sendDeliveryEmail(
         subject: `Your ${productName} is ready`,
         html: deliveryEmailBody(productName, downloadUrl)
       })
-    });
+    }, fetchImpl);
     payload = await response.json().catch(() => ({}));
   } catch (cause) {
     const error = `Resend request failed: ${cause instanceof Error ? cause.message : String(cause)}`;

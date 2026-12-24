@@ -12,7 +12,7 @@ app built this way; this page is also the pattern for the next apps (end of page
 | R2 | `dream-wedding-builder-opennext-cache`, `dream-wedding-builder-products` | `dream-wedding-builder-staging-opennext-cache`, `dream-wedding-builder-staging-products` |
 | Stripe | live keys | TEST keys only (`STRIPE_MODE` `test`, TEST price ids in `wrangler.jsonc`) |
 | Crons | hourly | none |
-| Email | Resend key set | no email key: staging cannot email anyone |
+| Email | Resend key set | only the owner's test inbox, subject `TEST:` (`lib/resend.ts`); nothing goes out until the keys below are set |
 | Search | indexed | `noindex` on every page (workers.dev is a preview host) |
 
 All of it is `env.staging` in `wrangler.jsonc`; the top level of that file is production.
@@ -92,10 +92,36 @@ from staging, which also covers new branch previews: `npx wrangler secret delete
 REVENUECAT_SECRET --env staging`. It stays until the proof on staging is finished; this is
 not done yet. A preview version uploaded while it was set keeps its copy.
 
+## Proving payments, emails and timed jobs
+
+```sh
+cd ~/GitHub/boss-os && npm run -s vault:run -- sh -c \
+  'cd ~/GitHub/dream-wedding-builder && npm run -s prove:staging'
+```
+
+Each line is `PROVEN`, `NEEDS KEY` (which one) or `FAILED`; exit 0 means all proven, 2 means
+what is left waits on a key, 1 means something is broken. The script refuses any host that is
+not the staging workers.dev host.
+
+- **Timed jobs.** Staging has no cron. `POST /__staging/run-jobs` (staging only, bearer token
+  derived from `ADMIN_SESSION_SECRET`) runs every job `worker.ts` schedules and reports each.
+- **Test emails.** Every send goes through `lib/resend.ts`. On staging it refuses any recipient
+  other than the `STAGING_TEST_INBOX` secret, and refuses everything while that secret is unset.
+- **Test payment.** The script posts a signed TEST `checkout.session.completed` and then marks
+  its order `TEST`, so no job retries it or asks it for a review.
+
+Still needed from the owner, all TEST values, never production ones:
+
+| Secret on the staging Worker | Same value here | What it is |
+|---|---|---|
+| `STRIPE_WEBHOOK_SECRET` | `DW_STAGING_STRIPE_WEBHOOK_SECRET` | signing secret of a Stripe TEST-mode webhook endpoint |
+| `RESEND_API_KEY` | (not needed) | a Resend key that may send from the orders domain |
+| `STAGING_TEST_INBOX` | `DW_STAGING_TEST_INBOX` | the one address TEST emails may reach |
+
 ## The pattern for the next apps
 
 1. A second Worker in the app's wrangler config (`env.staging`) with its own name, D1, KV
-   and R2, no routes, no crons, no email key, payment keys in TEST mode.
+   and R2, no routes, no crons, email to a test inbox only, payment keys in TEST mode.
 2. A guard in the Worker entry that refuses to serve on staging with a live payment key.
 3. The production deploy command runs: build, staging release (migrate staging, deploy,
    TEST smoke, mark green), the gate, then production.
