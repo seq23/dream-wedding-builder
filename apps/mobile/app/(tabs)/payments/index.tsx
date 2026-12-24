@@ -2,7 +2,7 @@ import { savedProgress } from '../../../src/savedProgress';
 import { sharingDetails } from '../../../src/sharing/details';
 import { SHARED_PAYMENTS_KEY } from '../../../src/sharing/active';
 import { taskKey, toggleDone } from '@core/plan-progress';
-import { activePlan } from '../../../src/sharing/runtime';
+import { activePlan, retryStart } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
 import { useState, useCallback } from 'react';
@@ -50,7 +50,7 @@ export default function Payments() {
         ? await sharingDetails(AsyncStorage,SHARED_PAYMENTS_KEY,plan.event.id,()=>({own:[],edits:{}} as PaymentState)).read()
         : await store.read();
       return { d,plan,progress,s };
-    }).then(({d,plan,progress,s}) => {
+    }, undefined, retryStart).then(({d,plan,progress,s}) => {
       if (active) {
         setDraft(current => refreshPaymentDraft(current, plan ? `shared:${plan.event.id}` : 'local'));
         setShared(plan); setDate(d); setState(s); setDone(progress.done); setReady(true);

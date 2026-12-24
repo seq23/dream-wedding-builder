@@ -8,7 +8,7 @@ export const planContentKeys = [
   // The saved journey (typed wish, town, guests, budget, tradition, colours, AI answer, picks), the
   // after-wedding ticks, the reminder choice, the rating-ask state and the sharing actor id: all of
   // them are things the app kept about this plan (promise audit, 27 Nov 2026).
-  'dw.journey.v1', 'dw.after-wedding.kept.v1', 'dw.reminders.choice.v1', 'dw.rating.v1', 'dw.sharing.actor.v1',
+  'dw.journey.v1', 'dw.after-wedding.kept.v1', 'dw.reminders.choice.v1', 'dw.rating.v1', 'dw.sharing.actor.v1', 'dw.first-open.ms.v1',
 ];
 
 /** Kept on purpose: paid-event history (so purchases can be restored) and the random installation

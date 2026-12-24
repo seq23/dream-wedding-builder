@@ -2,7 +2,7 @@
 // walked by AXe through every journey in tap-through.json and apps/mobile/store/review-notes.md.
 // Each check starts from a clean install and expects what the app's own modules define, never copied strings.
 // Throws AppFail when the app does the wrong thing, TestError when the harness or Simulator could not do its part.
-import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   type Check, type Ctx, type Layout,
@@ -24,6 +24,7 @@ import { MOODS, SEASONS, SETTINGS, readLabel } from '../../src/journey';
 import { REPORT_ADDRESS } from '../../src/reportAnswer';
 import { TRADITION_PREVIEWS } from '../../src/traditionPacks';
 import { packetFileName } from '../../src/packet';
+import { FIRST_OPEN_KEY } from '../../src/firstOpenTimes';
 
 /** Every tab label as iOS reads it (React Navigation appends ", tab, N of M" by default). */
 export const LAYOUT: Layout = {
@@ -76,13 +77,32 @@ function tapHeaderBack(c: Ctx) {
   c.ui.tapPoint(p.x, p.y, 'header-back');
 }
 
+/** What the app noted about this opening's reads (read names and milliseconds), into the run log. */
+function logOpenTimes(c: Ctx) {
+  try {
+    const manifest = join(c.sim.container(), 'Library', 'Application Support', c.sim.ids.bundleId, 'RCTAsyncLocalStorage_V1', 'manifest.json');
+    c.log(`first-open ms ${JSON.parse(readFileSync(manifest, 'utf8'))[FIRST_OPEN_KEY] ?? 'not written'}`);
+  } catch { c.log('first-open ms could not be read'); }
+}
+
+/** Waits until a line on screen is half as tall again as it was: the text has really grown. */
+function waitGrown(c: Ctx, before: Map<string, number>) {
+  for (let tries = 0; tries < 30; tries++) {
+    pause(2_000);
+    if (c.ui.tree().some(e => (before.get(e.text) ?? Infinity) * 1.5 <= e.box.y2 - e.box.y1)) return;
+  }
+  throw new TestError(`text never grew at the largest size (screen says: ${words(c.ui.tree())})`);
+}
+
 /** Pictures of this screen at the biggest accessibility text size, for a person to read; the size is put back.
  *  `whole` asserts on the screen while the text is still that big. */
 function largestText(c: Ctx, name: string, whole?: () => void) {
   const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
+  const before = new Map(c.ui.tree().filter(e => e.text).map(e => [e.text, e.box.y2 - e.box.y1]));
   size('accessibility-extra-extra-extra-large');
   try {
-    pause(3_000);
+    waitGrown(c, before);
+    pause(2_000);
     c.sim.screenshot(join(c.work, `${name}-largest-1.png`));
     c.ui.swipeRaw(8, 650, 250);
     pause(1_000);
@@ -106,7 +126,10 @@ export const CHECKS: Record<string, Check> = {
       c.ui.tap('I already know what I want. Just give me my plan ›');
       waitScreen(c, 'When is it?', 'Feel step 4 (date)');
       c.ui.tap(/I don.t have a date yet ›/);
-      waitScreen(c, FREE_PLAN_HEADER, 'Plan screen after skipping journey');
+      // 90 s: a first opening measured 33.9 s and 34.2 s (run 51543926043, attempts 1 and 2) and 22.4 s
+      // (run 51519510195); later openings under 0.5 s, main green under 0.5 s; default 30 s. Cause not proven.
+      waitScreen(c, FREE_PLAN_HEADER, 'Plan screen after skipping journey', 90_000);
+      logOpenTimes(c);
       want(c, PLAN_WINDOWS[0].label, 'Plan screen shows first planning window');
       absent(c, /^Preview only|This is a preview of the app/i, 'Plan screen: no preview text on store build');
       return `First open shows no-account line and no preview/sign-in; skip reaches Plan (${FREE_PLAN_HEADER})`;

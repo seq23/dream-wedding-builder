@@ -1,5 +1,7 @@
 import { sharingControlsShown } from '../../../src/sharingSwitch';
-import { activePlan } from '../../../src/sharing/runtime';
+import { activePlan, retryStart } from '../../../src/sharing/runtime';
+import { loadPlan } from '../../../src/planLoad';
+import { firstOpen } from '../../../src/firstOpenTimes';
 import { boundedRead } from '../../../src/boundedRead';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
@@ -44,14 +46,20 @@ export default function Plan() {
   const [keptAfter, setKeptAfter] = useState<string | null>(null);
   useFocusEffect(useCallback(() => {
     let active = true;
-    boundedRead(() => Promise.all([savedDate.read(), savedProgress.read(), activePlan(), detailStore(AsyncStorage).read().catch(() => ({}))])).then(async ([d, p, shared, details]) => {
-      const began = await planStartStore(AsyncStorage).read(d ?? '', localToday()).catch(() => localToday());
+    setError('');
+    boundedRead(live => loadPlan({
+      date: () => savedDate.read(),
+      progress: () => savedProgress.read(),
+      shared: () => activePlan(),
+      details: () => detailStore(AsyncStorage).read().catch(() => ({})),
+      kept: () => AsyncStorage.getItem(AFTER_KEY),
+      began: (day, stillWanted) => planStartStore(AsyncStorage).read(day, localToday(), stillWanted),
+    }, live, firstOpen.time), undefined, retryStart).then(({ date: d, progress: p, shared, details, kept, began }) => {
       journeyStore(AsyncStorage).read().then(j => { if (active) setJourney(j); }).catch(() => {});
-      const kept = await AsyncStorage.getItem(AFTER_KEY).catch(() => null);
-      if (active) { setNotes(planNotes(details)); setStartedOn(began); setShared(shared); setDate(d ?? ''); setProgress(p); setKeptAfter(kept); setReady(true); setError(''); void phoneMetrics.record();
+      if (active) { setNotes(planNotes(details)); setStartedOn(began); setShared(shared); setDate(d ?? ''); setProgress(p); setKeptAfter(kept); setReady(true); setError(''); void phoneMetrics.record(); void firstOpen.record(AsyncStorage);
         if (buildDatedPlan(d ?? '', localToday()).state === 'today') setWindow('wedding-week'); }
       awaitReminderOffer();
-    }).catch(() => { if (active) setError('Could not read your plan. Reopen this screen to try again.'); });
+    }).catch(() => { void firstOpen.record(null); if (active) setError('Could not read your plan. Reopen this screen to try again.'); });
     return () => { active = false; };
   }, [sharingRevision]));
   async function awaitReminderOffer() {
@@ -112,7 +120,7 @@ export default function Plan() {
   </View>;
   return <PlannedScreen route="/plan">
     {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
-    {!ready ? <Text style={type.body}>Opening your plan…</Text> : <>
+    {!ready ? (error ? null : <Text style={type.body}>Opening your plan…</Text>) : <>
       {/* Her wedding page stays one tap from home (the Plan tab stays the home tab). */}
       {!shared ? <Pressable accessibilityRole="button" accessibilityLabel={journey?.read ? `Your wedding: ${journey.read.headline}` : 'Describe your wedding'} onPress={() => router.push('/feel')}
         style={{ gap: 4, padding: space[3], borderRadius: 10, borderWidth: 1, borderColor: color.rule, backgroundColor: color.ivoryRaised }}>
