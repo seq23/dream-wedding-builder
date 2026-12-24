@@ -15,7 +15,9 @@ export function Logo({ size = 30 }: { size?: number }) {
   return <View accessible accessibilityRole="image" accessibilityLabel="Dream Wedding Builder" style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
     <View style={{ width: size, height: size }}>{tab(24, 52, 8, 56, color.coral)}{tab(12, 40, 18, 64, color.blue)}</View>
     <View>
-      <Text maxFontSizeMultiplier={WORDMARK_MAX_SCALE} style={{ fontFamily: font.serif, fontSize: 22, lineHeight: 24, color: color.midnight }}>Dream <Text style={{ fontFamily: font.serifItalic }}>Wedding</Text></Text>
+      {/* The 24 point line is shorter than the serif, and Android shaved the foot of the g. The room is
+          taken back by the margin, so nothing below moves. */}
+      <Text maxFontSizeMultiplier={WORDMARK_MAX_SCALE} style={{ fontFamily: font.serif, fontSize: 22, lineHeight: 24, paddingBottom: 4, marginBottom: -4, color: color.midnight }}>Dream <Text style={{ fontFamily: font.serifItalic }}>Wedding</Text></Text>
       <Text maxFontSizeMultiplier={WORDMARK_MAX_SCALE} style={{ fontFamily: font.mono, fontSize: 12, lineHeight: 14, letterSpacing: 2, color: color.midnightMuted }}>BUILDER</Text>
     </View>
   </View>;
