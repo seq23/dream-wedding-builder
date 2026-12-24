@@ -143,7 +143,7 @@
         "answer": "Subtract verified payments from the current agreed total for each vendor, then add the unpaid balances. Keep a disputed amount visible rather than silently deleting it. Check the result against the vendor statement and update the agreement total when a change order is accepted, so the subtraction uses current commitments.",
         "steps": [
           "Subtract verified payments from the current agreed total for each vendor, then add the unpaid balances.",
-          "Keep a disputed amount visible rather than silently deleting it.",
+          "Keep a disputed amount visible.",
           "Check the result against the vendor statement and update the agreement total when a change order is accepted, so the subtraction uses current commitments."
         ]
       },
