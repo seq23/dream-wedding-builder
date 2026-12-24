@@ -58,14 +58,14 @@ export function PromoCodePage({ page }: { page: Promo }) {
     <Breadcrumbs items={[{ name: 'Free wedding planner', href: hrefFrom(HOST, PLANNER_ROUTE), canonical: plannerUrl }, { name: search, href: path, canonical }]} />
 
     <header className="rounded-[12px] bg-white p-4 shadow-soft md:p-10" data-testid="promo-first-screen">
-      <p className="text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">{search}?</p>
+      <p className="text-xs font-bold uppercase tracking-[.08em] text-midnight-muted md:tracking-[.2em]">{search}?</p>
       <h1 className="mt-2 font-serif text-2xl leading-tight md:text-5xl" data-testid="promo-h1">{page.headline}</h1>
       <p className="mt-3 text-base leading-7 text-charcoal/80 md:text-lg" data-testid="promo-first-line">{page.firstLine}</p>
       {plannerButton('promo-planner-link', 'mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex')}
       <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-disclosure">{disclosureLine(page.rival)}</p>
       {page.headlineFact && <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-headline-source">Price from <a href={page.headlineFact.sourceUrl} rel="noopener" className="underline underline-offset-4">{page.headlineFact.sourceLabel}</a>, read {page.headlineFact.read}.</p>}
       {page.labelSources && <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-headline-source">Privacy labels, read {page.labelSources[0].read}: {page.labelSources.map((label, i) => <span key={label.sourceUrl}>{i > 0 && ' and '}<a href={label.sourceUrl} rel="noopener" className="underline underline-offset-4">{label.sourceLabel}</a></span>)}.</p>}
-      {page.firstScreenNote && <p className="mt-2 text-sm leading-6 text-charcoal/80" data-testid="promo-first-note">{page.firstScreenNote}</p>}
+      {page.firstScreenNote && <p className="mt-2 text-xs leading-5 text-charcoal/70" data-testid="promo-first-note">{page.firstScreenNote}</p>}
       <StoreBadges className="mt-4" testId="promo-store-badges" />
     </header>
 
@@ -76,7 +76,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
         {page.rivalFacts.map((fact) => <li key={fact.text}>{fact.text} <span className="text-sm text-charcoal/65">(<a href={fact.sourceUrl} rel="noopener" className="underline underline-offset-4">{fact.sourceLabel}</a>, read {fact.read})</span></li>)}
       </ul>}
       {page.audienceLine && <p className="mt-3 text-base leading-7 text-charcoal/80" data-testid="promo-audience-line">{page.audienceLine}</p>}
-      <p className="mt-3 text-base leading-7 text-charcoal/80">{page.kind === 'alternative' ? 'We don’t do invitations, a registry or a wedding website.' : 'We don’t sell invitations, a registry or a wedding website, so we have no discount on those.'} We do have a planner that costs nothing.</p>
+      <p className="mt-3 text-base leading-7 text-charcoal/80">Your dated plan here costs nothing. {page.kind === 'alternative' ? 'We don’t do invitations, a registry or a wedding website.' : 'We don’t sell invitations, a registry or a wedding website, so we have no discount on those.'}</p>
     </section>
 
     {page.comparison && <section className="rounded-[12px] bg-white p-4 md:p-8" data-testid="promo-compare">

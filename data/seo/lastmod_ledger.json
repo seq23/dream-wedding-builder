@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "55edb5f781a1d6737ed2f33d40f1fe26f3a47fe9",
+  "generated_from_commit": "747b5abc0e679639627b28c9ffe33da9deb5191b",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
@@ -52,6 +52,10 @@
     "/app": {
       "lastmod": "2026-12-23",
       "source": "app/app/page.tsx"
+    },
+    "/appy-couple-promo-code": {
+      "lastmod": "2026-12-24",
+      "source": "app/appy-couple-promo-code/page.tsx + data/promo-code-pages.ts#slug=appy-couple-promo-code"
     },
     "/catholic-wedding-planning-checklist": {
       "lastmod": "2026-12-18",
@@ -192,6 +196,10 @@
     "/photos": {
       "lastmod": "2026-11-27",
       "source": "app/photos/page.tsx"
+    },
+    "/planning-wedding-promo-code": {
+      "lastmod": "2026-12-24",
+      "source": "app/planning-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=planning-wedding-promo-code"
     },
     "/printable-wedding-checklist": {
       "lastmod": "2026-12-23",
@@ -344,6 +352,10 @@
     "/wedding-without-a-coordinator": {
       "lastmod": "2026-11-21",
       "source": "app/wedding-without-a-coordinator/page.tsx"
+    },
+    "/weddingwire-promo-code": {
+      "lastmod": "2026-12-24",
+      "source": "app/weddingwire-promo-code/page.tsx + data/promo-code-pages.ts#slug=weddingwire-promo-code"
     },
     "/who-pays-for-what-wedding": {
       "lastmod": "2026-11-21",
