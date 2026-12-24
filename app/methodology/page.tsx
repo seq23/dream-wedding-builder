@@ -155,6 +155,7 @@ export default function Methodology() {
     </section>
 
     <footer className="rounded-[12px] border border-charcoal/10 bg-white p-6 text-sm leading-6 text-midnight-muted">Every figure produced by this method is a planning benchmark or a calculation from your own inputs, never a quote. No live vendor pricing or availability is claimed. Verify before booking or purchasing.</footer>
+    <PageByline path="/methodology" />
     <JsonLd data={[definedTerm, howTo, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }]} />
     <JsonLd data={bylineWebPageNode(PARENT_HOST, '/methodology')} />
   </article>;
