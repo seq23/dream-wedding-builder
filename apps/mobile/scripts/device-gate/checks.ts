@@ -258,7 +258,7 @@ export const CHECKS: Record<string, Check> = {
       openSeeded(c, { [WEDDING_DATE_KEY]: SEED_DATE });
       c.ui.tab(TAB_MORE);
       c.ui.tap('See the full plan ›');
-      waitScreen(c, 'What the full plan adds', 'Paywall screen');
+      waitScreen(c, 'The planner’s whole system, without the planner’s fee', 'Paywall screen');
       want(c, PRICE_PROMISE, 'Paywall: price promise');
       for (const line of fullPlanLines()) want(c, new RegExp(escapeRe(line)), `Paywall: feature "${line}"`);
       for (const id of offersFor([])) {
@@ -281,7 +281,7 @@ export const CHECKS: Record<string, Check> = {
       largestText(c, 'paywall', PRICE_PROMISE, () => {
         c.ui.tab(TAB_MORE);
         c.ui.tap('See the full plan ›');
-        waitScreen(c, 'What the full plan adds', 'Paywall at the largest size');
+        waitScreen(c, 'The planner’s whole system, without the planner’s fee', 'Paywall at the largest size');
       }, { pages: 4, whole: () => {
         see(c, /I already bought this: restore it/, 'Largest text: Restore can be reached');
         c.sim.screenshot(join(c.work, 'paywall-largest-buttons.png'));
@@ -418,7 +418,7 @@ export const CHECKS: Record<string, Check> = {
       want(c, 'Your full plan', 'More: owner heading');
       absent(c, 'See the full plan ›', 'More: unpaid full-plan button hidden for owner');
       c.ui.tap('Add printables to my plan ›');
-      waitScreen(c, 'What the full plan adds', 'Owner extras screen');
+      waitScreen(c, 'The planner’s whole system, without the planner’s fee', 'Owner extras screen');
       for (const id of offersFor(['full_plan'])) {
         want(c, new RegExp(escapeRe(OFFER_NAME[id])), `Owner extras: offer "${OFFER_NAME[id]}"`);
       }

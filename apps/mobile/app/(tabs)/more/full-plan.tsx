@@ -165,7 +165,7 @@ export default function FullPlan() {
     finally { setSaving(false); }
   }
   return <PlannedScreen route="/more/full-plan">
-    <Text accessibilityRole="header" style={type.title}>{newEvent ? 'A new wedding event' : 'What the full plan adds'}</Text>
+    <Text accessibilityRole="header" style={type.title}>{newEvent ? 'A new wedding event' : 'The planner’s whole system, without the planner’s fee'}</Text>
     <Text style={type.body}>{PRICE_PROMISE}</Text>
     <View style={{ gap: space[2] }}>
       {fullPlanLines().map(line => <Text key={line} style={type.body}>• {line}</Text>)}

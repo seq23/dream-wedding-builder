@@ -84,7 +84,7 @@ export default function Payments() {
   return <PlannedScreen route="/payments">
     {error ? <Text accessibilityRole="alert" style={[type.body,{color:color.redPen}]}>{error}</Text> : null}
     {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : !preview && !shared ? <>
-      <Text style={type.title}>Your payment schedule</Text><Text style={type.body}>{partOfFullPlan(price)}. It adds every payment with its date, your own payments, and a running total still owed.</Text>
+      <Text style={type.title}>Your payment schedule</Text><Text style={type.body}>Know what is due to each vendor before its date passes: every payment with its date, your own payments, and a running total still owed. {partOfFullPlan(price)}.</Text>
       {locked.map(r=><Text key={r.id} style={type.body}>🔒 {r.text} · {r.overdue ? 'Do now' : plainDate(r.date)}</Text>)}
       <GoButton href="/more/full-plan" label="See the full plan ›" />
     </> : <>

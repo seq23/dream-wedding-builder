@@ -101,7 +101,7 @@ export default function More() {
       {files.ready.map(file => <View key={file.id}>{button(file.label, () => { void openFile(file); })}</View>)}
       {files.missing ? <><Text style={type.sub}>{FILE_MISSING_MESSAGE}</Text><GoButton href="/more/full-plan" label="Restore my purchase ›" /></> : null}
       <Text accessibilityRole="header" style={type.section}>{paid ? 'Your full plan' : 'The full plan'}</Text>
-      {paid ? null : <Text style={type.sub}>{price ? `${price}, paid once` : 'Paid once'}, only if you want it: {fullPlanSummary().short}.</Text>}
+      {paid ? null : <Text style={type.sub}>Add {fullPlanSummary().short}: {price ? `${price}, paid once` : 'paid once'}.</Text>}
       {paid ? null : <GoButton href="/more/full-plan" label="See the full plan ›" />}
       <GoButton href="/payments" label="Payments ›" />
       <GoButton href="/plan/wedding-week" label="Your wedding week ›" />

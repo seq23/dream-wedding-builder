@@ -38,7 +38,7 @@ export const OFFER_DETAIL: Record<ProductId, string> = {
  */
 export const OFFER_TAG: Partial<Record<ProductId, string>> = { dw_planner_printables: 'Everything, one payment' };
 /** The buy screen's opening line, true for every couple who sees it (owners see the extras below it): what she pays for, and what she never pays for. */
-export const PRICE_PROMISE = 'The full plan is paid once for this wedding. No subscription and no trial clock. Your free plan stays free, and moving your date never costs anything.';
+export const PRICE_PROMISE = 'The full plan is one payment for this wedding, even if the date moves. No subscription, no trial clock. Your free plan stays free.';
 /** Nothing is chosen for her: only a new event, the one thing that screen sells, starts selected. */
 export function initialChoice(offers: ProductId[]): ProductId | undefined {
   return offers.length === 1 && offers[0] === 'dw_new_event' ? offers[0] : undefined;

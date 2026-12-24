@@ -91,7 +91,7 @@ const SCREENS = [
   }) },
   { name: 'traditions', route: '/traditions', release: true, noPrice: 'Muslim nikah' },
   { name: 'print-copy', route: '/more/packet', release: true, noPrice: 'Print or send' },
-  { name: 'full-plan', route: '/more/full-plan', small: true, noPrice: 'What the full plan adds' },
+  { name: 'full-plan', route: '/more/full-plan', small: true, noPrice: 'The planner’s whole system, without the planner’s fee' },
 ];
 // ONLY=traditions,print-copy retakes just those.
 const only = (process.env.ONLY || '').split(',').filter(Boolean);
