@@ -14,10 +14,10 @@ function load(path: string, os: string, fontScale: number, state: unknown[] = []
   const fakes: Record<string, unknown> = {
     'react': { useState: (first: unknown) => { if (!state.length) state.push(first); return [state[0], (next: unknown) => { state[0] = next; }]; }, useEffect: () => {} },
     'react/jsx-runtime': { jsx: element, jsxs: element, Fragment: 'Fragment' },
-    'react-native': { Platform: { OS: os }, Pressable: 'Pressable', Text: 'Text', BackHandler: {}, useWindowDimensions: () => ({ fontScale }) },
+    'react-native': { Platform: { OS: os }, Pressable: 'Pressable', Text: 'Text', View: 'View', BackHandler: {}, useWindowDimensions: () => ({ fontScale }) },
     '@react-native-community/datetimepicker': 'DateTimePicker',
     '@core/dated-plan': { plainDate },
-    './theme': { color: {}, type: { button: {} } },
+    './theme': { color: {}, font: {}, type: { button: {} } },
     './screens': { HOME: '/plan', byRoute: () => ({ back: '/plan' }) },
     'expo-router': { router: {} },
   };
@@ -85,4 +85,17 @@ test('at ordinary text sizes the iPhone keeps its own date control, and an empty
   assert.equal(droid.words(), plainDate(DAY));
   droid.button()!.onPress();
   assert.equal(droid.calendar()!.display, 'default');
+});
+
+// Android shaved the foot of the logo's "g": its line was shorter than the serif's (large-text
+// pictures of 24 Dec 2026). Instrument Serif: 990 up, 310 down, and the g reaches 299 of 1000.
+test('the logo has room below its letters for the g, and takes no more space for it', () => {
+  const nodes = all(load('src/Logo.tsx', 'android', 2).Logo({}));
+  const word = nodes.find(n => n.type === 'Text')!;
+  const { fontSize, lineHeight, paddingBottom = 0, marginBottom = 0 } = word.props.style;
+  for (const scale of [1, word.props.maxFontSizeMultiplier]) {
+    const below = (0.31 * fontSize - (1.3 * fontSize - lineHeight) / 2) * scale;
+    assert.ok(below + paddingBottom >= 0.299 * fontSize * scale, `the g is shaved at text size ${scale}`);
+  }
+  assert.equal(marginBottom, -paddingBottom);
 });

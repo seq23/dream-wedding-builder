@@ -22,7 +22,7 @@ export default function Reminders() {
   }
   const button = (label: string, onPress: () => void, disabled = false) => <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{label}</Text></Pressable>;
   return <PlannedScreen route="/reminders">
-    <Text accessibilityRole="header" style={type.title}>Reminders</Text>
+    <Text accessibilityRole="header" style={type.title} maxFontSizeMultiplier={3}>Reminders</Text>
     <Text style={type.body}>A reminder at 9:00 on the morning each set of tasks begins, naming the ones you have not ticked.</Text>
     {!ready ? null : available ? <>
       <Text accessibilityRole="alert" style={type.sub}>{message}</Text>

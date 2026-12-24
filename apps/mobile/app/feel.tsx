@@ -5,6 +5,7 @@ import { TypingBox, flushFields, useTypedState } from '../src/TypingBox';
 import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlannedScreen } from '../src/ui';
+import { StepBar } from '../src/StepBar';
 import { ReportAnswer } from '../src/ReportAnswerLink';
 import { PREVIEW, partOfFullPlan } from '../src/build';
 import { savedDate } from '../src/savedDate';
@@ -25,22 +26,18 @@ import { dateCheck } from '../src/welcomeStart';
 // 1 Tell us · 2 See it · 3 Keep · 4 Plan, one blue "Continue · step N of 4 ›" per step.
 // The first screen for someone new; the Plan tab's "Your wedding ›" card reopens step 2.
 const store = journeyStore(AsyncStorage);
-const STEPS = ['Tell us', 'See it', 'Keep', 'Plan'];
 type Step = 1 | 2 | 3 | 4;
 interface Page { read: WeddingRead; reason: ReadReason; remaining: number | null; limit: number }
 
 const mono = { fontFamily: font.mono, fontSize: 12, letterSpacing: 0.9, textTransform: 'uppercase' as const, color: color.midnightMuted };
 const h1 = { fontFamily: font.serif, fontSize: 33, lineHeight: 37, color: color.midnight };
+// The biggest headline stops growing at 2.4 times: past that a word like "wedding" is wider than
+// an iPhone SE and breaks mid-word. Everything else keeps growing with the phone's setting.
+const headline = { accessibilityRole: 'header' as const, style: h1, maxFontSizeMultiplier: 2.4 };
 const h2 = { fontFamily: font.serif, fontSize: 23, lineHeight: 27, color: color.midnight };
 const box = { borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, backgroundColor: color.ivoryRaised, padding: space[3] };
 const input = [type.body, { minHeight: 48, paddingHorizontal: space[3], borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, backgroundColor: color.ivoryRaised, color: color.midnight }];
 
-function Progress({ step }: { step: Step }) {
-  return <View accessibilityLabel={`Step ${step} of 4: ${STEPS[step - 1]}`} style={{ gap: 6 }}>
-    <View style={{ flexDirection: 'row', gap: 6 }}>{STEPS.map((s, i) => <View key={s} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i < step ? color.blue : color.rule }} />)}</View>
-    <View style={{ flexDirection: 'row', gap: 6 }}>{STEPS.map(s => <Text key={s} style={[mono, { flex: 1 }]}>{s}</Text>)}</View>
-  </View>;
-}
 // Chips say whether they are chosen to VoiceOver and TalkBack: a pick-any row is a set of
 // checkboxes, a pick-one row a set of radios (first-time test, 14 Nov 2026).
 function Chip({ label, on, onPress, many = false }: { label: string; on: boolean; onPress: () => void; many?: boolean }) {
@@ -193,11 +190,11 @@ export default function Feel() {
   const err = error ? <Text accessibilityRole="alert" style={[type.body, { color: color.redPen, fontFamily: font.sansBold }]}>{error}</Text> : null;
 
   return <PlannedScreen route="/feel" scrollKey={step}><View style={{ gap: 18 }}>
-    <Progress step={step} />
+    <StepBar step={step} />
 
     {step === 1 ? <>
       <View style={{ gap: space[2] }}>
-        <Text accessibilityRole="header" style={h1}>What should your wedding feel like?</Text>
+        <Text {...headline}>What should your wedding feel like?</Text>
         <Text style={type.body}>{NO_ACCOUNT_LINE}</Text>
       </View>
       <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 10 }}>
@@ -267,7 +264,7 @@ export default function Feel() {
 
     {step === 2 && read ? <>
       <Text style={mono}>Your wedding, described</Text>
-      <Text accessibilityRole="header" style={h1}>{read.headline}</Text>
+      <Text {...headline}>{read.headline}</Text>
       <Text style={type.body}>{read.read}</Text>
       {read.photoNotes.map((n, i) => <Text key={i} style={type.sub}><Text style={{ fontFamily: font.sansBold }}>From your photo: </Text>{n}</Text>)}
       <View style={{ gap: space[2] }}>
@@ -302,7 +299,7 @@ export default function Feel() {
 
     {step === 3 && read && groups ? <>
       <Text style={mono}>Keep what you love</Text>
-      <Text accessibilityRole="header" style={h1}>Tap what belongs in your wedding.</Text>
+      <Text {...headline}>Tap what belongs in your wedding.</Text>
       {groups.colours.length ? <View style={{ gap: space[2] }}>
         <Text style={h2}>The colors</Text>
         <Text style={[type.sub, { color: color.midnightMuted }]}>Keep one, or none: nothing is decided for you.</Text>
@@ -327,7 +324,7 @@ export default function Feel() {
 
     {step === 4 ? <>
       <Text style={mono}>Your dated plan</Text>
-      <Text accessibilityRole="header" style={h1}>When is it?</Text>
+      <Text {...headline}>When is it?</Text>
       <WeddingDatePicker value={date} onChange={setDate} />
       {!canSaveDate(date) ? <Under label="I don’t have a date yet ›" onPress={() => finish('')} /> : null}
       {askPast ? <View accessibilityRole="alert" style={[box, { gap: space[2] }]}>
