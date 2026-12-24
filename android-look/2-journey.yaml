@@ -1,0 +1,62 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- scrollUntilVisible:
+    element: "I don.t know yet"
+    direction: DOWN
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "I don.t know yet"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Continue . step 1 of 4.*"
+    direction: DOWN
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 1 of 4.*"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Reading your wedding.*"
+    timeout: 90000
+- waitForAnimationToEnd
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 02-step2
+- scrollUntilVisible:
+    element: "Continue . step 2 of 4.*"
+    direction: UP
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 2 of 4.*"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 03-step3
+- scrollUntilVisible:
+    element: "Continue . step 3 of 4.*"
+    direction: UP
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 3 of 4.*"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 04-step4
+- scrollUntilVisible:
+    element: "I don.t have a date yet.*"
+    direction: UP
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "I don.t have a date yet.*"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 05-plan-nodate

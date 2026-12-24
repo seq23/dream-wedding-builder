@@ -1,0 +1,13 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-1
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-2
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-3
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${NAME}-4

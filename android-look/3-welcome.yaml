@@ -1,0 +1,154 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- openLink: dreamwedding:///welcome
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 06-welcome
+- scrollUntilVisible:
+    element: "Choose wedding date.*"
+    direction: UP
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Choose wedding date.*"
+- waitForAnimationToEnd
+- takeScreenshot: 07-welcome-calendar
+- tapOn:
+    text: "OK"
+    optional: true
+- tapOn:
+    text: "15"
+    optional: true
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Make my dated plan.*"
+    direction: DOWN
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Make my dated plan.*"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 08-reminders
+- scrollUntilVisible:
+    element: "Skip.*"
+    direction: UP
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Skip.*"
+- waitForAnimationToEnd
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 09-plan-dated
+- openLink: dreamwedding:///plan/wedding-week
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 10-wedding-week
+- openLink: dreamwedding:///plan/add-task
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 11-add-task
+- openLink: dreamwedding:///plan/ai-draft
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 12-ai-draft
+- openLink: dreamwedding:///traditions
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 13-traditions
+- openLink: dreamwedding:///payments
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 14-payments
+- openLink: dreamwedding:///more
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 15-more
+- openLink: dreamwedding:///more/full-plan
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 16-full-plan
+- openLink: dreamwedding:///more/packet
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 17-packet
+- openLink: dreamwedding:///more/sharing
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd
+- runFlow:
+    file: page.yaml
+    env:
+      NAME: 18-sharing

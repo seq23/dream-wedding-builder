@@ -1,0 +1,11 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 01-step1
