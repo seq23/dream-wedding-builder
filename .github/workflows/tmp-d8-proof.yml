@@ -1,0 +1,23 @@
+name: tmp sharing key proof mutations
+# One-off proof for PR #379, on a tmp/ branch only: each guard undone and its test seen red.
+# Never merged to main. No secrets.
+on:
+  push:
+    branches: ['tmp/proof-d8*']
+permissions:
+  contents: read
+jobs:
+  mutants:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx vitest run tests/unit/share-proof.test.ts tests/unit/plan-share.test.ts
+      - name: each guard undone, its test must go red
+        run: |
+          python3 .github/proof/mutate-d8.py | tee /tmp/mutants.txt
+          test "$(grep -c ': RED$' /tmp/mutants.txt)" = 6
+          git diff --exit-code
