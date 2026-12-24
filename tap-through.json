@@ -139,7 +139,7 @@
         },
         {
           "tap": "Yes, delete from this phone",
-          "then": "When is your wedding?",
+          "then": "What should your wedding feel like?",
           "id": "deleted"
         },
         {
