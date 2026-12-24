@@ -1,0 +1,14 @@
+# check: owner-planner-and-export
+# breaks: a full-plan buyer sees only the free example, not every task with its own source
+diff --git a/apps/mobile/app/(tabs)/traditions/index.tsx b/apps/mobile/app/(tabs)/traditions/index.tsx
+--- a/apps/mobile/app/(tabs)/traditions/index.tsx
++++ b/apps/mobile/app/(tabs)/traditions/index.tsx
+@@ -73,7 +73,7 @@ export default function Traditions() {
+       {button('← Back to traditions', () => { setSelected(null); setConfirm(false); setRemoved(null); })}
+       <Text accessibilityRole="header" style={type.title}>{pack.name}</Text>
+       <Text style={type.body}>Use this optional starting point to discuss the traditions you want to include.</Text>
+-      {fullPack ? <View style={{ gap: space[4] }}>
++      {fullPack && !shared ? <View style={{ gap: space[4] }}>
+         <Text style={type.label}>Tasks in this pack</Text>
+         {fullPack.tasks.map(task => <View key={task.id} style={{ gap: space[2] }}>{sourced(task)}</View>)}
+       </View> : <View style={{ gap: space[2] }}>

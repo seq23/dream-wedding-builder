@@ -447,6 +447,15 @@ export const CHECKS: Record<string, Check> = {
       want(c, /TEST Florist · \$1,250\.00/, 'Wedding week Envelopes includes saved payment');
       tapHeaderBack(c);
 
+      // A full-plan buyer sees each tradition task with its own source (the store line's "each with its source").
+      c.ui.tab(TAB_TRADITIONS);
+      waitScreen(c, 'Traditions', 'Traditions tab (unlocked owner)');
+      c.ui.tap(TRADITION_PREVIEWS[0].name);
+      waitScreen(c, 'Tasks in this pack', 'Tradition pack (unlocked owner)');
+      want(c, 'TEST tradition task', 'Tradition pack: the delivered task is listed');
+      want(c, /Read the source/, 'Tradition pack: the task has its source link');
+      largestText(c, 'tradition-pack');
+
       // 3. Printable Packet PDF: export via "Print or send ›", verify %PDF- on disk & iOS Share Sheet opens and closes.
       c.ui.tab(TAB_MORE);
       waitScreen(c, 'Your full plan', 'More tab (owner)');
