@@ -20,7 +20,10 @@ $ADB shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS
 $ADB logcat -c
 
 failed=0
-if (cd "$OUT" && "$MAESTRO" test "$HERE/walk.yaml" > walk.log 2>&1); then
+# Maestro keeps its pictures in its own folder; only the ones from this walk are copied.
+SHOTS="${SHOTS:-$HOME/.maestro/tests}"
+touch "$OUT/.stamp"
+if (cd "$OUT" && "$MAESTRO" test "$HERE/${FLOW:-walk.yaml}" > walk.log 2>&1); then
   echo "walk ok" > "$OUT/result.txt"
 else
   echo "walk FAILED" > "$OUT/result.txt"; failed=1
@@ -29,6 +32,8 @@ else
   "$MAESTRO" hierarchy > "$OUT/hierarchy.json" 2>/dev/null
 fi
 $ADB logcat -d > "$OUT/logcat.txt"
+find "$SHOTS" -name '*.png' -newer "$OUT/.stamp" -exec cp {} "$OUT/" \; 2>/dev/null
+bash "$HERE/reached.sh" "$OUT" || failed=1
 if grep -E "ANR in $APP|Process: $APP" "$OUT/logcat.txt"; then
   echo "the app crashed or stopped responding" >> "$OUT/result.txt"; failed=1
 fi

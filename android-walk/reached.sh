@@ -1,0 +1,7 @@
+#!/bin/bash
+# reached.sh OUT: red, naming the screen, when the walk has no picture of one it must reach.
+OUT="$1"; missing=0
+for pair in "00-welcome:the welcome screen" "01-step1:step 1" "02-step2:step 2" "03-step3:step 3" "04-step4:step 4" "06-plan:the plan"; do
+  ls "$OUT/${pair%%:*}"-*.png >/dev/null 2>&1 || { echo "walk FAILED: never reached ${pair#*:}" | tee -a "$OUT/result.txt"; missing=1; }
+done
+exit "$missing"
