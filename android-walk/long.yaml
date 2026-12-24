@@ -1,0 +1,14 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+# N pictures down the screen, each overlapping the last, so no line falls between two of them.
+- evalScript: ${output.i = 10}
+- repeat:
+    times: ${N}
+    commands:
+      - waitForAnimationToEnd
+      - takeScreenshot: ${NAME}-${output.i}
+      - evalScript: ${output.i = output.i + 1}
+      - swipe:
+          start: 50%, 70%
+          end: 50%, 40%
+          duration: 700

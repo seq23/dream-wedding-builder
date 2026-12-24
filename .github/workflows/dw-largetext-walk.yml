@@ -1,0 +1,73 @@
+name: Large text walk (temporary branch)
+
+# Temporary proof only: main's release build walked end to end on three small phones at the largest
+# text size. Android only. No secrets, no store access, no build uploaded.
+on:
+  push:
+    branches: [tmp/dw-largetext-walk]
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: phone-320, size: 640x1136}
+          - {name: phone-360, size: 720x1280}
+          - {name: phone-390, size: 780x1688}
+    env:
+      NAME: ${{ matrix.name }}
+      SIZE: ${{ matrix.size }}
+      APP_SHA: 62137f979c66d4777d50843d5eaa69edaa3281b1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The app is exactly main at the pinned commit
+        run: git diff --quiet "$APP_SHA" HEAD -- apps/mobile
+      - name: A failed walk fails the script
+        run: bash android-walk/selftest.sh "$RUNNER_TEMP/selftest"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: apps/mobile
+      - run: npx expo prebuild --platform android --no-install
+        working-directory: apps/mobile
+      - name: Release APK
+        working-directory: apps/mobile/android
+        run: |
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/app.apk"
+      - name: Install Maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Walk the app
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash android-walk/walk.sh "${{ runner.temp }}/app.apk" "${{ runner.temp }}/walk/$NAME"
+      - name: One sheet for this width
+        if: always()
+        run: bash android-walk/sheet.sh "$RUNNER_TEMP/walk/$NAME" "$NAME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walk-${{ matrix.name }}
+          path: ${{ runner.temp }}/walk

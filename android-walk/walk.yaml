@@ -1,0 +1,181 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: ".*isn.t responding.*"
+    commands:
+      - tapOn: "Close app"
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 01-step1
+      N: "8"
+
+# Step 1 to 2
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "I don.t know yet"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "I don.t know yet"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Continue . step 1 of 4.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 1 of 4.*"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Reading your wedding.*"
+    timeout: 90000
+- extendedWaitUntil:
+    notVisible: "Continue . step 1 of 4.*"
+    timeout: 30000
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 02-step2
+      N: "12"
+
+# Step 2 to 3
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Continue . step 2 of 4.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 2 of 4.*"
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 03-step3
+      N: "8"
+
+# Step 3 to 4
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Continue . step 3 of 4.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 3 of 4.*"
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 04-step4
+      N: "6"
+
+# Choose a date
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Choose wedding date.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Choose wedding date.*"
+- waitForAnimationToEnd
+- takeScreenshot: 05-calendar
+- tapOn: "OK"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Wedding date: .*"
+    timeout: 30000
+- takeScreenshot: 05-date-chosen
+- scrollUntilVisible:
+    element: "Continue . step 4 of 4.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 4 of 4.*"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Continue . step 4 of 4.*|When is it.*"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "Your plan"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 06-plan
+      N: "18"
+
+- openLink: dreamwedding:///traditions
+- extendedWaitUntil:
+    visible: "Your traditions"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 07-traditions
+      N: "20"
+
+- openLink: dreamwedding:///payments
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Your payment schedule"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 08-payments
+      N: "10"
+
+- openLink: dreamwedding:///more
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Print or send my plan.*"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 09-more
+      N: "14"
+
+- openLink: dreamwedding:///more/full-plan
+- extendedWaitUntil:
+    visible: "The full plan"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 10-full-plan
+      N: "34"
+
+- openLink: dreamwedding:///more/packet
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "A copy to print or send"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 11-printable-copy
+      N: "14"
+
+# The screen with the capped header title
+- openLink: dreamwedding:///plan/ai-draft
+- extendedWaitUntil:
+    visible: "Your wedding details"
+    timeout: 60000
+- takeScreenshot: 12-header
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 13-wedding-details
+      N: "12"
