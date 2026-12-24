@@ -30,9 +30,16 @@ The server keeps only hashes of the two secrets, never the secrets.
 | `DELETE ?id=` with the partner's secret | partner | 200 `{left: true}`: only their access ends, and the used link stays used |
 
 A new link means a new share: create with `replace: true` removes the purchase's old one
-(one live share per purchase). A made-up or ended id, or a wrong secret, is 404 and spends
-nobody's daily allowance. All replies are no-store. With the switch off every call is 503:
-that is the emergency brake.
+(one live share per purchase). No answer to a secret says whether a share exists:
+
+- `GET`, `PUT` and `PATCH`: a made-up or ended id and a wrong secret are both 404.
+- `DELETE` with a secret: a made-up or ended id and a wrong secret are both 200 `{ok: true}`,
+  and a wrong secret changes nothing. So a 200 means "nothing left for this secret to stop".
+- `DELETE` with no secret: 404, whether or not the share is there.
+
+`POST ?id=` (join) does tell whoever holds the link that it was used or is too old: that is
+what a one-time link has to say. None of these spends anybody's daily allowance. All replies
+are no-store. With the switch off every call is 503: that is the emergency brake.
 
 Limits (UTC days): 120 requests a minute and 600 a day per connection, 300 a day per share,
 10,000 requests and 4,000 writes a day in all. Stop counts against none of the shared or

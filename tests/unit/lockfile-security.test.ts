@@ -15,6 +15,7 @@ const MOBILE_FLOORS: Record<string, (v: number[]) => boolean> = {
   glob: ([a, b, c]) => a > 14 || (a === 14 && (b > 0 || (b === 0 && c >= 6))),
   minimatch: ([a, b, c]) => a > 11 || (a === 11 && (b > 0 || (b === 0 && c >= 8))),
   'node-forge': ([a, b, c]) => a > 1 || (a === 1 && (b > 4 || (b === 4 && c >= 4))),
+  plist: ([a, b, c]) => a > 5 || (a === 5 && (b > 0 || (b === 0 && c >= 1))),
   terser: ([a, b, c]) => a > 5 || (a === 5 && (b > 51 || (b === 51 && c >= 3))),
   ws: ([a, b, c]) =>
     a > 8 ||
@@ -60,6 +61,9 @@ describe('Dependabot security lockfile floors', () => {
     expect(() => checkLockfile({}, ROOT_FLOORS)).toThrow(/Rule 0/);
     expect(checkLockfile({ 'node_modules/postcss': { version: '8.4.31' } }, ROOT_FLOORS)).toEqual([
       'node_modules/postcss@8.4.31',
+    ]);
+    expect(checkLockfile({ 'node_modules/plist': { version: '3.1.1' } }, MOBILE_FLOORS)).toEqual([
+      'node_modules/plist@3.1.1',
     ]);
   });
 });

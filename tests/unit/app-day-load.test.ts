@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { planShare } from '@/lib/plan-share';
 import { revenueCat, shareDb, shareEnv } from '../helpers/share-env';
@@ -63,4 +64,12 @@ it('refuses a failed free path and reports a missing preview instead of passing 
     origin, shares: [testShare()], pause: async () => {},
     fetcher: async () => Response.json({}, { status: 429 }),
   })).rejects.toThrow('Expected 200, received 429');
+});
+
+it('gives the Cloudflare token to the load script steps only, never to npm ci', () => {
+  const workflow = readFileSync('.github/workflows/app-day-load.yml', 'utf8');
+  expect(workflow.split('\njobs:')[0]).not.toContain('secrets.');
+  const withToken = workflow.split(/\n      - /).filter(step => step.includes('secrets.CLOUDFLARE_API_TOKEN'));
+  expect(withToken.map(step => step.split('\n')[0])).toEqual(['rows', 'replay', 'prove'].map(name => `run: node scripts/load/app-day.mjs ${name}`));
+  expect(workflow.match(/secrets\.CLOUDFLARE_API_TOKEN/g)).toHaveLength(3);
 });

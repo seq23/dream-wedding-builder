@@ -136,11 +136,26 @@ it('nothing is read, written or renewed without one of the two secrets', async (
   for (const secret of [undefined, 'f'.repeat(64), 'not-a-secret']) {
     expect((await ask('GET', { id: owner.id, secret })).status).toBe(404);
     expect((await ask('PUT', { id: owner.id, secret, body: { ciphertext: cipher, revision: 1 } })).status).toBe(404);
-    expect((await ask('DELETE', { id: owner.id, secret })).status).toBe(403);
   }
+  expect(stored()).toBe(1);
   expect((await ask('PATCH', { id: owner.id, secret: partner, buyer: anon(1) })).status).toBe(404);
   expect((await ask('GET', { id: owner.id, secret: partner })).status).toBe(200);
   expect((await ask('PUT', { id: owner.id, secret: partner, body: { ciphertext: cipher, revision: 1 } })).status).toBe(200);
+});
+it('DELETE never says whether a share exists, and only a real secret changes anything', async () => {
+  const owner = await create();
+  const answer = async (id: string, secret?: string) => {
+    const res = await ask('DELETE', { id, secret });
+    return [res.status, await res.text()];
+  };
+  const gone = 'e'.repeat(64);
+  for (const secret of [undefined, 'f'.repeat(64), 'not-a-secret'])
+    expect(await answer(owner.id, secret), `secret ${secret}`).toEqual(await answer(gone, secret));
+  expect(await answer(owner.id, 'f'.repeat(64))).toEqual([200, '{"ok":true}']);
+  expect((await answer(owner.id))[0]).toBe(404);
+  expect((await answer(owner.id, 'not-a-secret'))[0]).toBe(404);
+  expect(stored()).toBe(1);
+  expect((await ask('GET', { id: owner.id, secret: owner.secret })).status).toBe(200);
 });
 it('a partner cannot delete: leaving ends only their access, and the used link stays used', async () => {
   const owner = await create();
@@ -205,7 +220,7 @@ it('Stop still works when every allowance is used up, and keeps a per-connection
   raw.prepare('UPDATE app_share_secrets SET used = ?, used_day = ?').run(SHARE_DAY_LIMIT, '2026-11-11');
   expect((await ask('DELETE', { id: owner.id, secret: owner.secret })).status).toBe(200);
   expect(stored()).toBe(0);
-  for (let i = 1; i < SHARE_STOP_LIMIT.max; i++) expect((await ask('DELETE', { id: owner.id })).status).toBe(200);
+  for (let i = 1; i < SHARE_STOP_LIMIT.max; i++) expect((await ask('DELETE', { id: owner.id })).status).toBe(404);
   expect((await ask('DELETE', { id: owner.id })).status).toBe(429);
 });
 it('answers with no body when the phone already holds the latest revision', async () => {

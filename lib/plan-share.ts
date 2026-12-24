@@ -29,7 +29,6 @@ const alreadyShared = () => reply(409, { error: 'This purchase is already sharin
 const refunded = () => reply(410, { error: 'This purchase was refunded, so sharing has ended.', code: 'refunded' });
 const linkUsed = () => reply(409, { error: 'This link has already been used. Ask for a new one.', code: 'link_used' });
 const tooOld = () => reply(410, { error: 'This link is too old. Ask for a new one.', code: 'invite_expired' });
-const notOwner = () => reply(403, { error: 'Only the person who shared this plan can delete it.', code: 'not_owner' });
 const random = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
 type ShareDB = LimitDB & { batch(statements: unknown[]): Promise<{ meta?: { changes?: number } }[]> };
 type Changes = { meta?: { changes?: number } };
@@ -153,12 +152,13 @@ async function join(db: ShareDB, id: string, row: Share, now: number) {
 /** Stop (the owner: the server copy is deleted) or Leave (the partner: their access ends). Never capped by the
  * day's allowances, and safe to send again until the phone hears the answer. */
 async function stop(req: Request, db: ShareDB, id: string, now: number) {
-  if (!ID.test(id)) return missing();
+  // No secret: the same answer whether or not a share is there.
+  if (!ID.test(id) || !ID.test(req.headers.get('x-share-secret') ?? '')) return missing();
   const row = await held(db, id);
   if (!row) return reply(200, { ok: true }); // nothing is stored under this id
   const who = await role(req, row);
   if (who === 'owner') { await end(db, id); return reply(200, { ok: true }); }
-  if (!who) return notOwner();
+  if (!who) return reply(200, { ok: true }); // not yours: nothing changes, and the answer is the one above
   if (who === 'partner') await db.prepare('UPDATE app_share_secrets SET left_at = ? WHERE share_id = ?').bind(now, id).run();
   return reply(200, { ok: true, left: true });
 }
