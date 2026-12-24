@@ -52,6 +52,35 @@ function openFresh(c: Ctx) {
   waitScreen(c, 'What should your wedding feel like?', 'Feel step 1 (first launch)', 90_000);
 }
 
+/** The first screen, the one with the wordmark, at the biggest accessibility text size: a picture for a person
+ *  and the wordmark inside the screen's 402 pt. Nothing is saved yet, so a restart lands on it again. */
+function firstScreenLargest(c: Ctx) {
+  const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
+  const restart = () => { c.sim.terminate(); c.sim.launch(); waitScreen(c, 'What should your wedding feel like?', 'Feel step 1 after a restart', 90_000); };
+  const height = () => { const e = c.ui.anywhere(NO_ACCOUNT_LINE); return e ? e.box.y2 - e.box.y1 : 0; };
+  const before = height();
+  if (!before) throw new TestError('first screen: the no-account line is not there to measure the text size by');
+  try {
+    size('accessibility-extra-extra-extra-large');
+    restart();
+    for (let s = 0; height() < before * 1.5; s++) {
+      if (s === 30) fail(`first screen: the text did not grow at the largest size (${before} pt high before, ${height()} pt after)`);
+      pause(1_000);
+    }
+    pause(2_000);
+    c.sim.screenshot(join(c.work, 'first-screen-largest.png'));
+    const mark = c.ui.anywhere('Dream Wedding Builder');
+    // Held at 1.5x it is two short lines, about 57 pt tall; uncapped it is twice that and runs off the right.
+    if (!mark || mark.box.x2 > 402 || mark.box.y2 - mark.box.y1 > 70) {
+      fail(`Largest text: the wordmark is not held to its size (${mark ? `${mark.box.y2 - mark.box.y1} pt tall, ends at ${mark.box.x2} pt of 402` : 'not found'})`);
+    }
+  } finally {
+    size('large');
+    pause(2_000);
+    restart();
+  }
+}
+
 /** Clean install with @react-native-async-storage legacy manifest seeded before launch
  *  (same storage format used by .github/workflows/ios-iap-shots.yml). */
 function openSeeded(c: Ctx, entries: Record<string, string>, readyText: string | RegExp = FREE_PLAN_HEADER) {
@@ -145,6 +174,7 @@ export const CHECKS: Record<string, Check> = {
       want(c, NO_ACCOUNT_LINE, 'Feel step 1: no-account line');
       absent(c, /^Preview only|This is a preview of the app/i, 'Feel step 1: no preview text on store build');
       absent(c, /sign in|log in|create (an )?account|password/i, 'Feel step 1: no account or sign-in');
+      firstScreenLargest(c);
       c.ui.tap('I already know what I want. Just give me my plan ›');
       waitScreen(c, 'When is it?', 'Feel step 4 (date)');
       c.ui.tap(/I don.t have a date yet ›/);
