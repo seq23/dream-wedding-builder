@@ -88,6 +88,7 @@ export default function Feel() {
   const [picks, setPicks] = useState<JourneyPick[]>([]);
   const [date, setDate] = useState('');
   const [savedOn, setSavedOn] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   // What the late website answer checks before it replaces the page (see ask()).
@@ -96,13 +97,27 @@ export default function Feel() {
   useEffect(() => { pageRef.current = page; picksRef.current = picks; }, [page, picks]);
   const [askPast, setAskPast] = useState<{ date: string; then: '/plan' | '/more/packet' } | null>(null);
   useEffect(() => {
-    store.read().then(saved => {
-      if (!saved) return;
-      setA(saved.answers); setChosen(true); setPicks(saved.picks);
-      if (saved.read) { setPage({ read: saved.read, reason: saved.reason, remaining: null, limit: 3 }); setStep(2); }
-    }).catch(() => {});
-    savedDate.read().then(d => { setSavedOn(d); if (d && canSaveDate(d)) setDate(d); }).catch(() => {});
+    void (async () => {
+      const saved = await store.read().catch(() => null);
+      const planDate = await savedDate.read().catch(() => null) ?? null;
+      if (saved) {
+        setA(saved.answers); setChosen(true); setPicks(saved.picks);
+        if (saved.read) { setPage({ read: saved.read, reason: saved.reason, remaining: null, limit: 3 }); setStep(2); }
+      }
+      setSavedOn(planDate);
+      // A date picked here but not yet kept in the plan comes back only while the plan's date is the
+      // one it was picked over: a date she has since changed in the plan wins.
+      const picked = saved?.date && saved.date.over === planDate ? saved.date.picked : planDate && canSaveDate(planDate) ? planDate : '';
+      if (picked) setDate(picked);
+      setLoaded(true);
+    })();
   }, []);
+  // Everything she gives here is kept on this phone as she gives it, so leaving the app loses nothing.
+  // Not before the kept answers are back: an early tap must not write over them.
+  useEffect(() => {
+    if (!loaded || !chosen) return;
+    void store.save({ answers: a, read: page?.read ?? null, reason: page?.reason ?? 'no_model', picks, date: { picked: date, over: savedOn } }).catch(() => {});
+  }, [loaded, chosen, a, page, picks, date, savedOn]);
   const set = (patch: Partial<JourneyAnswers>) => setA(prev => ({ ...prev, ...patch }));
   // Leaving a step ends editing first, so the box's last letters are kept (flushFields).
   const go = (n: Step) => { void flushFields().then(() => { setError(''); setStep(n); }); };

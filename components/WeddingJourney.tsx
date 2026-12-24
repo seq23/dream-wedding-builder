@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { DateInput } from '@/components/DateInput';
 import { BUDGETS, COLOURS_NOT_SURE, LOVES, MOODS, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, colourView, seasonFromDate, toggleColour, toggleTradition, traditionList, type WeddingRead } from '@/lib/wedding-read-shared';
 import { JOURNEY_EVENT, JOURNEY_KEY, keptColours, pickable, togglePick as toggleIn, type JourneyPick } from '@/lib/journey-picks';
 import { undatedPlan } from '@/lib/dated-plan';
@@ -189,8 +190,8 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
 
     {step === 1 && <div className="grid gap-5" data-testid="journey-step-1">
       <div>
-        <h1 className="font-serif text-[2.05rem] leading-[1.12] md:text-5xl">What should your wedding feel like?</h1>
-        <p className="mt-2">Free, with no account and no email.</p>
+        <h1 className="font-serif text-[2.05rem] leading-[1.12] md:text-5xl">Free wedding planner, no account needed</h1>
+        <p className="mt-2 text-lg">What should your wedding feel like? No email needed either.</p>
       </div>
       <div role="radiogroup" aria-label="Do you know what you want?" className="grid grid-cols-2 gap-2.5">
         {([['idea', 'I have an idea', 'Say it in your own words'], ['dk', 'I don’t know yet', 'Tap a few things you like']] as const).map(([id, title, sub]) => <button key={id} type="button" role="radio" aria-checked={path === id} data-testid={`fork-${id}`} onClick={() => setPath(id)} className={`flex min-w-0 flex-col gap-1 rounded-xl border-[1.5px] bg-white p-3.5 text-left ${path === id ? 'border-blue shadow-[inset_0_0_0_1.5px_#2747D9]' : 'border-rule'}`}>
@@ -202,7 +203,7 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
       {path === 'idea' && <textarea data-testid="journey-wish" aria-label="Your wedding in your own words" value={wish} maxLength={400} onChange={e => setWish(e.target.value)} placeholder="For example: an Italian villa feel, candlelit long tables, 100 people" className={`${INPUT} min-h-24`} />}
 
       {path && <label className="grid gap-2" htmlFor="journey-date-1"><span className={MONO}>Wedding date (optional)</span>
-        <input id="journey-date-1" data-testid="journey-date-1" type="date" value={weddingDate} onChange={e => onDate?.(e.target.value)} className={`${INPUT} max-w-xs`} />
+        <DateInput id="journey-date-1" data-testid="journey-date-1" value={weddingDate} onDate={date => onDate?.(date)} className={`${INPUT} max-w-xs`} />
         {seasonFromDate(weddingDate) ? <span className="text-sm text-midnight-muted">The season comes from your date.</span> : null}
       </label>}
 
@@ -302,7 +303,7 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
       <p className={MONO}>Your dated plan</p>
       <h1 className="font-serif text-[2.05rem] leading-[1.12] md:text-5xl">When is it?</h1>
       <label className="grid gap-2 font-medium" htmlFor="journey-date">Wedding date
-        <input id="journey-date" data-testid="journey-date" type="date" value={weddingDate} onChange={e => chooseDate(e.target.value)} className={`${INPUT} max-w-xs`} />
+        <DateInput id="journey-date" data-testid="journey-date" value={weddingDate} onDate={chooseDate} className={`${INPUT} max-w-xs`} />
       </label>
       {!weddingDate && <button type="button" data-testid="journey-no-date" onClick={chooseNoDate} className="min-h-11 justify-self-start font-medium underline underline-offset-4">I don’t have a date yet ›</button>}
       {weddingDate ? <div className="grid gap-3" data-testid="journey-dated">

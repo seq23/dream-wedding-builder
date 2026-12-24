@@ -173,7 +173,9 @@ export function applyPicks(progress: PlanProgress, picks: JourneyPick[], venueBo
   return next;
 }
 
-export interface SavedJourney { answers: JourneyAnswers; read: WeddingRead | null; reason: ReadReason; picks: JourneyPick[] }
+export interface SavedJourney { answers: JourneyAnswers; read: WeddingRead | null; reason: ReadReason; picks: JourneyPick[];
+  /** A date picked on the screen but not yet kept in the plan, and the plan's date at that moment. */
+  date?: { picked: string; over: string | null } }
 
 /** What she said and her page stay on this phone, so coming back shows them. Junk reads as nothing. */
 export function journeyStore(storage: DateStorage) {
@@ -182,7 +184,7 @@ export function journeyStore(storage: DateStorage) {
       try {
         const v = JSON.parse(await storage.getItem(JOURNEY_STORE_KEY) ?? 'null') as SavedJourney | null;
         if (!v || typeof v !== 'object' || !v.answers || typeof v.answers !== 'object') return null;
-        return { answers: { ...EMPTY_ANSWERS, ...v.answers, colours: Array.isArray(v.answers.colours) ? v.answers.colours : [] }, read: isRead(v.read) ? v.read : null, reason: v.reason ?? 'no_model', picks: Array.isArray(v.picks) ? v.picks : [] };
+        return { answers: { ...EMPTY_ANSWERS, ...v.answers, colours: Array.isArray(v.answers.colours) ? v.answers.colours : [] }, read: isRead(v.read) ? v.read : null, reason: v.reason ?? 'no_model', picks: Array.isArray(v.picks) ? v.picks : [], date: typeof v.date?.picked === 'string' ? v.date : undefined };
       } catch { return null; }
     },
     save: (j: SavedJourney) => storage.setItem(JOURNEY_STORE_KEY, JSON.stringify(j)),

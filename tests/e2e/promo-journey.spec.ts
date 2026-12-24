@@ -9,6 +9,56 @@ const iso = (daysAhead: number) => { const d = new Date(); d.setDate(d.getDate()
 // The dev server compiles a route on first request; that is not the visitor's wait, so warm each route once.
 async function warm(page: Page, paths: string[]) { for (const path of paths) await page.goto(path); }
 
+// A date typed by hand passes through half-typed years on its way to the real one.
+test.describe('a date typed by hand on the free planner', () => {
+  test.use({ locale: 'en-US' });
+  const year = String(new Date().getFullYear() + 1);
+  const headline = (page: Page) => page.getByTestId('dated-plan-headline');
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/free-wedding-planner#your-date');
+    await page.getByTestId('wedding-date').focus();
+    await expect(headline(page)).toContainText('Add your wedding date');
+  });
+
+  test('no "does not exist" while the year is half typed, and the finished date dates the plan', async ({ page }) => {
+    for (const key of `0612${year}`) {
+      await page.keyboard.press(key);
+      await expect(headline(page)).not.toContainText('does not exist');
+    }
+    await expect(headline(page)).toContainText(`Jun 12, ${year}`);
+  });
+
+  test('leaving the box on a half-typed year says so', async ({ page }) => {
+    await page.keyboard.type(`0612${year.slice(0, 3)}`);
+    await expect(headline(page)).not.toContainText('does not exist');
+    await page.getByTestId('wedding-date').blur();
+    await expect(headline(page)).toContainText('That date does not exist');
+  });
+
+  test('a year no wedding can have still says so', async ({ page }) => {
+    await page.keyboard.type('06121850');
+    await expect(headline(page)).toContainText('That date does not exist');
+  });
+
+  test('30 February says so once she leaves the box', async ({ page }) => {
+    await page.keyboard.type(`0230${year}`);
+    await page.getByTestId('wedding-date').blur();
+    await expect(page.getByTestId('date-unreadable')).toContainText('That date does not exist');
+    await page.setViewportSize({ width: 320, height: 640 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'sideways scroll at 320').toBeLessThanOrEqual(320);
+  });
+});
+
+test('the app page names the price and fits a small phone', async ({ page }) => {
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/app');
+    await expect(page.getByTestId('app-price')).toContainText(/\$\d+\.\d{2} per wedding/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `sideways scroll at ${width}`).toBeLessThanOrEqual(width);
+  }
+});
+
 test.describe('promo-code pages: the 60-second journey and the first screen', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
@@ -67,5 +117,17 @@ test.describe('free planner: the promo-code box stays out of the way', () => {
       const afterSmallPrint = await links.evaluate((box) => !!(document.querySelector('[data-testid="planner-disclaimer"]')!.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING));
       expect(afterSmallPrint, 'the box comes after the planner and its small print').toBe(true);
     });
+  }
+});
+
+// 23 Dec 2026: the planner's heading says what a bride types, and the first thing she can tap stays on the first screen.
+test('the free planner says no account on its first screen, with something to tap under it', async ({ page }) => {
+  for (const [width, height] of [[390, 844], [320, 640]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/free-wedding-planner');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free wedding planner, no account needed');
+    for (const id of ['fork-idea', 'fork-dk']) await expect(page.getByTestId(id), `${id} at ${width}x${height}`).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('input[type="email"]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `sideways scroll at ${width}px`).toBeLessThanOrEqual(0);
   }
 });

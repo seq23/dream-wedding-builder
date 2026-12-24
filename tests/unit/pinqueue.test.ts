@@ -79,26 +79,24 @@ describe('pin queue schema', () => {
     for (const path of paths.filter((p) => p.startsWith('/products/'))) expect(mapped, path).toContain(path);
   });
 
-  it('the six new guides and three new packs (18 Dec 2026) are in the drip, each with two pins, and the first one releases within a week of joining', () => {
+  it('the six new guides and three new packs (18 Dec 2026) are in the drip, each with two pins', () => {
+    // Their "first pin by 25 Dec" promise ended with her pause of 23 Dec 2026: held pins carry
+    // no date, and after the pause they are dated from whenever it lifts.
     const added = ['/day-of-coordinator', '/wedding-mc-script', '/wedding-alcohol-calculator', '/wedding-vendor-tipping-guide', '/wedding-contract-checklist', '/name-change-after-marriage', '/products/day-of-handoff-pack', '/products/contract-red-flag-pack', '/products/closeout-kit'];
     expect(eligiblePaths()).toEqual(expect.arrayContaining(added));
     for (const path of added) {
       const mine = stock.filter((v) => v.path === path);
       expect(mine.length, path).toBeGreaterThanOrEqual(2);
-      const first = mine.map((v) => v.release_date).filter(Boolean).sort()[0];
-      expect(first && first <= '2026-12-25', `${path} first pin ${first}`).toBe(true);
     }
   });
 
-  it('the six tradition pages (18 Dec 2026) are in the drip, each with two pins that open with a search phrase, released by 28 Dec', () => {
+  it('the six tradition pages (18 Dec 2026) are in the drip, each with two pins that open with a search phrase', () => {
     const added = ['/catholic-wedding-planning-checklist', '/jewish-wedding-planning-checklist', '/hindu-wedding-timeline-and-checklist', '/nikah-wedding-planning-checklist', '/mexican-wedding-traditions-checklist', '/chinese-tea-ceremony-wedding-checklist'];
     expect(eligiblePaths()).toEqual(expect.arrayContaining(added));
     for (const path of added) {
       const mine = stock.filter((v) => v.path === path);
       expect(mine.length, path).toBeGreaterThanOrEqual(2);
       for (const v of mine) expect(copyIssue(v), `${path} ${v.id}`).toBeNull();
-      const first = mine.map((v) => v.release_date).filter(Boolean).sort()[0];
-      expect(first && first <= '2026-12-28', `${path} first pin ${first}`).toBe(true);
     }
   });
 
@@ -191,7 +189,12 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
     expect(unposted(queue).length).toBeGreaterThanOrEqual(queue.config.refill_threshold - queue.config.pins_per_day);
     expect(gated.length).toBeGreaterThan(0);
     expect(gated.filter((v) => v.generation === queue.config.generation).length).toBeGreaterThan(0);
-    expect(await auditQueue(clone(), chicagoDate())).toEqual([]);
+    // Pins her pause holds have no posting order, so "too like the pin just before it" is
+    // judged by the run that dates them after the pause; every other check still applies.
+    const pausedFrom = (rawQueue.config as { paused_from?: string }).paused_from;
+    const held = new Set(pausedFrom ? queue.variants.filter((v) => !v.release_date).map((v) => v.id) : []);
+    const issues = await auditQueue(clone(), chicagoDate());
+    expect(issues.filter((i) => !(held.has(i.split(':')[0]!) && i.includes('from a pin released just before it')))).toEqual([]);
     // The retired pins, re-dated as if still waiting to post: the gate holds every one, on
     // the design itself (their images exist, so no pin passes as "image missing").
     expect(retired.length).toBeGreaterThanOrEqual(60);
@@ -428,8 +431,10 @@ describe('auto-refill', () => {
   it('triggers below refill_threshold pins in stock and not at it; pins awaiting approval are stock', () => {
     const q = clone();
     q.pending = [];
+    // A boundary needs a dated schedule: give every waiting (or held) pin its own later day.
+    q.variants.filter((v) => !v.release_date).forEach((v, i) => { v.release_date = addDays('2027-06-01', i); });
     const left = (today: string) => q.variants.filter((v) => !v.release_date || v.release_date > today).length;
-    const days = [...new Set(dated.map((v) => v.release_date))].sort().reverse();
+    const days = [...new Set(q.variants.map((v) => v.release_date!))].sort().reverse();
     const at = days.find((d) => left(d) >= q.config.refill_threshold)!;
     const below = days[days.indexOf(at) - 1];
     expect(needsRefill(q, at)).toBe(false);
@@ -675,5 +680,15 @@ describe('the account is "Dream Wedding" (her catch 4 Dec 2026: the profile stil
     // The $9 product's own pins still say what it is.
     expect(pinItems.find((p) => p.path === '/products/checklist-pdf')?.title).toMatch(/^Wedding Checklist PDF: /);
     expect(angles['/products/checklist-pdf'][0]).toMatchObject({ eyebrow: 'WEDDING CHECKLIST PDF', title: expect.stringMatching(/^Wedding Checklist PDF: /) });
+  });
+});
+
+describe('her pause of 23 Dec 2026', () => {
+  it('no waiting pin carries a date on or after the pause day, so nothing releases itself', () => {
+    const from = (rawQueue.config as { paused_from?: string }).paused_from;
+    if (!from) return; // the pause was lifted
+    const all = [...queue.variants, ...(queue.questions ?? [])];
+    expect(all.length).toBeGreaterThan(0);
+    expect(all.filter((v) => v.release_date && v.release_date >= from).map((v) => v.id)).toEqual([]);
   });
 });
