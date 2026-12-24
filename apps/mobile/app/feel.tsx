@@ -17,7 +17,7 @@ import { MAX_PHOTOS, pickPhoto, type JourneyPhoto } from '../src/photos';
 import { phonePhotos } from '../src/keptPhotos';
 import { BUDGETS, COLOURS_NOT_SURE, EMPTY_ANSWERS, LOVES, MOODS, READ_FAILED, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, answersToSend, applyPicks, applyTradition, colourView, journeyStore, lateReplaces, pickable, placePicks, quotaNote, readLabel, toggleColour, togglePick, toggleTradition, traditionList, weddingReadClient,
   type JourneyAnswers, type JourneyPick, type ReadReason, type WeddingRead } from '../src/journey';
-import { color, font, radius, space, type } from '../src/theme';
+import { color, font, radius, serifFoot, space, type } from '../src/theme';
 import { detailStore, journeyDetails } from '../src/draftReview';
 import { localToday, plainDate } from '@core/dated-plan';
 import { dateCheck } from '../src/welcomeStart';
@@ -30,11 +30,11 @@ type Step = 1 | 2 | 3 | 4;
 interface Page { read: WeddingRead; reason: ReadReason; remaining: number | null; limit: number }
 
 const mono = { fontFamily: font.mono, fontSize: 12, letterSpacing: 0.9, textTransform: 'uppercase' as const, color: color.midnightMuted };
-const h1 = { fontFamily: font.serif, fontSize: 33, lineHeight: 37, color: color.midnight };
+const h1 = { fontFamily: font.serif, fontSize: 33, lineHeight: 37, color: color.midnight, ...serifFoot };
 // The biggest headline stops growing at 2.4 times: past that a word like "wedding" is wider than
 // an iPhone SE and breaks mid-word. Everything else keeps growing with the phone's setting.
 const headline = { accessibilityRole: 'header' as const, style: h1, maxFontSizeMultiplier: 2.4 };
-const h2 = { fontFamily: font.serif, fontSize: 23, lineHeight: 27, color: color.midnight };
+const h2 = { fontFamily: font.serif, fontSize: 23, lineHeight: 27, color: color.midnight, ...serifFoot };
 const box = { borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, backgroundColor: color.ivoryRaised, padding: space[3] };
 const input = [type.body, { minHeight: 48, paddingHorizontal: space[3], borderWidth: 1, borderColor: color.rule, borderRadius: radius.md, backgroundColor: color.ivoryRaised, color: color.midnight }];
 
