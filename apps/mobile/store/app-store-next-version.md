@@ -68,7 +68,7 @@ bride,bridal,to do,timeline,diy,elopement,engaged,hindu,jewish,catholic,nikah,mu
 
 Planning a Hindu, Jewish, Catholic or nikah wedding, or a Mexican or Chinese tea ceremony? A checklist dated to your day, with sourced steps. Free to start, no account.
 
-## Description (≤ 4000) — 3,024 characters
+## Description (≤ 4000) — 3,044 characters
 
 Dream Wedding is a wedding planner and wedding checklist app for couples planning their own wedding without paying a wedding planner, including weddings with Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican or Chinese tea ceremony traditions. Give your wedding date and get a wedding checklist dated to your day: what to do now, what comes next, and what to catch up on if your date is close. Free to download and use with no account and no email, with one example task for each tradition. The full plan adds a wedding budget tracker, payment by payment, and the steps for your traditions, each with its source, and is one payment per wedding, never a subscription.
 
@@ -88,7 +88,7 @@ The full plan is one payment, no subscription:
 • The printable hand-over packet with payments and contacts.
 • Every task from the Wedding Checklist PDF dated to your day, reminders for your dated tasks, and the common steps for your traditions (Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican, Chinese tea ceremony).
 
-Planner + Printables adds the printable checklist, budget, timeline and seating planners. The Day-of kit adds the day's run sheet to print.
+Planner + Printables adds the printable checklist, budget, timeline and seating planners. The Day-of kit adds the day's run sheet and a handoff sheet to print.
 
 Who it is for: brides and couples planning a DIY wedding, a small wedding, an elopement or a courthouse wedding, and anyone who just got engaged and wants a wedding to-do list and timeline without signing up for a vendor site.
 

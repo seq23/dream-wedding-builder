@@ -1,12 +1,12 @@
 // Writes the "archives" part of store/paid-files.json from the real private zips (names, sizes,
 // sha256; never their contents), or checks a zip against it. The promises part is edited by hand.
-//   node scripts/store/paid-files.mjs write <private dir>       (printables-v1.zip, day-of-kit-v2.zip)
+//   node scripts/store/paid-files.mjs write <private dir>       (printables-v1.zip, day-of-kit-v3.zip)
 //   node scripts/store/paid-files.mjs verify <archive id> <zip>  (exit 1 when it differs: a readback of R2)
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 const FILE = new URL('../../store/paid-files.json', import.meta.url);
-const ZIPS = { printables: 'printables-v1.zip', day_of_kit: 'day-of-kit-v2.zip' };
+const ZIPS = { printables: 'printables-v1.zip', day_of_kit: 'day-of-kit-v3.zip' };
 const sha = b => createHash('sha256').update(b).digest('hex');
 
 /** The files inside a zip (central directory), with their uncompressed bytes. */

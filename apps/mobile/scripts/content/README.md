@@ -32,8 +32,8 @@ private text changes; CI checks the committed snapshot without private access.
 
 Printable and day-of archive text is **NOT RUN** and is printed as such on every
 check. The coordinator must supply the private files
-`~/.boss-os/dream-wedding/app/printables-v1.zip` and
-`~/.boss-os/dream-wedding/app/day-of-kit-v2.zip`, for bucket keys
-`app/printables-v1.zip` and `app/day-of-kit-v2.zip`. Their extracted paid text
+`~/.boss-os/dream-wedding/printables-v1.zip` and
+`~/.boss-os/dream-wedding/day-of-kit-v3.zip`, for bucket keys
+`app/printables-v1.zip` and `app/day-of-kit-v3.zip`. Their extracted paid text
 still needs fingerprints when those products exist. This check does not claim
 coverage of those absent files, images, encrypted files, or compiled archives.
