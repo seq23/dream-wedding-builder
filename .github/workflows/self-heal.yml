@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dream-wedding-builder-self-heal
+  group: dream-wedding-repairs
   cancel-in-progress: false
 
 jobs:
