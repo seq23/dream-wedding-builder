@@ -697,6 +697,12 @@ describe('her pause of 23 Dec 2026', () => {
 });
 
 describe('her pause (config.paused_from) in the refill script', () => {
+  // The script also drops the pin of a question page the search engine has merged away
+  // (paused or not), so only pins of live pages can be expected to stay.
+  const liveRoutes = () => new Set(searchLoopPages(
+    JSON.parse(readFileSync('search-loop.config.json', 'utf8')),
+    JSON.parse(readFileSync('data/search-loop/pages.json', 'utf8'))
+  ).map((p) => p.route));
   // The real script in a throwaway copy of the repo: the queue is a copy and the drawn pins
   // are empty stand-ins, so nothing in the checkout can change.
   function sandbox(edit: (q: PinQueue) => void) {
@@ -735,6 +741,9 @@ describe('her pause (config.paused_from) in the refill script', () => {
     const box = sandbox(slipped);
     try {
       const before = box.read();
+      const live = liveRoutes();
+      before.questions = before.questions!.filter((q) => live.has(q.path));
+      expect(before.questions.length).toBeGreaterThan(0);
       const run = box.run();
       expect(run.status, run.stderr).toBe(0);
       expect(run.stdout).toContain('PINTEREST_PAUSED_BY_OWNER');
@@ -772,7 +781,8 @@ describe('her pause (config.paused_from) in the refill script', () => {
       q.config.refill_threshold = 0;
       for (const v of q.variants) if (!v.release_date || v.release_date > '2026-12-22') v.release_date = '2026-12-22';
       q.pending = [];
-      q.questions = q.questions!.slice(1, 4).map((v) => ({ ...v, release_date: '2027-01-05' }));
+      const live = liveRoutes();
+      q.questions = q.questions!.filter((v) => live.has(v.path)).slice(1, 4).map((v) => ({ ...v, release_date: '2027-01-05' }));
     });
     try {
       const before = box.read().questions!.map((v) => v.id);
