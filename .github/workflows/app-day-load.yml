@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       preview_origin:
-        description: Isolated workers.dev preview with sharing enabled and migrations applied (never production)
+        description: The staging Worker (or one of its previews), which holds the staging database. Never production.
         required: true
         type: string
 permissions:
@@ -11,17 +11,42 @@ permissions:
 concurrency:
   group: app-day-preview-load
   cancel-in-progress: false
+env:
+  APP_LOAD_PREVIEW_ORIGIN: ${{ inputs.preview_origin }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 jobs:
-  load:
+  before:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Replay 3000 shared-plan opens and 1000 ciphertext writes
-        env:
-          APP_LOAD_PREVIEW_ORIGIN: ${{ inputs.preview_origin }}
-          APP_LOAD_BUYER_ID: ${{ secrets.APP_LOAD_BUYER_ID }}
-        run: node scripts/load/app-day.mjs
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: node scripts/load/app-day.mjs rows
+  # Eight runners are eight connections: 8 x (375 opens + 125 writes) = 3,000 + 1,000.
+  replay:
+    needs: before
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        phone: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: node scripts/load/app-day.mjs replay
+  prove:
+    needs: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: node scripts/load/app-day.mjs prove
