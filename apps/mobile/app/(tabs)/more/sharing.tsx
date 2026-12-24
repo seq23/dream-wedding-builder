@@ -13,6 +13,7 @@ import { INVITE_MS, type ShareSession } from '../../../src/sharing/session';
 import { color, type, space } from '../../../src/theme';
 import { plainDate } from '@core/dated-plan';
 import { boundedRead } from '../../../src/boundedRead';
+import { StatusText } from '../../../src/StatusText';
 // Sharing off (src/sharingSwitch.ts): no Send the link, Join or Stop controls; back to More.
 export default function Sharing() {
   return sharingControlsShown() ? <SharingScreen /> : <Redirect href="/more" />;
@@ -92,6 +93,6 @@ function SharingScreen() {
       {taken ? button('End the old link and send a new one', () => void action('replace'), true) : button('Send the link', () => void action('invite'), true)}
       <GoButton href="/more/full-plan" label="See the full plan ›" />
     </>}
-    {busy ? <Text accessibilityRole="status" style={type.sub}>Saving…</Text> : null}
+    {busy ? <StatusText style={type.sub}>Saving…</StatusText> : null}
   </PlannedScreen>;
 }
