@@ -54,58 +54,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: look-android
-          path: ${{ runner.temp }}/look
-          retention-days: 7
-  ios:
-    runs-on: macos-26
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: small-iphone
-            kind: 'iPhone SE \(3rd generation\)'
-          - name: ipad
-            kind: '^iPad \('
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Newest Xcode
-        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.5'
-      - run: npm ci --no-audit --no-fund
-        working-directory: apps/mobile
-      - run: npx expo prebuild --platform ios --no-install
-        working-directory: apps/mobile
-      - name: Pods
-        working-directory: apps/mobile/ios
-        run: pod install --repo-update > ../pods.log 2>&1 || { tail -60 ../pods.log; exit 1; }
-      - name: Release app for the Simulator, old then fixed
-        working-directory: apps/mobile
-        run: |
-          WS=$(ls -d ios/*.xcworkspace); NAME=$(basename "$WS" .xcworkspace)
-          build() { xcodebuild -workspace "$WS" -scheme "$NAME" -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 \
-            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > xcodebuild.log 2>&1 \
-            || { grep -E 'error:|BUILD FAILED' xcodebuild.log | head -40; tail -40 xcodebuild.log; exit 1; }
-          cp -R build/Build/Products/Release-iphonesimulator/*.app "$RUNNER_TEMP/$1.app"; }
-          build before
-          git -C "$GITHUB_WORKSPACE" checkout a01e7e94ed4cf54d4922375c99d6eed94b13a897 -- apps/mobile/app apps/mobile/src
-          build after
-      - name: Install Maestro
-        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
-      - name: Picture the app
-        run: |
-          for when in before after; do
-            bash android-look/ios.sh "$RUNNER_TEMP/$when.app" "$RUNNER_TEMP/look/$when" '${{ matrix.kind }}' ${{ matrix.name }}
-          done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: look-${{ matrix.name }}
+          name: look-tablet
           path: ${{ runner.temp }}/look
           retention-days: 7
