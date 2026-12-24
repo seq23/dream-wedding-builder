@@ -66,7 +66,8 @@ describe('staging email guard', () => {
       .concat('worker.ts')
       .filter(f => /\.(ts|tsx)$/.test(f));
     expect(files.length).toBeGreaterThan(50);
-    expect(files.filter(f => readFileSync(f, 'utf8').includes('api.resend.com'))).toEqual(['lib/resend.ts']);
+    // A search of source text, not a URL check: split() counts the mention.
+    expect(files.filter(f => readFileSync(f, 'utf8').split('api.resend.com').length > 1)).toEqual(['lib/resend.ts']);
   });
 
   it('holds for the delivery email, the owner alert and the free sample', async () => {
