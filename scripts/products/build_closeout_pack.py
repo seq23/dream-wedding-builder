@@ -1,6 +1,6 @@
-"""Builds the private After-the-Wedding Closeout Kit PDF (DWB-CLOSEOUT-001).
+"""Builds the private Wedding Closeout Kit PDF (DWB-CLOSEOUT-001).
 
-Manual: needs reportlab. Writes $DW_PRODUCTS_DIR/product-builds/releases/DWB-CLOSEOUT-001_v1.0.0.pdf
+Manual: needs reportlab. Writes $DW_PRODUCTS_DIR/product-builds/releases/DWB-CLOSEOUT-001_v1.0.1.pdf
 (default ~/.boss-os/dream-wedding/products). The bytes are the same on every build, so the SHA-256 it
 prints must match download_manifest.json and book_kits.json. Then `npm run release:package` makes
 products/closeout-kit/current.zip the same way as every other product.
@@ -14,7 +14,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.colors import Color
 from reportlab.pdfgen import canvas
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PDF_NAME = f"DWB-CLOSEOUT-001_v{VERSION}.pdf"
 OUT = Path(os.environ.get("DW_PRODUCTS_DIR") or Path.home() / ".boss-os/dream-wedding/products")
 REL = OUT / "product-builds/releases"
@@ -28,7 +28,7 @@ RULE = Color(0.78, 0.78, 0.82)
 SOFT = Color(0.42, 0.43, 0.5)
 RED = Color(176 / 255, 42 / 255, 55 / 255)
 TOTAL = 10
-FOOTER = "After-the-Wedding Closeout Kit · Wedding Planner Free · A checklist, not legal or tax advice"
+FOOTER = "Wedding Closeout Kit · Wedding Planner Free · A checklist, not legal or tax advice"
 
 
 def fits(c, text, font, size, width):
@@ -131,7 +131,7 @@ def lines_to_bottom(c, y, gap=22):
 
 def build(path):
     c = canvas.Canvas(str(path), pagesize=letter, invariant=1)  # same bytes on every build
-    c.setTitle("The After-the-Wedding Closeout Kit")
+    c.setTitle("The Wedding Closeout Kit")
     c.setAuthor("Wedding Planner Free")
 
     # 1 Cover
@@ -141,7 +141,7 @@ def build(path):
     c.setFont("Helvetica-Bold", 10)
     c.drawString(M, H - 90, "WEDDING PLANNER FREE · PRINTABLE KIT")
     c.setFont("Helvetica-Bold", 40)
-    c.drawString(M, H - 160, "The After-the-Wedding")
+    c.drawString(M, H - 160, "The Wedding")
     c.drawString(M, H - 205, "Closeout Kit")
     c.setFont("Helvetica", 15)
     c.drawString(M, H - 245, "Thank-you notes, final payments, returns, photos and")

@@ -326,14 +326,14 @@
       "on_sale": true,
       "price_env_key": "STRIPE_CLOSEOUT_KIT_PRICE_ID",
       "release": {
-        "version": "1.0.0",
-        "pdf": "DWB-CLOSEOUT-001_v1.0.0.pdf",
-        "pdf_sha256": "e675590a256121670d69336d438e922ad5937317dd3f110aeb8580d128664378",
+        "version": "1.0.1",
+        "pdf": "DWB-CLOSEOUT-001_v1.0.1.pdf",
+        "pdf_sha256": "e84b638026d03bcdddf40537c400f1b15c9d6b89414760d0a0c616e49f1c23c2",
         "r2_bucket": "dream-wedding-builder-products",
         "r2_key": "products/closeout-kit/current.zip",
-        "zip_sha256": "f5b248fa73175ba729dc80b73994e2d4b6b290426e3b65b3d5991a9396bf3b16",
-        "zip_bytes": 10999,
-        "uploaded": "2026-12-18"
+        "zip_sha256": "6d266cd11a65e5a1119080b6d62b91cb9f0ccb97939e24b36ee57cfc2261c675",
+        "zip_bytes": 10911,
+        "uploaded": "2026-12-24"
       }
     }
   ]
