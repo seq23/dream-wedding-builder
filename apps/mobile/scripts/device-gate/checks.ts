@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import { join } from 'node:path';
 import {
   type Check, type Ctx, type Layout,
-  SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words, pause,
+  type Match, SHARE_ACTIONS, TestError, absent, center, closeSheet, distinct, fail, find, miss, pdfText, see, waitLines, waitScreen, want, words, pause,
 } from '@seq23/device-gate';
 import { PLAN_WINDOWS } from '@core/dated-plan';
 import { TABS } from '../../src/screens';
@@ -85,33 +85,41 @@ function logOpenTimes(c: Ctx) {
   } catch { c.log('first-open ms could not be read'); }
 }
 
-/** Waits until a line on screen is half as tall again as it was: the text has really grown. */
-function waitGrown(c: Ctx, before: Map<string, number>) {
-  for (let tries = 0; tries < 30; tries++) {
-    pause(2_000);
-    if (c.ui.tree().some(e => (before.get(e.text) ?? Infinity) * 1.5 <= e.box.y2 - e.box.y1)) return;
-  }
-  throw new TestError(`text never grew at the largest size (screen says: ${words(c.ui.tree())})`);
-}
-
 /** Pictures of this screen at the biggest accessibility text size, for a person to read; the size is put back.
- *  `whole` asserts on the screen while the text is still that big. */
-function largestText(c: Ctx, name: string, whole?: () => void) {
+ *  An app already open keeps its old text size on the Simulator until it starts again (ApprovalPrep gate run
+ *  51571322500, Dream Wedding 51572034885), so the app is started again and `reopen` walks back to the screen.
+ *  Nothing is pictured until `grows`, a line of the screen's own text, is half as tall again; `pages` pictures, one
+ *  swipe apart. `whole` asserts on the screen while the text is still that big. The size is put back and the app
+ *  started again on the Plan, so the caller walks back to where it was. */
+function largestText(c: Ctx, name: string, grows: Match, reopen: () => void, { pages = 2, whole }: { pages?: number; whole?: () => void } = {}) {
   const size = (v: string) => c.sim.simctl(['ui', c.sim.udid, 'content_size', v]);
-  const before = new Map(c.ui.tree().filter(e => e.text).map(e => [e.text, e.box.y2 - e.box.y1]));
-  size('accessibility-extra-extra-extra-large');
+  const height = () => { const e = c.ui.anywhere(grows); return e ? e.box.y2 - e.box.y1 : 0; };
+  const restart = () => { c.sim.terminate(); c.sim.launch(); };
+  const plan = () => waitScreen(c, 'Your plan', `${name}: the Plan after starting the app again`, 90_000);
+  const before = height();
+  if (!before) throw new TestError(`${name}: "${String(grows)}" is not on the screen to measure the text size by`);
   try {
-    waitGrown(c, before);
+    size('accessibility-extra-extra-extra-large');
+    restart();
+    plan();
+    reopen();
+    for (let s = 0; height() < before * 1.5; s++) {
+      if (s === 30) fail(`${name}: the text did not grow at the largest size (${before} pt high before, ${height()} pt after a restart and 30 s)`);
+      pause(1_000);
+    }
     pause(2_000);
-    c.sim.screenshot(join(c.work, `${name}-largest-1.png`));
-    c.ui.swipeRaw(8, 650, 250);
-    pause(1_000);
-    c.sim.screenshot(join(c.work, `${name}-largest-2.png`));
+    for (let n = 1; n <= pages; n++) {
+      if (n > 1) c.ui.swipeRaw(8, 650, 250);
+      pause(1_000);
+      c.sim.screenshot(join(c.work, `${name}-largest-${n}.png`));
+    }
     whole?.();
   } finally {
     size('large');
     pause(2_000);
+    restart();
   }
+  plan();
 }
 
 export const CHECKS: Record<string, Check> = {
@@ -256,7 +264,14 @@ export const CHECKS: Record<string, Check> = {
       c.sim.screenshot(join(c.work, 'paywall.png'));
       c.ui.tap(/I already bought this: restore it/);
       waitScreen(c, RESTORE_AWAY, 'Paywall: Restore says why it cannot run with the store away');
-      largestText(c, 'paywall');
+      largestText(c, 'paywall', PRICE_PROMISE, () => {
+        c.ui.tab(TAB_MORE);
+        c.ui.tap('See the full plan ›');
+        waitScreen(c, 'What the full plan adds', 'Paywall at the largest size');
+      }, { pages: 4, whole: () => {
+        see(c, /I already bought this: restore it/, 'Largest text: Restore can be reached');
+        c.sim.screenshot(join(c.work, 'paywall-largest-buttons.png'));
+      } });
       return `Paywall shows promise, ${fullPlanLines().length} features, unpaid offers (${offersFor([]).map(id => OFFER_NAME[id]).join(', ')}), Terms & Privacy`;
     },
   },
@@ -266,16 +281,24 @@ export const CHECKS: Record<string, Check> = {
     min: 14,
     run(c) {
       openSeeded(c, { [WEDDING_DATE_KEY]: SEED_DATE });
-      c.ui.tap('Add my guests, place and budget ›');
-      waitScreen(c, 'Guests, place and budget', 'Details / AI draft screen');
+      largestText(c, 'plan-top', FREE_PLAN_HEADER, () => {});
+      const toDetails = () => {
+        c.ui.tap('Add my guests, place and budget ›');
+        waitScreen(c, 'Guests, place and budget', 'Details / AI draft screen');
+      };
+      toDetails();
       c.sim.screenshot(join(c.work, 'details-form.png'));
       const back = headerBack(c).box;
-      largestText(c, 'details-form', () => {
+      largestText(c, 'details-form', /^What you add here shows on the tasks/, toDetails, { pages: 3, whole: () => {
         const now = headerBack(c).box;
         // The header pill has no room to grow: a wider Back button is a word cut in half.
         if (now.x2 - now.x1 > back.x2 - back.x1 + 8) miss(c, `Largest text: the header Back button grew from ${back.x2 - back.x1}pt to ${now.x2 - now.x1}pt wide`);
-        want(c, /^Wedding date: \w/, 'Largest text: the whole date written out');
-      });
+        see(c, /^Wedding date: \w/, 'Largest text: the whole date written out');
+        c.sim.screenshot(join(c.work, 'details-form-largest-date.png'));
+        see(c, 'Fill it in from a sentence (free AI) ▾', 'Largest text: the free AI button can be reached');
+        c.sim.screenshot(join(c.work, 'details-form-largest-button.png'));
+      } });
+      toDetails();
       c.ui.tap('Fill it in from a sentence (free AI) ▾');
       const consentBox = see(c, /Send my sentence to a free AI model outside the app/, 'AI draft consent box');
       if (!/\bunchecked\b/.test(consentBox.value)) miss(c, `AI draft consent box must start unchecked (it says "${consentBox.value}")`);
@@ -471,13 +494,16 @@ export const CHECKS: Record<string, Check> = {
       tapHeaderBack(c);
 
       // A full-plan buyer sees each tradition task with its own source (the store line's "each with its source").
-      c.ui.tab(TAB_TRADITIONS);
-      waitScreen(c, 'Traditions', 'Traditions tab (unlocked owner)');
-      c.ui.tap(TRADITION_PREVIEWS[0].name);
-      waitScreen(c, 'Tasks in this pack', 'Tradition pack (unlocked owner)');
+      const toPack = () => {
+        c.ui.tab(TAB_TRADITIONS);
+        waitScreen(c, 'Traditions', 'Traditions tab (unlocked owner)');
+        c.ui.tap(TRADITION_PREVIEWS[0].name);
+        waitScreen(c, 'Tasks in this pack', 'Tradition pack (unlocked owner)');
+      };
+      toPack();
       want(c, 'TEST tradition task', 'Tradition pack: the delivered task is listed');
       want(c, /Read the source/, 'Tradition pack: the task has its source link');
-      largestText(c, 'tradition-pack');
+      largestText(c, 'tradition-pack', 'TEST tradition task', toPack);
 
       // 3. Printable Packet PDF: export via "Print or send ›", verify %PDF- on disk & iOS Share Sheet opens and closes.
       c.ui.tab(TAB_MORE);
