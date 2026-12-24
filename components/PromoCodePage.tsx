@@ -63,6 +63,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
       {plannerButton('promo-planner-link', 'mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex')}
       <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-disclosure">{disclosureLine(page.rival)}</p>
       {page.headlineFact && <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-headline-source">Price from <a href={page.headlineFact.sourceUrl} rel="noopener" className="underline underline-offset-4">{page.headlineFact.sourceLabel}</a>, read {page.headlineFact.read}.</p>}
+      {page.labelSources && <p className="mt-3 text-xs leading-5 text-charcoal/70" data-testid="promo-headline-source">Privacy labels, read {page.labelSources[0].read}: {page.labelSources.map((label, i) => <span key={label.sourceUrl}>{i > 0 && ' and '}<a href={label.sourceUrl} rel="noopener" className="underline underline-offset-4">{label.sourceLabel}</a></span>)}.</p>}
       {page.firstScreenNote && <p className="mt-2 text-sm leading-6 text-charcoal/80" data-testid="promo-first-note">{page.firstScreenNote}</p>}
       <StoreBadges className="mt-4" testId="promo-store-badges" />
     </header>

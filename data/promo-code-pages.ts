@@ -49,6 +49,8 @@ export interface PromoCodePage {
   firstLine: string;
   /** The dated fact behind a rival number in the H1, shown with its source on the first screen. */
   headlineFact?: RivalFact;
+  /** The App Store privacy labels a headline compares, linked and dated on the first screen. Each is also a rivalFacts row. */
+  labelSources?: RivalFact[];
   /** Extra line only the Aisle Planner page carries. */
   audienceLine?: string;
   faqs: { question: string; answer: string }[];
@@ -73,8 +75,9 @@ export interface PromoCodePage {
 }
 
 /** The panel's H1s (22 Dec 2026). "60 seconds" is pinned by tests/e2e/promo-journey.spec.ts, which fails if a
- *  real walk from landing to a dated plan on screen takes longer. No headline names a rival's App Store
- *  tracking label: that claim waits for the owner's yes. */
+ *  real walk from landing to a dated plan on screen takes longer. A headline may name a rival's App Store
+ *  privacy label only as the label itself says it: its own words, linked, dated, with ours beside it
+ *  (labelSources). Never "sells" or "spies". Re-read both listings before changing the number or the date. */
 const HEADLINE_ZERO = 'Skip the code: $0 and 60 seconds to your dated wedding plan.';
 /** "No email" is true for seeing the plan; the printable packet asks once (said in the why list and at components/BuilderEmailGate.tsx). */
 const FIRST_NO_ACCOUNT = 'No account, and no email needed to see it.';
@@ -110,6 +113,12 @@ const knotFacts: RivalFact[] = [
   { text: 'The Knot’s App Store listing shows a free app and lists no in-app purchases.', sourceLabel: 'apps.apple.com, The Knot', sourceUrl: 'https://apps.apple.com/us/app/id457941553', read: READ_TODAY }
 ];
 
+/** The two App Store privacy labels behind The Knot's headline, the rival's first. */
+const knotLabels: RivalFact[] = [
+  { text: 'The Knot’s App Store privacy label lists, under “Data Used to Track You”: “Contact Info”, “Identifiers” and “Usage Data”. The label says: “The following data may be used to track you across apps and websites owned by other companies”.', sourceLabel: 'The Knot’s listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', read: READ_23 },
+  { text: 'Our app’s App Store privacy label has no “Data Used to Track You” section.', sourceLabel: 'ours', sourceUrl: 'https://apps.apple.com/us/app/id6834891267', read: READ_23 }
+];
+
 const aisleFacts: RivalFact[] = [
   { text: 'Aisle Planner’s pricing page lists software for wedding professionals from $54.99 to $244.99 a month, with a “free 30-day trial” that needs a credit card and “Save 10% Annually”.', sourceLabel: 'aisleplanner.com/pricing', sourceUrl: 'https://www.aisleplanner.com/pricing', read: READ_TODAY },
   { text: 'Aisle Planner’s home page says it is “Built for Every Event Professional”.', sourceLabel: 'aisleplanner.com', sourceUrl: 'https://www.aisleplanner.com/', read: READ_TODAY }
@@ -125,13 +134,14 @@ export const promoCodePages: PromoCodePage[] = [
     slug: 'the-knot-promo-code',
     rival: 'The Knot',
     title: 'The Knot promo code? $0 plan',
-    headline: HEADLINE_ZERO,
-    firstLine: FIRST_NO_ACCOUNT,
+    headline: 'The Knot’s app lists 3 kinds of data used to track you. Ours lists 0.',
+    firstLine: `From each app’s App Store privacy label, read ${READ_23}. Your plan is $0, no account.`,
+    labelSources: knotLabels,
     description: 'We don’t sell The Knot codes and aren’t affiliated with it. Dream Wedding is a free planner: no account, a dated plan from your date, guests and budget.',
     directoryLabel: 'The Knot promo code: a free planner instead',
-    rivalFacts: knotFacts,
-    discountsLead: 'For a current discount on The Knot’s invitations or registry, check The Knot’s own site. We haven’t tested any of its codes. What its App Store listing showed:',
-    factsHeading: 'What we read in The Knot’s App Store listing',
+    rivalFacts: [knotLabels[0], ...knotFacts, knotLabels[1]],
+    discountsLead: 'For a current discount on The Knot’s invitations or registry, check The Knot’s own site. We haven’t tested any of its codes. What the App Store listings showed:',
+    factsHeading: 'What we read in the App Store listings',
     codeSearch: { read: READ_TODAY, looked: [
       { label: 'The Knot’s App Store listing', url: 'https://apps.apple.com/us/app/id457941553', saw: 'no code shown' },
       { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: 'on 23 Dec 2026 we saw it list codes for partner brands. Its code for The Knot’s own paper, CYBER50, had ended on 1 Dec 2026. These codes are not tested by us', read: READ_23 }

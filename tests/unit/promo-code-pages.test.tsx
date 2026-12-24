@@ -36,10 +36,10 @@ const FIRST_FOUR = ['the-knot-promo-code', 'zola-promo-code', 'joy-wedding-promo
 const ADDED = ['the-knot-alternative'];
 const SLUGS = [...FIRST_FOUR, ...ADDED];
 const LOOKED = ['the-knot-promo-code'];
-// The panel's table (22 Dec 2026); The Knot takes the "$0 and 60 seconds" line until the owner says otherwise.
+// The panel's table (22 Dec 2026). The Knot's promo page compares the two App Store privacy labels (23 Dec).
 const ZERO = { h1: 'Skip the code: $0 and 60 seconds to your dated wedding plan.', first: 'No account, and no email needed to see it.' };
 const PANEL: Record<string, { h1: string; first: string }> = {
-  'the-knot-promo-code': ZERO,
+  'the-knot-promo-code': { h1: 'The Knot’s app lists 3 kinds of data used to track you. Ours lists 0.', first: 'From each app’s App Store privacy label, read 23 Dec 2026. Your plan is $0, no account.' },
   'zola-promo-code': ZERO,
   'joy-wedding-promo-code': { h1: 'Skip the code: 0 accounts, 60 seconds, one dated wedding plan.', first: 'Joy’s planning tools are free too. Ours starts without signing up.' },
   'aisle-planner-promo-code': { h1: 'Aisle Planner starts at $54.99 a month. For couples, this plan is $0.', first: 'It is built for professionals; this is for the two of you.' },
@@ -87,8 +87,22 @@ describe('promo-code pages', () => {
     expect(promoCodePages.find((p) => p.slug === 'aisle-planner-promo-code')!.headlineFact!.text).toContain('$54.99');
   });
 
-  it.each(SLUGS)('%s: says nothing about a rival tracking its users', (slug) => {
+  it.each(SLUGS.filter((slug) => slug !== 'the-knot-promo-code'))('%s: says nothing about a rival tracking its users', (slug) => {
     expect(text(html(slug))).not.toMatch(/track(s|ed|ing)?\b|sells? your data|spam/i);
+  });
+
+  it('The Knot page talks about tracking only as the two App Store labels say it, linked and dated on the first screen', () => {
+    const knot = promoCodePages.find((p) => p.slug === 'the-knot-promo-code')!;
+    const [theirs, ours] = knot.labelSources!;
+    const header = html(knot.slug).split('</header>')[0];
+    for (const label of [theirs, ours]) expect(header).toContain(`href="${label.sourceUrl}"`);
+    expect(text(header)).toContain(`Privacy labels, read ${theirs.read}`);
+    // the number in the H1 is the number of kinds the quoted label names
+    const kinds = theirs.text.match(/Data Used to Track You”: (.+?)\. The label/)![1].match(/“[^”]+”/g)!;
+    expect(knot.headline).toContain(`lists ${kinds.length} kinds`);
+    let rest = text(html(knot.slug));
+    for (const said of [knot.headline, theirs.text, ours.text]) rest = rest.split(said).join(' ');
+    expect(rest).not.toMatch(/track(s|ed|ing)?\b|sells? your data|spam|spies|spying/i);
   });
 
   it.each(FIRST_FOUR)('%s: never sets our price beside theirs', (slug) => {
@@ -142,9 +156,10 @@ describe('promo-code pages', () => {
     }
   });
 
-  it('The Knot page’s list of facts is what its App Store listing showed', () => {
+  it('The Knot page’s list of facts is what the two App Store listings showed', () => {
     const knot = promoCodePages.find((p) => p.slug === 'the-knot-promo-code')!;
-    expect(knot.rivalFacts.map((f) => f.sourceUrl)).toEqual(['https://apps.apple.com/us/app/id457941553']);
+    const theirs = 'https://apps.apple.com/us/app/id457941553';
+    expect(knot.rivalFacts.map((f) => f.sourceUrl)).toEqual([theirs, theirs, 'https://apps.apple.com/us/app/id6834891267']);
     expect(knot.rivalFacts[0].text).not.toMatch(/\$\d/);
   });
 
@@ -275,7 +290,7 @@ describe('promo-code pages', () => {
   it('a heading promises discounts only where the list holds one', () => {
     const heading = (slug: string) => text(html(slug).match(/<section[^>]*data-testid="promo-discounts"[\s\S]*?<\/h2>/)![0]).trim();
     expect(heading('zola-promo-code')).toBe('What we read on Zola’s own pages');
-    expect(heading('the-knot-promo-code')).toBe('What we read in The Knot’s App Store listing');
+    expect(heading('the-knot-promo-code')).toBe('What we read in the App Store listings');
     expect(heading('joy-wedding-promo-code')).toBe('What we read on Joy’s own pages');
     expect(text(html('joy-wedding-promo-code'))).not.toContain('own discounts are');
     expect(text(html('joy-wedding-promo-code'))).toContain('20% Registry Completion Discount');
