@@ -1,0 +1,10 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- repeat:
+    times: 24
+    commands:
+      - swipe:
+          start: 50%, 40%
+          end: 50%, 85%
+          duration: 150
+- waitForAnimationToEnd

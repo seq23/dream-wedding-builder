@@ -1,0 +1,157 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+# Welcome, the four steps and the plan. Each screen is pictured only after it is really there, so a
+# missing picture means it was never reached (reached.sh names it).
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: ".*isn.t responding.*"
+    commands:
+      - tapOn: "Close app"
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- openLink: dreamwedding:///welcome
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "When is your wedding.*"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 00-welcome
+      N: "6"
+
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 01-step1
+      N: "16"
+
+# Step 1 to 2
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "I don.t know yet"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "I don.t know yet"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Continue . step 1 of 4.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 1 of 4.*"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Reading your wedding.*"
+    timeout: 90000
+- extendedWaitUntil:
+    notVisible: "Continue . step 1 of 4.*"
+    timeout: 30000
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Continue . step 2 of 4.*"
+    timeout: 120000
+    visibilityPercentage: 60
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 02-step2
+      N: "22"
+
+# Step 2 to 3
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Continue . step 2 of 4.*"
+    timeout: 120000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 2 of 4.*"
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Tap what belongs.*"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 03-step3
+      N: "14"
+
+# Step 3 to 4
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Continue . step 3 of 4.*"
+    timeout: 120000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 3 of 4.*"
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "When is it.*"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 04-step4
+      N: "10"
+
+# Choose a date
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Choose wedding date.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Choose wedding date.*"
+- waitForAnimationToEnd
+- takeScreenshot: 05-calendar-10
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "OK"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "(.*[^0-9])?15"
+          timeout: 60000
+          visibilityPercentage: 60
+      - tapOn: "(.*[^0-9])?15"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Wedding date: .*"
+    direction: UP
+    timeout: 60000
+    visibilityPercentage: 60
+- takeScreenshot: 05-date-chosen-10
+- scrollUntilVisible:
+    element: "Continue . step 4 of 4.*"
+    timeout: 120000
+    visibilityPercentage: 60
+- tapOn: "Continue . step 4 of 4.*"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Continue . step 4 of 4.*|When is it.*"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "Your plan"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 06-plan
+      N: "18"

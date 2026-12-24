@@ -1,0 +1,77 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- runFlow: core.yaml
+
+- openLink: dreamwedding:///traditions
+- extendedWaitUntil:
+    visible: "Your traditions"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 07-traditions
+      N: "20"
+
+- openLink: dreamwedding:///payments
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Your payment schedule"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 08-payments
+      N: "10"
+
+- openLink: dreamwedding:///more
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "Print or send my plan.*"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 09-more
+      N: "14"
+
+- openLink: dreamwedding:///more/full-plan
+- extendedWaitUntil:
+    visible: "The full plan"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 10-full-plan
+      N: "34"
+
+- openLink: dreamwedding:///more/packet
+- waitForAnimationToEnd
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "A copy to print or send"
+    timeout: 60000
+    visibilityPercentage: 60
+- runFlow: top.yaml
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 11-printable-copy
+      N: "14"
+
+# The screen with the capped header title
+- openLink: dreamwedding:///plan/ai-draft
+- extendedWaitUntil:
+    visible: "Your wedding details"
+    timeout: 60000
+- takeScreenshot: 12-header
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 13-wedding-details
+      N: "12"
