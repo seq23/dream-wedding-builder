@@ -490,7 +490,7 @@
       "faqs": [
         {
           "question": "What should a wedding seating chart template include?",
-          "answer": "One row per guest, with the household they were invited under, an RSVP state, a table identifier, a meal selection, a dietary restriction and allergy severity, an accessibility note, and a guest type that separates adult, child, and vendor meals. Those are the fields a caterer and a venue will ask for, and holding them in the template is what stops the chart, the escort cards, and the catering count from disagreeing."
+          "answer": "One row per guest, with their household, RSVP state, table identifier, meal selection, dietary restriction and allergy severity, accessibility note, and guest type (adult, child, or vendor meal). Caterers and venues ask for these fields, and keeping them together stops the chart, escort cards, and catering count from disagreeing."
         },
         {
           "question": "Should each row be a guest or a household?",

@@ -32,8 +32,8 @@
     },
     "/guides/wedding-seating-chart-template": {
       "slug": "wedding-seating-chart-template",
-      "sha256": "a1cba48e44e18c6307dfa9aa9175fc3bead21d57ba5b374caac5b0815eb8059f",
-      "blob": "data/release/frozen_accepted_outputs/a1cba48e44e18c6307dfa9aa9175fc3bead21d57ba5b374caac5b0815eb8059f.json.gz"
+      "sha256": "8e40ea8f7a6ebf633de28d16673d4db45fb88bcab2280c570c3b9730742064b3",
+      "blob": "data/release/frozen_accepted_outputs/8e40ea8f7a6ebf633de28d16673d4db45fb88bcab2280c570c3b9730742064b3.json.gz"
     },
     "/guides/wedding-budget-calculator": {
       "slug": "wedding-budget-calculator",

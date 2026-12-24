@@ -50,7 +50,7 @@ describe('the calculator guide lays its method and its hidden lines out as lists
 
   it('numbers the Quick answer steps and says exactly what the sentence said', async () => {
     const steps = budgetShape(slug)!.quick_answer_steps!;
-    const list = (await render()).match(/Quick answer<\/h2><ol[^>]*>([^]*?)<\/ol>/)![1];
+    const list = (await render()).match(/Quick answer: what should you know first\?<\/h2><ol[^>]*>([^]*?)<\/ol>/)![1];
     expect(items(list)).toHaveLength(steps.length);
     // Joined back up, the steps are the registry's own recommendation: no fact added or dropped.
     const sentence = guideRecommendation(guide).toLowerCase().replace(', and only then', ', only then');
