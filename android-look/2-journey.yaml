@@ -40,7 +40,7 @@ appId: com.weddingchecklistpdf.dreamwedding
       NAME: 03-step3
 - scrollUntilVisible:
     element: "Continue . step 3 of 4.*"
-    direction: UP
+    direction: DOWN
     timeout: 90000
     visibilityPercentage: 60
 - tapOn: "Continue . step 3 of 4.*"
@@ -51,7 +51,7 @@ appId: com.weddingchecklistpdf.dreamwedding
       NAME: 04-step4
 - scrollUntilVisible:
     element: "I don.t have a date yet.*"
-    direction: UP
+    direction: DOWN
     timeout: 90000
     visibilityPercentage: 60
 - tapOn: "I don.t have a date yet.*"

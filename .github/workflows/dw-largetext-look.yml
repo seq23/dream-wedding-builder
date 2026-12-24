@@ -12,9 +12,11 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,7 +30,12 @@ jobs:
         working-directory: apps/mobile
       - name: Release APK
         working-directory: apps/mobile/android
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet
+        run: |
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/before.apk"
+          git -C "$GITHUB_WORKSPACE" checkout a01e7e94ed4cf54d4922375c99d6eed94b13a897 -- apps/mobile/app apps/mobile/src
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/after.apk"
       - name: Install Maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Enable KVM
@@ -43,7 +50,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: bash android-look/android.sh apps/mobile/android/app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/look"
+          script: bash android-look/both.sh "${{ runner.temp }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -52,7 +59,7 @@ jobs:
           retention-days: 7
   ios:
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -63,6 +70,8 @@ jobs:
             kind: '^iPad \('
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Newest Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
       - uses: actions/setup-node@v4
@@ -75,19 +84,25 @@ jobs:
       - name: Pods
         working-directory: apps/mobile/ios
         run: pod install --repo-update > ../pods.log 2>&1 || { tail -60 ../pods.log; exit 1; }
-      - name: Release app for the Simulator
+      - name: Release app for the Simulator, old then fixed
         working-directory: apps/mobile
         run: |
           WS=$(ls -d ios/*.xcworkspace); NAME=$(basename "$WS" .xcworkspace)
-          xcodebuild -workspace "$WS" -scheme "$NAME" -configuration Release -sdk iphonesimulator \
+          build() { xcodebuild -workspace "$WS" -scheme "$NAME" -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > xcodebuild.log 2>&1 \
             || { grep -E 'error:|BUILD FAILED' xcodebuild.log | head -40; tail -40 xcodebuild.log; exit 1; }
-          echo "APP=$(ls -d "$PWD"/build/Build/Products/Release-iphonesimulator/*.app)" >> "$GITHUB_ENV"
+          cp -R build/Build/Products/Release-iphonesimulator/*.app "$RUNNER_TEMP/$1.app"; }
+          build before
+          git -C "$GITHUB_WORKSPACE" checkout a01e7e94ed4cf54d4922375c99d6eed94b13a897 -- apps/mobile/app apps/mobile/src
+          build after
       - name: Install Maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Picture the app
-        run: bash android-look/ios.sh "$APP" "${{ runner.temp }}/look" '${{ matrix.kind }}' ${{ matrix.name }}
+        run: |
+          for when in before after; do
+            bash android-look/ios.sh "$RUNNER_TEMP/$when.app" "$RUNNER_TEMP/look/$when" '${{ matrix.kind }}' ${{ matrix.name }}
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
