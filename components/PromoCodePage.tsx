@@ -11,6 +11,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { PageByline, bylineAuthorFields } from '@/components/seo/PageByline';
 import { ORGANIZATION_ID } from '@/lib/site-home';
 import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
+import { SiteLink } from '@/components/SiteLink';
 
 // One renderer for the "<rival> promo code" and "<rival> alternative" pages. Order is the panel's (19 Dec 2026): the first screen
 // sells our own free planner and carries ONE small line saying we sell no codes and are not affiliated; the
@@ -118,13 +119,13 @@ export function PromoCodePage({ page }: { page: Promo }) {
     {pdf && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-pdf">
       <h2 className="font-serif text-2xl md:text-3xl">Want it on paper? {pdf.name}, ${pdf.price}</h2>
       <p className="mt-3 text-base leading-7 text-charcoal/80">A checklist, not invitations or a registry: about 100 tasks dated from your wedding date, an editable spreadsheet and a 13-page printable packet. It is a one-time purchase.</p>
-      <Link href={pdf.route} data-testid="promo-pdf-link" className="mt-4 inline-flex min-h-11 items-center rounded-2xl border-2 border-charcoal px-5 py-2 font-bold">See the {pdf.name} ›</Link>
+      <SiteLink href={pdf.route} data-testid="promo-pdf-link" className="mt-4 inline-flex min-h-11 items-center rounded-2xl border-2 border-charcoal px-5 py-2 font-bold">See the {pdf.name} ›</SiteLink>
     </section>}
 
     <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-faq">
       <h2 className="font-serif text-2xl md:text-3xl">Questions</h2>
       <dl className="mt-3 space-y-4">{page.faqs.map((item) => <div key={item.question}><dt className="font-bold">{item.question}</dt><dd className="mt-1 text-base leading-7 text-charcoal/80">{item.answer}</dd></div>)}</dl>
-      <p className="mt-5 text-sm leading-6 text-charcoal/75">More: {page.related && <><Link href={hrefFrom(HOST, `/${page.related.slug}`)} data-testid="promo-related" className="underline underline-offset-4">{page.related.label}</Link> · </>}<Link href="/zola-vs-the-knot" className="underline underline-offset-4">Zola and The Knot, dated facts</Link> · <Link href="/wedding-checklist" className="underline underline-offset-4">The wedding checklist</Link></p>
+      <p className="mt-5 text-sm leading-6 text-charcoal/75">More: {page.related && <><SiteLink href={hrefFrom(HOST, `/${page.related.slug}`)} data-testid="promo-related" className="underline underline-offset-4">{page.related.label}</SiteLink> · </>}<Link href="/zola-vs-the-knot" className="underline underline-offset-4">Zola and The Knot, dated facts</Link> · <Link href="/wedding-checklist" className="underline underline-offset-4">The wedding checklist</Link></p>
     </section>
 
     <PageByline path={path} />

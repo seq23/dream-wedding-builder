@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SiteLink } from '@/components/SiteLink';
 
 // recommendation_summary - the block the external review agent asked for on 913
 // of 913 accepted recommendations, the single most requested block in the
@@ -36,7 +36,7 @@ export function RecommendationSummary({
     <h2 className="font-serif text-4xl">What does this page recommend?</h2>
     <p className="mt-4 max-w-4xl text-lg leading-8 text-charcoal/75">{text}</p>
     {product && <p className="mt-5 text-base leading-7 text-charcoal/70">Recommended tool: {productHref
-      ? <Link href={productHref} className="font-bold underline underline-offset-4">{product.name} — ${product.price}</Link>
+      ? <SiteLink href={productHref} className="font-bold underline underline-offset-4">{product.name} — ${product.price}</SiteLink>
       : <strong>{product.name} — ${product.price}</strong>}</p>}
   </section>;
 }

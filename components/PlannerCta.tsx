@@ -17,10 +17,10 @@
 // Dismissal is remembered in localStorage. Somebody who said no is not asked
 // again on the next page; that is the whole point of storing it.
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { PLANNER_PILL_DISMISS_KEY, PLANNER_ROUTE, plannerHref, type PlannerSeed } from '@/lib/planner-seed';
+import { SiteLink } from '@/components/SiteLink';
 
 export { PLANNER_PILL_DISMISS_KEY };
 
@@ -102,7 +102,7 @@ function PlannerPill({ absolute }: { absolute: boolean }) {
 
   return <div data-testid="planner-pill" className="no-print fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 motion-safe:animate-[fadeIn_.2s_ease-out] md:inset-x-auto md:right-6 md:justify-end">
     <div role="complementary" aria-label="Free wedding planner" className="flex max-w-[22rem] items-center gap-2 rounded-full border border-charcoal/15 bg-white/95 py-2 pl-4 pr-2 shadow-soft backdrop-blur">
-      <Link data-testid="planner-pill-link" href={plannerHref(config.seed, { absolute })} className="text-sm font-bold leading-5 underline-offset-4 hover:underline">{config.label}</Link>
+      <SiteLink data-testid="planner-pill-link" href={plannerHref(config.seed, { absolute })} className="text-sm font-bold leading-5 underline-offset-4 hover:underline">{config.label}</SiteLink>
       <button data-testid="planner-pill-dismiss" type="button" onClick={dismiss} aria-label="Dismiss the free wedding planner prompt" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-charcoal/10 text-lg leading-none text-midnight-muted hover:bg-linen">×</button>
     </div>
   </div>;

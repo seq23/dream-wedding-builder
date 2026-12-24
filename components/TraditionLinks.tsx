@@ -1,7 +1,7 @@
-import Link from 'next/link';
 import { TRADITION_PAGES, traditionPageBySlug } from '@/data/tradition-pages';
 import { hrefFrom } from '@/lib/site-config';
 import { StoreBadges } from '@/components/StoreBadges';
+import { SiteLink } from '@/components/SiteLink';
 
 // On every tradition page: the seven traditions the planner covers (this page marked), and the app's
 // Tradition Pack with the official store badges. Web linking to the app is allowed; no app price is
@@ -16,7 +16,7 @@ export function TraditionLinks({ host, slug }: { host: string; slug: string }) {
       <ul className="mt-5 grid gap-3 md:grid-cols-2">{TRADITION_PAGES.map((page) => <li key={page.slug}>
         {page.slug === slug
           ? <span aria-current="page" className="block rounded-2xl bg-linen p-4 font-bold">{page.label} (this page)</span>
-          : <Link href={hrefFrom(host, `/${page.slug}`)} className="block rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{page.label} wedding →</Link>}
+          : <SiteLink href={hrefFrom(host, `/${page.slug}`)} className="block rounded-2xl bg-ivory p-4 font-bold transition hover:bg-linen">{page.label} wedding →</SiteLink>}
       </li>)}</ul>
     </section>
     <section className="no-print rounded-[12px] bg-charcoal p-7 text-linen md:p-10" data-testid="tradition-app-cta">

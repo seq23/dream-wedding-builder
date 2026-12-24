@@ -14,6 +14,7 @@ import { TrendCatalogue } from '@/components/TrendCatalogue';
 import TrendSubmitForm from '@/components/TrendSubmitForm';
 import { trends, standoutIdeaCategories } from '@/data/trends';
 import { PromoCodeLinks } from '@/components/PromoCodeLinks';
+import { SiteA, SiteLink } from '@/components/SiteLink';
 
 // weddingplannerfree.com is the one host whose `/` renders this page instead of
 // redirecting to a hub, so it shares the hub template's homepage node set through
@@ -73,12 +74,12 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
         <p className="mt-3 text-sm text-midnight-muted">{checklist.value_note}. Secure checkout by Stripe.</p>
         <p className="mt-6 max-w-xl text-[15px] leading-[23px] text-charcoal/70 sm:text-base sm:leading-7 md:text-lg md:leading-8">{checklist.promise}</p>
         <ul className="mt-5 grid gap-2 text-sm font-semibold text-charcoal/75">{checklist.features.slice(0, 4).map((f) => <li key={f}>✓ {f}</li>)}</ul>
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold"><Link href={checklist.route} className="underline underline-offset-4">Look inside the checklist first →</Link><Link href="/shop" className="underline underline-offset-4">{suite.name}: all four tools — ${suite.price}</Link></div>
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold"><SiteLink href={checklist.route} className="underline underline-offset-4">Look inside the checklist first →</SiteLink><Link href="/shop" className="underline underline-offset-4">{suite.name}: all four tools — ${suite.price}</Link></div>
         <p className="mt-6 text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">Or pick the tool you need</p>
         <div className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
-          <a href="https://weddingseatingchartmaker.com/products/seating-chart-maker" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Seating Chart Maker — ${seating.price}</a>
-          <a href="https://weddingbudgetspreadsheet.com/products/budget-spreadsheet" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Budget Spreadsheet — $12</a>
-          <a href="https://weddingtimelinetemplate.com/products/timeline-template" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Timeline Template — $12</a>
+          <SiteA href="https://weddingseatingchartmaker.com/products/seating-chart-maker" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Seating Chart Maker — ${seating.price}</SiteA>
+          <SiteA href="https://weddingbudgetspreadsheet.com/products/budget-spreadsheet" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Budget Spreadsheet — $12</SiteA>
+          <SiteA href="https://weddingtimelinetemplate.com/products/timeline-template" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Timeline Template — $12</SiteA>
           <Link href="/products/operations-suite" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">{suite.name} — ${suite.price}</Link>
         </div>
       </div>
@@ -102,7 +103,7 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
         ['Step-by-Step Planning Checklist','/wedding-planning-checklist'],
         ['Wedding Checklist PDF Guide','/wedding-checklist-pdf'],
         ['Printable Wedding Checklist','/printable-wedding-checklist']
-      ].map(([label,href])=><Link key={href} href={href} className="rounded-[12px] bg-ivory p-5 font-serif text-2xl transition hover:bg-linen">{label} →</Link>)}
+      ].map(([label,href])=><SiteLink key={href} href={href} className="rounded-[12px] bg-ivory p-5 font-serif text-2xl transition hover:bg-linen">{label} →</SiteLink>)}
     </div>
     {/* Checklists by wedding type: the guides Search Console ranks around position 7
         (data/seo/guide_strengthening.json), linked from the homepage so they carry
@@ -112,15 +113,15 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
         ['Elopement Planning Checklist','/guides/elopement-planning-checklist'],
         ['Courthouse Wedding Checklist','/guides/courthouse-wedding-checklist'],
         ['Destination Wedding Checklist','/guides/destination-wedding-checklist']
-      ].map(([label,href])=><Link key={href} href={href} className="rounded-2xl border border-charcoal/10 bg-white p-4 font-bold">{label} →</Link>)}
+      ].map(([label,href])=><SiteLink key={href} href={href} className="rounded-2xl border border-charcoal/10 bg-white p-4 font-bold">{label} →</SiteLink>)}
     </div>
     <div className="mt-5 grid gap-3 md:grid-cols-3" data-testid="home-planner-free-guides">
       <Link href="/guides/day-of-coordinator-checklist" className="rounded-2xl border border-charcoal/10 bg-white p-4 font-bold">Day-of Coordinator Checklist →</Link>
     </div>
     <div className="mt-5 grid gap-3 md:grid-cols-3">
-      <a href="https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet" className="rounded-2xl border border-charcoal/10 p-4 font-bold">Wedding Budget Spreadsheet Guide →</a>
-      <a href="https://weddingtimelinetemplate.com/wedding-timeline-template" className="rounded-2xl border border-charcoal/10 p-4 font-bold">Wedding Timeline Template Guide →</a>
-      <a href="https://weddingseatingchartmaker.com/wedding-seating-chart" className="rounded-2xl border border-charcoal/10 p-4 font-bold">Wedding Seating Chart Guide →</a>
+      <SiteA href="https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet" className="rounded-2xl border border-charcoal/10 p-4 font-bold">Wedding Budget Spreadsheet Guide →</SiteA>
+      <SiteA href="https://weddingtimelinetemplate.com/wedding-timeline-template" className="rounded-2xl border border-charcoal/10 p-4 font-bold">Wedding Timeline Template Guide →</SiteA>
+      <SiteA href="https://weddingseatingchartmaker.com/wedding-seating-chart" className="rounded-2xl border border-charcoal/10 p-4 font-bold">Wedding Seating Chart Guide →</SiteA>
     </div>
   </section>
 

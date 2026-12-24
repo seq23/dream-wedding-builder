@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { seoMetadata } from '@/lib/seo';
 import { canonicalUrl, CANONICAL_HOSTS, hrefFrom, PARENT_HOST, productForHost } from '@/lib/site-config';
@@ -8,6 +7,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { products, suite, supportEmail } from '@/lib/products';
 import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
 import { bookKits, kitOnSale } from '@/lib/book-kits';
+import { SiteA, SiteLink } from '@/components/SiteLink';
 
 // Why this page exists: the Search Readiness audit (item c6, 2026-10-25) found no
 // /about on any of the four hosts. An engine deciding whether to cite a page weighs
@@ -49,7 +49,7 @@ export default function About() {
           return <li key={host} className="rounded-2xl bg-white p-4 leading-7 [overflow-wrap:anywhere]">
             {/* Each host's real homepage: `/` on three of the four is a 308 to the
                 hub, and the rendered-seo gate fails on a redirecting internal link. */}
-            <a href={canonicalUrl(host, homePathFor(host))} className="font-bold underline decoration-charcoal/20 underline-offset-4">{host}</a>
+            <SiteA href={canonicalUrl(host, homePathFor(host))} className="font-bold underline decoration-charcoal/20 underline-offset-4">{host}</SiteA>
             {product ? <> — {product.name}, ${product.price}</> : null}
           </li>;
         })}
@@ -65,16 +65,16 @@ export default function About() {
     <section className="rounded-[12px] bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">What the numbers are, and are not</h2>
       <p className="mt-4 leading-7 text-charcoal/70">Costs, timings, table capacities and lead times on these sites are planning benchmarks: figures to plan against before you have quotes, and to replace with real quotes as soon as you have them. They are not quotes, estimates for your wedding, or prices anyone has agreed to hold. Venue rules, contracts, capacities, accessibility and dietary information, and legal requirements vary by place and by supplier, and the guides, product pages and files say so where it matters.</p>
-      <p className="mt-4 leading-7 text-charcoal/70">The <Link href={hrefFrom(PARENT_HOST, '/methodology')} className="font-bold underline underline-offset-4">constraint-first method</Link> these guides follow, and the <Link href={hrefFrom(PARENT_HOST, '/readiness-score')} className="font-bold underline underline-offset-4">readiness score</Link> the free planner reports, are both documented in full, including what they refuse to decide for you.</p>
+      <p className="mt-4 leading-7 text-charcoal/70">The <SiteLink href={hrefFrom(PARENT_HOST, '/methodology')} className="font-bold underline underline-offset-4">constraint-first method</SiteLink> these guides follow, and the <SiteLink href={hrefFrom(PARENT_HOST, '/readiness-score')} className="font-bold underline underline-offset-4">readiness score</SiteLink> the free planner reports, are both documented in full, including what they refuse to decide for you.</p>
     </section>
 
     <section className="rounded-[12px] bg-white p-7 md:p-9">
       <h2 className="font-serif text-4xl">What we sell</h2>
       <p className="mt-4 leading-7 text-charcoal/70">{catalog.length} one-time purchases, no subscription, no account. Each tool and kit page shows watermarked pictures of the real file, every product page lists the files you get, and they are delivered by protected download as soon as payment is confirmed.</p>
       <ul className="mt-5 grid gap-2 text-sm leading-7">
-        {catalog.map((item) => <li key={item.id}><Link href={hrefFrom(PARENT_HOST, item.route)} className="font-bold underline decoration-charcoal/20 underline-offset-4">{item.name}</Link> — ${item.price}</li>)}
+        {catalog.map((item) => <li key={item.id}><SiteLink href={hrefFrom(PARENT_HOST, item.route)} className="font-bold underline decoration-charcoal/20 underline-offset-4">{item.name}</SiteLink> — ${item.price}</li>)}
       </ul>
-      <p className="mt-5 leading-7 text-charcoal/70">The <Link href={hrefFrom(PARENT_HOST, '/refund-policy')} className="font-bold underline underline-offset-4">refund policy</Link> is published in full, and the free planner is genuinely free: it runs in your browser and your plan is saved there.</p>
+      <p className="mt-5 leading-7 text-charcoal/70">The <SiteLink href={hrefFrom(PARENT_HOST, '/refund-policy')} className="font-bold underline underline-offset-4">refund policy</SiteLink> is published in full, and the free planner is genuinely free: it runs in your browser and your plan is saved there.</p>
     </section>
 
     <section className="rounded-[12px] border border-charcoal/15 bg-white p-7 md:p-9">
