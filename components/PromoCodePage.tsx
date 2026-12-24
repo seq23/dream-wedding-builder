@@ -57,7 +57,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
     <Breadcrumbs items={[{ name: 'Free wedding planner', href: hrefFrom(HOST, PLANNER_ROUTE), canonical: plannerUrl }, { name: search, href: path, canonical }]} />
 
     <header className="rounded-[12px] bg-white p-4 shadow-soft md:p-10" data-testid="promo-first-screen">
-      <p className="text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">{search}?</p>
+      <p className="text-xs font-bold uppercase tracking-[.08em] text-midnight-muted md:tracking-[.2em]">{search}?</p>
       <h1 className="mt-2 font-serif text-2xl leading-tight md:text-5xl" data-testid="promo-h1">{page.headline}</h1>
       <p className="mt-3 text-base leading-7 text-charcoal/80 md:text-lg" data-testid="promo-first-line">{page.firstLine}</p>
       {plannerButton('promo-planner-link', 'mt-4 flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex')}
