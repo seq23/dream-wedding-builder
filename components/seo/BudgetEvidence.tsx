@@ -2,10 +2,16 @@ import Link from 'next/link';
 import content from '@/data/seo/budget_page_shape.json';
 
 export type BudgetShapeTable = { heading: string; headers: string[]; rows: string[][]; note?: string };
-export type BudgetShape = typeof content['wedding-budget-spreadsheet'] & { table?: BudgetShapeTable; section_headings?: Record<string, string>; quick_answer?: string; quick_answer_steps?: string[] };
+/** `answer` is the sentence search engines read; `steps` is the same words laid out in order on the page. */
+export type BudgetFaq = { question: string; answer: string; steps?: string[] };
+export type BudgetShape = Omit<typeof content['wedding-budget-spreadsheet'], 'faqs' | 'quick_answer_blocks'> & { faqs: BudgetFaq[]; table?: BudgetShapeTable; section_headings?: Record<string, string>; quick_answer?: string; quick_answer_steps?: string[]; quick_answer_blocks?: { lead: string; items: string[] }[]; example_steps?: string[] };
 
 export function budgetShape(slug: string): BudgetShape | undefined {
-  return (content as Record<string, BudgetShape>)[slug];
+  return (content as unknown as Record<string, BudgetShape>)[slug];
+}
+
+export function OrderedSteps({ steps }: { steps: string[] }) {
+  return <ol className="mt-3 list-decimal pl-6 leading-7">{steps.map((step) => <li key={step} className="mt-2">{step}</li>)}</ol>;
 }
 
 export function BudgetEvidence({ slug }: { slug: string }) {
