@@ -32,22 +32,21 @@ appId: com.weddingchecklistpdf.dreamwedding
     optional: true
 - waitForAnimationToEnd
 - scrollUntilVisible:
-    element: "Make my dated plan.*"
+    element: "Start my free plan.*"
     direction: DOWN
     timeout: 90000
     visibilityPercentage: 60
-- tapOn: "Make my dated plan.*"
+- tapOn: "Start my free plan.*"
 - waitForAnimationToEnd
 - runFlow:
     file: page.yaml
     env:
       NAME: 08-reminders
-- scrollUntilVisible:
-    element: "Skip.*"
-    direction: UP
-    timeout: 90000
-    visibilityPercentage: 60
-- tapOn: "Skip.*"
+- runFlow:
+    when:
+      visible: "Skip.*"
+    commands:
+      - tapOn: "Skip.*"
 - waitForAnimationToEnd
 - runFlow:
     file: long.yaml
