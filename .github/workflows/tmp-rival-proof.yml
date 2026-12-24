@@ -1,0 +1,63 @@
+name: tmp rival pages proof
+# One-off proof for PR #374, on a tmp/ branch only: tests, pictures, and each fix undone and its test seen red.
+# Never merged to main. No secrets.
+on:
+  push:
+    branches: ['tmp/rival-proof*']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx vitest run tests/unit/promo-code-pages.test.tsx tests/unit/promo-links.test.tsx tests/unit/cadence-refresh-debt.test.ts tests/unit/middleware-trailing-slash.test.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/promo-journey.spec.ts --reporter=line
+        env:
+          CI: '1'
+      - run: node scripts/cadence_gate.js
+  pictures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: screenshots, measurements and one click on each page
+        run: |
+          npx next start -p 3000 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS -o /dev/null http://127.0.0.1:3000/weddingwire-promo-code && break; sleep 2; done
+          PAGES="/appy-couple-promo-code /planning-wedding-promo-code /weddingwire-promo-code"
+          node .github/proof/preview-shots.mjs "$GITHUB_WORKSPACE" http://127.0.0.1:3000 /tmp/shots $PAGES
+          node .github/proof/click.mjs "$GITHUB_WORKSPACE" http://127.0.0.1:3000 $PAGES
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rival-pictures
+          path: /tmp/shots
+  mutant:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [R1, R2, R3, R4, R5, R6, R7, R8, kicker]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - if: matrix.id == 'kicker'
+        run: npx playwright install --with-deps chromium
+      - name: fix undone, its test must go red
+        env:
+          CI: '1'
+          MUTANT: ${{ matrix.id }}
+        run: python3 .github/proof/mutate.py "$MUTANT"
