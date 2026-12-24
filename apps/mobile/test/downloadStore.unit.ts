@@ -144,7 +144,7 @@ test('verified owner who never shared opens every paid view offline and retains 
   const calls = s.calls.length;
   const makeAccess = () => {
     const noNetwork = async (): Promise<never> => assert.fail('owner views must not contact sharing');
-    const session = sharingSession(s.storage, { create: noNetwork, read: noNetwork, write: noNetwork, stop: noNetwork }, 'a'.repeat(32), noNetwork);
+    const session = sharingSession(s.storage, { create: noNetwork, read: noNetwork, write: noNetwork, join: noNetwork, renew: noNetwork, remove: noNetwork }, 'a'.repeat(32), noNetwork);
     return activeSharing(s.storage, session, eventStore(s.storage).active, () => downloadedOwnerPlan(s.storage));
   };
   const access = makeAccess();
