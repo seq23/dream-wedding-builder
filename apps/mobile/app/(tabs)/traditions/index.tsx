@@ -16,6 +16,7 @@ import { color, radius, space, type } from '../../../src/theme';
 import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { boundedRead } from '../../../src/boundedRead';
+import { StatusText } from '../../../src/StatusText';
 
 export default function Traditions() {
   const sharingRevision = useSharingRevision();
@@ -91,7 +92,7 @@ export default function Traditions() {
         {button('Yes, remove this pack', () => { void change('remove'); })}
         {button('Keep this pack', () => setConfirm(false))}
       </View> : null}
-      {removed ? <View><Text accessibilityRole="status" style={type.body}>Untouched tasks removed. Ticked or edited tasks stay.</Text>{removed.length ? button('Undo removal', () => { void change('undo'); }) : null}</View> : null}
+      {removed ? <View><StatusText style={type.body}>Untouched tasks removed. Ticked or edited tasks stay.</StatusText>{removed.length ? button('Undo removal', () => { void change('undo'); }) : null}</View> : null}
     </> : <>
       <Text accessibilityRole="header" style={type.title}>Traditions</Text>
       <Text style={type.body}>These packs are optional. Add their tasks to your plan at the right time.</Text>
