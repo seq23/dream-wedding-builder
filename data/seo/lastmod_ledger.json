@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "ecfdf9796c2fbb7a94647ce62559df8a51c38cd9",
+  "generated_from_commit": "b327b37c4115dbf6eb4ac3aa3eb04f191872199a",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
@@ -55,7 +55,7 @@
     },
     "/appy-couple-promo-code": {
       "lastmod": "2026-12-24",
-      "source": "app/appy-couple-promo-code/page.tsx + data/promo-code-pages.ts#slug=appy-couple-promo-code (uncommitted at generation; pinned to run date)"
+      "source": "app/appy-couple-promo-code/page.tsx + data/promo-code-pages.ts#slug=appy-couple-promo-code"
     },
     "/catholic-wedding-planning-checklist": {
       "lastmod": "2026-12-18",
@@ -199,7 +199,7 @@
     },
     "/planning-wedding-promo-code": {
       "lastmod": "2026-12-24",
-      "source": "app/planning-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=planning-wedding-promo-code (uncommitted at generation; pinned to run date)"
+      "source": "app/planning-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=planning-wedding-promo-code"
     },
     "/printable-wedding-checklist": {
       "lastmod": "2026-12-23",
@@ -355,7 +355,7 @@
     },
     "/weddingwire-promo-code": {
       "lastmod": "2026-12-24",
-      "source": "app/weddingwire-promo-code/page.tsx + data/promo-code-pages.ts#slug=weddingwire-promo-code (uncommitted at generation; pinned to run date)"
+      "source": "app/weddingwire-promo-code/page.tsx + data/promo-code-pages.ts#slug=weddingwire-promo-code"
     },
     "/who-pays-for-what-wedding": {
       "lastmod": "2026-11-21",
