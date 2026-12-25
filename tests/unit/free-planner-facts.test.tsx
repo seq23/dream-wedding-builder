@@ -7,7 +7,9 @@ import { FULL_PLAN_PRICE_USD } from '@/lib/app-price';
 import { productById } from '@/lib/products';
 
 const markup = renderToStaticMarkup(<PlannerPage />);
-const text = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+// What a reader sees: the schema blocks are cut out first, so a test can never find the words only in them.
+const withoutScripts = (html: string) => html.split('<script').map((part, i) => (i === 0 ? part : part.slice(part.indexOf('</script>') + '</script>'.length))).join(' ');
+const text = (html: string) => withoutScripts(html).replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const block = (id: string) => markup.slice(markup.indexOf(`data-testid="${id}"`));
 
 describe('free wedding planner: what is free and what costs money', () => {

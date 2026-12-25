@@ -91,7 +91,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
     {page.others && <section className="rounded-[12px] bg-white p-4 md:p-8" data-testid="promo-others">
       <h2 className="font-serif text-2xl md:text-3xl">{page.others.map((tool) => tool.name).join(', ')}: what each one has</h2>
       <table className="mt-3 w-full table-fixed border-collapse text-left text-sm leading-6 text-charcoal/80">
-        <thead><tr><th scope="col" className="w-2/5 py-2 pr-2 align-bottom">Tool and price</th><th scope="col" className="py-2 align-bottom">What it has</th></tr></thead>
+        <thead><tr><th scope="col" className="w-[44%] py-2 pr-2 align-bottom md:w-2/5">Tool and price</th><th scope="col" className="py-2 align-bottom">What it has</th></tr></thead>
         <tbody>{page.others.map((tool) => <tr key={tool.name} className="border-t border-charcoal/15 align-top" data-testid="promo-other-row">
           <th scope="row" className="break-words py-2 pr-2 font-normal"><span className="block font-bold">{tool.name}</span>{tool.price}</th>
           <td className="break-words py-2">{tool.has}<span className="mt-1 block text-xs text-charcoal/65">Read {tool.read}: {tool.sources.map((source, i) => <span key={source.url}>{i > 0 && ', '}<a href={source.url} rel="noopener" className="underline underline-offset-4">{source.label}</a></span>)}</span></td>
