@@ -13,13 +13,13 @@ export function AppStoreLinks({ place, className = '' }: { place: AskPlace; clas
   </div>;
 }
 
-export function AppAsk({ host, path, place, seed }: { host: string; path: string; place: AskPlace; seed?: PlannerSeed }) {
+export function AppAsk({ host, path, place, seed, price }: { host: string; path: string; place: AskPlace; seed?: PlannerSeed; price?: boolean }) {
   return <aside data-testid={`app-ask-${place}`} className="no-print rounded-[12px] border-[1.5px] border-midnight/20 bg-blue-soft p-5 md:p-7">
     <p className="font-serif text-2xl leading-snug md:text-3xl">{askLine(path)}</p>
     <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <SiteA href={askPlannerHref(host, path, place, seed)} data-testid={`app-ask-${place}-planner`} className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-blue px-6 py-3 font-bold text-white">{PLANNER_BUTTON_LABEL}</SiteA>
       <AppStoreLinks place={place} />
     </div>
-    <p className="mt-3 text-sm leading-6 text-charcoal/75">{askTerms()}</p>
+    <p className="mt-3 text-sm leading-6 text-charcoal/75">{askTerms(price)}</p>
   </aside>;
 }

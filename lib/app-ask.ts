@@ -35,6 +35,10 @@ export function askStoreLinks(place: AskPlace): { id: string; href: string; labe
 
 export const PLANNER_BUTTON_LABEL = 'Open the free wedding planner ›';
 
-export const askTerms = (): string => askStoreLinks('top').length
-  ? `The planner is free in your browser, no account. The app is free to download, and its full plan is $${FULL_PLAN_PRICE_USD} once per wedding (US price).`
-  : 'The planner is free in your browser, no account.';
+/** What is free and what costs money. A page that sets no price of ours beside a rival's passes withPrice false. */
+export const askTerms = (withPrice = true): string => {
+  const planner = 'The planner is free in your browser, no account.';
+  if (askStoreLinks('top').length === 0) return planner;
+  const full = withPrice ? `, and its full plan is $${FULL_PLAN_PRICE_USD} once per wedding (US price)` : ', with an optional full plan';
+  return `${planner} The app costs nothing to install${full}.`;
+};

@@ -21,17 +21,19 @@ export function askSources(root) {
   const price = readText(root, 'lib/app-price.ts').match(/FULL_PLAN_PRICE_USD = (\d+(?:\.\d+)?);/)?.[1];
   if (!price) throw new Error('lib/app-price.ts: FULL_PLAN_PRICE_USD not found');
   const listed = ['app-store', 'google-play'].filter((id) => stores[id]?.listed === true && stores[id]?.url);
-  return { copy, listed, price };
+  const label = JSON.parse(readText(root, 'search-loop.config.json')).action?.label;
+  if (!label) throw new Error('search-loop.config.json: action.label not found');
+  return { copy, listed, price, label };
 }
 
-export function askHtml(slug, place, { copy, listed, price }) {
+export function askHtml(slug, place, { copy, listed, price, label }) {
   const line = copy.lines[`/questions/${slug}`] ?? copy.default;
   const planner = `${SITE}/free-wedding-planner?page_kind=ask&slug=${encodeURIComponent(slug)}&cta=ask-${place}`;
   const storeLinks = listed.map((id) => `<a class="app-ask-store" data-store="${id}" href="/go/${id}?at=ask-${place}">${id === 'app-store' ? 'Get the iPhone app' : 'Get the Android app'}</a>`).join('');
   const terms = listed.length
-    ? `The planner is free in your browser, no account. The app is free to download, and its full plan is $${price} once per wedding (US price).`
+    ? `The planner is free in your browser, no account. The app costs nothing to install, and its full plan is $${price} once per wedding (US price).`
     : 'The planner is free in your browser, no account.';
-  return `<aside class="app-ask" data-testid="app-ask-${place}"><p class="app-ask-line">${escapeHtml(line)}</p><p class="app-ask-actions"><a class="button" data-testid="app-ask-${place}-planner" href="${escapeHtml(planner)}">Open the free wedding planner ›</a>${storeLinks}</p><p class="app-ask-terms">${escapeHtml(terms)}</p></aside>`;
+  return `<aside class="app-ask" data-testid="app-ask-${place}"><p class="app-ask-line">${escapeHtml(line)}</p><p class="app-ask-actions"><a class="button" data-testid="app-ask-${place}-planner" href="${escapeHtml(planner)}">${escapeHtml(label)} ›</a>${storeLinks}</p><p class="app-ask-terms">${escapeHtml(terms)}</p></aside>`;
 }
 
 const ASK = (place) => new RegExp(`\\n?<aside class="app-ask" data-testid="app-ask-${place}">[\\s\\S]*?</aside>`);

@@ -153,7 +153,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
       <p className="mt-5 text-sm leading-6 text-charcoal/75">More: {page.related && <><SiteLink href={hrefFrom(HOST, `/${page.related.slug}`)} data-testid="promo-related" className="underline underline-offset-4">{page.related.label}</SiteLink> · </>}<Link href="/zola-vs-the-knot" className="underline underline-offset-4">Zola and The Knot, dated facts</Link> · <Link href="/wedding-checklist" className="underline underline-offset-4">The wedding checklist</Link></p>
     </section>
 
-    {!page.showPlans && <AppAsk host={HOST} path={path} place="end" />}
+    {!page.showPlans && <AppAsk host={HOST} path={path} place="end" price={false} />}
 
     <PageByline path={path} />
     {trademark && <p className="text-xs leading-5 text-charcoal/60" data-testid="promo-trademark">{trademark}</p>}
