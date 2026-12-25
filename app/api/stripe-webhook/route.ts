@@ -6,6 +6,7 @@ import { productBySku } from '@/lib/products';
 import { sendDeliveryEmail } from '@/lib/delivery-email';
 import { recordPinterestConversion } from '@/lib/pinterest-conversions';
 import { revokeRefundedCharge } from '@/lib/refunds';
+import { queuePartnerSale, recordPartnerRefund, sendPartnerReports, type PartnerEnv } from './partner-outbox';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +23,7 @@ export async function POST(req: NextRequest) {
     if (!env.DB) return NextResponse.json({ error: 'D1 binding DB is unavailable' }, { status: 503 });
     try {
       await revokeRefundedCharge(env.DB as never, event.data.object, process.env.STRIPE_SECRET_KEY || '');
+      await recordPartnerRefund(env.DB, event.data.object);
       return NextResponse.json({ received: true });
     } catch (error) {
       console.error(JSON.stringify({ event: 'REFUND_REVOKE_FAILED', error: error instanceof Error ? error.message : String(error) }));
@@ -77,6 +79,7 @@ export async function POST(req: NextRequest) {
     ]);
 
     const savedOrder = await (env.DB.prepare('SELECT id FROM orders WHERE stripe_session_id = ?').bind(session.id).first() as Promise<{ id: string } | null>);
+    const partnerRef = await queuePartnerSale(env.DB, session as never, savedOrder!.id);
     const savedEntitlement = await (env.DB.prepare('SELECT id FROM entitlements WHERE order_id = ?').bind(savedOrder!.id).first() as Promise<{ id: string } | null>);
     const signingSecret = process.env.DOWNLOAD_SIGNING_SECRET || env.DOWNLOAD_SIGNING_SECRET;
     if (!signingSecret) throw new Error('DOWNLOAD_SIGNING_SECRET is not configured');
@@ -85,6 +88,11 @@ export async function POST(req: NextRequest) {
     await sendDeliveryEmail(env, savedOrder!.id, email, product.name, `${base}/api/download/${token}`);
     await recordPinterestConversion(env.DB as never, { kind: 'sale', pinRef: session.metadata?.pin_ref, ref: savedOrder!.id });
     await env.DB.prepare('UPDATE stripe_events SET processed_at=CURRENT_TIMESTAMP, processing_error=NULL WHERE event_id=?').bind(event.id).run();
+    // The buyer already has their email. One short try; the hourly tick retries (worker.ts).
+    if (partnerRef) {
+      const settings = { ...process.env, ...(env as Record<string, unknown>), DB: env.DB } as PartnerEnv;
+      await sendPartnerReports(settings, { paymentRef: partnerRef, timeoutMs: 3000 });
+    }
     return NextResponse.json({ received: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown fulfillment error';

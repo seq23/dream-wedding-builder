@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { aliasKeepsServing, aliasRedirectTarget, aliasRedirectUrl, apexHost, builderRedirectUrl, canonicalHostForPath, hostConfig, isCanonicalHost, isPreviewHost, retiredTargetHost } from '@/lib/site-config';
 import { PATHNAME_HEADER } from '@/lib/pathname-header';
 import { PIN_COOKIE, PIN_COOKIE_MAX_AGE, pinRefFromUrl } from '@/lib/pinterest-conversions';
+import { PARTNER_COOKIE, PARTNER_COOKIE_MAX_AGE, cleanPartnerCode } from './app/api/checkout/partner-code';
 
 // Search Console verification files must be served verbatim at each domain root.
 // The matcher catches everything outside _next, so without a passthrough the
@@ -122,6 +123,9 @@ export function middleware(request: NextRequest) {
   const response = route(request);
   const pin = pinRefFromUrl(request.nextUrl);
   if (pin) response.cookies.set(PIN_COOKIE, pin, { maxAge: PIN_COOKIE_MAX_AGE, path: '/', sameSite: 'lax', secure: true, httpOnly: true });
+  // A partner's link (`?ref=`). The last well-formed code wins; a malformed one keeps the earlier.
+  const partner = cleanPartnerCode(request.nextUrl.searchParams.get('ref'));
+  if (partner) response.cookies.set(PARTNER_COOKIE, partner, { maxAge: PARTNER_COOKIE_MAX_AGE, path: '/', sameSite: 'lax', secure: true });
   return response;
 }
 

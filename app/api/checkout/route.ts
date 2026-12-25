@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { productBySku } from '@/lib/products';
 import { buildCheckoutContract, isCheckoutContractFailure } from '@/lib/checkout-contract';
 import { cleanPinRef, PIN_COOKIE } from '@/lib/pinterest-conversions';
+import { cleanPartnerCode, PARTNER_COOKIE } from './partner-code';
 
 export async function POST(request: NextRequest) {
   const contentType = request.headers.get('content-type') || '';
@@ -22,6 +23,13 @@ export async function POST(request: NextRequest) {
   // The pin this buyer arrived from, if any, rides to the paid webhook in metadata.
   const pinRef = cleanPinRef(request.cookies.get(PIN_COOKIE)?.value);
   if (pinRef) contract.params.set('metadata[pin_ref]', pinRef);
+  // A partner's code, if any. On the session for the paid webhook, and on the payment so a
+  // refund's charge carries it too.
+  const partner = cleanPartnerCode(request.cookies.get(PARTNER_COOKIE)?.value);
+  if (partner) {
+    contract.params.set('metadata[ref]', partner);
+    contract.params.set('payment_intent_data[metadata][ref]', partner);
+  }
 
   const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',

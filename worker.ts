@@ -5,6 +5,7 @@
 // @ts-ignore -- generated at build time
 import handler from './.open-next/worker.js';
 import { runDeliveryRetry, type RetryEnv } from './lib/delivery-retry';
+import { sendPartnerReports, type PartnerEnv } from './app/api/stripe-webhook/partner-outbox';
 import { recordPinterestVisit } from './lib/pinterest-visits';
 import { alertOwnerIfFailed, type AlertEnv } from './lib/delivery-alert';
 import { runNurture, type NurtureEnv } from './lib/nurture';
@@ -83,6 +84,11 @@ const worker = {
           return jobResult('delivery-retry', 'NAMED STOP [DELIVERY_RETRY_RUN_FAILED]');
         }
       )
+      // The other thing a paid order can still owe: a partner's sale not yet told to Boss OS.
+      .then(async (result) => {
+        const stop = await sendPartnerReports(env as unknown as PartnerEnv);
+        return result.ok && stop ? jobResult('delivery-retry', stop) : result;
+      })
     );
   }
 };
