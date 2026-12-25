@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  APP_SHA: 7b952ff210203458dd9b0659f71cb83f283b68c9
+  APP_SHA: d7d83cf302fda96d620c0a4cef4a11e947cd7bd3
 
 jobs:
   android:
