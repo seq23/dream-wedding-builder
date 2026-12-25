@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  APP_SHA: 317ca5009ff337fe5ec4db8aa28f685b7136e171
+  APP_SHA: 7b952ff210203458dd9b0659f71cb83f283b68c9
 
 jobs:
   android:
@@ -57,7 +57,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: ONLY=08-price FLOW=price-bottom.yaml bash android-walk/walk.sh "${{ runner.temp }}/app.apk" "${{ runner.temp }}/walk/$NAME"
+          script: ONLY="06-plan 08-price" FLOW=narrow.yaml bash android-walk/walk.sh "${{ runner.temp }}/app.apk" "${{ runner.temp }}/walk/$NAME"
       - name: ImageMagick for the sheet
         if: always()
         run: command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
@@ -103,7 +103,7 @@ jobs:
       - name: Install Maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Walk the app
-        run: ONLY=08-price FLOW=price-bottom.yaml bash android-walk/ios.sh "$RUNNER_TEMP/app.app" "$RUNNER_TEMP/walk/iphone-se"
+        run: ONLY="05-calendar 05-date-chosen 06-plan 08-price" FLOW=narrow.yaml bash android-walk/ios.sh "$RUNNER_TEMP/app.app" "$RUNNER_TEMP/walk/iphone-se"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

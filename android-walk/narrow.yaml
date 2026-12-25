@@ -1,0 +1,90 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+# Only what changed after the last pictures: the welcome calendar, the plan's time bands, the price bottom.
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: ".*isn.t responding.*"
+    commands:
+      - tapOn: "Close app"
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- openLink: dreamwedding:///welcome
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "When is your wedding.*"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Choose wedding date.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Choose wedding date.*"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "OK"
+# iPhone: picture the open calendar, then the next-month arrow and a Saturday (15 January 2028), and
+# the date saved must be that one, so a tap lands on what is under the finger.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: long.yaml
+          env:
+            NAME: 05-calendar
+            N: "4"
+      - runFlow: top.yaml
+      - scrollUntilVisible:
+          element: "Next Month"
+          timeout: 60000
+          visibilityPercentage: 60
+      - tapOn: "Next Month"
+      - waitForAnimationToEnd
+      - takeScreenshot: 05-calendar-next
+      - scrollUntilVisible:
+          element: "(.*[^0-9])?15"
+          timeout: 60000
+          visibilityPercentage: 60
+      - tapOn: "(.*[^0-9])?15"
+      - waitForAnimationToEnd
+      - scrollUntilVisible:
+          element: "Wedding date: Sat, Jan 15, 2028"
+          direction: UP
+          timeout: 60000
+          visibilityPercentage: 60
+      - takeScreenshot: 05-date-chosen-10
+- scrollUntilVisible:
+    element: "Start my free plan.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Start my free plan.*"
+- extendedWaitUntil:
+    visible: "Your plan"
+    timeout: 60000
+- runFlow:
+    file: long.yaml
+    env:
+      NAME: 06-plan
+      N: "5"
+- runFlow: top.yaml
+- scrollUntilVisible:
+    element: "12. months before"
+    timeout: 60000
+    visibilityPercentage: 60
+- takeScreenshot: 06-plan-bands-1
+- swipe:
+    from:
+      text: "12. months before"
+    direction: LEFT
+- waitForAnimationToEnd
+- takeScreenshot: 06-plan-bands-2
+- runFlow: price.yaml

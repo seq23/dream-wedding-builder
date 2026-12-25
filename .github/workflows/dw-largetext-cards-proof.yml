@@ -1,0 +1,29 @@
+name: Large text card fix red proof (temporary branch)
+
+# Temporary proof only: the mobile type check and tests on the pull request head, then each fix undone
+# in turn to see its test go red. No secrets, no build, no store access.
+on:
+  push:
+    branches: [tmp/dw-largetext-cards-proof]
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: apps/mobile
+      - run: npx tsc --noEmit
+        working-directory: apps/mobile
+      - run: npm test
+        working-directory: apps/mobile
+      - name: Each fix undone, its test red
+        working-directory: apps/mobile
+        run: node ../../android-walk/mutate.mjs
