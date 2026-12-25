@@ -133,7 +133,8 @@ describe('a full refund that arrives before the paid event', () => {
   });
 
   it('answers 500 when the refund cannot be noted, so Stripe sends it again', async () => {
-    raw.exec('DROP TABLE entitlements; DROP TABLE orders; DROP TABLE stripe_events;');
+    sessionOf = {}; // nothing to revoke, so only the note can fail
+    raw.exec('DROP TABLE stripe_events');
     expect((await refund()).status).toBe(500);
   });
 
