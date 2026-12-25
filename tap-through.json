@@ -120,7 +120,7 @@
           "then": "/ of [0-9]+ tasks done/"
         },
         {
-          "goto": "/more/sharing"
+          "goto": "/payments"
         },
         {
           "see": "Delete my plan from this phone",
