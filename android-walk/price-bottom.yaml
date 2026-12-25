@@ -1,0 +1,52 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+# The price screen only: the shortest way in (a date, then the free plan), then every line of it.
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: ".*isn.t responding.*"
+    commands:
+      - tapOn: "Close app"
+- extendedWaitUntil:
+    visible: "What should your wedding.*"
+    timeout: 120000
+- openLink: dreamwedding:///welcome
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "When is your wedding.*"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Choose wedding date.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Choose wedding date.*"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "OK"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "(.*[^0-9])?15"
+          timeout: 60000
+          visibilityPercentage: 60
+      - tapOn: "(.*[^0-9])?15"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Start my free plan.*"
+    timeout: 90000
+    visibilityPercentage: 60
+- tapOn: "Start my free plan.*"
+- extendedWaitUntil:
+    visible: "Your plan"
+    timeout: 60000
+- runFlow: price.yaml

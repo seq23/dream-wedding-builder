@@ -22,4 +22,10 @@ sleep 1
 FAKE_SHOTS="$ALL" FAKE_WALK=0 FAKE_LOG="ANR in com.weddingchecklistpdf.dreamwedding" run && { echo "a hung app stayed green"; exit 1; }
 sleep 1
 FAKE_SHOTS="$ALL" FAKE_WALK=0 FAKE_LOG="Process: com.weddingchecklistpdf.dreamwedding, PID: 1" run && { echo "a crashed app stayed green"; exit 1; }
+sleep 1
+ONLY=08-price FAKE_SHOTS="08-price" FAKE_WALK=0 FAKE_LOG=quiet run || { echo "a good price-only walk went red"; exit 1; }
+sleep 1
+ONLY=08-price FAKE_SHOTS="00-welcome" FAKE_WALK=0 FAKE_LOG=quiet run && { echo "a price-only walk with no price picture stayed green"; exit 1; }
+sleep 1
+ONLY=08-prcie FAKE_SHOTS="$ALL" FAKE_WALK=0 FAKE_LOG=quiet run && { echo "a misspelt screen name stayed green"; exit 1; }
 echo "walk.sh: green on a good walk; red on a failed walk, a walk stopped at step 2 (named), a hung app and a crashed app"

@@ -169,17 +169,4 @@ appId: com.weddingchecklistpdf.dreamwedding
     env:
       NAME: 07-print
       N: "6"
-- openLink: dreamwedding:///more/full-plan
-- runFlow:
-    when:
-      visible: "Open"
-    commands:
-      - tapOn: "Open"
-- extendedWaitUntil:
-    visible: ".*without the planner.s fee.*"
-    timeout: 60000
-- runFlow:
-    file: long.yaml
-    env:
-      NAME: 08-price
-      N: "10"
+- runFlow: price.yaml

@@ -1,0 +1,33 @@
+appId: com.weddingchecklistpdf.dreamwedding
+---
+# The price screen, pictured all the way to its last line (Privacy). Red when 30 swipes do not reach it.
+- openLink: dreamwedding:///more/full-plan
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: ".*without the planner.s fee.*"
+    timeout: 60000
+- evalScript: ${output.i = 10}
+- repeat:
+    times: 30
+    while:
+      notVisible: "Privacy"
+    commands:
+      - waitForAnimationToEnd
+      - takeScreenshot: 08-price-${output.i}
+      - evalScript: ${output.i = output.i + 1}
+      - swipe:
+          start: 50%, 70%
+          end: 50%, 40%
+          duration: 700
+# Privacy has just come into view: one more swipe brings the whole end of the screen up.
+- swipe:
+    start: 50%, 70%
+    end: 50%, 40%
+    duration: 700
+- waitForAnimationToEnd
+- takeScreenshot: 08-price-end
+- assertVisible: "Privacy"

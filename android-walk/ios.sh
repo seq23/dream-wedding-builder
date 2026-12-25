@@ -11,7 +11,7 @@ xcrun simctl install "$UDID" "$APP" || exit 1
 xcrun simctl ui "$UDID" content_size accessibility-extra-extra-extra-large
 echo "text size: $(xcrun simctl ui "$UDID" content_size)"
 mkdir -p "$OUT"; touch "$OUT/.stamp"; failed=0
-if (cd "$OUT" && "$HOME/.maestro/bin/maestro" --device "$UDID" test "$HERE/core.yaml" > walk.log 2>&1); then
+if (cd "$OUT" && "$HOME/.maestro/bin/maestro" --device "$UDID" test "$HERE/${FLOW:-core.yaml}" > walk.log 2>&1); then
   echo "walk ok" > "$OUT/result.txt"
 else
   echo "walk FAILED" > "$OUT/result.txt"; failed=1
