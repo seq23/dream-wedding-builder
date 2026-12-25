@@ -79,6 +79,8 @@ describe('the built-page check', () => {
 
   it('passes a page with the ask after the answer and at the end', () => {
     expect(failures(page(10, 90))).toEqual([]);
+    // A guide or landing page ends on its planner button with the store row joined to it.
+    expect(failures(page(10, 90).replace(end, '<div data-testid="app-ask-end-stores"></div>'))).toEqual([]);
   });
   it('fails a missing, late or lone ask', () => {
     expect(failures('<main><p>words</p></main>')).toEqual(['no ask after the answer', 'no ask at the end']);

@@ -8,7 +8,9 @@ const LATE_NOTE = 0.3;
 const LATE_FAIL = 0.4;
 
 const TOP = /data-testid="(?:app-ask-top|promo-planner-link)"/;
-const END = /data-testid="(?:app-ask-end|promo-planner-link-bottom)"/;
+// app-ask-end-stores: a guide or landing page already ends on its planner button, and the
+// store links join that row (components/AppAsk.tsx AppStoreLinks).
+const END = /data-testid="(?:app-ask-end(?:-stores)?|promo-planner-link-bottom)"/;
 // Our own store links go through /go/, so a direct store link is somebody else's.
 const RIVAL_STORE = /href="https?:\/\/(?:apps\.apple\.com|play\.google\.com)\//;
 // Any way into the planner or the app. Used to count before and after with one measure.
