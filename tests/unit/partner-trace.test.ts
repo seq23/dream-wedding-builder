@@ -121,7 +121,7 @@ async function checkoutParams(cookie?: string) {
   await checkout(new NextRequest('https://weddingplannerfree.com/api/checkout', {
     method: 'POST', headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, body: JSON.stringify({ sku })
   }));
-  const call = vi.mocked(global.fetch).mock.calls.findLast(([u]) => String(u) === 'https://api.stripe.com/v1/checkout/sessions')!;
+  const call = vi.mocked(global.fetch).mock.calls.slice().reverse().find(([u]) => String(u) === 'https://api.stripe.com/v1/checkout/sessions')!;
   return new URLSearchParams(String(call[1]?.body));
 }
 
