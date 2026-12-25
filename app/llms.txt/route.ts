@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     'Practical wedding planning guides, transparent paid-product previews, and protected working tools. Educational only; verify venue, vendor, contract, legal, dietary, accessibility, price, and timing requirements with the relevant source.',
     '',
     ...(host === PARENT_HOST ? ['## Free tool',
-    `- [Free wedding planner, no account: constraint-first planning in your browser](${PLANNER_ABSOLUTE}): free with no account and no email; the printable copy asks an email once; the app’s full plan and the planning files cost money. The planner has no guest list, RSVPs or wedding website.`,
+    `- [Free wedding planner, no account: constraint-first planning in your browser](${PLANNER_ABSOLUTE}): free with no account and no email; the printable copy asks an email once; the app’s full plan and the planning files cost money.`,
     `- [Constraint-first wedding planning: the method](https://${PARENT_HOST}/methodology)`,
     `- [The planning readiness score: inputs, weights, and what they mean](https://${PARENT_HOST}/readiness-score)`] : []),
     ...(ownedLandings.length ? ['', '## Questions answered in full on this domain', ...ownedLandings.map((landing) => `- [${landing.question}](https://${host}/${landing.slug})`)] : []),

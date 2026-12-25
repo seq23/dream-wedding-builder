@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import PlannerPage from '@/app/free-wedding-planner/page';
@@ -42,6 +43,12 @@ describe('free wedding planner: what is free and what costs money', () => {
       expect(visible).toContain(item.name);
       expect(visible).toContain(item.acceptedAnswer.text);
     }
+  });
+
+  // The planner's own list of paid files only draws once a plan exists, so its source is read.
+  it('builds the plan\'s paid file links with the host they belong to, so SiteA can mark them', () => {
+    const page = readFileSync('app/free-wedding-planner/page.tsx', 'utf8');
+    expect(page).toMatch(/planner-product-\$\{file\.id\}`\} href=\{hrefFrom\(PARENT_HOST, file\.route\)\}/);
   });
 
   it('links to The Knot alternative page for a guest list or website', () => {

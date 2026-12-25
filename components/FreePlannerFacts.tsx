@@ -15,7 +15,7 @@ export const FREE_PLANNER_FAQS = [
   { question: 'Do I need an account to use the free wedding planner?', answer: 'No. You can see and use your plan with no account and no email. We ask for your email once if you want the printable copy.' },
   { question: 'Is it really free?', answer: `Yes. Your dated tasks, your budget split and the questions for vendors cost $0. The paid files and the app’s $${FULL_PLAN_PRICE_USD} full plan are extra, and your free plan keeps working without them.` },
   { question: 'Will my plan be there on another phone?', answer: 'No. It is saved in the browser you used, on that device. Print a copy, or add the dates to your calendar, before you clear your browser.' },
-  { question: 'Does it keep a guest list or take RSVPs?', answer: 'No. The planner takes a guest count to plan with and has no guest list, RSVPs, wedding website, registry or invitations. Our Seating Chart Maker is a separate paid file with a guest list you fill in yourself; it collects no RSVPs.' }
+  { question: 'Does it keep a guest list or take RSVPs?', answer: 'It plans from your guest count, so you never need to type a guest’s name. It has no guest list, RSVPs, wedding website, registry or invitations. Our Seating Chart Maker is a separate paid file with a guest list you fill in yourself; it collects no RSVPs.' }
 ];
 
 export function FreePlannerFacts() {
@@ -35,7 +35,7 @@ export function FreePlannerFacts() {
         <li>A calendar file with the tasks you have not ticked, for your phone or computer.</li>
         <li>Your budget number split across the wedding, planned around your guest count.</li>
         <li>Kinds of venue to consider, questions to ask vendors, and ideas to borrow.</li>
-        <li>It saves in this browser only.</li>
+        <li>Your plan stays saved in this browser, so there is no login.</li>
       </ul>
 
       <h3 className="mt-4 font-bold">Free, but it asks for your email once</h3>
