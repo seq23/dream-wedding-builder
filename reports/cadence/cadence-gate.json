@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24",
+  "generated_at": "2026-12-25",
   "policy_source": "data/cadence/policy.json",
   "lane": "publish",
   "urls": 86,
@@ -9,7 +9,7 @@
   "stale_pct": 2.3,
   "fresh_within_30d": 65,
   "lastmod_within_7d": 48,
-  "new_since_last_run": 3,
+  "new_since_last_run": 0,
   "ledger_initialised": true,
   "maintainable_ceiling": 13,
   "policy": {
@@ -47,7 +47,6 @@
   "blocking": [],
   "hold": null,
   "warnings": [
-    "dated_exception: 3 new URL(s) sit outside the weekly cap of 1 (2026-12-24: owner lifted the weekly limit for this blitz, as relayed by the coordinator: \"yes - u r always allowed to adju the page limits to suit a blitz or special need or whatever\"): /appy-couple-promo-code, /planning-wedding-promo-code, /weddingwire-promo-code",
     "library_over_ceiling: 86 pages against a ceiling of 13 (1 substantive refreshes per week held inside 91 days). 73 pages cannot be kept current at this capacity."
   ],
   "status": "CLEAR"
