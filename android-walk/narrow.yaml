@@ -12,6 +12,10 @@ appId: com.weddingchecklistpdf.dreamwedding
     visible: "What should your wedding.*"
     timeout: 180000
 - openLink: dreamwedding:///welcome
+# iOS asks "Open in Dream Wedding?" and on a slow simulator asks late: wait for the button or the screen.
+- extendedWaitUntil:
+    visible: "Open|When is your wedding.*"
+    timeout: 180000
 - runFlow:
     when:
       visible: "Open"

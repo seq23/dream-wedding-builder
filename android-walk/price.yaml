@@ -2,6 +2,9 @@ appId: com.weddingchecklistpdf.dreamwedding
 ---
 # The price screen, pictured all the way to its last line (Privacy). Red when 30 swipes do not reach it.
 - openLink: dreamwedding:///more/full-plan
+- extendedWaitUntil:
+    visible: "Open|.*without the planner.s fee.*"
+    timeout: 180000
 - runFlow:
     when:
       visible: "Open"
