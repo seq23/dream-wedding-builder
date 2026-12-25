@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { AppShell } from '@/components/AppShell';
 import { SiteHostProvider } from '@/components/SiteLink';
-import { apexHost, isCanonicalHost, PARENT_HOST } from '@/lib/site-config';
+import { apexHost, CANONICAL_HOSTS, isCanonicalHost, PARENT_HOST } from '@/lib/site-config';
+import { PartnerLinkCarry } from '@/components/PartnerLinkCarry';
 import { siteDirectory } from '@/lib/site-directory';
 import { beaconPayload, CF_BEACON_SRC, webAnalyticsToken } from '@/lib/web-analytics';
 import { ogImages, ogImageUrl, pageFrameNodes, resolveSiteHost, siteHome } from '@/lib/site-home';
@@ -84,6 +85,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Every SiteA / SiteLink below reads the domain it is served on from here. */}
         <SiteHostProvider host={siteHost}>
           <AppShell siteHost={siteHost} directory={siteDirectory(siteHost)}>{children}</AppShell>
+          <PartnerLinkCarry hosts={CANONICAL_HOSTS} />
         </SiteHostProvider>
       </body>
     </html>

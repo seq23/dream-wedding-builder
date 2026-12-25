@@ -137,6 +137,11 @@ export default function Privacy() {
         you buy, the pin&rsquo;s name is added to your Stripe order so the sale can be counted; it is not sent to Pinterest
         or anyone else.
       </p>
+      <p className="mt-4 leading-7 text-charcoal/70">
+        If you arrive through a partner&rsquo;s link, a first-party cookie notes the partner&rsquo;s code for 30 days. If you
+        then buy on this website, the code goes on your Stripe order, and we keep the code, the amount, the date and the
+        payment reference to work out the partner&rsquo;s commission. We never give the partner your name or email.
+      </p>
 
       <h2 className="mt-12 font-serif text-4xl">Buying a product</h2>
       <p className="mt-4 leading-7 text-charcoal/70">

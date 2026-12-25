@@ -3,7 +3,7 @@
 ## Runtime journey
 
 1. Stripe Checkout completes.
-2. Stripe sends `checkout.session.completed` to `/api/stripe-webhook`.
+2. Stripe sends `checkout.session.completed` to `/api/stripe-webhook`. The same endpoint must also send `charge.refunded`: a full refund closes the downloads, and a full or partial refund of a partner sale is passed on to Boss OS.
 3. The Worker verifies the Stripe signature and ignores replayed event IDs.
 4. D1 records the Stripe event, order, and entitlement.
 5. The entitlement points to `products/<product-id>/current.zip` in the private `PRODUCT_RELEASES` R2 bucket.
