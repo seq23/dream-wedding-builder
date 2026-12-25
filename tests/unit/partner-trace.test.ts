@@ -74,11 +74,12 @@ beforeEach(() => {
   bossAnswer = () => new Response('{}', { status: 200 });
   global.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
-    if (url.startsWith('https://boss.')) {
+    const { hostname, pathname, search } = new URL(url);
+    if (hostname === 'boss.test') {
       boss.push({ url, body: JSON.parse(String(init?.body)), auth: String((init?.headers as Record<string, string>).authorization) });
       return bossAnswer();
     }
-    if (url.startsWith('https://api.stripe.com/v1/checkout/sessions?')) return Response.json({ data: [{ id: 'cs_test_1' }] });
+    if (hostname === 'api.stripe.com' && pathname === '/v1/checkout/sessions' && search) return Response.json({ data: [{ id: 'cs_test_1' }] });
     if (url === 'https://api.stripe.com/v1/checkout/sessions') {
       return Response.json({ id: 'cs_test_1', url: 'https://checkout.stripe.test/pay', sent: String(init?.body) });
     }
@@ -330,7 +331,7 @@ describe('a refund', () => {
     expect(boss).toEqual([]);
     expect(rows('SELECT o.payment_status AS paid, e.status AS access FROM orders o JOIN entitlements e ON e.order_id=o.id'))
       .toEqual([{ paid: 'refunded', access: 'REVOKED' }]);
-    expect(vi.mocked(global.fetch).mock.calls.filter(([u]) => String(u).includes('api.resend.com'))).toEqual([]);
+    expect(vi.mocked(global.fetch).mock.calls.filter(([u]) => new URL(String(u)).hostname === 'api.resend.com')).toEqual([]);
   });
 
   it('a partial refund before the paid event: nothing is told until the sale itself is in', async () => {
