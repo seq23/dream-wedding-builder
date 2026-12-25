@@ -258,14 +258,48 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
   });
 });
 
+/** Days the dated schedule skips. A skip is allowed only when its first missing day is the
+ *  start of a pause she made (config.pause_history): resuming dates from tomorrow and never
+ *  backfills, so the pause stays as a gap. */
+function gapViolations(days: string[], pauses: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 1; i < days.length; i += 1) {
+    const next = addDays(days[i - 1], 1);
+    if (days[i] !== next && !pauses.includes(next)) out.push(`gap in the schedule: ${days[i - 1]} then ${days[i]}`);
+  }
+  return out;
+}
+
 describe('release schedule', () => {
+  it('a skipped day is a gap unless her pause started on it', () => {
+    const pause = ['2026-12-23'];
+    expect(gapViolations(['2026-12-21', '2026-12-22', '2027-01-06', '2027-01-07'], pause)).toEqual([]);
+    expect(gapViolations(['2026-12-22', '2027-01-06'], [])).toHaveLength(1);
+    expect(gapViolations(['2026-12-21', '2027-01-06'], pause), 'starts a day before the pause').toHaveLength(1);
+    expect(gapViolations(['2026-12-23', '2027-01-06'], pause), 'starts a day after the pause').toHaveLength(1);
+    expect(gapViolations(['2026-12-22', '2027-01-06', '2027-01-08'], pause), 'a second hole after the resume').toEqual(['gap in the schedule: 2027-01-06 then 2027-01-08']);
+  });
+
+  it('lifting the pause dates the held pins from the next day, and the pause is the only gap', () => {
+    const q = clone();
+    const from = '2026-12-23';
+    const resumed = '2027-01-06';
+    for (const v of q.variants) if (v.release_date && v.release_date >= from) v.release_date = null;
+    const released = q.variants.filter((v) => v.release_date).map((v) => `${v.id}@${v.release_date}`);
+    scheduleVariants(q.variants, { pinsPerDay: q.config.pins_per_day, firstDay: resumed });
+    const days = [...new Set(q.variants.flatMap((v) => (v.release_date ? [v.release_date] : [])))].sort();
+    expect(days.find((d) => d >= from), 'nothing is backfilled into the pause').toBe(resumed);
+    expect(q.variants.filter((v) => v.release_date && v.release_date < from).map((v) => `${v.id}@${v.release_date}`), 'a released pin keeps its date').toEqual(released);
+    expect(gapViolations(days, q.config.pause_history ?? [])).toEqual([]);
+  });
+
   it('1 pin a day from 17 Oct 2026, pins_per_day from 1 Nov, no gaps, never the same page two days running', () => {
     expect(scheduleViolations(queue.variants, queue.config.pins_per_day).filter((p) => !p.startsWith(`${boards.SPLIT_FROM}: ${boards.BOARDS.length} pins`))).toEqual([]);
     // Spread (from 7 Nov 2026): at most SPREAD.max pins of a page in any SPREAD.days days, each with another photo.
     expect(spreadViolations(queue.variants, '2026-11-07')).toEqual([]);
     const days = [...new Set(dated.map((v) => v.release_date))].sort();
     expect(days[0]).toBe('2026-10-17');
-    for (let i = 1; i < days.length; i += 1) expect(days[i], 'gap in the schedule').toBe(addDays(days[i - 1], 1));
+    expect(gapViolations(days, queue.config.pause_history ?? [])).toEqual([]);
     const last = days.at(-1);
     for (const day of days) {
       const n = dated.filter((v) => v.release_date === day).length;
@@ -693,6 +727,12 @@ describe('her pause of 23 Dec 2026', () => {
     const all = [...queue.variants, ...(queue.questions ?? [])];
     expect(all.length).toBeGreaterThan(0);
     expect(all.filter((v) => v.release_date && v.release_date >= from).map((v) => v.id)).toEqual([]);
+  });
+
+  it('a pause is written down in pause_history, which outlives the paused_from line', () => {
+    const { paused_from: from, pause_history: history } = rawQueue.config as { paused_from?: string; pause_history?: string[] };
+    expect(history, 'the 23 Dec pause').toContain('2026-12-23');
+    if (from) expect(history).toContain(from);
   });
 });
 
