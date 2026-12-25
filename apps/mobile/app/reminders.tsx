@@ -4,7 +4,8 @@ import { GoButton, PlannedScreen } from '../src/ui';
 import { partOfFullPlan } from '../src/build';
 import { useFullPlanPrice } from '../src/useFullPlanPrice';
 import { goHome } from '../src/nav';
-import { color, type } from '../src/theme';
+import { color, type, TITLE_MAX_SCALE } from '../src/theme';
+import { keepArrow } from '../src/arrow';
 import { hasFullPlan, reminderChoice, reminderError, turnRemindersOff, turnRemindersOn } from '../src/localReminders';
 import { canRemind } from '../src/reminders';
 export default function Reminders() {
@@ -20,9 +21,9 @@ export default function Reminders() {
     catch (error) { setMessage(error instanceof Error ? error.message : 'Could not update reminders. Try again.'); }
     finally { setBusy(false); }
   }
-  const button = (label: string, onPress: () => void, disabled = false) => <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{label}</Text></Pressable>;
+  const button = (label: string, onPress: () => void, disabled = false) => <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{keepArrow(label)}</Text></Pressable>;
   return <PlannedScreen route="/reminders">
-    <Text accessibilityRole="header" style={type.title}>Reminders</Text>
+    <Text accessibilityRole="header" style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>Reminders</Text>
     <Text style={type.body}>A reminder at 9:00 on the morning each set of tasks begins, naming the ones you have not ticked.</Text>
     {!ready ? null : available ? <>
       <Text accessibilityRole="alert" style={type.sub}>{message}</Text>

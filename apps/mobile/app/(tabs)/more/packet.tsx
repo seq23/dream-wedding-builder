@@ -13,12 +13,15 @@ import { paymentsStore, SAMPLE_PAYMENTS } from '../../../src/payments';
 import { type Paper, type PacketInput, type PacketWeek } from '../../../src/packet';
 import { preparePacketOutput } from '../../../src/packetOutput';
 import { rating } from '../../../src/rating';
-import { color, space, type } from '../../../src/theme';
+import { color, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
+import { useStacked } from '../../../src/stack';
 const preview = process.env.EXPO_PUBLIC_DW_PREVIEW === '1';
 import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 
 export default function Packet() {
+  const stacked = useStacked();
   const [paper, setPaper] = useState<Paper>('Letter');
   const [names, setNames, namesNow] = useTypedState('');
   const [busy, setBusy] = useState(false);
@@ -47,7 +50,7 @@ export default function Packet() {
     finally { setBusy(false); }
   }
   return <PlannedScreen route="/more/packet">
-    <Text accessibilityRole="header" style={type.title}>A copy to print or send</Text>
+    <Text accessibilityRole="header" style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>A copy to print or send</Text>
     <Text style={type.body}>Made to hand to whoever runs your day, such as a parent or a friend, so they can follow the plan without asking you.</Text>
     <Text style={type.body}>Free: your dated tasks and the tasks you added, on paper or as a PDF.</Text>
     <Text style={type.sub}>{partOfFullPlan(price)}: payments, your wedding week and vendor contacts on the same copy.</Text>
@@ -55,13 +58,13 @@ export default function Packet() {
     <Text style={type.sub}>Made on this device. Nothing is uploaded. Choose who receives it in the share sheet.</Text>
     <Text style={type.body}>Names on the packet (optional)</Text>
     <TypingBox accessibilityLabel="Names on the packet (optional)" maxLength={140} value={names} onChangeText={setNames} editable={!busy} style={[type.body,{ borderWidth: 1, borderColor: color.rule, padding: space[3] }]} />
-    <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: space[4] }}>
+    <View accessibilityRole="radiogroup" style={{ flexDirection: stacked ? 'column' : 'row', gap: space[4] }}>
       {(['Letter','A4'] as Paper[]).map(p => <Pressable key={p} accessibilityRole="radio" aria-checked={paper === p} aria-disabled={busy} disabled={busy} onPress={() => setPaper(p)} style={{ minHeight:48, flexDirection:'row', alignItems:'center', gap: space[2] }}>
         <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: paper === p ? 7 : 1.5, borderColor: paper === p ? color.blue : color.midnightMuted, backgroundColor: color.ivoryRaised }} />
         <Text style={type.button}>{p}</Text></Pressable>)}
     </View>
     {Platform.OS === 'web' ? <Text style={type.sub}>Your browser opens printing. Choose Save as PDF to keep a file, and match the paper size above.</Text> : null}
     {error ? <Text accessibilityRole="alert" style={{color:color.redPen}}>{error}</Text> : null}
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { void send(); }} style={{ minHeight:48, alignItems:'center', justifyContent:'center', backgroundColor:color.blue, opacity:busy ? 0.5 : 1 }}><Text style={[type.button,{color:color.onBlue}]}>{busy ? 'Preparing your copy…' : 'Print or send ›'}</Text></Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel={busy ? 'Preparing your copy…' : 'Print or send ›'} accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { void send(); }} style={{ minHeight:48, alignItems:'center', justifyContent:'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor:color.blue, opacity:busy ? 0.5 : 1 }}><Text style={[type.button,{color:color.onBlue, textAlign:'center'}]}>{keepArrow(busy ? 'Preparing your copy…' : 'Print or send ›')}</Text></Pressable>
   </PlannedScreen>;
 }
