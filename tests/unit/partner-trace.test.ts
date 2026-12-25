@@ -75,7 +75,7 @@ beforeEach(() => {
   global.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     const { hostname, pathname, search } = new URL(url);
-    if (hostname === 'boss.test') {
+    if (hostname === 'boss.test' || hostname === 'boss.sequoiataylor.com') {
       boss.push({ url, body: JSON.parse(String(init?.body)), auth: String((init?.headers as Record<string, string>).authorization) });
       return bossAnswer();
     }
