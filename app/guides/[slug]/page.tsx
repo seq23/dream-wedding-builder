@@ -15,6 +15,8 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { questionHeading } from '@/lib/question-heading';
 import { SiteLink } from '@/components/SiteLink';
+import { AffiliatePicks } from '@/components/AffiliatePicks';
+import partnerConfig from '@/data/affiliates/partners.json';
 
 export function generateStaticParams(){ return shippingPages.map((page) => ({ slug: page.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; return guideMetadata(slug); }
@@ -63,6 +65,7 @@ export default async function Guide({ params }: { params: Promise<{ slug: string
       {product && <p><SiteLink href={hrefFrom(host, `${product.route}?page_kind=guide&slug=${page.slug}`)} data-testid="guide-pdf-link">Review {product.name} — ${product.price}</SiteLink></p>}
       {boost && <div data-testid="guide-product-path"><SiteLink href={hrefFrom(host, strengthening.product_path.bundle.route)} data-testid="guide-bundle-link">All four tools — ${bundle?.price}</SiteLink><p><SiteLink href={moneyHref} data-testid="guide-money-link">{strengthening.money_page.link_label}</SiteLink></p></div>}
     </aside>
+    {partnerConfig.guide_links_on && <AffiliatePicks placement="guide-pages" heading="Your registry, when you get there" />}
     {!boundaryInBody && <footer data-testid="guide-boundary" className="text-sm leading-7">{page.verification_boundary}</footer>}
     {shape ? <BudgetEvidence slug={page.slug} /> : <EditorialEvidence slug={page.slug} />}
     <JsonLd data={[article, faq]} />
