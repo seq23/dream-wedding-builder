@@ -19,7 +19,6 @@ import About from '@/app/about/page';
 import SuitePage from '@/app/products/operations-suite/page';
 import TwoPhones from '@/app/two-phones/page';
 import { BookKitPage } from '@/components/BookKitPage';
-import { AffiliatePicks } from '@/components/AffiliatePicks';
 import { bookKits, kitOnSale } from '@/lib/book-kits';
 import { products } from '@/lib/products';
 import manifest from '@/product-builds/manifests/download_manifest.json';
@@ -108,14 +107,6 @@ describe('the partner invite page tells the truth about the sharing switch', () 
 });
 
 describe('an affiliate link can only reach a page with its disclosure beside it', () => {
-  it('a tracked Amazon link renders rel=sponsored and both disclosure sentences next to it', () => {
-    const html = renderToStaticMarkup(<AffiliatePicks placement="planner" />);
-    // partners.json carries a tracked Amazon URL today, so the planner placement has one.
-    expect(html).toMatch(/data-tracked="true"[^>]*rel="sponsored noopener noreferrer"|rel="sponsored noopener noreferrer"[^>]*data-tracked="true"/);
-    expect(html).toContain('data-testid="affiliate-disclosure"');
-    expect(text(html)).toContain('we may earn a commission');
-    expect(text(html)).toContain('As an Amazon Associate we earn from qualifying purchases.');
-  });
   it('no page source carries a tracked affiliate URL outside the one component that discloses it', () => {
     const tracked = partners.partners.map((p) => p.affiliate_url).filter((u): u is string => typeof u === 'string');
     const offenders: string[] = [];

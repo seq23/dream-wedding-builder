@@ -1,5 +1,6 @@
 {
-  "_comment": "The ONE config for affiliate links. Each partner links to plain_url until affiliate_url is filled in. To turn a partner on, paste the tracked link from the network into affiliate_url; every placement picks it up and gains rel=sponsored plus the disclosure line. lib/affiliates.ts reads this file; lib/__tests__/affiliates.test.ts pins its shape.",
+  "_comment": "The ONE config for affiliate links. Each partner links to plain_url until affiliate_url is filled in. To turn a partner on, paste the tracked link from the network into affiliate_url; every placement picks it up and gains rel=sponsored plus the disclosure line. Guide pages show the guide-pages placement only while guide_links_on is true AND the Boss OS switch is on (/api/posting-switch). lib/affiliates.ts reads this file; lib/__tests__/affiliates.test.ts pins its shape.",
+  "guide_links_on": false,
   "partners": [
     {
       "id": "zola",
@@ -26,13 +27,14 @@
       "name": "Amazon Wedding Registry",
       "category": "registry",
       "label": "Create an Amazon wedding registry",
-      "blurb": "Universal registry with a free welcome box and completion discount.",
+      "blurb": "Amazon’s wedding registry, with a completion discount for couples who qualify.",
       "plain_url": "https://www.amazon.com/wedding",
       "affiliate_url": "https://www.amazon.com/wedding?tag=seq23-20",
       "signup_url": "https://affiliate-program.amazon.com/"
     }
   ],
   "placements": {
+    "guide-pages": ["amazon-registry"],
     "guide-default": ["zola", "amazon-registry", "minted"],
     "planner": ["zola", "minted", "amazon-registry"],
     "guest-list": ["minted", "zola", "amazon-registry"],
