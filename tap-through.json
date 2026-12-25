@@ -112,6 +112,23 @@
       ]
     },
     {
+      "name": "sharing-off",
+      "start": "/welcome",
+      "steps": [
+        {
+          "tap": "Preview only: open a sample plan ›",
+          "then": "/ of [0-9]+ tasks done/"
+        },
+        {
+          "goto": "/more/sharing"
+        },
+        {
+          "see": "Delete my plan from this phone",
+          "id": "sharing-lands-on-more"
+        }
+      ]
+    },
+    {
       "name": "settings-and-delete",
       "start": "/welcome",
       "steps": [
@@ -154,17 +171,17 @@
   ],
   "promises": [
     {
-      "text": "Payments and the final-payment schedule",
+      "text": "Every payment with its due date, and the total still owed",
       "on": "paywall:plans",
       "built": "paid-screens:payments"
     },
     {
-      "text": "Your wedding-week sheet, with who to call",
+      "text": "Your wedding-week sheet: who to call and the payment envelopes",
       "on": "paywall:plans",
       "built": "paid-screens:wedding-week"
     },
     {
-      "text": "The printable hand-over packet with payments and contacts",
+      "text": "A printable hand-over packet, with payments and contacts for whoever helps",
       "on": "paywall:plans",
       "built": "paid-screens:packet"
     },
@@ -174,7 +191,7 @@
       "built": "paid-screens:traditions"
     },
     {
-      "text": "Reminders for your dated tasks",
+      "text": "A 9:00 reminder the morning each set of tasks begins",
       "on": "paywall:plans",
       "built": "paid-screens:reminders"
     }
