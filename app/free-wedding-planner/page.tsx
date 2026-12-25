@@ -7,6 +7,7 @@ import { TrendCard } from '@/components/TrendCard';
 import { trends } from '@/data/trends';
 import { disclaimers } from '@/data/disclaimers';
 import { money } from '@/lib/format';
+import { PARENT_HOST, hrefFrom } from '@/lib/site-config';
 import {
   budgetModes,
   budgetReality,
@@ -31,6 +32,7 @@ import { applySeed, planPatchFromSeed, seedFieldLabels } from '@/lib/planner-see
 import { loadSavedPlan, savePlan } from '@/lib/saved-plan';
 import { plainDate } from '@/lib/dated-plan';
 import { DatedPlanView } from '@/components/DatedPlanView';
+import { FreePlannerFacts } from '@/components/FreePlannerFacts';
 import { DateInput } from '@/components/DateInput';
 import { FullPlanCard } from '@/components/FullPlanCard';
 import { AiDraftLabel } from '@/components/AiDraftCard';
@@ -374,7 +376,7 @@ function BuildPage() {
 
     {/* Every paid file is reachable from here, each saying plainly what it is. */}
     <section className="rounded-[12px] border border-charcoal/10 bg-white p-5" data-testid="planner-working-files"><h2 className="font-serif text-3xl">When the plan stops changing</h2><p className="mt-2 text-sm leading-6 text-charcoal/70">Files you can edit and hand to other people. All optional: this planner is free and stays free.</p>
-      <div className="mt-4 grid gap-3">{workingFiles.map(file => <SiteA key={file.id} data-testid={`planner-product-${file.id}`} href={file.route} className="rounded-2xl border border-charcoal/10 bg-ivory p-4 transition hover:bg-linen"><span className="block font-bold">{file.name} — ${file.price} ›</span><span className="mt-1 block text-sm leading-6 text-charcoal/65">{file.reason}</span></SiteA>)}</div>
+      <div className="mt-4 grid gap-3">{workingFiles.map(file => <SiteA key={file.id} data-testid={`planner-product-${file.id}`} href={hrefFrom(PARENT_HOST, file.route)} className="rounded-2xl border border-charcoal/10 bg-ivory p-4 transition hover:bg-linen"><span className="block font-bold">{file.name} — ${file.price} ›</span><span className="mt-1 block text-sm leading-6 text-charcoal/65">{file.reason}</span></SiteA>)}</div>
       <Link href="/shop" className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4">Compare the four wedding planning tools and prices ›</Link>
     </section>
 
@@ -382,6 +384,8 @@ function BuildPage() {
 
     <p data-testid="planner-disclaimer" className="text-xs leading-5 text-midnight-muted">{disclaimers.cost} Venue types and ideas here are examples to ask about; no live prices or availability are shown. {disclaimers.professional}</p>
     </div>
+
+    <FreePlannerFacts />
 
     {/* Below the planner and its small print: it competed with step 1 on the first phone screen (review of 349). */}
     <PromoCodeLinks />

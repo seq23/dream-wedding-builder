@@ -48,7 +48,7 @@ const PANEL: Record<string, { h1: string; first: string }> = {
   'appy-couple-promo-code': { h1: 'Your wedding plan is $0 here. Appy Couple is $99 a year.', first: 'Free, no account, no email. Appy Couple publishes no code we could find.' },
   'planning-wedding-promo-code': { h1: 'Full plan $9.99 once. planning.wedding premium: $29.', first: 'Free, no account, no email. planning.wedding publishes no code we could find.' },
   'weddingwire-promo-code': { h1: 'WeddingWire’s app lists 5 kinds of data used to track you. Ours lists 0.', first: 'Your dated plan is $0: no code, no account, no email.' },
-  'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'A free alternative that starts with no account. The Knot’s app is free too.' }
+  'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'Your dated wedding plan, free with no account; an optional full plan is $9.99 once. Need RSVPs or a website too? See which to pick below.' }
 };
 
 describe('promo-code pages', () => {
@@ -120,13 +120,13 @@ describe('promo-code pages', () => {
   });
 
   it('a rival claim with no https source, or an unreadable or future date, fails', () => {
-    const day = Date.UTC(2026, 11, 24);
+    const day = Date.UTC(2026, 11, 25);
     expect(brokenRivalClaims(day)).toEqual([]);
     expect(brokenRivalClaims(Date.now())).toEqual([]);
     expect(Number.isNaN(readDateMs('last week'))).toBe(true);
     const zola = promoCodePages[1];
     const fact = (change: object) => [{ ...zola, rivalFacts: [{ ...zola.rivalFacts[0], ...change }] }];
-    for (const change of [{ read: 'last week' }, { read: '25 Dec 2026' }, { sourceUrl: '' }, { sourceUrl: 'http://zola.com' }, { sourceUrl: undefined }]) {
+    for (const change of [{ read: 'last week' }, { read: '26 Dec 2026' }, { sourceUrl: '' }, { sourceUrl: 'http://zola.com' }, { sourceUrl: undefined }]) {
       expect(brokenRivalClaims(day, fact(change)), JSON.stringify(change)).toHaveLength(1);
     }
     const search = { ...zola, rivalFacts: [], codeSearch: { read: 'last week', looked: [] } };
@@ -280,7 +280,7 @@ describe('promo-code pages', () => {
     expect(markup).not.toContain('data-testid="promo-looked"');
     const block = markup.match(/<section[^>]*data-testid="promo-compare"[\s\S]*?<\/section>/)![0];
     expect(block).toContain('href="https://apps.apple.com/us/app/id457941553"');
-    expect(text(block)).toContain('read 23 Dec 2026');
+    expect(text(block)).toContain('read 25 Dec 2026');
     const rows = [...block.matchAll(/<tr[^>]*><th scope="row"[^>]*>([\s\S]*?)<\/th><td[^>]*>([\s\S]*?)<\/td><td[^>]*>([\s\S]*?)<\/td><\/tr>/g)].map((m) => m.slice(1).map((cell) => text(cell).trim()));
     const ours = Object.fromEntries(rows.map(([what, , mine]) => [what, mine]));
     // What our app does not do is said, in the same table as what theirs does.
@@ -356,10 +356,42 @@ describe('promo-code pages', () => {
     expect(text(html('the-knot-alternative'))).toContain('The column for The Knot is from');
   });
 
+  it('The Knot alternative dates and links Zola, Joy and WeddingWire, and says which to pick', () => {
+    const markup = html('the-knot-alternative');
+    const block = (id: string) => markup.match(new RegExp(`<section[^>]*data-testid="${id}"[\\s\\S]*?</section>`))![0];
+    const rows = [...block('promo-others').matchAll(/<tr[^>]*data-testid="promo-other-row"[\s\S]*?<\/tr>/g)].map((m) => m[0]);
+    expect(rows.map((row) => text(row).trim().split(' ')[0])).toEqual(['Zola', 'Joy', 'WeddingWire']);
+    for (const row of rows) {
+      expect(row).toContain('href="https://');
+      expect(text(row)).toContain('Read 25 Dec 2026');
+    }
+    // Each want gets one pick, rivals included; what our planner does not keep is said beside the guest-list steps.
+    const pick = text(block('promo-pick'));
+    for (const words of ['Joy or Zola', 'WeddingWire', 'Keep it for the list', 'Dream Wedding', 'spreadsheet']) expect(pick).toContain(words);
+    const move = block('promo-guest-move');
+    expect((move.match(/href="https:\/\//g) ?? []).length).toBe(2);
+    expect(text(move)).toContain('count the names before you change or close anything');
+    expect(text(move)).toContain('planner keeps a guest count only');
+  });
+
+  it('a new tool row or guest-list step with no https source or a future date fails', () => {
+    const day = Date.UTC(2026, 11, 25);
+    const knot = promoCodePages.find((p) => p.slug === 'the-knot-alternative')!;
+    const [tool] = knot.others!;
+    const [step] = knot.guestMove!.facts;
+    const bare = { ...knot, rivalFacts: [], comparison: undefined };
+    for (const change of [{ sources: [] }, { sources: [{ label: 'x', url: 'http://zola.com' }] }, { read: '26 Dec 2026' }]) {
+      expect(brokenRivalClaims(day, [{ ...bare, guestMove: undefined, others: [{ ...tool, ...change }] }]).length, JSON.stringify(change)).toBeGreaterThan(0);
+    }
+    for (const change of [{ sourceUrl: '' }, { read: '26 Dec 2026' }]) {
+      expect(brokenRivalClaims(day, [{ ...bare, others: undefined, guestMove: { before: '', after: '', facts: [{ ...step, ...change }] } }]), JSON.stringify(change)).toHaveLength(1);
+    }
+  });
+
   it('the Updated date is never older than the newest read a page quotes', () => {
     const paths = (ledger as { paths: Record<string, { lastmod: string }> }).paths;
     for (const page of promoCodePages) {
-      const reads = [...page.rivalFacts.map((f) => f.read), ...(page.comparison ? [page.comparison.read] : []), ...(page.codeSearch?.looked.flatMap((r) => (r.read ? [r.read] : [])) ?? [])];
+      const reads = [...page.rivalFacts.map((f) => f.read), ...(page.comparison ? [page.comparison.read] : []), ...(page.others ?? []).map((o) => o.read), ...(page.guestMove?.facts.map((f) => f.read) ?? []), ...(page.codeSearch?.looked.flatMap((r) => (r.read ? [r.read] : [])) ?? [])];
       const newestRead = new Date(Math.max(...reads.map((r) => readDateMs(r)!))).toISOString().slice(0, 10);
       expect(paths[`/${page.slug}`].lastmod >= newestRead, `${page.slug}: Updated ${paths[`/${page.slug}`].lastmod}, quotes a ${newestRead} read`).toBe(true);
     }

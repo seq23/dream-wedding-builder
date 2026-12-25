@@ -88,6 +88,30 @@ export function PromoCodePage({ page }: { page: Promo }) {
       <p className="mt-3 text-sm leading-6 text-charcoal/70">The column for {page.rival} is from <a href={page.comparison.sourceUrl} rel="noopener" className="underline underline-offset-4">{page.comparison.sourceLabel}</a>, read {page.comparison.read}. Ours is our own app.</p>
     </section>}
 
+    {page.others && <section className="rounded-[12px] bg-white p-4 md:p-8" data-testid="promo-others">
+      <h2 className="font-serif text-2xl md:text-3xl">{page.others.map((tool) => tool.name).join(', ')}: what each one has</h2>
+      <table className="mt-3 w-full table-fixed border-collapse text-left text-sm leading-6 text-charcoal/80">
+        <thead><tr><th scope="col" className="w-[44%] py-2 pr-2 align-bottom md:w-2/5">Tool and price</th><th scope="col" className="py-2 align-bottom">What it has</th></tr></thead>
+        <tbody>{page.others.map((tool) => <tr key={tool.name} className="border-t border-charcoal/15 align-top" data-testid="promo-other-row">
+          <th scope="row" className="break-words py-2 pr-2 font-normal"><span className="block font-bold">{tool.name}</span>{tool.price}</th>
+          <td className="break-words py-2">{tool.has}<span className="mt-1 block text-xs text-charcoal/65">Read {tool.read}: {tool.sources.map((source, i) => <span key={source.url}>{i > 0 && ', '}<a href={source.url} rel="noopener" className="underline underline-offset-4">{source.label}</a></span>)}</span></td>
+        </tr>)}</tbody>
+      </table>
+    </section>}
+
+    {page.pick && <section className="rounded-[12px] bg-linen p-6 md:p-8" data-testid="promo-pick">
+      <h2 className="font-serif text-2xl md:text-3xl">Which to pick</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">{page.pick.map((line) => <li key={line.want}><b>{line.want}:</b> {line.choose}</li>)}</ul>
+      <p className="mt-3 text-sm leading-6 text-charcoal/70">We are not affiliated with any of the companies named on this page.</p>
+    </section>}
+
+    {page.guestMove && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-guest-move">
+      <h2 className="font-serif text-2xl md:text-3xl">Moving your guest list from {page.rival}</h2>
+      <p className="mt-3 text-base leading-7 text-charcoal/80">{page.guestMove.before}</p>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">{page.guestMove.facts.map((fact) => <li key={fact.text} className="break-words">{fact.text} <span className="text-sm text-charcoal/65">(<a href={fact.sourceUrl} rel="noopener" className="underline underline-offset-4">{fact.sourceLabel}</a>, read {fact.read})</span></li>)}</ul>
+      <p className="mt-3 text-base leading-7 text-charcoal/80">{page.guestMove.after}</p>
+    </section>}
+
     {page.codeSearch && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-looked">
       <h2 className="font-serif text-2xl md:text-3xl">Where we looked for a code</h2>
       <p className="mt-3 text-sm leading-6 text-charcoal/70">Read {page.codeSearch.read}{page.codeSearch.looked.some((place) => place.read) ? ', unless a line names another day' : ''}. A code can appear or end after that day.</p>
