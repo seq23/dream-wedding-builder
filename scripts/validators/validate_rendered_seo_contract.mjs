@@ -60,6 +60,7 @@ import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { decodeEntities, jsonLdBlocks, loadsClarity, visibleText as visibleTextOf } from '../lib/safe-parse.mjs';
 import { DESC_MAX, DESC_MIN, TITLE_MAX, TITLE_MIN, belowFloor, floorOf } from '../../lib/length-floor.mjs';
+import { ASK_HOST, askTally, checkAsk } from './app_ask_contract.mjs';
 
 const ROOT = process.cwd();
 const ownership = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seo/route_ownership.json'), 'utf8'));
@@ -188,6 +189,8 @@ const pricedOffers = new Map(); // host -> the page that carried one
 const byTitle = new Map();
 const byDesc = new Map();
 const linkSources = new Map(); // "host path?query" -> Set(source)
+const askExcluded = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/app_ask.json'), 'utf8')).excluded;
+const asks = askTally();
 
 try {
   for (const host of HOSTS) {
@@ -202,6 +205,12 @@ try {
       const where = `${host}${pathname}`;
       if (response.status !== 200) { fail(`${where}: in the sitemap but responds ${response.status}`); continue; }
       const html = await response.text();
+      if (host === ASK_HOST) {
+        const ask = checkAsk(pathname, html, askExcluded);
+        asks.add(pathname, ask.facts, askExcluded);
+        for (const message of ask.failures) fail(`${where}: ${message}`);
+        for (const message of ask.notes) note(`${where}: ${message}`);
+      }
 
       const title = decode(html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '');
       const desc = metaContent(html, 'name', 'description');
@@ -340,6 +349,8 @@ try {
   shutdown();
 }
 
+if (asks.failure()) fail(asks.failure());
+console.log(asks.summary());
 if (pagesExamined === 0) fail('examined 0 pages across all hosts - a run that crawled nothing has not passed');
 if (schemaChecks === 0) fail('read JSON-LD on 0 pages - the structured-data rules examined nothing');
 // A build that renders no conversion form has not exercised rule 6 - and could not,

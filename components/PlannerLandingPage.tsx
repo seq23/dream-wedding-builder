@@ -16,6 +16,7 @@ import { questionHeading } from '@/lib/question-heading';
 import { TraditionLinks } from '@/components/TraditionLinks';
 import { PromoCodeLinks } from '@/components/PromoCodeLinks';
 import { SiteA, SiteLink } from '@/components/SiteLink';
+import { AppAsk, AppStoreLinks } from '@/components/AppAsk';
 
 // One renderer, six hand-written records. The records carry genuinely different
 // content - different questions, different answers, different tables - so this is
@@ -74,6 +75,8 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
       {landing.directAnswer.map((paragraph) => <p key={paragraph} className="mt-4 text-lg leading-8 text-charcoal/75">{paragraph}</p>)}
     </section>
 
+    <AppAsk host={landing.host} path={`/${landing.slug}`} place="top" seed={landing.seed} />
+
     {children}
 
     {landing.steps && <section className="rounded-[12px] bg-white p-7 md:p-9" data-testid="landing-steps">
@@ -113,6 +116,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
       <ul className="mt-5 grid gap-3">{landing.plannerAdds.map((item) => <li key={item} className="rounded-2xl bg-linen p-4 leading-7">{item}</li>)}</ul>
       {landing.categoryContrast && <p className="mt-5 border-l-4 border-charcoal/25 pl-4 leading-7 text-charcoal/70" data-testid="landing-category-contrast">{landing.categoryContrast} <SiteLink href={hrefFrom(landing.host, '/methodology')} className="font-bold underline underline-offset-4">How constraint-first planning differs</SiteLink></p>}
       <SiteLink href={shape ? `${href}&page_kind=landing&slug=${landing.slug}` : href} data-testid="landing-planner-link" className="mt-7 inline-flex rounded-2xl bg-charcoal px-6 py-4 font-bold text-linen">{landing.ctaLabel}</SiteLink>
+      <AppStoreLinks place="end" className="mt-4" />
       <p className="mt-3 text-xs leading-6 text-midnight-muted">Opens with this page&rsquo;s constraint already entered. If you have used the planner before, your saved answers win — a link can never overwrite work you have already done.</p>
     </section>
     {!shape && <PlannerCta label={landing.ctaLabel} seed={landing.seed} />}

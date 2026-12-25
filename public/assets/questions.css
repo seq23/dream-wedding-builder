@@ -26,3 +26,12 @@ th { background: var(--ivory); font-weight: 700; }
 .button { display: inline-block; background: var(--charcoal); color: var(--linen); text-decoration: none; font-weight: 700; padding: 1rem 1.5rem; border-radius: 1rem; }
 .site-footer { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; font-size: .875rem; color: rgba(39,35,31,.7); }
 @media (min-width: 768px) { .search-loop-page { padding: 3rem; } h1 { font-size: 3rem; } }
+/* The page's ask (scripts/seo/add_question_asks.mjs; same look as components/AppAsk.tsx). */
+.app-ask { border: 1.5px solid rgba(39,35,31,.2); background: #E8ECFC; border-radius: 12px; padding: 1.25rem; margin: 1.5rem 0; }
+.app-ask-line { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; line-height: 1.3; margin: 0; }
+.app-ask-actions { display: flex; flex-direction: column; gap: .75rem; margin: 1rem 0 .75rem; }
+.app-ask .button { background: #2747D9; color: #fff; text-align: center; }
+.app-ask-store { display: inline-block; border: 1.5px solid var(--charcoal); background: #fff; border-radius: 1rem; padding: .85rem 1.25rem; font-weight: 700; text-align: center; text-decoration: none; }
+.app-ask-terms { font-size: .875rem; line-height: 1.5; margin: 0; color: rgba(39,35,31,.75); }
+@media (min-width: 640px) { .app-ask-actions { flex-direction: row; flex-wrap: wrap; } }
+@media print { .app-ask { display: none; } }

@@ -10,6 +10,7 @@ import { plannerHref } from '@/lib/planner-seed';
 import { plannerLandings } from '@/data/planner-landings';
 import { budgetReality, emptyPlan } from '@/data/planning';
 import { SiteA } from '@/components/SiteLink';
+import { AppAsk } from '@/components/AppAsk';
 
 // "Constraint-first" has been sitting in the planner UI as a throwaway badge
 // since the tool shipped. This page claims it: a named method with a stated
@@ -98,6 +99,8 @@ export default function Methodology() {
       <p className="mt-6 max-w-4xl text-xl leading-9 text-charcoal/70">{DEFINITION}</p>
     </header>
 
+    <AppAsk host={PARENT_HOST} path="/methodology" place="top" />
+
     {/* Stated as a contrast with a category, never with a named competitor. The
         category claim is defensible and quotable; "better than <brand>" is
         neither, and it would not survive being quoted back at us. */}
@@ -159,5 +162,6 @@ export default function Methodology() {
     <PageByline path="/methodology" />
     <JsonLd data={[definedTerm, howTo, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) }]} />
     <JsonLd data={bylineWebPageNode(PARENT_HOST, '/methodology')} />
+    <AppAsk host={PARENT_HOST} path="/methodology" place="end" />
   </article>;
 }

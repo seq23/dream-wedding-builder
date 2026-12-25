@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { PlannerCta } from '@/components/PlannerCta';
 import { plannerHref } from '@/lib/planner-seed';
 import { readinessBands, readinessChecks, READINESS_CHECK_COUNT, READINESS_POINTS_PER_CHECK } from '@/lib/readiness';
+import { AppAsk } from '@/components/AppAsk';
 
 // The rubric is rendered FROM lib/readiness.ts, not restated alongside it.
 // A published rubric and a shipped scorer that are maintained separately will
@@ -71,6 +72,8 @@ export default function ReadinessScore() {
       <p className="mt-6 max-w-4xl text-xl leading-9 text-charcoal/70">{DEFINITION}</p>
     </header>
 
+    <AppAsk host={PARENT_HOST} path="/readiness-score" place="top" />
+
     <section className="rounded-[12px] bg-linen p-7 md:p-9">
       <h2 className="font-serif text-4xl">How it is calculated</h2>
       <p className="mt-4 text-base leading-7 text-charcoal/70">Count the answered inputs, divide by {READINESS_CHECK_COUNT}, multiply by 100, round to the nearest whole number. There is no other term in the formula. Every input carries the same weight — about {Math.round(READINESS_POINTS_PER_CHECK)} points — because weighting them would mean asserting that one input matters more for every couple, and that is exactly the assertion <Link href="/methodology" className="font-bold underline underline-offset-4">constraint-first planning</Link> refuses to make.</p>
@@ -131,5 +134,6 @@ export default function ReadinessScore() {
 
     <footer className="rounded-[12px] border border-charcoal/10 bg-white p-6 text-sm leading-6 text-midnight-muted">This page lists the same checks the planner uses, so what you read here is what the planner counts. Figures elsewhere on this site are planning benchmarks, not quotes; verify before booking or purchasing.</footer>
     <JsonLd data={[definedTerm, faq]} />
+    <AppAsk host={PARENT_HOST} path="/readiness-score" place="end" />
   </article>;
 }

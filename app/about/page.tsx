@@ -8,6 +8,7 @@ import { products, suite, supportEmail } from '@/lib/products';
 import { LEGAL_CONTACT, LEGAL_ENTITY_FIRST_MENTION } from '@/lib/legal-entity';
 import { bookKits, kitOnSale } from '@/lib/book-kits';
 import { SiteA, SiteLink } from '@/components/SiteLink';
+import { AppAsk } from '@/components/AppAsk';
 
 // Why this page exists: the Search Readiness audit (item c6, 2026-10-25) found no
 // /about on any of the four hosts. An engine deciding whether to cite a page weighs
@@ -39,6 +40,8 @@ export default function About() {
       <h1 className="mt-4 font-serif text-5xl leading-tight md:text-7xl">About Dream Wedding</h1>
       <p className="mt-6 max-w-3xl text-xl leading-9 text-charcoal/70">Dream Wedding publishes wedding planning guides and sells {products.length} editable planning files. It is an independent digital publisher: it takes no vendor commissions for placement, it does not broker introductions to venues or suppliers, and nothing on these sites is a paid listing. It is made by {LEGAL_ENTITY_FIRST_MENTION}.</p>
     </header>
+
+    <AppAsk host={PARENT_HOST} path="/about" place="top" />
 
     <section className="rounded-[12px] bg-linen p-7 md:p-9">
       <h2 className="font-serif text-4xl">What we publish, and where</h2>
@@ -85,5 +88,6 @@ export default function About() {
 
     <footer className="rounded-[12px] border border-charcoal/10 bg-white p-6 text-sm leading-6 text-midnight-muted">Educational planning guidance only. Verify venue rules, contracts, prices, timing, capacities, accessibility and dietary information, legal requirements, and vendor instructions with the appropriate source.</footer>
     <JsonLd data={aboutPage} />
+    <AppAsk host={PARENT_HOST} path="/about" place="end" />
   </article>;
 }
