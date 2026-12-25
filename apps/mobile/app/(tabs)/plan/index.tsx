@@ -6,7 +6,8 @@ import { boundedRead } from '../../../src/boundedRead';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { WindowTabs } from '../../../src/WindowTabs';
 import { router, useFocusEffect } from 'expo-router';
 import { PLAN_WINDOWS, buildDatedPlan, localToday, plainDate } from '@core/dated-plan';
 import { taskKey, emptyProgress, toggleDone, type PlanProgress } from '@core/plan-progress';
@@ -24,7 +25,8 @@ import { partOfFullPlan } from '../../../src/build';
 import { useFullPlanPrice } from '../../../src/useFullPlanPrice';
 import { hasFullPlan, reminderChoice, syncReminders } from '../../../src/localReminders';
 import { shouldOffer } from '../../../src/reminders';
-import { color, space, type } from '../../../src/theme';
+import { color, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 import { isPick, journeyStore, type SavedJourney } from '../../../src/journey';
 import { phoneMetrics } from '../../../src/phoneMetrics';
 const AFTER_KEY = 'dw.after-wedding.kept.v1';
@@ -125,7 +127,7 @@ export default function Plan() {
       {!shared ? <Pressable accessibilityRole="button" accessibilityLabel={journey?.read ? `Your wedding: ${journey.read.headline}` : 'Describe your wedding'} onPress={() => router.push('/feel')}
         style={{ gap: 4, padding: space[3], borderRadius: 10, borderWidth: 1, borderColor: color.rule, backgroundColor: color.ivoryRaised }}>
         <Text style={type.label}>Your wedding</Text>
-        <Text style={[type.title, { fontSize: 22, lineHeight: 26 }]}>{journey?.read ? journey.read.headline : 'What should your wedding feel like?'}</Text>
+        <Text style={[type.title, { fontSize: 22, lineHeight: 26 }]} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{journey?.read ? journey.read.headline : 'What should your wedding feel like?'}</Text>
         <Text style={[type.button, { color: color.blue }]}>{journey?.read ? `${journey.picks.length ? `${journey.picks.length} kept · ` : ''}Your wedding ›` : 'Describe my wedding ›'}</Text>
       </Pressable> : null}
       <Text style={type.body}>{plan.headline}</Text>
@@ -142,9 +144,9 @@ export default function Plan() {
       {blocks.startHere.length ? <View><Text accessibilityRole="header" style={type.section}>Start here · {blocks.startHere.length}</Text><Text style={type.sub}>These came before you began. Do the ones that still apply to you.</Text>
         {choosing ? <>
           {blocks.startHere.map(pick)}
-          <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || !choosing.length }} disabled={saving || !choosing.length} onPress={() => { void markDone(choosing); }}
-            style={{ minHeight: 48, marginTop: space[2], justifyContent: 'center', alignItems: 'center', borderRadius: 10, backgroundColor: color.blue, opacity: choosing.length ? 1 : 0.5 }}>
-            <Text style={[type.button, { color: color.onBlue }]}>{choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done'}</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done'} accessibilityState={{ disabled: saving || !choosing.length }} disabled={saving || !choosing.length} onPress={() => { void markDone(choosing); }}
+            style={{ minHeight: 48, marginTop: space[2], justifyContent: 'center', alignItems: 'center', paddingHorizontal: space[4], paddingVertical: space[2], borderRadius: 10, backgroundColor: color.blue, opacity: choosing.length ? 1 : 0.5 }}>
+            <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{keepArrow(choosing.length ? `Mark ${choosing.length} as done ›` : 'Tick the ones you have done')}</Text>
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => setChoosing(null)} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>Cancel</Text></Pressable>
         </> : <>
@@ -155,9 +157,7 @@ export default function Plan() {
       </View> : null}
       {blocks.catchUp.length ? <View><Text accessibilityRole="header" style={type.section}>Catch up · {blocks.catchUp.length}</Text>{blocks.catchUp.map(r => row(r, true))}</View> : null}
       {blocks.next.length ? <View><Text accessibilityRole="header" style={type.section}>{plan.state === 'today' ? 'Today' : 'Do these next'} · {blocks.next.length}</Text>{blocks.next.map(r => row(r))}{overview.nextStartsOn ? <Text style={type.sub}>The next set starts {plainDate(overview.nextStartsOn)}.</Text> : null}</View> : null}
-      <ScrollView horizontal accessibilityRole="tablist" contentContainerStyle={{ gap: space[2] }}>
-        {(shared ? shared.list.windows : PLAN_WINDOWS).map(w => <Pressable key={w.id} accessibilityRole="tab" aria-selected={windowId === w.id} onPress={() => setWindow(w.id)} style={{ minHeight: 48, padding: space[3], backgroundColor: windowId === w.id ? color.blueSoft : color.coralSoft }}><Text style={type.button}>{w.label}</Text></Pressable>)}
-      </ScrollView>
+      <WindowTabs windows={shared ? shared.list.windows : PLAN_WINDOWS} selected={windowId} onSelect={setWindow} />
       {plan.windows.filter(w => w.id === windowId).map(w => <Text key={w.id} style={type.sub}>{plainDate(w.startsOn)} – {plainDate(w.endsOn)}</Text>)}
       {windowRows(rows, blocks, windowId).map(r => row(r))}
       {(!shared ? lockedPlanRows(date, windowId, today) : []).map(r => <Pressable key={r.text} accessibilityRole="button" onPress={() => router.push(r.href)} style={{ minHeight: 64, paddingVertical: space[2], borderBottomWidth: 1, borderColor: color.rule }}>

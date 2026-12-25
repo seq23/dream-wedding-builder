@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { Script } from 'node:vm';
 import ts from 'typescript';
 import * as journey from '../src/journey';
+import { keepArrow } from '../src/arrow';
 import * as welcomeStart from '../src/welcomeStart';
 import * as firstScreen from '../src/firstScreen';
 import * as datedPlan from '@core/dated-plan';
@@ -20,7 +21,15 @@ const phone = (over: Partial<Phone> = {}): Phone => ({ mem: new Map(), planDate:
 
 const settle = () => new Promise<void>(r => setTimeout(r, 0));
 
-async function open(ph: Phone) {
+// The real stacking rule (src/stack.ts) reading a pretend phone's text size.
+function stackAt(fontScale: number) {
+  const js = ts.transpileModule(readFileSync(resolve('src/stack.ts'), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
+  const module = { exports: {} as any };
+  new Script(`(function(require,module,exports){${js}\n})`).runInThisContext()(() => ({ useWindowDimensions: () => ({ width: 320, fontScale }) }), module, module.exports);
+  return module.exports;
+}
+
+async function open(ph: Phone, fontScale = 1) {
   let slots: any[] = []; let at = 0; let dirty = false; let effects: (() => void)[] = [];
   const same = (a: unknown[], b: unknown[]) => a.length === b.length && a.every((d, i) => Object.is(d, b[i]));
   const hooks = {
@@ -48,6 +57,7 @@ async function open(ph: Phone) {
   const names = (...list: string[]) => Object.fromEntries(list.map(n => [n, n]));
   const stubs: Record<string, unknown> = {
     'react': hooks,
+    '../src/stack': stackAt(fontScale),
     'react/jsx-runtime': { jsx: element, jsxs: element, Fragment: 'Fragment' },
     'react-native': names('ActivityIndicator', 'Image', 'Pressable', 'Text', 'View'),
     'expo-router': { router: { push() {}, replace() {} } },
@@ -76,7 +86,7 @@ async function open(ph: Phone) {
     } },
     '../src/StepBar': { StepBar: 'StepBar' },
     '../src/draftReview': {},
-    '../src/theme': { color: {}, font: {}, radius: {}, space: [], type: {} },
+    '../src/theme': { color: {}, font: {}, radius: {}, space: [], type: {} }, '../src/arrow': { keepArrow },
   };
   const js = ts.transpileModule(readFileSync(resolve('app/feel.tsx'), 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
   const output = { exports: {} as any };
@@ -111,6 +121,12 @@ async function open(ph: Phone) {
   return {
     flush,
     labelled,
+    // Step 1's two choice cards and the row that holds them.
+    cards: () => {
+      const row = find('the two choices', n => n.props.accessibilityRole === 'radiogroup');
+      return { direction: row.style.flexDirection, flex: all(row.children).filter(n => n.props.accessibilityRole === 'radio').map(n => n.props.style.flex) };
+    },
+    photoRows: () => all(tree).filter(n => n.type === 'View' && all(n.props.children).some(c => c.type === 'Image') && n.props.style?.[1]?.flexDirection).map(n => [n.props.style[1].flexDirection, n.props.children[1].props.style.flex]),
     shows: (label: string) => all(tree).some(n => n.props.label === label || n.props.accessibilityLabel === label),
     picker: () => find('the date picker', n => n.type === 'WeddingDatePicker'),
     images: () => all(tree).filter(n => n.type === 'Image').map(n => n.props.source.uri as string),
@@ -244,4 +260,27 @@ test('a photo picked while the kept ones are still loading does not lose either'
   release();
   await slow.flush();
   assert.deepEqual(slow.images(), ['file:///now/1.jpg', 'file:///before/2.jpg']);
+});
+
+// On an iPhone SE at the largest text the two cards sat side by side and "don't know" broke in the
+// middle of its words (24 Dec 2026).
+test('at large text the two choices sit one above the other, each as tall as its words', async () => {
+  for (const scale of [2, 3.571]) {
+    const big = await open(phone(), scale);
+    assert.deepEqual(big.cards(), { direction: 'column', flex: [undefined, undefined] });
+  }
+  for (const scale of [1, 1.4]) {
+    const usual = await open(phone(), scale);
+    assert.deepEqual(usual.cards(), { direction: 'row', flex: [1, 1] });
+  }
+});
+
+test('at large text her photo sits above its questions', async () => {
+  for (const [scale, want] of [[2, ['column', undefined]], [1, ['row', 1]]] as const) {
+    const ph = phone({ pick: 'one' });
+    const screen = await open(ph, scale);
+    await screen.do(() => screen.labelled('I don’t know yet').onPress());
+    await screen.do(() => screen.labelled('Add a photo ›').onPress());
+    assert.deepEqual(screen.photoRows(), [want]);
+  }
 });

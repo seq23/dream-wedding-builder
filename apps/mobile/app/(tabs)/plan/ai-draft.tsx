@@ -9,7 +9,8 @@ import { savedDate } from '../../../src/savedDate';
 import { WeddingDatePicker } from '../../../src/WeddingDatePicker';
 import { CheckRow, PlannedScreen } from '../../../src/ui';
 import { ReportAnswer } from '../../../src/ReportAnswerLink';
-import { color, space, type } from '../../../src/theme';
+import { color, space, type, TITLE_MAX_SCALE } from '../../../src/theme';
+import { keepArrow } from '../../../src/arrow';
 const store = detailStore(AsyncStorage);
 // An example inside each box; the label above it stays while she types.
 const EXAMPLES = { guestCount: 'e.g. 120', locations: 'e.g. Austin, Texas', budgetTarget: 'e.g. 25,000', priorities: 'e.g. food and photos' } as const;
@@ -47,9 +48,9 @@ export default function AiDraft() {
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not save your details. Try again.'); }
     finally { setBusy(false); }
   }
-  const button = (label: string, action: () => void, disabled = false) => <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled || busy} onPress={action} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: disabled || busy ? color.midnightMuted : color.blue }]}>{label}</Text></Pressable>;
+  const button = (label: string, action: () => void, disabled = false) => <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled || busy} onPress={action} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: disabled || busy ? color.midnightMuted : color.blue }]}>{keepArrow(label)}</Text></Pressable>;
   return <PlannedScreen route="/plan/ai-draft">
-    <Text style={type.title}>{review ? 'Check your draft' : 'Guests, place and budget'}</Text>
+    <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{review ? 'Check your draft' : 'Guests, place and budget'}</Text>
     {review ? <>
       <Text style={type.sub}>{AI_DRAFT_LINE}</Text>
       <Text style={type.body}>Nothing has changed yet. Choose the details you want to keep.</Text>

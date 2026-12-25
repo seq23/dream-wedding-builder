@@ -18,6 +18,9 @@ export const font = {
 // The serif's g and y reach below these tight lines, and Android cuts them at large text. The room
 // is taken back by the margin, so nothing below moves.
 export const serifFoot = { paddingBottom: 4, marginBottom: -4 } as const;
+// The big headlines stop growing here. Past it "wedding?" is wider than a 320 point phone and its
+// question mark drops to a line of its own. Everything else keeps growing with the phone's setting.
+export const TITLE_MAX_SCALE = 2.4;
 export const type = {
   display: { fontFamily: font.serif, fontSize: 40, lineHeight: 42, ...serifFoot },
   title: { fontFamily: font.serif, fontSize: 26, lineHeight: 30, ...serifFoot },
