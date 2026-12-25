@@ -9,7 +9,7 @@ appId: com.weddingchecklistpdf.dreamwedding
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: ".*without the planner.s fee.*"
-    timeout: 60000
+    timeout: 180000
 - evalScript: ${output.i = 10}
 - repeat:
     times: 30

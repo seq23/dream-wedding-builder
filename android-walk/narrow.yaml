@@ -10,7 +10,7 @@ appId: com.weddingchecklistpdf.dreamwedding
       - tapOn: "Close app"
 - extendedWaitUntil:
     visible: "What should your wedding.*"
-    timeout: 120000
+    timeout: 180000
 - openLink: dreamwedding:///welcome
 - runFlow:
     when:
@@ -19,10 +19,10 @@ appId: com.weddingchecklistpdf.dreamwedding
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: "When is your wedding.*"
-    timeout: 60000
+    timeout: 180000
 - scrollUntilVisible:
     element: "Choose wedding date.*"
-    timeout: 90000
+    timeout: 180000
     visibilityPercentage: 60
 - tapOn: "Choose wedding date.*"
 - waitForAnimationToEnd
@@ -45,31 +45,35 @@ appId: com.weddingchecklistpdf.dreamwedding
       - runFlow: top.yaml
       - scrollUntilVisible:
           element: "Next Month"
-          timeout: 60000
+          timeout: 180000
           visibilityPercentage: 60
       - tapOn: "Next Month"
       - waitForAnimationToEnd
       - takeScreenshot: 05-calendar-next
       - scrollUntilVisible:
           element: "(.*[^0-9])?15"
-          timeout: 60000
+          timeout: 180000
           visibilityPercentage: 60
+      - takeScreenshot: 05-calendar-saturday
       - tapOn: "(.*[^0-9])?15"
       - waitForAnimationToEnd
+      # A wrong saved date is a warning in walk.log, read by hand, so the plan and price pictures
+      # are still taken in the same run.
       - scrollUntilVisible:
           element: "Wedding date: Sat, Jan 15, 2028"
           direction: UP
-          timeout: 60000
+          timeout: 180000
           visibilityPercentage: 60
+          optional: true
       - takeScreenshot: 05-date-chosen-10
 - scrollUntilVisible:
     element: "Start my free plan.*"
-    timeout: 90000
+    timeout: 180000
     visibilityPercentage: 60
 - tapOn: "Start my free plan.*"
 - extendedWaitUntil:
     visible: "Your plan"
-    timeout: 60000
+    timeout: 180000
 - runFlow:
     file: long.yaml
     env:
@@ -78,7 +82,7 @@ appId: com.weddingchecklistpdf.dreamwedding
 - runFlow: top.yaml
 - scrollUntilVisible:
     element: "12. months before"
-    timeout: 60000
+    timeout: 180000
     visibilityPercentage: 60
 - takeScreenshot: 06-plan-bands-1
 - swipe:

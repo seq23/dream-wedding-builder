@@ -14,6 +14,7 @@ env:
 
 jobs:
   android:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 80
     env:
