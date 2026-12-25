@@ -66,6 +66,30 @@ test('every filled button keeps room between its words and its sides', () => {
   assert.ok(filled >= 5, `only ${filled} filled buttons read`);
 });
 
+test('two lines of words never touch the edge of an outlined or filled button', () => {
+  // The shared button of every screen (src/ui.tsx).
+  assert.match(readFileSync('src/ui.tsx', 'utf8'), /const buttonStyle = [^;]*paddingHorizontal: space\[\d\], paddingVertical: space\[\d\]/);
+  let boxed = 0;
+  for (const file of screens) {
+    for (const t of tags(file)) {
+      const style = t.attrs.style ?? '';
+      if (t.name !== 'Pressable' || !/borderWidth|backgroundColor: [^,}]*color\.blue/.test(style)) continue;
+      boxed++;
+      // `box` (app/feel.tsx) carries its own padding all round.
+      const room = /\bpadding: |\[box\b/.test(style) || (/paddingHorizontal: /.test(style) && /paddingVertical: /.test(style));
+      assert.ok(room, `${file}: ${t.node.getText().slice(0, 80)}`);
+    }
+  }
+  assert.ok(boxed >= 10, `only ${boxed} boxed buttons read`);
+});
+
+test('the empty name box shows a short example, and the line under it says the whole name it saves', () => {
+  const box = tags('app/(tabs)/more/full-plan.tsx').find(t => t.attrs.accessibilityLabel === '"Name this wedding (optional)"')!;
+  // "Our wedding – Dec 24, 2027" was cut to "Our wedding – Dec..." at large text.
+  assert.equal(box.attrs.placeholder, '"Our wedding"');
+  assert.match(readFileSync('app/(tabs)/more/full-plan.tsx', 'utf8'), /Leave it empty and it is called “\$\{defaultName \|\| 'Our wedding'\}”/);
+});
+
 test('every row of two buttons stacks at large text', () => {
   let rows = 0;
   for (const file of screens) {

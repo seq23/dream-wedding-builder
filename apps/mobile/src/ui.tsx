@@ -47,7 +47,7 @@ function TextButton({ label, onPress }: { label: string; onPress: () => void }) 
 }
 
 const buttonStyle = (primary: boolean) => ({ minHeight: 48, borderRadius: radius.md, borderWidth: 1.5, borderColor: primary ? color.blue : color.midnight,
-  backgroundColor: primary ? color.blue : color.ivoryRaised, alignItems: 'center' as const, justifyContent: 'center' as const, paddingHorizontal: space[5] });
+  backgroundColor: primary ? color.blue : color.ivoryRaised, alignItems: 'center' as const, justifyContent: 'center' as const, paddingHorizontal: space[5], paddingVertical: space[3] });
 
 export function GoButton({ href, label, primary = false }: { href: string; label: string; primary?: boolean }) {
   return (
