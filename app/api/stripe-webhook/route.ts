@@ -10,6 +10,10 @@ import { queuePartnerSale, recordPartnerRefund, sendPartnerReports, type Partner
 
 export const dynamic = 'force-dynamic';
 
+type PaymentIntent = string | { id: string } | null | undefined;
+/** The stripe_events row that says this payment was refunded in full. */
+const refundNoteId = (paymentIntent: PaymentIntent) => `refunded:${(typeof paymentIntent === 'string' ? paymentIntent : paymentIntent?.id) || ''}`;
+
 export async function POST(req: NextRequest) {
   const raw = await req.text();
   const signature = req.headers.get('stripe-signature') || '';
@@ -22,6 +26,13 @@ export async function POST(req: NextRequest) {
     const env = await runtimeEnv();
     if (!env.DB) return NextResponse.json({ error: 'D1 binding DB is unavailable' }, { status: 503 });
     try {
+      // The paid event may not have been processed yet (Stripe retries it for days), and then there
+      // is no order to revoke. Note the full refund first: that order gets no access when it arrives.
+      const charge = event.data.object;
+      if (charge?.refunded && charge.payment_intent) {
+        await env.DB.prepare(`INSERT INTO stripe_events (event_id, event_type, processed_at) VALUES (?, 'payment.refunded', CURRENT_TIMESTAMP)
+          ON CONFLICT(event_id) DO NOTHING`).bind(refundNoteId(charge.payment_intent)).run();
+      }
       await revokeRefundedCharge(env.DB as never, event.data.object, process.env.STRIPE_SECRET_KEY || '');
       await recordPartnerRefund(env.DB, event.data.object);
       return NextResponse.json({ received: true });
@@ -75,10 +86,24 @@ export async function POST(req: NextRequest) {
       env.DB.prepare(`INSERT INTO entitlements (id, order_id, sku, product_id, customer_email, release_key)
         VALUES (?, ?, ?, ?, ?, ?)
         ON CONFLICT(order_id) DO NOTHING`)
-        .bind(entitlementId, orderId, sku, product.id, email, releaseKey)
+        .bind(entitlementId, orderId, sku, product.id, email, releaseKey),
+      // A refund that got here first. Same batch (one transaction), so this order is never open.
+      env.DB.prepare(`UPDATE orders SET payment_status='refunded', updated_at=CURRENT_TIMESTAMP
+        WHERE stripe_session_id=? AND EXISTS (SELECT 1 FROM stripe_events WHERE event_id=?)`)
+        .bind(session.id, refundNoteId((session as { payment_intent?: PaymentIntent }).payment_intent)),
+      env.DB.prepare(`UPDATE entitlements SET status='REVOKED', revoked_at=CURRENT_TIMESTAMP
+        WHERE status='ACTIVE' AND order_id IN (SELECT id FROM orders WHERE stripe_session_id=? AND payment_status='refunded')`)
+        .bind(session.id)
     ]);
 
-    const savedOrder = await (env.DB.prepare('SELECT id FROM orders WHERE stripe_session_id = ?').bind(session.id).first() as Promise<{ id: string } | null>);
+    const savedOrder = await (env.DB.prepare('SELECT id, payment_status FROM orders WHERE stripe_session_id = ?').bind(session.id).first() as Promise<{ id: string; payment_status?: string } | null>);
+    if (savedOrder!.payment_status === 'refunded') {
+      // Refunded before it could be delivered: no link, no delivery email, not counted as a sale,
+      // and no partner sale queued.
+      console.log(JSON.stringify({ event: 'PAID_EVENT_AFTER_REFUND', order_id: savedOrder!.id }));
+      await env.DB.prepare('UPDATE stripe_events SET processed_at=CURRENT_TIMESTAMP, processing_error=NULL WHERE event_id=?').bind(event.id).run();
+      return NextResponse.json({ received: true, refunded: true });
+    }
     const partnerRef = await queuePartnerSale(env.DB, session as never, savedOrder!.id);
     const savedEntitlement = await (env.DB.prepare('SELECT id FROM entitlements WHERE order_id = ?').bind(savedOrder!.id).first() as Promise<{ id: string } | null>);
     const signingSecret = process.env.DOWNLOAD_SIGNING_SECRET || env.DOWNLOAD_SIGNING_SECRET;

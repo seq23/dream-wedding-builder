@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import ownership from '@/data/seo/route_ownership.json';
-import { queue } from '@/lib/pinfeed';
+import { boards, buildPinfeed, queue, releasedVariants } from '@/lib/pinfeed';
+import { heldByPause } from '../../lib/pinqueue.mjs';
 import pageRescue from '@/data/seo/page_rescue.json';
 import budgetRescue from '@/data/seo/budget_rescue.json';
 import { searchLoopHost, searchLoopPages } from '../../lib/search-loop-pages.mjs';
@@ -107,5 +108,41 @@ describe('Pinterest topic board feeds /pinfeed/<board>.xml', () => {
     }
     expect((await call('nope.xml')).status).toBe(404);
     expect((await call(`${boards.MAIN_BOARD.slug}.xml`)).status).toBe(404);
+  });
+});
+
+describe('her pause (config.paused_from)', () => {
+  const later = new Date('2027-03-01T18:00:00Z');
+  const withPause = <T>(from: string, run: () => T): T => {
+    const before = queue.config.paused_from;
+    queue.config.paused_from = from;
+    try { return run(); } finally { queue.config.paused_from = before; }
+  };
+
+  it('releases nothing dated on or after that day, on the main feed and every board feed; earlier pins stay', () => {
+    const from = '2026-11-20';
+    const all = [...queue.variants, ...(queue.questions ?? [])];
+    const after = all.filter((v) => v.release_date && v.release_date >= from);
+    expect(after.length, 'released pins after the probe day exist, so the pause has something to hold').toBeGreaterThan(10);
+    withPause(from, () => {
+      for (const board of boards.BOARDS) {
+        const released = releasedVariants(later, board);
+        expect(released.filter((v) => v.release_date! >= from).map((v) => v.id), board.slug).toEqual([]);
+        const xml = buildPinfeed(later, board);
+        for (const v of after) expect(xml.includes(`/pin/${v.id}<`), `${board.slug} ${v.id}`).toBe(false);
+      }
+      const main = releasedVariants(later, boards.MAIN_BOARD);
+      expect(main.length).toBeGreaterThan(0);
+      expect(buildPinfeed(later, boards.MAIN_BOARD)).toContain(`/pin/${main[0]!.id}<`);
+    });
+  });
+
+  it('holds every dated pin when the value is not a date', () => {
+    withPause('23 Dec 2026', () => expect(releasedVariants(later, boards.MAIN_BOARD)).toEqual([]));
+  });
+
+  it('no committed pin carries a date on or after it, so taking the setting out releases no backlog', () => {
+    const all = [...queue.variants, ...(queue.questions ?? [])];
+    expect(all.filter((v) => heldByPause(queue.config, v.release_date)).map((v) => v.id)).toEqual([]);
   });
 });

@@ -5,8 +5,9 @@ import { hrefFrom } from '@/lib/site-config';
 // variant due by today in America/Chicago, decided at request time on the Worker.
 // scripts/pinterest/pin_queue.mjs refills and dates the queue weekly
 // (.github/workflows/pinterest-drip.yml).
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
@@ -14,7 +15,7 @@ import ownership from '@/data/seo/route_ownership.json';
 import rawQueue from '@/data/pinterest/queue.json';
 import retiredFixture from '../fixtures/pinterest/retired_pins.json';
 import { boards, buildPinfeed, pinItems } from '@/lib/pinfeed';
-import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, dueVariants, needsRefill, pageSlug, planRefill, scheduleVariants, spreadViolations, SPREAD, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
+import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, dueVariants, needsRefill, pageSlug, planRefill, questionSlots, scheduleVariants, spreadViolations, SPREAD, type PinQueue, type PinVariant } from '@/lib/pinqueue.mjs';
 import { anglesFor, derivedAngles, eligiblePaths, guideFacts, metaDescription, pageSource, questionPin } from '../../scripts/pinterest/pin_sources.mjs';
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { BRAND, LAYOUTS, LEGACY_LAYOUTS, LEGACY_PALETTES, PALETTES } from '../../scripts/pinterest/render_pin.mjs';
@@ -238,8 +239,9 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
     const at = new Date('2027-12-31T18:00:00Z');
     const probe = { ...(gated[0] as PinVariant), id: 'pending-probe-01', release_date: '2027-12-30' };
     const feeds = () => boards.BOARDS.map((board) => buildPinfeed(at, board)).join('\n');
-    const saved = { pending: queue.pending, variants: queue.variants };
+    const saved = { pending: queue.pending, variants: queue.variants, pausedFrom: queue.config.paused_from };
     try {
+      delete queue.config.paused_from; // this test is about approval, not her pause
       queue.pending = [...(queue.pending ?? []), probe];
       const xml = feeds();
       for (const v of queue.pending) expect(xml.includes(`utm_content=${v.id}`), v.id).toBe(false);
@@ -250,6 +252,7 @@ describe('pin quality gate (her call 6 Nov 2026: "approve all, make them good"; 
     } finally {
       queue.pending = saved.pending;
       queue.variants = saved.variants;
+      if (saved.pausedFrom !== undefined) queue.config.paused_from = saved.pausedFrom;
     }
     for (const v of queue.pending ?? []) expect(v.release_date, v.id).toBeNull();
   });
@@ -691,4 +694,101 @@ describe('her pause of 23 Dec 2026', () => {
     expect(all.length).toBeGreaterThan(0);
     expect(all.filter((v) => v.release_date && v.release_date >= from).map((v) => v.id)).toEqual([]);
   });
+});
+
+describe('her pause (config.paused_from) in the refill script', () => {
+  // The script also drops the pin of a question page the search engine has merged away
+  // (paused or not), so only pins of live pages can be expected to stay.
+  const liveRoutes = () => new Set(searchLoopPages(
+    JSON.parse(readFileSync('search-loop.config.json', 'utf8')),
+    JSON.parse(readFileSync('data/search-loop/pages.json', 'utf8'))
+  ).map((p) => p.route));
+  // The real script in a throwaway copy of the repo: the queue is a copy and the drawn pins
+  // are empty stand-ins, so nothing in the checkout can change.
+  function sandbox(edit: (q: PinQueue) => void) {
+    const repo = process.cwd();
+    const dir = mkdtempSync(join(tmpdir(), 'pin-pause-'));
+    const link = (from: string, skip: string[]) => {
+      mkdirSync(join(dir, from), { recursive: true });
+      for (const e of readdirSync(join(repo, from))) if (!skip.includes(e)) symlinkSync(join(repo, from, e), join(dir, from, e));
+    };
+    link('.', ['.git', 'node_modules', 'data', 'public']);
+    link('data', ['pinterest']);
+    cpSync(join(repo, 'data/pinterest'), join(dir, 'data/pinterest'), { recursive: true });
+    link('public', ['pinterest']);
+    link('public/pinterest', ['drip']);
+    mkdirSync(join(dir, 'public/pinterest/drip'));
+    for (const e of readdirSync(join(repo, 'public/pinterest/drip'))) writeFileSync(join(dir, 'public/pinterest/drip', e), '');
+    const file = join(dir, 'data/pinterest/queue.json');
+    const q = JSON.parse(readFileSync(file, 'utf8')) as PinQueue;
+    edit(q);
+    writeFileSync(file, `${JSON.stringify(q, null, 2)}\n`);
+    return {
+      run: (...args: string[]) => spawnSync('node', [join(repo, 'scripts/pinterest/pin_queue.mjs'), '--today', '2027-01-05', ...args], { cwd: dir, encoding: 'utf8' }),
+      text: () => readFileSync(file, 'utf8'),
+      read: () => JSON.parse(readFileSync(file, 'utf8')) as PinQueue,
+      drop: () => rmSync(dir, { recursive: true, force: true })
+    };
+  }
+  const slipped = (q: PinQueue) => {
+    q.config.paused_from = '2026-12-23';
+    q.variants[q.variants.length - 1]!.release_date = '2026-12-30';
+    // One question page loses its pin (the script would pin it again) and one pin is dated late.
+    q.questions![0] = { ...q.questions![0]!, id: 'q-late-probe', release_date: '2026-12-30' };
+  };
+
+  it('dates nothing and pins no question page, and clears any date on or after the pause day', () => {
+    const box = sandbox(slipped);
+    try {
+      const before = box.read();
+      const live = liveRoutes();
+      before.questions = before.questions!.filter((q) => live.has(q.path));
+      expect(before.questions.length).toBeGreaterThan(0);
+      const run = box.run();
+      expect(run.status, run.stderr).toBe(0);
+      expect(run.stdout).toContain('PINTEREST_PAUSED_BY_OWNER');
+      const after = box.read();
+      const dated = (q: PinQueue) => [...q.variants, ...(q.questions ?? [])].filter((v) => v.release_date && v.release_date < '2026-12-23').map((v) => `${v.id} ${v.release_date}`).sort();
+      expect([...after.variants, ...(after.questions ?? [])].filter((v) => v.release_date && v.release_date >= '2026-12-23').map((v) => v.id)).toEqual([]);
+      expect(dated(after), 'released pins keep their dates').toEqual(dated(before));
+      expect(after.questions!.map((v) => v.id), 'no question page pinned').toEqual(before.questions!.filter((v) => v.release_date! < '2026-12-23').map((v) => v.id));
+    } finally { box.drop(); }
+  }, 60_000);
+
+  it.each([['--requeue'], ['--start-today'], ['--approve', 'any-generation']])('refuses %s while paused and writes nothing', (...flags) => {
+    const box = sandbox(slipped);
+    try {
+      const before = box.text();
+      const run = box.run(...flags);
+      expect(run.status).toBe(1);
+      expect(run.stderr).toContain('NAMED STOP: PINTEREST_PAUSED_BY_OWNER');
+      expect(box.text()).toBe(before);
+    } finally { box.drop(); }
+  }, 60_000);
+
+  it('after the pause, a backlog of question pages comes out at most pins_per_day a day', () => {
+    const q = (dates: string[]) => ({ config: { pins_per_day: 3 }, questions: dates.map((release_date) => ({ release_date })) });
+    expect(questionSlots(q([]), '2027-01-05')).toBe(3);
+    expect(questionSlots(q(['2027-01-04', '2027-01-05', '2027-01-05']), '2027-01-05')).toBe(1);
+    expect(questionSlots(q(['2027-01-05', '2027-01-05', '2027-01-05', '2027-01-05']), '2027-01-05')).toBe(0);
+  });
+
+  it('after the pause, a day that already has its question pins draws no more', () => {
+    // Every drip pin is already out and no refill is due, so the only thing left to draw
+    // would be a question pin (and this run needs no Pillow).
+    const box = sandbox((q) => {
+      delete q.config.paused_from;
+      q.config.refill_threshold = 0;
+      for (const v of q.variants) if (!v.release_date || v.release_date > '2026-12-22') v.release_date = '2026-12-22';
+      q.pending = [];
+      const live = liveRoutes();
+      q.questions = q.questions!.filter((v) => live.has(v.path)).slice(1, 4).map((v) => ({ ...v, release_date: '2027-01-05' }));
+    });
+    try {
+      const before = box.read().questions!.map((v) => v.id);
+      const run = box.run();
+      expect(run.status, run.stderr).toBe(0);
+      expect(box.read().questions!.map((v) => v.id)).toEqual(before);
+    } finally { box.drop(); }
+  }, 60_000);
 });
