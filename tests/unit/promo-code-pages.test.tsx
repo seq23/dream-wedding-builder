@@ -48,7 +48,7 @@ const PANEL: Record<string, { h1: string; first: string }> = {
   'appy-couple-promo-code': { h1: 'Your wedding plan is $0 here. Appy Couple is $99 a year.', first: 'Free, no account, no email. Appy Couple publishes no code we could find.' },
   'planning-wedding-promo-code': { h1: 'Full plan $9.99 once. planning.wedding premium: $29.', first: 'Free, no account, no email. planning.wedding publishes no code we could find.' },
   'weddingwire-promo-code': { h1: 'WeddingWire’s app lists 5 kinds of data used to track you. Ours lists 0.', first: 'Your dated plan is $0: no code, no account, no email.' },
-  'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'Free here with no account (The Knot’s app is free too); an optional full plan is $9.99 once. Need RSVPs or a website? Pick Joy, Zola or WeddingWire.' }
+  'the-knot-alternative': { h1: 'The Knot alternative: $0 and 60 seconds to your dated plan.', first: 'Your dated wedding plan, free with no account; an optional full plan is $9.99 once. Need RSVPs or a website too? See which to pick below.' }
 };
 
 describe('promo-code pages', () => {
@@ -365,12 +365,12 @@ describe('promo-code pages', () => {
       expect(row).toContain('href="https://');
       expect(text(row)).toContain('Read 25 Dec 2026');
     }
-    // A rival's strength is said plainly, and so is what we lack.
+    // Each want gets one pick, rivals included; what our planner does not keep is said beside the guest-list steps.
     const pick = text(block('promo-pick'));
-    for (const words of ['Joy or Zola', 'WeddingWire', 'Stay.', 'Its planner has no guest list', 'spreadsheet']) expect(pick).toContain(words);
+    for (const words of ['Joy or Zola', 'WeddingWire', 'Keep it for the list', 'Dream Wedding', 'spreadsheet']) expect(pick).toContain(words);
     const move = block('promo-guest-move');
     expect((move.match(/href="https:\/\//g) ?? []).length).toBe(2);
-    expect(text(move)).toContain('we don’t promise it');
+    expect(text(move)).toContain('count the names before you change or close anything');
     expect(text(move)).toContain('planner keeps a guest count only');
   });
 

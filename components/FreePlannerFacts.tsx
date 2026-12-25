@@ -49,7 +49,7 @@ export function FreePlannerFacts() {
       </ul>
 
       <h3 className="mt-4 font-bold">The optional written answer</h3>
-      <p className="mt-2 text-base leading-7 text-charcoal/80">The four steps at the top send what you type to a free AI model, which may use it to improve its products; the page says so before you press Continue. To skip that, choose “Just give me my plan”.</p>
+      <p className="mt-2 text-base leading-7 text-charcoal/80">The four steps at the top use a free AI model, which may use what you type to improve its products. Prefer to skip it? Choose “Just give me my plan”.</p>
     </section>
 
     <section className="rounded-[12px] border border-charcoal/10 bg-white p-5" data-testid="free-planner-faq">
