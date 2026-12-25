@@ -319,12 +319,18 @@ describe('a refund', () => {
     expect(boss[1].body.refunded_cents).toBe(500);
   });
 
-  it('that arrives before the paid event still cancels the sale', async () => {
-    await stripeEvent('charge.refunded', refund(2900));
-    await stripeEvent('checkout.session.completed', session(CODE_A));
+  // The charge normally carries the code (payment_intent_data metadata). Without it the refund
+  // leaves no partner row, and only the webhook's refunded-order exit keeps the sale from being told.
+  it.each([['with', CODE_A], ['without', null]])('that arrives before the paid event, %s the code on the charge: Boss OS is told nothing', async (_, ref) => {
+    expect((await stripeEvent('charge.refunded', refund(2900, ref))).status).toBe(200);
+    expect((await stripeEvent('checkout.session.completed', session(CODE_A), 'evt_paid')).status).toBe(200);
+    expect((await stripeEvent('checkout.session.completed', session(CODE_A), 'evt_paid')).status).toBe(200);
+    await stripeEvent('charge.refunded', refund(2900, ref));
     await sendPartnerReports(sendEnv());
     expect(boss).toEqual([]);
-    expect(reports()).toHaveLength(1);
+    expect(rows('SELECT o.payment_status AS paid, e.status AS access FROM orders o JOIN entitlements e ON e.order_id=o.id'))
+      .toEqual([{ paid: 'refunded', access: 'REVOKED' }]);
+    expect(vi.mocked(global.fetch).mock.calls.filter(([u]) => String(u).includes('api.resend.com'))).toEqual([]);
   });
 
   it('a partial refund before the paid event: nothing is told until the sale itself is in', async () => {
