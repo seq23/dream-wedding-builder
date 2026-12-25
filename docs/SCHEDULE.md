@@ -25,6 +25,7 @@ schedule); see the notes below for what moved.
 
 ## Moved on 1 Nov 2026
 - Pinterest drip (weekly refill + metrics): Monday → Saturday 06:40 CT (upkeep window); since 1 Nov 2026 it runs daily at 07:20 CT, after the search loop. Pins of a generation she has not approved wait in `queue.json` `pending`; after her yes one command releases them: `gh workflow run pinterest-drip.yml -R seq23/dream-wedding-builder -f approve=<generation>`.
+- Pinterest pause (owner, 23 Dec 2026): `config.paused_from` in `data/pinterest/queue.json` stops every pin dated that day or later from reaching the main feed or a board feed, and `pin_queue.mjs` dates and pins nothing while it is there. Pins already released stay. To resume, delete that line (nothing releases: the held pins carry no date), then enable and run `pinterest-drip.yml`, which dates them from the next day at `pins_per_day`.
 - Entity Backlink Watch: Monday → Thursday 07:40 CT (four backlink watches on Thursday, 20 minutes apart).
 - The Worker's hourly delivery retry (`wrangler.jsonc`, `0 * * * *` UTC) is unchanged.
 - The same hourly Worker cron (`worker.ts` `scheduled`) also purges expired partner shares, Play review-code rows and, since 27 Nov 2026, journey answer-cache rows older than 7 days (`purgeExpiredReadCache`, log event `READ_CACHE_PURGE` with `OUTPUT <n> answer-cache rows deleted`; floor 0, a failure logs `NAMED STOP [READ_CACHE_RETENTION_FAILED]`).

@@ -24,6 +24,7 @@ export type PinAngle = { eyebrow: string; headline: string; subline: string; tit
 export type PinQueuePage = { path: string; art: string[]; joined: string; topic?: string };
 export type PinQueueConfig = {
   pins_per_day: number;
+  paused_from?: string;
   timezone: string;
   launch_date: string;
   drip_start: string;
@@ -42,6 +43,8 @@ export type PaceDecision = { action: 'keep' | 'fallback' | 'pause'; reason: stri
 export declare function decidePace(config: PinQueueConfig & { pace?: PinPace }, history: Array<{ generated_at?: string; status?: string; total?: number | null }> | null, today: string): PaceDecision;
 export declare function applyFallback<T extends PinQueueConfig & { pace?: PinPace }>(config: T, today: string, reason: string): T;
 
+export declare function heldByPause(config: { paused_from?: string }, releaseDate: string | null | undefined): boolean;
+export declare function questionSlots(queue: { config: { pins_per_day: number }; questions?: Array<{ release_date: string | null }> }, today: string): number;
 export declare const PIN_TIMEZONE: string;
 export declare function chicagoDate(now?: Date): string;
 export declare function addDays(isoDate: string, days: number): string;

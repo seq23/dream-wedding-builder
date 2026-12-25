@@ -44,7 +44,7 @@ import pageRescue from '../../data/seo/page_rescue.json' with { type: 'json' };
 // truthful angle is left to use: a refill that adds nothing is not a pass.
 import fs from 'node:fs';
 import path from 'node:path';
-import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, needsRefill, pageSlug, planRefill, scheduleVariants, unreleasedCount } from '../../lib/pinqueue.mjs';
+import { addDays, applyFallback, applyPause, chicagoDate, decidePace, dedupePageArt, heldByPause, needsRefill, pageSlug, planRefill, questionSlots, scheduleVariants, unreleasedCount } from '../../lib/pinqueue.mjs';
 import { pinBoards } from '../../lib/pinboards.mjs';
 import { searchLoopPages } from '../../lib/search-loop-pages.mjs';
 import { anglesFor, artFor, eligiblePaths, HOST, pageSource, questionPin, topicFor, topicImages } from './pin_sources.mjs';
@@ -77,6 +77,19 @@ queue.questions ??= [];
 const approvedGens = new Set(queue.config.approved_generations ?? []);
 const awaitsYes = (v) => Boolean(v.generation) && !approvedGens.has(v.generation);
 const isQuestionPin = (v) => v.id.startsWith('q-');
+
+// Her pause (config.paused_from): nothing is dated or pinned, and no unreleased pin keeps a
+// date, so taking the line out releases nothing until the next run dates from tomorrow.
+const pausedFrom = queue.config.paused_from;
+if (pausedFrom !== undefined) {
+  if (approve || requeue || startToday) {
+    console.error('NAMED STOP: PINTEREST_PAUSED_BY_OWNER - --approve, --requeue and --start-today release or replace pins; take config.paused_from out of data/pinterest/queue.json first.');
+    process.exit(1);
+  }
+  for (const v of queue.variants) if (heldByPause(queue.config, v.release_date)) v.release_date = null;
+  queue.questions = queue.questions.filter((q) => !heldByPause(queue.config, q.release_date));
+  log.push(`PINTEREST_PAUSED_BY_OWNER: paused from ${pausedFrom}; nothing is dated or pinned`);
+}
 
 // --approve: her yes to a sample. The generation may post; its pins leave queue.pending.
 if (approve) {
@@ -195,7 +208,7 @@ if (queue.variants.length !== before) for (const v of queue.variants) if (v.rele
 // 2. Refill.
 const passable = (pagePath, list) => list.filter((a) => !salesIssue({ ...a, path: pagePath, id: 'cand' }) && !copyIssue({ ...a, path: pagePath, id: 'cand' }));
 const pages = queue.pages.filter((p) => owned.has(p.path) && !Object.hasOwn(pageRescue.redirects, p.path)).map((p) => ({ ...p, angles: passable(p.path, requeue ? handWritten(p.path) : anglesFor(p.path)) }));
-const paused = pace.action === 'pause';
+const paused = pace.action === 'pause' || pausedFrom !== undefined;
 const joining = pages.filter((p) => !queue.variants.some((v) => v.path === p.path) && !queue.pending.some((v) => v.path === p.path));
 const lowStock = needsRefill(queue, today);
 const due = !paused && (seed > 0 || requeue || lowStock || joining.length > 0);
@@ -246,6 +259,7 @@ const slConfig = readJson('search-loop.config.json');
 for (const page of paused ? [] : searchLoopPages(slConfig, readJson('data/search-loop/pages.json'))) {
   const id = `q-${pageSlug(page.route.replace(/^\/questions\//, ''))}`;
   if (queue.questions.some((q) => q.id === id) || queue.pending.some((q) => q.id === id)) continue;
+  if (!questionSlots(queue, today)) break;
   const pin = questionPin(page, slConfig, id);
   if (!pin) { log.push(`SKIPPED ${page.route}: no page file or question too long to print on a pin`); continue; }
   if (queue.config.generation) pin.generation = queue.config.generation;
