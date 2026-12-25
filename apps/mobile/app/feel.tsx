@@ -44,14 +44,14 @@ const input = [type.body, { minHeight: 48, paddingHorizontal: space[3], borderWi
 // checkboxes, a pick-one row a set of radios (first-time test, 14 Nov 2026).
 function Chip({ label, on, onPress, many = false }: { label: string; on: boolean; onPress: () => void; many?: boolean }) {
   return <Pressable accessibilityRole={many ? 'checkbox' : 'radio'} aria-checked={on} accessibilityLabel={label} onPress={onPress}
-    style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: radius.pill, borderWidth: on ? 2 : 1, borderColor: on ? color.blue : color.rule, backgroundColor: color.ivoryRaised }}>
+    style={{ minHeight: 44, paddingHorizontal: 14, paddingVertical: space[2], justifyContent: 'center', borderRadius: radius.pill, borderWidth: on ? 2 : 1, borderColor: on ? color.blue : color.rule, backgroundColor: color.ivoryRaised }}>
     <Text style={[type.sub, { fontFamily: font.sansBold, color: color.midnight }]}>{label}</Text>
   </Pressable>;
 }
 /** A chip with the color itself beside its name (step 1, "Your colors"). */
 function ColourChip({ label, hex, on, onPress }: { label: string; hex?: string; on: boolean; onPress: () => void }) {
   return <Pressable accessibilityRole="checkbox" aria-checked={on} accessibilityLabel={label} onPress={onPress}
-    style={{ minHeight: 44, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: radius.pill, borderWidth: on ? 2 : 1, borderColor: on ? color.blue : color.rule, backgroundColor: color.ivoryRaised }}>
+    style={{ minHeight: 44, paddingHorizontal: 14, paddingVertical: space[2], flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: radius.pill, borderWidth: on ? 2 : 1, borderColor: on ? color.blue : color.rule, backgroundColor: color.ivoryRaised }}>
     {hex ? <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: hex, borderWidth: 1, borderColor: color.rule }} /> : null}
     <Text style={[type.sub, { fontFamily: font.sansBold, color: color.midnight }]}>{label}</Text>
   </Pressable>;
