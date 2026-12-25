@@ -25,6 +25,7 @@ export type PinQueuePage = { path: string; art: string[]; joined: string; topic?
 export type PinQueueConfig = {
   pins_per_day: number;
   paused_from?: string;
+  pause_history?: string[];
   timezone: string;
   launch_date: string;
   drip_start: string;
