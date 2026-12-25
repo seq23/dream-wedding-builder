@@ -5,6 +5,7 @@ import { DateInput } from '@/components/DateInput';
 import { BUDGETS, COLOURS_NOT_SURE, LOVES, MOODS, SEASONS, SETTINGS, TRADITIONS, WEDDING_COLOURS, colourView, seasonFromDate, toggleColour, toggleTradition, traditionList, type WeddingRead } from '@/lib/wedding-read-shared';
 import { JOURNEY_EVENT, JOURNEY_KEY, keptColours, pickable, togglePick as toggleIn, type JourneyPick } from '@/lib/journey-picks';
 import { undatedPlan } from '@/lib/dated-plan';
+import { FULL_PLAN_PRICE_USD } from '@/lib/app-price';
 
 // The free journey's steps 1 and 2 (approved sample, 13 Nov 2026): what should your
 // wedding feel like, then your wedding described. No account and no email. Photos are
@@ -192,6 +193,7 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
       <div>
         <h1 className="font-serif text-[2.05rem] leading-[1.12] md:text-5xl">Free wedding planner, no account needed</h1>
         <p className="mt-2 text-lg">What should your wedding feel like? No email needed either.</p>
+        <p className="mt-1 text-sm text-midnight-muted" data-testid="journey-cost-line">The planner is free. Extras cost money and are optional: the app’s full plan, ${FULL_PLAN_PRICE_USD} once, and paid planning files.</p>
       </div>
       <div role="radiogroup" aria-label="Do you know what you want?" className="grid grid-cols-2 gap-2.5">
         {([['idea', 'I have an idea', 'Say it in your own words'], ['dk', 'I don’t know yet', 'Tap a few things you like']] as const).map(([id, title, sub]) => <button key={id} type="button" role="radio" aria-checked={path === id} data-testid={`fork-${id}`} onClick={() => setPath(id)} className={`flex min-w-0 flex-col gap-1 rounded-xl border-[1.5px] bg-white p-3.5 text-left ${path === id ? 'border-blue shadow-[inset_0_0_0_1.5px_#2747D9]' : 'border-rule'}`}>

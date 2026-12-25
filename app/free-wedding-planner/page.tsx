@@ -31,6 +31,7 @@ import { applySeed, planPatchFromSeed, seedFieldLabels } from '@/lib/planner-see
 import { loadSavedPlan, savePlan } from '@/lib/saved-plan';
 import { plainDate } from '@/lib/dated-plan';
 import { DatedPlanView } from '@/components/DatedPlanView';
+import { FreePlannerFacts } from '@/components/FreePlannerFacts';
 import { DateInput } from '@/components/DateInput';
 import { FullPlanCard } from '@/components/FullPlanCard';
 import { AiDraftLabel } from '@/components/AiDraftCard';
@@ -382,6 +383,8 @@ function BuildPage() {
 
     <p data-testid="planner-disclaimer" className="text-xs leading-5 text-midnight-muted">{disclaimers.cost} Venue types and ideas here are examples to ask about; no live prices or availability are shown. {disclaimers.professional}</p>
     </div>
+
+    <FreePlannerFacts />
 
     {/* Below the planner and its small print: it competed with step 1 on the first phone screen (review of 349). */}
     <PromoCodeLinks />

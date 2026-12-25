@@ -30,6 +30,9 @@ export interface RivalFact {
   read: string;
 }
 
+/** Another tool a person leaving the rival may pick, in the words of its own page or store listing. */
+export interface OtherTool { name: string; price: string; has: string; read: string; sources: { label: string; url: string }[] }
+
 export interface PromoCodePage {
   slug: string;
   /** The brand name as the searcher types it, e.g. "The Knot". */
@@ -66,6 +69,10 @@ export interface PromoCodePage {
   codeSearch?: { read: string; looked: { label: string; url?: string; saw: string; read?: string }[] };
   /** Where the rival's plan does more than ours, said plainly. */
   planNote?: string;
+  /** Alternative pages only: the other tools, which one to pick, and how a guest list moves. */
+  others?: OtherTool[];
+  pick?: { want: string; choose: string }[];
+  guestMove?: { before: string; facts: RivalFact[]; after: string };
   /** One line on the first screen when the rival does something ours does not. */
   firstScreenNote?: string;
   /** Heading of the facts section when the facts are not discounts. */
@@ -94,6 +101,7 @@ const READ = '19 Dec 2026';
 const READ_TODAY = '22 Dec 2026';
 const READ_23 = '23 Dec 2026';
 const READ_24 = '24 Dec 2026';
+const READ_25 = '25 Dec 2026';
 
 const joyFacts: RivalFact[] = [
   { text: 'On 19 Dec 2026 we saw a banner on Joy’s home page offering “Up to 25% off all Save the Dates and Invitations”. On 23 Dec 2026 we saw no percentage-off banner there.', sourceLabel: 'withjoy.com', sourceUrl: 'https://withjoy.com/', read: READ_23 },
@@ -150,8 +158,8 @@ const weddingWireLabels: RivalFact[] = [
 ];
 
 const knotAlternativeFacts: RivalFact[] = [
-  { text: 'The Knot’s App Store listing shows the app as free, with no in-app purchases listed.', sourceLabel: 'App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', read: READ_TODAY },
-  { text: 'The same listing describes digital invitations and guest list management in the app, and calls it “100% free”.', sourceLabel: 'App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', read: READ_TODAY }
+  { text: 'The Knot’s App Store listing shows the app as free, with no in-app purchases listed.', sourceLabel: 'App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', read: READ_25 },
+  { text: 'The same listing describes digital invitations and guest list management in the app, and calls it “100% free”.', sourceLabel: 'App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', read: READ_25 }
 ];
 
 export const promoCodePages: PromoCodePage[] = [
@@ -305,15 +313,15 @@ export const promoCodePages: PromoCodePage[] = [
     rival: 'The Knot',
     title: 'The Knot alternative: free, no account',
     headline: 'The Knot alternative: $0 and 60 seconds to your dated plan.',
-    firstLine: 'A free alternative that starts with no account. The Knot’s app is free too.',
-    description: 'A free The Knot alternative: no account, and a dated wedding plan from your date, guests and budget. We are not affiliated with The Knot.',
+    firstLine: `Free here with no account (The Knot’s app is free too); an optional full plan is $${APP_FULL_PLAN.priceUsd} once. Need RSVPs or a website? Pick Joy, Zola or WeddingWire.`,
+    description: 'Free The Knot alternatives: Zola, Joy, WeddingWire and our dated plan with no account. Which to pick, read 25 Dec 2026. Not affiliated.',
     directoryLabel: 'The Knot alternative: a free planner with no account',
     rivalFacts: knotAlternativeFacts,
     factsHeading: 'What The Knot costs',
     discountsLead: 'From The Knot’s own App Store listing:',
     planNote: 'The Knot does more with guests and invitations. Pick us for a dated plan with no account.',
     showPlans: true,
-    comparison: { read: READ_23, sourceLabel: 'The Knot’s App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', rows: [
+    comparison: { read: READ_25, sourceLabel: 'The Knot’s App Store listing', sourceUrl: 'https://apps.apple.com/us/app/id457941553', rows: [
       { what: 'Price', theirs: 'Free; no in-app purchases listed', ours: `Free dated tasks; full plan $${APP_FULL_PLAN.priceUsd} once` },
       { what: 'Digital invitations', theirs: 'Yes', ours: 'No' },
       { what: 'Guest list and RSVPs', theirs: 'Yes, with replies', ours: 'A guest count; no RSVPs' },
@@ -325,7 +333,38 @@ export const promoCodePages: PromoCodePage[] = [
       { what: 'Dated plan with no account', theirs: 'We didn’t check', ours: 'Yes' }
     ] },
     related: { slug: 'the-knot-promo-code', label: 'The Knot promo code: what we found' },
+    others: [
+      { name: 'Zola', price: 'Free app; it lists paid extras, such as a Seating Chart at $14.99.', has: 'Wedding website, invitations, registry, RSVPs, vendors, a budget tool and a checklist with reminders. It says its guest list manager is “100% free to use”.', read: READ_25, sources: [
+        { label: 'App Store listing', url: 'https://apps.apple.com/us/app/zola-wedding-planner/id852691916' },
+        { label: 'planning tools page', url: 'https://www.zola.com/wedding-planning' },
+        { label: 'guest list page', url: 'https://www.zola.com/wedding-planning/guests' }
+      ] },
+      { name: 'Joy', price: '“Joy is free to use.” Paid upgrades are optional, such as a custom domain.', has: 'Wedding website, online RSVP, digital invites, registry, unlimited guests and more than one editor.', read: READ_25, sources: [
+        { label: 'pricing page', url: 'https://withjoy.com/pricing/' }
+      ] },
+      { name: 'WeddingWire', price: '“Our Wedding Planning Tools are totally free!” It asks you to create a free account.', has: 'A checklist built from your wedding date, budget, guest list and RSVPs, drag-and-drop seating chart, vendor search, website and registry.', read: READ_25, sources: [
+        { label: 'planning tools page', url: 'https://www.weddingwire.com/wedding-planning.html' },
+        { label: 'App Store listing', url: 'https://apps.apple.com/us/app/id316565575' }
+      ] }
+    ],
+    pick: [
+      { want: 'A wedding website with online RSVP', choose: 'Joy or Zola.' },
+      { want: 'A checklist from your date, a seating chart and vendors in one free account', choose: 'WeddingWire.' },
+      { want: 'You already like The Knot’s guest list', choose: 'Stay. Its app is free, and you can use a dated plan from here beside it.' },
+      { want: 'A dated plan and a budget split with no account', choose: 'Dream Wedding. We have no guest list, RSVPs, website or registry.' },
+      { want: 'Only a list you control', choose: 'A free spreadsheet. You work out the dates yourself.' }
+    ],
+    guestMove: {
+      before: 'First look for a way to download your list from The Knot as a spreadsheet. We could not open The Knot’s website to check that step, so we don’t promise it. Open the file and count the names before you change or close anything.',
+      facts: [
+        { text: 'Zola: click Add Guests, then Upload Spreadsheet. It says you can upload it “exactly as it’s currently formatted”.', sourceLabel: 'Zola help', sourceUrl: 'https://www.zola.com/faq/360038289992-How-do-I-add-guests-from-a-spreadsheet-to-my-guest-list-', read: READ_25 },
+        { text: 'Joy: go to Guest List, Add Guests, Upload Spreadsheet and add a CSV file. The column headings must match Joy’s template exactly.', sourceLabel: 'Joy help', sourceUrl: 'https://withjoy.com/help/en/articles/8309207-importing-and-exporting-your-guest-list', read: READ_25 }
+      ],
+      after: 'We did not check how WeddingWire imports a list. Dream Wedding has no guest list to move it into: we keep a guest count only.'
+    },
     faqs: [
+      { question: 'Which free wedding planner should I pick instead of The Knot?', answer: 'For a wedding website with online RSVP, Joy or Zola. For a checklist, seating chart and vendor search in one free account, WeddingWire. For a dated plan with no account, Dream Wedding, which has no guest list or RSVPs.' },
+      { question: 'Can I move my guest list from The Knot?', answer: 'Zola and Joy both take a spreadsheet upload. Check that you can download your list from The Knot first; we could not open its website to confirm that step. Dream Wedding keeps a guest count only.' },
       { question: 'Is Dream Wedding part of The Knot?', answer: 'No. Dream Wedding is not affiliated with The Knot, and we don’t sell or issue The Knot codes.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
     ]
@@ -349,7 +388,9 @@ function datedRivalClaims(page: PromoCodePage): { what: string; read: string; so
     ...page.rivalFacts.map((fact) => ({ what: fact.text.slice(0, 40), read: fact.read, sourceUrl: fact.sourceUrl })),
     ...(page.codeSearch ? [{ what: 'where we looked for a code', read: page.codeSearch.read, sourceUrl: null }] : []),
     ...(page.codeSearch?.looked ?? []).flatMap((place) => place.read ? [{ what: place.label, read: place.read, sourceUrl: place.url ?? null }] : []),
-    ...(page.comparison ? [{ what: 'side-by-side table', read: page.comparison.read, sourceUrl: page.comparison.sourceUrl }] : [])
+    ...(page.comparison ? [{ what: 'side-by-side table', read: page.comparison.read, sourceUrl: page.comparison.sourceUrl }] : []),
+    ...(page.others ?? []).flatMap((tool) => (tool.sources.length ? tool.sources.map((source) => source.url) : ['']).map((url) => ({ what: tool.name, read: tool.read, sourceUrl: url }))),
+    ...(page.guestMove?.facts ?? []).map((fact) => ({ what: fact.text.slice(0, 40), read: fact.read, sourceUrl: fact.sourceUrl }))
   ];
 }
 
