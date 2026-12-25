@@ -6,7 +6,8 @@ import { boundedRead } from '../../../src/boundedRead';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { WindowTabs } from '../../../src/WindowTabs';
 import { router, useFocusEffect } from 'expo-router';
 import { PLAN_WINDOWS, buildDatedPlan, localToday, plainDate } from '@core/dated-plan';
 import { taskKey, emptyProgress, toggleDone, type PlanProgress } from '@core/plan-progress';
@@ -156,9 +157,7 @@ export default function Plan() {
       </View> : null}
       {blocks.catchUp.length ? <View><Text accessibilityRole="header" style={type.section}>Catch up · {blocks.catchUp.length}</Text>{blocks.catchUp.map(r => row(r, true))}</View> : null}
       {blocks.next.length ? <View><Text accessibilityRole="header" style={type.section}>{plan.state === 'today' ? 'Today' : 'Do these next'} · {blocks.next.length}</Text>{blocks.next.map(r => row(r))}{overview.nextStartsOn ? <Text style={type.sub}>The next set starts {plainDate(overview.nextStartsOn)}.</Text> : null}</View> : null}
-      <ScrollView horizontal accessibilityRole="tablist" contentContainerStyle={{ gap: space[2] }}>
-        {(shared ? shared.list.windows : PLAN_WINDOWS).map(w => <Pressable key={w.id} accessibilityRole="tab" aria-selected={windowId === w.id} onPress={() => setWindow(w.id)} style={{ minHeight: 48, padding: space[3], backgroundColor: windowId === w.id ? color.blueSoft : color.coralSoft }}><Text style={type.button}>{w.label}</Text></Pressable>)}
-      </ScrollView>
+      <WindowTabs windows={shared ? shared.list.windows : PLAN_WINDOWS} selected={windowId} onSelect={setWindow} />
       {plan.windows.filter(w => w.id === windowId).map(w => <Text key={w.id} style={type.sub}>{plainDate(w.startsOn)} – {plainDate(w.endsOn)}</Text>)}
       {windowRows(rows, blocks, windowId).map(r => row(r))}
       {(!shared ? lockedPlanRows(date, windowId, today) : []).map(r => <Pressable key={r.text} accessibilityRole="button" onPress={() => router.push(r.href)} style={{ minHeight: 64, paddingVertical: space[2], borderBottomWidth: 1, borderColor: color.rule }}>
