@@ -367,11 +367,11 @@ describe('promo-code pages', () => {
     }
     // A rival's strength is said plainly, and so is what we lack.
     const pick = text(block('promo-pick'));
-    for (const words of ['Joy or Zola', 'WeddingWire', 'Stay.', 'We have no guest list', 'spreadsheet']) expect(pick).toContain(words);
+    for (const words of ['Joy or Zola', 'WeddingWire', 'Stay.', 'Its planner has no guest list', 'spreadsheet']) expect(pick).toContain(words);
     const move = block('promo-guest-move');
     expect((move.match(/href="https:\/\//g) ?? []).length).toBe(2);
     expect(text(move)).toContain('we don’t promise it');
-    expect(text(move)).toContain('we keep a guest count only');
+    expect(text(move)).toContain('planner keeps a guest count only');
   });
 
   it('a new tool row or guest-list step with no https source or a future date fails', () => {

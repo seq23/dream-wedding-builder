@@ -7,6 +7,7 @@ import { TrendCard } from '@/components/TrendCard';
 import { trends } from '@/data/trends';
 import { disclaimers } from '@/data/disclaimers';
 import { money } from '@/lib/format';
+import { PARENT_HOST, hrefFrom } from '@/lib/site-config';
 import {
   budgetModes,
   budgetReality,
@@ -375,7 +376,7 @@ function BuildPage() {
 
     {/* Every paid file is reachable from here, each saying plainly what it is. */}
     <section className="rounded-[12px] border border-charcoal/10 bg-white p-5" data-testid="planner-working-files"><h2 className="font-serif text-3xl">When the plan stops changing</h2><p className="mt-2 text-sm leading-6 text-charcoal/70">Files you can edit and hand to other people. All optional: this planner is free and stays free.</p>
-      <div className="mt-4 grid gap-3">{workingFiles.map(file => <SiteA key={file.id} data-testid={`planner-product-${file.id}`} href={file.route} className="rounded-2xl border border-charcoal/10 bg-ivory p-4 transition hover:bg-linen"><span className="block font-bold">{file.name} — ${file.price} ›</span><span className="mt-1 block text-sm leading-6 text-charcoal/65">{file.reason}</span></SiteA>)}</div>
+      <div className="mt-4 grid gap-3">{workingFiles.map(file => <SiteA key={file.id} data-testid={`planner-product-${file.id}`} href={hrefFrom(PARENT_HOST, file.route)} className="rounded-2xl border border-charcoal/10 bg-ivory p-4 transition hover:bg-linen"><span className="block font-bold">{file.name} — ${file.price} ›</span><span className="mt-1 block text-sm leading-6 text-charcoal/65">{file.reason}</span></SiteA>)}</div>
       <Link href="/shop" className="mt-4 inline-flex min-h-11 items-center font-bold underline underline-offset-4">Compare the four wedding planning tools and prices ›</Link>
     </section>
 

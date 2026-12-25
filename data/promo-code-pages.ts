@@ -351,7 +351,7 @@ export const promoCodePages: PromoCodePage[] = [
       { want: 'A wedding website with online RSVP', choose: 'Joy or Zola.' },
       { want: 'A checklist from your date, a seating chart and vendors in one free account', choose: 'WeddingWire.' },
       { want: 'You already like The Knot’s guest list', choose: 'Stay. Its app is free, and you can use a dated plan from here beside it.' },
-      { want: 'A dated plan and a budget split with no account', choose: 'Dream Wedding. We have no guest list, RSVPs, website or registry.' },
+      { want: 'A dated plan and a budget split with no account', choose: 'Dream Wedding. Its planner has no guest list, RSVPs, website or registry.' },
       { want: 'Only a list you control', choose: 'A free spreadsheet. You work out the dates yourself.' }
     ],
     guestMove: {
@@ -360,11 +360,11 @@ export const promoCodePages: PromoCodePage[] = [
         { text: 'Zola: click Add Guests, then Upload Spreadsheet. It says you can upload it “exactly as it’s currently formatted”.', sourceLabel: 'Zola help', sourceUrl: 'https://www.zola.com/faq/360038289992-How-do-I-add-guests-from-a-spreadsheet-to-my-guest-list-', read: READ_25 },
         { text: 'Joy: go to Guest List, Add Guests, Upload Spreadsheet and add a CSV file. The column headings must match Joy’s template exactly.', sourceLabel: 'Joy help', sourceUrl: 'https://withjoy.com/help/en/articles/8309207-importing-and-exporting-your-guest-list', read: READ_25 }
       ],
-      after: 'We did not check how WeddingWire imports a list. Dream Wedding has no guest list to move it into: we keep a guest count only.'
+      after: 'We did not check how WeddingWire imports a list. Dream Wedding’s planner keeps a guest count only. Our Seating Chart Maker is a paid file with a guest list you fill in yourself; it collects no RSVPs.'
     },
     faqs: [
-      { question: 'Which free wedding planner should I pick instead of The Knot?', answer: 'For a wedding website with online RSVP, Joy or Zola. For a checklist, seating chart and vendor search in one free account, WeddingWire. For a dated plan with no account, Dream Wedding, which has no guest list or RSVPs.' },
-      { question: 'Can I move my guest list from The Knot?', answer: 'Zola and Joy both take a spreadsheet upload. Check that you can download your list from The Knot first; we could not open its website to confirm that step. Dream Wedding keeps a guest count only.' },
+      { question: 'Which free wedding planner should I pick instead of The Knot?', answer: 'For a wedding website with online RSVP, Joy or Zola. For a checklist, seating chart and vendor search in one free account, WeddingWire. For a dated plan with no account, Dream Wedding, whose planner has no guest list or RSVPs.' },
+      { question: 'Can I move my guest list from The Knot?', answer: 'Zola and Joy both take a spreadsheet upload. Check that you can download your list from The Knot first; we could not open its website to confirm that step. Dream Wedding’s planner keeps a guest count only.' },
       { question: 'Is Dream Wedding part of The Knot?', answer: 'No. Dream Wedding is not affiliated with The Knot, and we don’t sell or issue The Knot codes.' },
       { question: 'What does Dream Wedding do?', answer: 'It turns your wedding date, guest count and budget into a dated plan. It doesn’t sell invitations, a registry or a wedding website.' }
     ]

@@ -20,10 +20,17 @@ describe('free wedding planner: what is free and what costs money', () => {
   it('lists what is free, what asks for an email and what costs money, under the planner', () => {
     const facts = text(block('free-planner-facts'));
     for (const words of ['no account, no email', 'asks for your email once', `$${FULL_PLAN_PRICE_USD} once`, 'free AI model']) expect(facts).toContain(words);
-    for (const id of ['checklist-pdf', 'budget-spreadsheet', 'operations-suite']) {
+    for (const id of ['checklist-pdf', 'budget-spreadsheet', 'seating-chart-maker', 'operations-suite']) {
       const file = productById(id)!;
       expect(facts).toContain(`${file.name}: $${file.price} once.`);
     }
+  });
+
+  it('marks every link to another of our own sites nofollow', () => {
+    const elsewhere = [...block('free-planner-facts').matchAll(/<a\b[^>]*href="https:\/\/(?:www\.)?(wedding[a-z]+\.com)[^"]*"[^>]*>/g)]
+      .filter((m) => m[1] !== 'weddingplannerfree.com');
+    expect(elsewhere.length).toBeGreaterThan(0);
+    for (const [tag] of elsewhere) expect(tag).toContain('nofollow');
   });
 
   it('puts every FAQ question and answer on the page word for word as the schema says it', () => {

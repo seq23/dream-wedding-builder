@@ -9,13 +9,13 @@ import { PARENT_HOST, hrefFrom } from '@/lib/site-config';
 // What the free planner does, what needs no account and what costs money, under the planner itself.
 // Every line here is a claim about our own code: the FAQ schema is built from the same words she reads.
 
-const PAID_FILES = ['checklist-pdf', 'budget-spreadsheet', 'operations-suite'];
+const PAID_FILES = ['checklist-pdf', 'budget-spreadsheet', 'seating-chart-maker', 'operations-suite'];
 
 export const FREE_PLANNER_FAQS = [
   { question: 'Do I need an account to use the free wedding planner?', answer: 'No. You can see and use your plan with no account and no email. We ask for your email once if you want the printable copy.' },
   { question: 'Is it really free?', answer: `Yes. Your dated tasks, your budget split and the questions for vendors cost $0. The paid files and the app’s $${FULL_PLAN_PRICE_USD} full plan are extra, and your free plan keeps working without them.` },
   { question: 'Will my plan be there on another phone?', answer: 'No. It is saved in the browser you used, on that device. Print a copy, or add the dates to your calendar, before you clear your browser.' },
-  { question: 'Does it keep a guest list or take RSVPs?', answer: 'No. It takes a guest count to plan with. It has no guest list, RSVPs, wedding website, registry or invitations.' }
+  { question: 'Does it keep a guest list or take RSVPs?', answer: 'No. The planner takes a guest count to plan with and has no guest list, RSVPs, wedding website, registry or invitations. Our Seating Chart Maker is a separate paid file with a guest list you fill in yourself; it collects no RSVPs.' }
 ];
 
 export function FreePlannerFacts() {
@@ -44,7 +44,7 @@ export function FreePlannerFacts() {
       <h3 className="mt-4 font-bold">Costs money, only if you want it</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-base leading-7 text-charcoal/80">
         <li>The full plan in <Link href="/app" className="underline underline-offset-4">our app</Link>: ${FULL_PLAN_PRICE_USD} once for one wedding, no subscription.</li>
-        {files.map((file) => <li key={file.id}><SiteLink href={file.route} className="underline underline-offset-4">{file.name}</SiteLink>: ${file.price} once.</li>)}
+        {files.map((file) => <li key={file.id}><SiteLink href={hrefFrom(PARENT_HOST, file.route)} className="underline underline-offset-4">{file.name}</SiteLink>: ${file.price} once.</li>)}
         <li><Link href="/shop" className="underline underline-offset-4">All paid planning files</Link>.</li>
       </ul>
 
