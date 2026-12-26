@@ -250,6 +250,51 @@
         "printable",
         "hour by hour"
       ]
+    },
+    {
+      "query": "free month by month wedding checklist by wedding date no sign up",
+      "wants": [
+        "free",
+        "no account",
+        "enter wedding date",
+        "monthly tasks"
+      ]
+    },
+    {
+      "query": "4 month wedding checklist printable for a short engagement",
+      "wants": [
+        "printable",
+        "4 month timeline",
+        "tasks to skip",
+        "tasks to combine"
+      ]
+    },
+    {
+      "query": "wedding vendor payment spreadsheet with deposits and final due dates",
+      "wants": [
+        "spreadsheet",
+        "deposit tracking",
+        "due dates",
+        "payment reminders"
+      ]
+    },
+    {
+      "query": "how to arrange wedding tables for 120 guests with divorced parents free",
+      "wants": [
+        "free",
+        "printable",
+        "120 guests",
+        "divorced parents"
+      ]
+    },
+    {
+      "query": "backyard wedding day of checklist and schedule without a coordinator",
+      "wants": [
+        "day-of checklist",
+        "hour by hour schedule",
+        "no coordinator",
+        "shareable with a friend"
+      ]
     }
   ],
   "gate": {
