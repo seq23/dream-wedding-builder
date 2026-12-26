@@ -11,6 +11,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { PageByline, bylineAuthorFields } from '@/components/seo/PageByline';
 import { ORGANIZATION_ID } from '@/lib/site-home';
 import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
+import { AppAsk } from '@/components/AppAsk';
 import { SiteLink } from '@/components/SiteLink';
 
 // One renderer for the "<rival> promo code" and "<rival> alternative" pages. Order is the panel's (19 Dec 2026): the first screen
@@ -151,6 +152,8 @@ export function PromoCodePage({ page }: { page: Promo }) {
       <dl className="mt-3 space-y-4">{page.faqs.map((item) => <div key={item.question}><dt className="font-bold">{item.question}</dt><dd className="mt-1 text-base leading-7 text-charcoal/80">{item.answer}</dd></div>)}</dl>
       <p className="mt-5 text-sm leading-6 text-charcoal/75">More: {page.related && <><SiteLink href={hrefFrom(HOST, `/${page.related.slug}`)} data-testid="promo-related" className="underline underline-offset-4">{page.related.label}</SiteLink> · </>}<Link href="/zola-vs-the-knot" className="underline underline-offset-4">Zola and The Knot, dated facts</Link> · <Link href="/wedding-checklist" className="underline underline-offset-4">The wedding checklist</Link></p>
     </section>
+
+    {!page.showPlans && <AppAsk host={HOST} path={path} place="end" price={false} />}
 
     <PageByline path={path} />
     {trademark && <p className="text-xs leading-5 text-charcoal/60" data-testid="promo-trademark">{trademark}</p>}

@@ -10,6 +10,7 @@ import searchLoopConfig from '@/search-loop.config.json';
 import searchLoopLedger from '@/data/search-loop/pages.json';
 import { searchLoopPages } from '@/lib/search-loop-pages.mjs';
 import { SiteA } from '@/components/SiteLink';
+import { AppAsk } from '@/components/AppAsk';
 
 // The hub for the pages the shared search engine (seq23/search-loop) publishes
 // under /questions/ (owner ruling 1 Nov 2026: new pages publish straight away).
@@ -38,6 +39,8 @@ export default function Questions() {
       <h1 className="mt-4 font-serif text-5xl md:text-6xl">{TITLE}</h1>
       <p className="mt-5 text-lg leading-8 text-charcoal/70">Each answer starts with the short version, then the detail, a few general sources to read further, and the questions couples ask next. New answers are added as couples search for them.</p>
     </header>
+
+    <AppAsk host={PARENT_HOST} path="/questions" place="top" />
     {pages.length > 0
       ? <ul className="grid gap-3 md:grid-cols-2">{pages.map((page) => <li key={page.route}><SiteA href={page.route} className="block rounded-[12px] border border-charcoal/10 bg-white p-5 font-bold first-letter:uppercase">{page.label} →</SiteA></li>)}</ul>
       : <p className="rounded-[12px] border border-charcoal/10 bg-white p-5 text-charcoal/70">The first answers are being written. Until then, the <Link href="/guides" className="underline underline-offset-4">planning guides</Link> cover the same ground in depth.</p>}
@@ -47,5 +50,6 @@ export default function Questions() {
       <p className="mt-4 max-w-3xl text-linen/75">The Wedding Checklist PDF dates about 100 tasks from your wedding day, from a year or more out to the weeks after, with printable pages to track them.</p>
       <SiteA className="mt-6 inline-flex rounded-2xl bg-linen px-6 py-4 font-bold text-charcoal" href={searchLoopConfig.action.url}>{searchLoopConfig.action.label}</SiteA>
     </section>
+    <AppAsk host={PARENT_HOST} path="/questions" place="end" />
   </div>;
 }

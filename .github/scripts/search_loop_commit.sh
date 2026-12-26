@@ -19,6 +19,8 @@ node scripts/seo/normalize_question_entity.mjs
 node scripts/seo/normalize_question_routes.mjs
 # Two pages promise a list to print: put it back after the engine rewrites them.
 node scripts/seo/normalize_print_checklists.mjs
+# Every question page asks after its answer and again at the end (data/app_ask.json).
+node scripts/seo/add_question_asks.mjs
 node scripts/seo/build_lastmod_ledger.mjs > /dev/null
 node scripts/authority/build-sitemaps.mjs
 node scripts/validators/validate_question_links.mjs

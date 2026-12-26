@@ -17,6 +17,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ stor
   const target = storeTarget(store);
   if (!target) return new Response('Not found', { status: 404, headers: { ...headers, 'content-type': 'text/plain; charset=utf-8' } });
   const host = apexHost(request.headers.get('x-forwarded-host') ?? request.headers.get('host'));
-  console.log(JSON.stringify({ event: 'store_click', store, host }));
-  return new Response(null, { status: 302, headers: { ...headers, location: target } });
+  // Which of the page's asks was tapped. Only our two values are kept: the query is anyone's.
+  const at = new URL(request.url).searchParams.get('at');
+  const place = at === 'ask-top' || at === 'ask-end' ? at : null;
+  console.log(JSON.stringify({ event: 'store_click', store, host, ...(place ? { at: place } : {}) }));
+  // Google Play passes `referrer` through to the install; the App Store needs a provider token we do not hold.
+  const location = place && store === 'google-play'
+    ? `${target}&referrer=${encodeURIComponent(`utm_source=weddingplannerfree&utm_campaign=${place}`)}`
+    : target;
+  return new Response(null, { status: 302, headers: { ...headers, location } });
 }
