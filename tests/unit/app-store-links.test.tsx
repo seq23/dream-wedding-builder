@@ -11,6 +11,7 @@ import AppPage, { metadata } from '@/app/app/page';
 import { checkStoreLinks, verdict } from '@/scripts/validate/store-links.mjs';
 import searchLoop from '@/search-loop.config.json';
 import { FULL_PLAN_PRICE_USD } from '@/lib/app-price';
+import { readdirSync, readFileSync } from 'node:fs';
 
 let currentPath = '/';
 vi.mock('next/navigation', () => ({ usePathname: () => currentPath }));
@@ -96,6 +97,23 @@ describe('the badges', () => {
     expect(html).toContain('Get the full plan in the app');
     expect(html).toContain('href="https://weddingplannerfree.com/app"');
     expect(html).not.toContain('/go/app-store');
+  });
+});
+
+// Until 25 Dec 2026 the banner on every page said "No account, no app", and a question page said there was none.
+describe('no page says there is no app while the stores have it', () => {
+  const DENIES = /\bno app\b|not an app\b|(?:does not|doesn.t) have an app|not (?:in|on|found in) (?:the )?(?:App Store|Google Play)/i;
+  it('in the banner every page carries, the landing pages and the planner', () => {
+    expect(listedStores().length).toBeGreaterThan(0);
+    const shell = renderToStaticMarkup(<AppShell siteHost="weddingplannerfree.com"><p>page</p></AppShell>);
+    expect(shell).toContain('data-testid="planner-banner"');
+    expect(shell).not.toMatch(DENIES);
+    for (const file of ['components/PlannerLandingPage.tsx', 'app/free-wedding-planner/page.tsx']) expect(readFileSync(file, 'utf8'), file).not.toMatch(DENIES);
+  });
+  it('in any question page', () => {
+    const pages = readdirSync('public/questions').filter((f) => f.endsWith('.html'));
+    expect(pages.length).toBeGreaterThan(20);
+    expect(pages.filter((f) => DENIES.test(readFileSync(`public/questions/${f}`, 'utf8')))).toEqual([]);
   });
 });
 

@@ -197,7 +197,7 @@ function BuildPage() {
     <WeddingJourney onFacts={fillFromJourney} onColours={fillColours} weddingDate={plan.weddingDate} onDate={weddingDate => patch({ weddingDate })} onPlan={openPlan} />
 
     {showPlan && <>
-    <StepFold id="your-date" defaultOpen className="grid grid-cols-[minmax(0,1fr)] gap-4" label="section" header={<div><h2 className="font-serif text-3xl">Your dated plan.</h2><p className="mt-1 text-sm text-charcoal/65">Your tasks, dated back from your wedding day. No account, no app and no email needed; it saves in this browser by itself.</p></div>}>
+    <StepFold id="your-date" defaultOpen className="grid grid-cols-[minmax(0,1fr)] gap-4" label="section" header={<div><h2 className="font-serif text-3xl">Your dated plan.</h2><p className="mt-1 text-sm text-charcoal/65">Your tasks, dated back from your wedding day. No account, no email and nothing to install; it saves in this browser by itself.</p></div>}>
       <Card data-testid="wedding-date-card">
         <label className="grid gap-2 text-sm font-semibold" htmlFor="wedding-date">Wedding date
           <DateInput id="wedding-date" data-testid="wedding-date" value={plan.weddingDate} onDate={weddingDate => patch({ weddingDate })} className="min-h-11 max-w-xs rounded-2xl border border-charcoal/20 bg-white p-3 text-base" />
