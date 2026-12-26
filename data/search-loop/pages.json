@@ -2423,7 +2423,7 @@
       "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-checklist-template",
       "published_at": "2026-12-05",
       "status": "live",
-      "hash": "2ca498faa9624af27d1821547a1c2e696cdfa629b35beb84f134cab343a3e33a",
+      "hash": "ef5e8552d7ca0e2510c7bc72f627f0276d6f9b2c0830bbb0cb7ccf1f18aebd20",
       "model": "free-route",
       "facts": [
         "https://weddingplannerfree.com/products/checklist-pdf",
@@ -2460,7 +2460,8 @@
       },
       "indexnow_at": "2026-12-06",
       "inspected_at": "2026-12-21",
-      "indexed": false
+      "indexed": false,
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "how-to-plan-a-wedding-reception-checklist",
@@ -2494,7 +2495,7 @@
       "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-reception-checklist",
       "published_at": "2026-12-06",
       "status": "live",
-      "hash": "f0e7619c83e54fe81ee260dbd69ceb0609b424fcc6395d3ed86a2d1b34d23a58",
+      "hash": "fcca3c813f73af8624afdc0e92c8e841fae9cd259635d95668bd6cfa386acbcf",
       "model": "free-route",
       "facts": [
         "https://weddingplannerfree.com/products/checklist-pdf",
@@ -2525,7 +2526,8 @@
       "indexnow_at": "2026-12-07",
       "inspected_at": "2026-12-21",
       "indexed": true,
-      "indexed_at": "2026-12-21"
+      "indexed_at": "2026-12-21",
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "how-to-plan-a-wedding-in-3-months",
@@ -2665,7 +2667,7 @@
       "url": "https://weddingplannerfree.com/questions/how-much-does-a-wedding-planner-cost-in-india",
       "published_at": "2026-12-09",
       "status": "live",
-      "hash": "0bd9e59ce3e6300603a96ddc26215f1ccfa46bdd805cb2e7684b8257f75cf791",
+      "hash": "459aaac2337f717cbdd4317a535a7641f102a4999b88db79d41e30de876d4483",
       "model": "free-route",
       "facts": [
         "https://weddingplannerfree.com/products/checklist-pdf",
@@ -2695,7 +2697,8 @@
         "how much does wedding planner cost in nigeria",
         "kevin the wedding planner prices"
       ],
-      "indexnow_at": "2026-12-10"
+      "indexnow_at": "2026-12-10",
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "wedding-planner-fees-structure",
@@ -2723,7 +2726,7 @@
       "url": "https://weddingplannerfree.com/questions/wedding-planner-fees-structure",
       "published_at": "2026-12-11",
       "status": "live",
-      "hash": "a57a8e2f847c2088b287722e1767664bbf33a67ad3f8d6d7ea13f26dfe8d992b",
+      "hash": "9c65847e795e0d752ed6abf13e2654b626627245f505ee5c4fc1b1a860c57f48",
       "model": "free-route",
       "facts": [
         "https://weddingplannerfree.com/products/checklist-pdf",
@@ -2741,7 +2744,8 @@
       "indexnow_at": "2026-12-12",
       "extra_queries": [
         "wedding planner fees"
-      ]
+      ],
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "wedding-checklist-pdf",
@@ -2769,7 +2773,7 @@
       "url": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
       "published_at": "2026-12-12",
       "status": "live",
-      "hash": "a43c5990433e4067fc78a4c3cca49ec5288315539cab63c3b99142051d3b193c",
+      "hash": "d5e52203c6533b072695d5e217c19aac07d0f250791186f0e6b324ac6f8a47f7",
       "model": "free-route",
       "facts": [
         "https://weddingplannerfree.com/products/checklist-pdf",
@@ -2797,7 +2801,8 @@
         "wedding checklist template",
         "wedding planning for dummies pdf"
       ],
-      "indexnow_at": "2026-12-13"
+      "indexnow_at": "2026-12-13",
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "what-should-a-paid-wedding-planning-kit-include-to-be-worth-it",
@@ -2980,7 +2985,7 @@
       "url": "https://weddingplannerfree.com/questions/backyard-wedding-planning-book",
       "published_at": "2026-12-18",
       "status": "live",
-      "hash": "d20f7aafb1d8b3b4143b30a6e1dba36447462ea2565cb84ee707564dd108efd2",
+      "hash": "6b79d6eb543e3129f67664ee4ecd6806b4db0fe33ea08d73b26c6e52ce892398",
       "model": "free-route",
       "facts": [
         "https://weddingplannerfree.com/products/checklist-pdf",
@@ -3002,7 +3007,8 @@
         }
       ],
       "checks": {},
-      "indexnow_at": "2026-12-19"
+      "indexnow_at": "2026-12-19",
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "track-wedding-deposits-paid-and-how-much-each-set-of-parents-gave",
@@ -3029,7 +3035,7 @@
       "url": "https://weddingplannerfree.com/questions/track-wedding-deposits-paid-and-how-much-each-set-of-parents-gave",
       "published_at": "2026-12-20",
       "status": "live",
-      "hash": "ad81c8033122834c53725bd282fe0f4441ff132a2fcf8ba7e3ae779cef1770d0",
+      "hash": "db04ba7df279ce23b755afd960bef84447a09868a190c99956a40e182fceb477",
       "model": "free-route",
       "facts": [
         "https://weddingplannerfree.com/products/checklist-pdf",
@@ -3044,7 +3050,8 @@
         }
       ],
       "checks": {},
-      "indexnow_at": "2026-12-21"
+      "indexnow_at": "2026-12-21",
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner",
@@ -3079,7 +3086,7 @@
       "url": "https://weddingplannerfree.com/questions/how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner",
       "published_at": "2026-12-21",
       "status": "live",
-      "hash": "98a3b19cd8e8fbfc2006277f98dad797b74389e53eb66810d0639d9976376080",
+      "hash": "b4d1a4bbeb6434e32e0946af916dda34ac34fc57bcf28f73a442bcef77b97504",
       "model": "free-route",
       "facts": [
         "https://www.timeanddate.com/sun/",
@@ -3098,7 +3105,8 @@
       "gate_notes": [
         "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
       ],
-      "indexnow_at": "2026-12-22"
+      "indexnow_at": "2026-12-22",
+      "modified_at": "2026-12-25"
     },
     {
       "slug": "wedding-venue-checklist-free",

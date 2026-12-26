@@ -263,25 +263,32 @@
   },
   "product": {
     "name": "Dream Wedding Builder",
-    "checked_at": "2026-11-27 from https://weddingplannerfree.com/free-wedding-planner, the pricing links on the site and the spry brain (13 Nov blend)",
+    "checked_at": "2026-12-25 from the live /app, /free-wedding-planner, /privacy, /shop and product pages, config/app-stores.json and lib/app-price.ts",
     "facts": [
       "Dream Wedding Builder is a free wedding planner that runs in your web browser at weddingplannerfree.com/free-wedding-planner.",
-      "You start the free planner with no account and no email; it asks for your email when you keep your plan, and marketing email goes only to people who tick an optional box.",
+      "You start the free planner with no account and no email; it asks for your email only if you want the printable copy, and marketing email goes only to people who tick an optional box.",
       "The planner turns what you tell it about your wedding, including the date, into dated planning tasks.",
       "Your plan stays in your browser.",
       "The planner's ideas never name a business, a price, availability or contract advice.",
-      "The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with 100 written tasks and 10 payments.",
+      "The Wedding Checklist PDF costs $9, paid once, and arrives dated from your wedding date with about 100 written tasks and your final payments.",
       "The Dream Wedding Operations Suite costs $39, paid once.",
-      "Dream Wedding never sells your email or your plan."
+      "Dream Wedding never sells your email or your plan.",
+      "Dream Wedding has a phone app on the App Store (iPhone) and Google Play (Android).",
+      "The Dream Wedding app costs nothing to install, with no account and no email, and its full plan is $9.99 once per wedding (US price), never a subscription. Get it at weddingplannerfree.com/app.",
+      "Free in the Dream Wedding app: the whole plan worked back from your wedding date, ticking tasks off and adding your own, and a copy of your dated tasks to print or send.",
+      "The app's full plan adds every task from the Wedding Checklist PDF dated to your day with reminders, your payments (agreed, paid, still owed and due in the next 30 days), a wedding-week sheet, a printable hand-over packet and the common steps for several traditions."
     ],
     "lacks": [
-      "Dream Wedding has no app in the App Store or Google Play today.",
       "Dream Wedding is not a vendor marketplace: it does not book vendors, show vendor prices or availability, or send vendor ads.",
       "Dream Wedding is not a wedding website builder or a gift registry.",
       "Dream Wedding has no monthly subscription.",
-      "Dream Wedding has no free PDF and no free file: the Wedding Checklist PDF costs $9. Free are the online planner and a short general checklist you can print from your browser at /printable-wedding-checklist."
+      "Dream Wedding has no free full PDF: the Wedding Checklist PDF costs $9. Free are the online planner, a 3-page sample of that PDF sent by email, and a short general checklist you can print from your browser at /printable-wedding-checklist."
     ],
     "sources": [
+      {
+        "url": "https://weddingplannerfree.com/app",
+        "name": "The Dream Wedding app: what is free and the full plan price"
+      },
       {
         "url": "https://weddingplannerfree.com/free-wedding-planner",
         "name": "The free wedding planner"
