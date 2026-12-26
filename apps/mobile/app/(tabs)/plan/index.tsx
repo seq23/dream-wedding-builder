@@ -5,6 +5,7 @@ import { firstOpen } from '../../../src/firstOpenTimes';
 import { boundedRead } from '../../../src/boundedRead';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
+import { SharedNotices, TickedBy, useShare } from '../../../src/sharing/PartnerNotes';
 import { useCallback, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { WindowTabs } from '../../../src/WindowTabs';
@@ -36,6 +37,7 @@ export default function Plan() {
   const [date, setDate] = useState('');
   const [startedOn, setStartedOn] = useState(localToday());
   const [progress, setProgress] = useState<PlanProgress>(emptyProgress);
+  const share = useShare(progress);
   const [windowId, setWindow] = useState(PLAN_WINDOWS[0].id);
   const [error, setError] = useState('');
   const [ready, setReady] = useState(false);
@@ -116,6 +118,7 @@ export default function Plan() {
       {isPick(r.ownId) ? <Text style={[type.label, { color: color.blue }]}>Your pick</Text> : null}
       {notes[r.key] ? <Text style={[type.sub, { color: color.midnightMuted }]}>{notes[r.key]}</Text> : null}
       {r.doneAt ? <Text style={[type.sub, { color: color.midnightMuted }]}>Done {completionDay(r.doneAt)}</Text> : null}
+      <TickedBy share={share} id={r.key} done={!!r.doneAt} />
     </Pressable>
     {r.ownId && (progress.custom.find(t => t.id === r.ownId) as TraditionCustomTask | undefined)?.tradition ? <Text style={type.sub}>{(n => n && n === journey?.answers.tradition ? `${n} · from your answers` : n)(TRADITION_PREVIEWS.find(p => p.id === (progress.custom.find(t => t.id === r.ownId) as TraditionCustomTask).tradition?.packId)?.name)}</Text> : null}
     {r.ownId ? <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/plan/add-task', params: { id: r.ownId } })} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={{ color: color.blue }}>Edit your task ›</Text></Pressable> : null}
@@ -139,6 +142,7 @@ export default function Plan() {
       {/* A full plan bought before a date was set shows the same gentle way to add one. */}
       {plan.state === 'none' ? <GoButton href="/welcome" label="Choose my wedding date ›" primary /> : null}
       {shared ? <><Text style={type.body}>{shared.event.name}</Text>{sharingControlsShown() ? <GoButton href="/more/sharing" label="♧ Two phones ›" /> : null}</> : null}
+      <SharedNotices share={share} />
       {plan.warning ? <Text style={type.body}>{plan.warning}</Text> : null}
       <Text style={type.section}>{shared ? 'Full plan' : 'Free plan'} · {count.done} of {count.total} tasks done</Text>
       {blocks.startHere.length ? <View><Text accessibilityRole="header" style={type.section}>Start here · {blocks.startHere.length}</Text><Text style={type.sub}>These came before you began. Do the ones that still apply to you.</Text>

@@ -36,7 +36,7 @@ const startUp = restartableStart(async beforeWrite => {
       const progress = await progressStore(AsyncStorage).read();
       const keys = new Set([...content.list.tasks.map(t => taskKey(t.window, t.text)), ...progress.custom.map(t => `own::${t.id}`)]);
       const ticks = Object.fromEntries(Object.entries(progress.done).filter(([key]) => keys.has(key)).map(([key, at]) => [key, { at: new Date(at).getTime(), actor: actor!, done: true }]));
-      const custom = Object.fromEntries(progress.custom.map(t => [t.id, { value: t, at: Date.now(), actor: actor! }]));
+      const custom = Object.fromEntries(progress.custom.map(t => [t.id, { value: t, at: Date.now(), actor: actor!, by: actor! }]));
       const rawOwner = await AsyncStorage.getItem(OWNER_PLAN_KEY);
       const previous = rawOwner ? sharedPlan(JSON.parse(rawOwner)) : null;
       return { buyer: snapshot.userId, ...(event.grant ? { event: event.grant } : {}), plan: { event: { id: event.id, name: event.name, date: event.date }, ...content,

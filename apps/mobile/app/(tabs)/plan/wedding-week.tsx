@@ -10,6 +10,7 @@ import { Text, Pressable, View } from 'react-native';
 import { TypingBox, flushFields, useTypedState } from '../../../src/TypingBox';
 import { useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { TickedBy, useShare } from '../../../src/sharing/PartnerNotes';
 import { emptyProgress, toggleDone, type PlanProgress } from '@core/plan-progress';
 import { PlannedScreen, GoButton } from '../../../src/ui';
 import { savedDate } from '../../../src/savedDate';
@@ -29,6 +30,7 @@ export default function WeddingWeek() {
   const sharingRevision = useSharingRevision();
   const [shared, setShared] = useState<SharedPlan | null>(null);
   const [date,setDate] = useState(''); const [progress,setProgress] = useState<PlanProgress>(emptyProgress);
+  const share = useShare(progress);
   const [details,setDetails] = useState<WeekDetails>({who:{},contacts:[]});
   const [payments,setPayments] = useState<Payment[]>([]); const [allowed,setAllowed] = useState(false);
   const [ready,setReady] = useState(false); const [busy,setBusy] = useState(false); const [error,setError] = useState('');
@@ -68,6 +70,7 @@ export default function WeddingWeek() {
       {!shared?<><Text style={type.body}>Sample of a paid screen. Your wedding week is {partOfFullPlan(price, 'part')}. The tasks below are made up so you can try it.</Text><GoButton href="/more/full-plan" label="See the full plan ›" /></>:null}
       {Array.from({length:8},(_,i)=>7-i).filter(day=>tasks.some(t=>t.daysBefore===day)).map(day=><View key={day}><Text style={type.section}>{day===0?'Wedding day':day===1?'1 day before':`${day} days before`}</Text>{tasks.filter(t=>t.daysBefore===day).map(t=><View key={t.key}>
         <Pressable accessibilityRole="checkbox" aria-checked={!!t.doneAt} aria-disabled={busy} disabled={busy} onPress={()=>void tick(t.key)} style={{minHeight:48}}><Text style={type.body}>{t.doneAt?'✓':'○'} {t.text}</Text></Pressable>
+        <TickedBy share={share} id={t.key} done={!!t.doneAt} />
         <Text style={type.sub}>{t.date ? plainDate(t.date) : ''} · Suggested owner: {t.owner || 'you choose'}</Text>
         {field('Who',who[t.key]??details.who[t.key]??'',v=>typeWho(t.key,v))}
       </View>)}</View>)}

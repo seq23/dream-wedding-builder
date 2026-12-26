@@ -26,7 +26,7 @@ export class ShareRefused extends SharingNotice {
 export type Partner = 'waiting' | 'joined' | 'left';
 /** `plaintext` is null when the server says the revision this phone holds is still the latest (204).
  * `expiresAt` is when the server deletes the shared copy unless the owner's phone keeps it alive. */
-export interface SharedRevision { plaintext: string | null; revision: number; partner?: Partner; expiresAt?: number }
+export interface SharedRevision { plaintext: string | null; revision: number; partner?: Partner; expiresAt?: number; joinedAt?: number; serverAt?: number }
 /** The secret the server gave this phone: who may read, change or end the share. */
 const SECRET = /^[a-f0-9]{64}$/;
 /** Ciphertext is not proof of purchase. The join coordinator must keep shared
@@ -127,7 +127,9 @@ export function shareClient(rng: SecureRandom, transport: typeof fetch = fetch, 
       if (held !== undefined) revision(held);
       const { data, headers } = await request('GET', link.id, undefined, { secret: secretOf(secret) }, held);
       const partner = headers.get('x-share-partner'), expires = Number(headers.get('x-share-expires'));
-      const about = { ...(partner === 'waiting' || partner === 'joined' || partner === 'left' ? { partner: partner as Partner } : {}), ...(Number.isSafeInteger(expires) && expires > 0 ? { expiresAt: expires } : {}) };
+      const joinedAt = Number(headers.get('x-share-joined')), serverAt = Date.parse(headers.get('date') ?? '');
+      const about = { ...(partner === 'waiting' || partner === 'joined' || partner === 'left' ? { partner: partner as Partner } : {}), ...(Number.isSafeInteger(expires) && expires > 0 ? { expiresAt: expires } : {}),
+        ...(Number.isSafeInteger(joinedAt) && joinedAt > 0 ? { joinedAt } : {}), ...(Number.isFinite(serverAt) ? { serverAt } : {}) };
       if (!data) return { plaintext: null, revision: held!, ...about };
       if (typeof data.ciphertext !== 'string') throw new SharingNotice(SHARE_UNAVAILABLE);
       return { plaintext: decryptPlan(data.ciphertext, link.key), revision: revision(data.revision), ...about };

@@ -5,6 +5,7 @@ import { taskKey, toggleDone } from '@core/plan-progress';
 import { activePlan, retryStart } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
+import { TickedBy, useShare } from '../../../src/sharing/PartnerNotes';
 import { useState, useCallback } from 'react';
 import { Text, Pressable, View } from 'react-native';
 import { TypingBox, flushFields, useTypedState } from '../../../src/TypingBox';
@@ -29,6 +30,7 @@ export default function Payments() {
   const sharingRevision = useSharingRevision();
   const [shared, setShared] = useState<SharedPlan | null>(null);
   const [done,setDone] = useState<Record<string,string>>({});
+  const share = useShare(done);
   const [date,setDate] = useState<string|null>(null);
   const [state,setState] = useState<PaymentState>({ own: [], edits: {} });
   const [ready,setReady] = useState(false); const [busy,setBusy] = useState(false);
@@ -97,6 +99,7 @@ export default function Payments() {
         {button(`${r.payee} · ${owed(r.cents)} ✎`,()=>{setEditing(r);setAmount((r.cents/100).toFixed(2));})}
         <Text style={type.sub}>{r.detail} · {plainDate(r.date)} · {r.method || 'how it is paid: not added yet'}</Text>
         {r.paidOn ? <Text style={type.sub}>Paid {plainDate(r.paidOn)}</Text> : null}
+        {(task => task ? <TickedBy share={share} id={taskKey(task.window, task.text)} done={!!r.paidOn} /> : null)(shared?.list.tasks.find(t => r.id === `task:${t.id}`))}
         {button(r.paidOn ? 'Undo paid' : 'Mark paid',()=>{void complete(r);})}
       </View>)}</View> : null; })}
       {button('+ Add a payment',()=>{setEditing({id:`own:${Date.now()}`,payee:'',detail:'',date,cents:0,method:''});setAmount('');})}

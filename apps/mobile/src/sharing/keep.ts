@@ -1,4 +1,4 @@
-import { progressStore } from '../planTasks';
+import { ownTaskKey, progressStore } from '../planTasks';
 import type { DateStorage } from '../weddingDate';
 import type { SharedPlan } from './session';
 
@@ -15,6 +15,22 @@ export async function keepInPersonalPlan(storage: DateStorage, plan: SharedPlan)
     for (const [id, row] of Object.entries(plan.custom ?? {})) {
       if (row.value) custom.set(id, row.value);
       else custom.delete(id);
+    }
+    return { ...progress, custom: [...custom.values()], done };
+  });
+}
+
+/** The partner leaves, or the share ends: the tasks they wrote themselves, with their ticks, go back to
+ * their own checklist. Nothing of the paid list comes with them. Running it twice adds nothing. */
+export async function keepOwnTasks(storage: DateStorage, plan: SharedPlan, actor: string) {
+  const own = Object.entries(plan.custom ?? {}).flatMap(([id, row]) => row.by === actor && row.value ? [{ id, task: row.value }] : []);
+  if (!own.length) return;
+  await progressStore(storage).update(progress => {
+    const done = { ...progress.done }, custom = new Map(progress.custom.map(task => [task.id, task]));
+    for (const { id, task } of own) {
+      custom.set(id, task);
+      const tick = plan.ticks[ownTaskKey(id)];
+      if (tick?.done) done[ownTaskKey(id)] = new Date(tick.at).toISOString();
     }
     return { ...progress, custom: [...custom.values()], done };
   });

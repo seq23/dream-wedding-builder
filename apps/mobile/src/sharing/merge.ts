@@ -1,4 +1,5 @@
 import type { SharedCustom, SharedPlan } from './session';
+import { ownTaskKey } from '../planTasks';
 import { mergeTicks, type SharedTick, type SharedTicks } from './ticks';
 
 /** The shape of the shared document. A phone that meets a higher number changes nothing until it is updated. */
@@ -11,7 +12,8 @@ export const NOTICE_KEPT_MS = 30 * 86400000;
 
 /** Something the other phone changed that this one might want back. It never leaves this phone. */
 export type PlanNotice =
-  | { id: string; kind: 'removed'; at: number; taskId: string; task: NonNullable<SharedCustom['value']> }
+  | { id: string; kind: 'removed'; at: number; taskId: string; task: NonNullable<SharedCustom['value']>; done: boolean }
+  | { id: string; kind: 'edited'; at: number; taskId: string; task: NonNullable<SharedCustom['value']> }
   | { id: string; kind: 'tick'; at: number; key: string; done: boolean }
   | { id: string; kind: 'date'; at: number; date: string };
 
@@ -46,13 +48,19 @@ export function mergePlans(mine: SharedPlan, theirs: SharedPlan, context: MergeC
   const { role, actor, serverNow, before } = context;
   const myTicks: SharedTicks = pullBack(mine.ticks, serverNow), theirTicks: SharedTicks = pullBack(theirs.ticks, serverNow);
   const ticks = mergeTicks(myTicks, theirTicks);
-  const myCustom = pullBack(mine.custom ?? {}, serverNow);
-  const custom = mergeCustom(myCustom, pullBack(theirs.custom ?? {}, serverNow));
+  const myCustom = pullBack(mine.custom ?? {}, serverNow), theirCustom = pullBack(theirs.custom ?? {}, serverNow);
+  const custom = mergeCustom(myCustom, theirCustom);
   const base: SharedPlan = role === 'owner' ? { ...theirs, ...mine, event: { ...theirs.event, ...mine.event } } : { ...mine, ...theirs };
   const notices: PlanNotice[] = [];
-  for (const [id, row] of Object.entries(custom)) {
+  // Typed words are never lost: the version that did not win can be put back.
+  for (const [id, other] of Object.entries(theirCustom)) {
     const held = myCustom[id]?.value;
-    if (held && row.value === null && row.actor !== actor) notices.push({ id: `removed:${id}`, kind: 'removed', at: serverNow, taskId: id, task: held });
+    if (held === undefined || other.actor === actor || JSON.stringify(other.value) === JSON.stringify(held)) continue;
+    const about = { id: `task:${id}`, at: serverNow, taskId: id };
+    if (custom[id] === other) {
+      if (held && other.value) notices.push({ ...about, kind: 'edited', task: held });
+      else if (held) notices.push({ ...about, kind: 'removed', task: held, done: !!myTicks[ownTaskKey(id)]?.done });
+    } else if (other.value && Object.hasOwn(before, ownTaskKey(id))) notices.push({ ...about, kind: 'edited', task: other.value });
   }
   for (const [key, was] of Object.entries(before)) {
     const own = myTicks[key], other = theirTicks[key];
