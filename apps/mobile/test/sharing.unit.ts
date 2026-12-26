@@ -72,14 +72,14 @@ test('two phones ticking different tasks keep both after a revision conflict and
   const { link, secret } = await client.create('{}', buyer);
   const partner = await client.join(link);
   const a = await client.read(link, secret), b = await client.read(link, partner);
-  const first = stampTick(JSON.parse(a.plaintext), 'task-a', true, alice, 10);
-  const second = stampTick(JSON.parse(b.plaintext), 'task-b', true, bob, 11);
+  const first = stampTick(JSON.parse(a.plaintext!), 'task-a', true, alice, 10);
+  const second = stampTick(JSON.parse(b.plaintext!), 'task-b', true, bob, 11);
   await client.write(link, secret, JSON.stringify(first), a.revision);
   await assert.rejects(client.write(link, partner, JSON.stringify(second), b.revision), ShareConflict);
   const latest = await client.read(link, partner);
-  const merged = mergeTicks(second, JSON.parse(latest.plaintext));
+  const merged = mergeTicks(second, JSON.parse(latest.plaintext!));
   await client.write(link, partner, JSON.stringify(merged), latest.revision);
-  const result = JSON.parse((await client.read(link, secret)).plaintext) as SharedTicks;
+  const result = JSON.parse((await client.read(link, secret)).plaintext!) as SharedTicks;
   assert.equal(result['task-a'].done, true);
   assert.equal(result['task-b'].done, true);
   assert.deepEqual(mergeTicks(first, second), mergeTicks(second, first));

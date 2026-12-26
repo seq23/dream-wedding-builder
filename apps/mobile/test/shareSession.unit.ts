@@ -1,10 +1,12 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { sharingProblem, SharingNotice } from '../src/sharing/notice';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { taskKey } from '../../../lib/plan-progress';
+import { taskKey, toggleDone } from '../../../lib/plan-progress';
 import { shareClient, ShareRefused } from '../src/sharing/client';
 import { inviteLink, newShareKey, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
-import { sharedPlan, sharingSession, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan } from '../src/sharing/session';
+import { sharedPlan, sharingSession, endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan } from '../src/sharing/session';
 import { keepInPersonalPlan } from '../src/sharing/keep';
 import { progressStore } from '../src/planTasks';
 import { SHARE_INVITE_MS } from '../../../lib/plan-share';
@@ -103,11 +105,16 @@ test('temporary outages keep access; stopping removes joined access after sync a
   s.outage(true);
   await assert.rejects(b.sync(), { message: SHARE_UNAVAILABLE });
   assert.ok((await b.read())?.plan.list);
-  await assert.rejects(a.stop());
-  assert.ok(await a.read());
-  s.outage(false);
-  await a.stop();
+  // The server is down: Stop still works on this phone, and says it is not confirmed yet.
+  assert.equal(await a.stop(), false);
   assert.equal(await a.read(), null);
+  assert.equal(await a.stopPending(), true);
+  assert.equal(await a.flushStops(), false);
+  assert.equal(s.rows().length, 1);
+  s.outage(false);
+  assert.equal(await a.flushStops(), true);
+  assert.equal(await a.stopPending(), false);
+  assert.equal(s.rows().length, 0);
   assert.equal(await b.sync(), null);
   assert.equal(await b.read(), null);
   assert.equal(partner.data.get(SHARE_SESSION_KEY), 'null');
@@ -283,23 +290,31 @@ test('stopping drains pending writes before preserving the owner; local deletion
   assert.equal(JSON.stringify(s.rows()),snapshot);
 });
 
-test('deleting the plan on the inviting phone stops sharing first, so the partner loses the paid plan; offline still deletes', async () => {
+test('deleting the plan on the inviting phone stops sharing first; if that cannot be confirmed it deletes nothing until told to', async () => {
   const s = server(), owner = phone(), partner = phone();
   const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
   const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
   await b.join(inviteLink((await a.invite()).link));
   assert.equal(s.rows().length, 1);
-  await deleteLocalPlan(owner.storage, async () => {}, a.drain, async () => {}, () => a.stop());
+  assert.equal(await deleteLocalPlan(owner.storage, async () => {}, a.drain, async () => {}, () => a.stop()), true);
   assert.equal(s.rows().length, 0);
   assert.equal(await b.sync(), null);
   assert.equal(await b.read(), null);
-  // Offline: the stop cannot reach the server, and the delete still completes.
   const offlineOwner = phone();
   const c = sharingSession(offlineOwner.storage, s.client, 'c'.repeat(32), paid());
   await c.invite();
   s.offline(true);
-  await deleteLocalPlan(offlineOwner.storage, async () => {}, c.drain, async () => {}, () => c.stop());
-  assert.equal(offlineOwner.data.has(SHARE_SESSION_KEY), false);
+  const before = offlineOwner.data.get('dw-plan-progress');
+  assert.equal(await deleteLocalPlan(offlineOwner.storage, async () => {}, c.drain, async () => {}, () => c.stop()), false);
+  assert.equal(offlineOwner.data.get('dw-plan-progress'), before);
+  assert.equal(await deleteLocalPlan(offlineOwner.storage, async () => {}, c.drain, async () => {}, () => c.flushStops(), true), true);
+  assert.equal(offlineOwner.data.has('dw-plan-progress'), false);
+  assert.equal(s.rows().length, 1);
+  // The phone still remembers the Stop after the delete and after a restart.
+  s.offline(false);
+  const restarted = sharingSession(offlineOwner.storage, s.client, 'c'.repeat(32), paid());
+  assert.equal(await restarted.flushStops(), true);
+  assert.equal(s.rows().length, 0);
 });
 
 test('a plan the size of the real full list, with every pack added and every task ticked, still shares and syncs', async () => {
@@ -433,4 +448,138 @@ test('a phone that cannot keep the new link takes the server copy back down', as
   full = false;
   await inviting.invite();
   assert.equal(s.rows().length, 1);
+});
+
+async function pair(now: () => number = Date.now) {
+  const s = server(), owner = phone(), partner = phone();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), now);
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null, now);
+  await b.join(inviteLink((await a.invite()).link));
+  await a.sync(); await b.sync();
+  return { s, a, b, owner, partner };
+}
+const writes = (calls: string[]) => calls.filter(call => call.startsWith('PUT ')).length;
+
+test('a quiet sync asks only for something newer, downloads nothing and writes nothing', async () => {
+  const { s, a } = await pair();
+  const held = (await a.read())!, from = s.calls.length;
+  const answers: number[] = [];
+  const client = shareClient(rng, async (input, init) => { const response = await s.transport(input, init); answers.push(response.status); return response; });
+  const same = await client.read(held.link, held.secret, held.revision);
+  assert.deepEqual([answers, same.plaintext, same.revision, same.partner], [[204], null, held.revision, 'joined']);
+  assert.ok(same.expiresAt! > Date.now());
+  const after = await a.sync();
+  assert.ok(s.calls.slice(from).every(call => call.startsWith('GET ') && call.endsWith(`&revision=${held.revision}`)));
+  assert.equal(writes(s.calls.slice(from)), 0);
+  assert.deepEqual(after?.plan, held.plan);
+  assert.equal(after?.expiresAt, same.expiresAt);
+});
+
+test('"unchanged" is only believed when this phone asked about a revision', async () => {
+  const link = { id: 'a'.repeat(64), key: 'b'.repeat(64) }, secret = 'c'.repeat(64);
+  const client = shareClient(rng, async () => new Response(null, { status: 204 }));
+  await assert.rejects(client.read(link, secret), { message: SHARE_UNAVAILABLE });
+  assert.equal((await client.read(link, secret, 3)).plaintext, null);
+});
+
+test('a change made here goes up although the server copy is unchanged, and a save in between is merged, not overwritten', async () => {
+  const { s, a, b } = await pair();
+  const from = s.calls.length;
+  await a.tick(keys[0], true);
+  await a.sync();
+  assert.equal(writes(s.calls.slice(from)), 1);
+  assert.equal((await b.sync())?.plan.ticks[keys[0]].done, true);
+  assert.equal((await a.read())?.unsent, undefined);
+  // The server moves on between "unchanged" and the write: read it in full and try again.
+  await a.tick(keys[1], true);
+  s.conflictNextWrite();
+  await a.sync();
+  assert.equal((await b.sync())?.plan.ticks[keys[1]].done, true);
+  assert.equal((await a.read())?.unsent, undefined);
+});
+
+test('what has not been sent yet is kept across a failed sync and a restart', async () => {
+  const { s, a, owner } = await pair();
+  s.offline(true);
+  await a.tick(keys[0], true);
+  await assert.rejects(a.sync());
+  assert.deepEqual((await a.read())?.unsent, [keys[0]]);
+  s.offline(false);
+  const restarted = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
+  const from = s.calls.length;
+  await restarted.sync();
+  assert.equal(writes(s.calls.slice(from)), 1);
+  assert.equal((await restarted.read())?.unsent, undefined);
+});
+
+test('a local change asks for an early sync; a failed or empty one does not', async () => {
+  const s = server(), owner = phone();
+  let asked = 0;
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), Date.now, () => { asked++; });
+  await a.invite();
+  await a.tick(keys[0], true);
+  assert.equal(asked, 1);
+  await a.updateOwnerEvent((await a.read())!.plan.event);
+  assert.equal(asked, 1);
+  await a.updateOwnerEvent({ ...(await a.read())!.plan.event, date: '2028-06-13' });
+  assert.equal(asked, 2);
+  await assert.rejects(a.tick('no::such task', true));
+  assert.equal(asked, 2);
+  // The plan screen saves through updateProgress.
+  await a.updateProgress(p => toggleDone(p, keys[1], '2026-12-26T12:00:00.000Z'));
+  assert.equal(asked, 3);
+  await a.updateProgress(p => p);
+  assert.equal(asked, 3);
+});
+
+test('Stop with no connection is remembered through a restart, and a new invite clears the old share first', async () => {
+  const { s, a, b, owner } = await pair();
+  s.offline(true);
+  assert.equal(await a.stop(), false);
+  assert.equal(await a.read(), null);
+  s.offline(false);
+  const restarted = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
+  assert.equal(await restarted.stopPending(), true);
+  const fresh = await restarted.invite();
+  assert.equal(s.rows().length, 1);
+  assert.equal(s.rows()[0].id, fresh.link.id);
+  assert.equal(await restarted.stopPending(), false);
+  assert.equal(await b.sync(), null);
+});
+
+test('Leave with no connection still ends it here and tells the inviting phone later', async () => {
+  const { s, a, b } = await pair();
+  s.offline(true);
+  assert.equal(await b.leave(), false);
+  assert.equal(await b.read(), null);
+  s.offline(false);
+  assert.equal(await b.flushStops(), true);
+  assert.equal((await a.sync())?.partner, 'left');
+  assert.equal(s.rows().length, 1);
+});
+
+test('the end date is kept, and mentioned only inside the last 14 days', async () => {
+  const { s, a, owner } = await pair();
+  const expiresAt = (await a.read())!.expiresAt!;
+  assert.ok(expiresAt > 0);
+  assert.equal(endingSoon({ expiresAt }, expiresAt - ENDING_WARNING_MS), null);
+  assert.equal(endingSoon({ expiresAt }, expiresAt - ENDING_WARNING_MS + 1), expiresAt);
+  assert.equal(endingSoon({}, expiresAt), null);
+  const restarted = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid());
+  assert.equal((await restarted.read())?.expiresAt, expiresAt);
+});
+
+test('no error shown or kept can quote what was being read', async () => {
+  const { a, owner, s } = await pair();
+  const held = (await a.read())!;
+  // The server holds something this app cannot parse, with typed words inside it.
+  const client = shareClient(rng, s.transport);
+  await client.write(held.link, held.secret, 'call Rosa the florist', held.revision);
+  const failure = await a.sync().then(() => assert.fail('must not sync'), error => error as Error);
+  assert.match(failure.message, /Rosa/);
+  assert.equal(sharingProblem(failure), 'Could not sync. Your changes are saved on this phone.');
+  assert.equal(sharingProblem(new SharingNotice(OWNER_SHARE_ENDED)), OWNER_SHARE_ENDED);
+  assert.ok(await sharingSession(owner.storage, s.client, 'a'.repeat(32), paid()).read());
+  for (const file of ['src/sharing/runtime.ts', 'app/(tabs)/more/sharing.tsx'])
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /\b(e|error)\??\.message(?! === 'READ_TIMEOUT')/);
 });

@@ -9,7 +9,8 @@ import { useSharingRevision } from '../../../src/sharing/useSharing';
 import { inviteLink, SHARE_UNAVAILABLE } from '../../../src/sharing/crypto';
 import { SHARED_PAYMENTS_NOTE } from '../../../src/sharing/details';
 import { ShareRefused } from '../../../src/sharing/client';
-import { INVITE_MS, type ShareSession } from '../../../src/sharing/session';
+import { endingSoon, INVITE_MS, STOP_PENDING_NOTE, type ShareSession } from '../../../src/sharing/session';
+import { sharingProblem } from '../../../src/sharing/notice';
 import { color, type, space, TITLE_MAX_SCALE } from '../../../src/theme';
 import { keepArrow } from '../../../src/arrow';
 import { plainDate } from '@core/dated-plan';
@@ -25,6 +26,7 @@ function SharingScreen() {
   const [session, setSession] = useState<ShareSession | null>(null);
   const [invited, setInvited] = useState(false), [taken, setTaken] = useState(false);
   const [confirmNew, setConfirmNew] = useState(false);
+  const [stopPending, setStopPending] = useState(false);
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(false);
   const [error, setError] = useState(''), [confirm, setConfirm] = useState(false);
   useFocusEffect(useCallback(() => {
@@ -33,10 +35,10 @@ function SharingScreen() {
       const api = await phoneSharing();
       const current = await api.read();
       if (invite && !current) await api.inspect(invite);
-      return { current, failure: await AsyncStorage.getItem('dw.sharing.error.v1') };
-    }, undefined, retryStart).then(({ current, failure }) => {
-      if (active) { setSession(current); setInvited(!!invite && !current); setReady(true); setError(failure ?? ''); }
-    }).catch(e => { if (active) { setReady(true); setError(e?.message === 'READ_TIMEOUT' ? 'Could not open sharing. Reopen this screen to try again.' : e instanceof Error ? e.message : SHARE_UNAVAILABLE); } });
+      return { current, pending: await api.stopPending(), failure: await AsyncStorage.getItem('dw.sharing.error.v1') };
+    }, undefined, retryStart).then(({ current, pending, failure }) => {
+      if (active) { setSession(current); setStopPending(pending); setInvited(!!invite && !current); setReady(true); setError(current ? failure ?? '' : ''); }
+    }).catch(e => { if (active) { setReady(true); setError(e?.message === 'READ_TIMEOUT' ? 'Could not open sharing. Reopen this screen to try again.' : sharingProblem(e, SHARE_UNAVAILABLE)); } });
     return () => { active = false; };
   }, [invite, revision]));
   async function action(kind: 'invite' | 'replace' | 'resend' | 'newLink' | 'join' | 'stop' | 'leave' | 'sync') {
@@ -57,10 +59,10 @@ function SharingScreen() {
       if (kind === 'sync') await api.sync();
     } catch(e) {
       if (e instanceof ShareRefused && e.code === 'already_shared') setTaken(true);
-      setError(e instanceof Error ? e.message : SHARE_UNAVAILABLE);
+      setError(sharingProblem(e, 'That did not work. Check your connection and try again.'));
     } finally {
       // Read again after a failure too: a join can succeed and only its first sync fail.
-      try { const current = await (await phoneSharing()).read(); setSession(current); if (current) setInvited(false); } catch { /* the error above stays on screen */ }
+      try { const api = await phoneSharing(); const current = await api.read(); setSession(current); setStopPending(await api.stopPending()); if (current) setInvited(false); } catch { /* the error above stays on screen */ }
       setBusy(false); sharingChanged();
     }
   }
@@ -68,12 +70,16 @@ function SharingScreen() {
   // The same link can be sent again only while nobody has taken it and it can still be joined.
   const resend = !!session && !session.plan.joined && (session.partner ?? 'waiting') === 'waiting' && Date.now() - (session.invitedAt ?? 0) < INVITE_MS;
   const partner = session?.partner === 'left' ? 'Your partner left' : session?.partner === 'joined' || session?.plan.joined ? 'Your partner joined' : resend ? 'Link ready to send' : 'This link can no longer be joined';
+  const ends = session ? endingSoon(session, Date.now()) : null;
+  const ending = ends === null ? '' : new Date(ends).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
   return <PlannedScreen route="/more/sharing">
     {error ? <Text accessibilityRole="alert" style={type.body}>{error}</Text> : null}
+    {stopPending ? <Text accessibilityRole="alert" style={type.body}>{STOP_PENDING_NOTE}</Text> : null}
     {!ready ? <Text style={type.body}>Opening sharing…</Text> : session ? <>
       <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{session.role === 'owner' ? 'Sharing is on' : 'Shared with you'}</Text>
       <Text style={type.body}>{session.plan.event.name} · {session.plan.event.date ? plainDate(session.plan.event.date) : 'No date yet'}</Text>
       <Text style={type.sub}>{session.role === 'owner' ? `${partner} · ` : ''}Last updated {new Date(session.syncedAt).toLocaleTimeString()}</Text>
+      {ending ? <Text style={type.body}>Sharing ends on {ending}. {session.role === 'owner' ? 'Open this app while online to keep it going.' : 'Open the app on the phone that shares this plan.'}</Text> : null}
       <Text style={type.body}>Ticks catch up when both phones are online. {SHARED_PAYMENTS_NOTE}</Text>
       {button('Sync now', () => void action('sync'))}
       {session.role === 'owner' ? <>

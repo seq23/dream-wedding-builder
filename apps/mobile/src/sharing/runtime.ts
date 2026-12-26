@@ -11,6 +11,7 @@ import { sharingDeadline } from './deadline';
 import { restartableStart } from '../restartableStart';
 import { firstOpen } from '../firstOpenTimes';
 import { shareClient } from './client';
+import { sharingProblem } from './notice';
 import { sharedPlan, sharingSession, type SharedPlan, type VerifiedOwner } from './session';
 import { keepInPersonalPlan } from './keep';
 import { OWNER_PLAN_KEY, activeSharing } from './active';
@@ -18,6 +19,9 @@ const events = eventStore(AsyncStorage);
 const listeners = new Set<() => void>();
 export const watchSharing = (callback: () => void) => { listeners.add(callback); return () => { listeners.delete(callback); }; };
 export const sharingChanged = () => { for (const callback of listeners) callback(); };
+const edits = new Set<() => void>();
+/** A change made on this phone that the other one has not seen: the sync timer brings the next run forward. */
+export const watchEdits = (callback: () => void) => { edits.add(callback); return () => { edits.delete(callback); }; };
 // The only write at start-up is the actor number, so a start that has not reached it may be begun again.
 const startUp = restartableStart(async beforeWrite => {
     let actor = await AsyncStorage.getItem('dw.sharing.actor.v1');
@@ -39,7 +43,7 @@ const startUp = restartableStart(async beforeWrite => {
         ticks: previous?.event.id === event.id ? previous.ticks : ticks,
         custom: previous?.event.id === event.id ? previous.custom : custom,
         history: await events.read(), joined: false } };
-    });
+    }, Date.now, () => { for (const callback of edits) callback(); });
 });
 export const phoneSharing = () => startUp.get();
 /** For a screen about to try its reads again: count it, and do not wait on the same stuck start. */
@@ -58,13 +62,14 @@ export function syncSharing() {
   if (paused) return Promise.resolve();
   return syncing ??= (async () => {
     const session = await phoneSharing();
+    if (await session.stopPending() && await session.flushStops()) sharingChanged();
     if (await session.read()) {
       try {
         await session.sync();
         if (purchases.available) await session.renew(() => sharingDeadline(() => purchases.appUserId()), plan => keepInPersonalPlan(AsyncStorage, plan));
         await AsyncStorage.removeItem('dw.sharing.error.v1');
       }
-      catch (e) { await AsyncStorage.setItem('dw.sharing.error.v1', e instanceof Error ? e.message : 'Could not sync. Your changes are saved on this phone.'); }
+      catch (e) { await AsyncStorage.setItem('dw.sharing.error.v1', sharingProblem(e)); }
       sharingChanged();
       const { syncReminders } = await import('../localReminders');
       await syncReminders();

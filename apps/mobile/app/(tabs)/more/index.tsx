@@ -1,5 +1,5 @@
-import { fullPlanSummary, twoPhonesLink } from '../../../src/sharingSwitch';
-import { retryStart, phoneSharing, pauseSharing, activePlan } from '../../../src/sharing/runtime';
+import { fullPlanSummary, sharingControlsShown, twoPhonesLink } from '../../../src/sharingSwitch';
+import { retryStart, phoneSharing, pauseSharing, activePlan, sharedAccess } from '../../../src/sharing/runtime';
 import { sharingDeadline } from '../../../src/sharing/deadline';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import release from '../../../release/config.json';
@@ -40,6 +40,7 @@ export default function More() {
   const [date, setDate] = useState<string | null>(null);
   const [reminders, setReminders] = useState('');
   const [confirm, setConfirm] = useState(false);
+  const [stillShared, setStillShared] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const price = useFullPlanPrice();
@@ -69,18 +70,23 @@ export default function More() {
     }).catch(() => { if (active) setError('Could not read your settings. Reopen this screen to try again.'); });
     return () => { active = false; };
   }, [sharingRevision]));
-  async function remove() {
-    setBusy(true); setError('');
+  async function remove(anyway = false) {
+    setBusy(true); setError(''); setStillShared(false);
     let resume: (() => void) | undefined;
     try {
       resume = await pauseSharing();
       // The web build (the tap-through preview) has no phone file system (removePlanFiles).
-      await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => removePlanFiles(Platform.OS, phoneArchives, phonePhotos), async () => {
+      const deleted = await deleteLocalPlan(AsyncStorage, stopPlanReminders, savedProgress.drain, () => removePlanFiles(Platform.OS, phoneArchives, phonePhotos), async () => {
+        // A customer build has no sharing, so there is nothing to end and nothing to say about it.
+        if (!sharingControlsShown()) return true;
         const api = await phoneSharing();
         const role = (await api.read())?.role;
-        if (role) await sharingDeadline(() => role === 'owner' ? api.stop() : api.leave(), 5000);
-      });
-      router.replace('/');
+        // Leaving never holds a delete up; it only tells the other phone.
+        if (role === 'joined') { await sharingDeadline(() => api.leave(), 5000).catch(() => {}); return true; }
+        return sharingDeadline(async () => role === 'owner' ? (await sharedAccess()).stop() : api.flushStops(), 5000);
+      }, anyway);
+      if (deleted) router.replace('/');
+      else setStillShared(true);
     } catch { setError('Deletion could not finish. Please try again.'); }
     finally { resume?.(); setBusy(false); }
   }
@@ -117,8 +123,12 @@ export default function More() {
       {confirm ? <View style={{ gap: space[3], borderWidth: 1, borderColor: color.rule, padding: space[4] }}>
         <Text accessibilityRole="header" style={type.section}>Delete this plan from this phone?</Text>
         <Text style={type.body}>This removes the date, task ticks, your own tasks, tradition tasks, saved payments, downloaded files, planning details and saved AI signup and marketing choices from this phone, and turns off its reminders. It cannot be undone. Purchases are kept. Copies on other phones and signups already sent to the website stay there.</Text>
-        {button('Keep my plan', () => setConfirm(false))}
-        {button('Yes, delete from this phone', () => { void remove(); })}
+        {button('Keep my plan', () => { setConfirm(false); setStillShared(false); })}
+        {stillShared ? <>
+          <Text accessibilityRole="alert" style={type.body}>Sharing could not be ended yet, so your partner can still see the shared copy. Nothing has been deleted. Check your connection and try again. If you delete anyway, the shared copy is removed the next time you open the app online.</Text>
+          {button('Try again', () => { void remove(); })}
+          {button('Delete from this phone anyway', () => { void remove(true); })}
+        </> : button('Yes, delete from this phone', () => { void remove(); })}
       </View> : button('Delete my plan from this phone', () => setConfirm(true))}
     </>}
   </PlannedScreen>;
