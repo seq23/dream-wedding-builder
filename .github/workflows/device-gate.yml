@@ -4,6 +4,7 @@ on:
     inputs:
       mutate: { description: 'none, all, or patch names', default: none, type: string }
       group: { description: 'all, or group names', default: all, type: string }
+      two_phones_break: { description: 'Proof run: break the merge and expect the two-phone walk to go red', default: false, type: boolean }
   # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
   # a pull request or a merge to main that touches the app or this gate, a push to device-gate/mutate*, or by
   # hand before each store build. paths = build-paths below + the gate's own folder + this file.
@@ -23,6 +24,8 @@ on:
       - 'data/planning.ts'
       - 'data/types.ts'
       - 'apps/mobile/scripts/device-gate/**'
+      - 'apps/mobile/scripts/two-phones/**'
+      - 'apps/mobile/test/shareServer.ts'
       - '.github/workflows/device-gate.yml'
   push:
     branches: [main, 'device-gate/mutate**']
@@ -41,6 +44,8 @@ on:
       - 'data/planning.ts'
       - 'data/types.ts'
       - 'apps/mobile/scripts/device-gate/**'
+      - 'apps/mobile/scripts/two-phones/**'
+      - 'apps/mobile/test/shareServer.ts'
       - '.github/workflows/device-gate.yml'
 permissions:
   contents: read
@@ -50,6 +55,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   gate:
+    if: github.event.inputs.two_phones_break != 'true'
     uses: seq23/device-gate/.github/workflows/gate.yml@e0f26f5be623dbf6427a42e56e3cb972a469b5e9   # v1.0.0
     with:
       app-name: DreamWedding
@@ -57,3 +63,103 @@ jobs:
       build-paths: apps/mobile/app apps/mobile/src apps/mobile/assets apps/mobile/app.config.ts apps/mobile/package.json apps/mobile/package-lock.json apps/mobile/metro.config.js apps/mobile/tsconfig.json apps/mobile/release/config.json lib data/trends.ts data/planning.ts data/types.ts
       mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
       group: ${{ github.event.inputs.group || 'all' }}
+  # Two phones, one plan (apps/mobile/scripts/two-phones): the Release app on two Simulators against the real
+  # sharing server on the runner. Sharing is switched on and pointed at that server only inside this job
+  # (test-build.patch); the app that ships keeps sharing off.
+  two-phones:
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      CI: '1'
+      BREAK: ${{ github.event.inputs.two_phones_break == 'true' }}
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the newest Xcode on the runner
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # The sharing server is the site's own code (lib/), which needs the root packages.
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+        working-directory: .
+      - name: Switch sharing on for this test build only
+        working-directory: .
+        run: |
+          git apply apps/mobile/scripts/two-phones/test-build.patch
+          if [ "$BREAK" = true ]; then git apply apps/mobile/scripts/two-phones/broken-merge.patch; fi
+          git diff --stat
+      - name: Generate the iOS project
+        run: npx expo prebuild --platform ios --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
+      - name: Install pods
+        run: cd ios && pod install --repo-update > ../pods.log 2>&1 || { tail -60 ../pods.log; exit 1; }
+      - name: Build the app
+        run: |
+          xcodebuild -workspace ios/DreamWedding.xcworkspace -scheme DreamWedding -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > xcodebuild.log 2>&1 \
+            || { grep -E 'error:|BUILD FAILED' xcodebuild.log | head -40; tail -40 xcodebuild.log; exit 1; }
+      - name: Install AXe
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # AXe (github.com/cameroncooke/AXe) reads the screen and taps in about a second a call.
+          # The same archive the Homebrew formula installs (cameroncooke/homebrew-axe Formula/axe.rb, v2.2.0), pinned by
+          # its sha256 and fetched with retries and the workflow's token: cloning the tap failed with a GitHub 401
+          # (approvalprep gate run 46228160387). A wrong checksum stops the step; nothing runs on an unchecked AXe.
+          v=2.2.0 sum=66a8696752fe14266a111a231510ac233ce113ba39585aecf945b1e93ee899c1 dir="$RUNNER_TEMP/axe"
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" --retry 4 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/axe.tar.gz" "https://github.com/cameroncooke/AXe/releases/download/v$v/AXe-macOS-homebrew-v$v.tar.gz"
+          echo "$sum  $RUNNER_TEMP/axe.tar.gz" | shasum -a 256 -c -
+          mkdir -p "$dir" && tar -xzf "$RUNNER_TEMP/axe.tar.gz" -C "$dir"
+          test -x "$dir/axe" && test -d "$dir/Frameworks" && test -d "$dir/AXe_AXe.bundle"
+          # The archive ships unsigned: sign the frameworks, then the executable that loads them (as the formula does).
+          codesign --force --sign - --timestamp=none "$dir/Frameworks/FBControlCore.framework" "$dir/Frameworks/FBSimulatorControl.framework" "$dir/axe"
+          echo "$dir" >> "$GITHUB_PATH"
+          "$dir/axe" --version | grep -F "$v"
+      - name: Boot two iPhone Simulators
+        id: sims
+        run: |
+          udids=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | test("iOS")) | .value[] | select(.name | test("^iPhone [0-9]+( Pro)?$")) | .udid] | .[-2:][]')
+          a=$(echo "$udids" | sed -n 1p); b=$(echo "$udids" | sed -n 2p)
+          [ -n "$a" ] && [ -n "$b" ] || { echo "NAMED STOP [TWO_PHONES_NO_SIMULATORS] two iPhone Simulators are needed"; exit 2; }
+          for udid in "$a" "$b"; do
+            xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+            xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array en; xcrun simctl spawn "$udid" defaults write -g AppleLocale en_US
+          done
+          echo "a=$a" >> "$GITHUB_OUTPUT"; echo "b=$b" >> "$GITHUB_OUTPUT"
+      - name: Two phones, one plan
+        env:
+          UDID_A: ${{ steps.sims.outputs.a }}
+          UDID_B: ${{ steps.sims.outputs.b }}
+        run: |
+          set +e
+          node_modules/.bin/tsx --experimental-sqlite scripts/two-phones/server.ts > server.log 2>&1 &
+          for _ in $(seq 1 30); do curl -fs -m 2 http://127.0.0.1:8787/__test/rows > /dev/null && break; sleep 1; done
+          curl -fs -m 2 http://127.0.0.1:8787/__test/rows > /dev/null || { cat server.log; echo "NAMED STOP [TWO_PHONES_NO_SERVER] the sharing server did not start"; exit 2; }
+          node_modules/.bin/tsx --experimental-sqlite scripts/two-phones/walk.ts "$UDID_A" "$UDID_B" "$PWD/build/Build/Products/Release-iphonesimulator/DreamWedding.app" "$PWD/two-phones-out" 2>&1 | tee two-phones.log
+          code=${PIPESTATUS[0]}
+          if [ "$BREAK" = true ]; then
+            if [ "$code" = 1 ] && grep -q '^TWO PHONES FAIL: LOST:' two-phones.log; then echo "The broken merge was caught."; exit 0; fi
+            echo "NAMED STOP [TWO_PHONES_BLIND] the merge was broken and the walk did not report a loss (exit $code)"; exit 1
+          fi
+          [ "$code" = 0 ] && grep -q '^TWO PHONES PASS:' two-phones.log || exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-phones-${{ github.run_id }}
+          path: |
+            apps/mobile/two-phones-out
+            apps/mobile/two-phones.log
+            apps/mobile/server.log
+          if-no-files-found: warn

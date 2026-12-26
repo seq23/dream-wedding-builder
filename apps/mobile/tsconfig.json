@@ -28,6 +28,7 @@
     "src/**/*.tsx",
     "test/**/*.ts",
     "scripts/device-gate/**/*.ts",
+    "scripts/two-phones/**/*.ts",
     "app.config.ts"
   ]
 }
