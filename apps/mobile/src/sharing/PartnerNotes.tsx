@@ -1,6 +1,6 @@
 // The partner's changes, as words on the screens a couple already uses. Nothing here interrupts: no pop-up,
 // and nothing is announced over what she is typing.
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,7 +9,7 @@ import { color, space, type } from '../theme';
 import { phoneSharing, sharingChanged } from './runtime';
 import { useSharingRevision } from './useSharing';
 import { sharingProblem } from './notice';
-import { SHARE_ENDED_KEY, type ShareSession } from './session';
+import { endedNoteShown, endedUnseen, type ShareSession } from './session';
 import { ENDED_NOTE, noticeWords, tickedLine } from './words';
 import { UPDATE_APP } from './merge';
 
@@ -26,9 +26,7 @@ export function useShare(changed?: unknown): ShareView {
     void (async () => {
       const api = await phoneSharing();
       const session = await api.read();
-      // Said once: the mark is taken as the note goes on screen.
-      const ended = !session && !!(await AsyncStorage.getItem(SHARE_ENDED_KEY));
-      if (ended && active) await AsyncStorage.removeItem(SHARE_ENDED_KEY);
+      const ended = await endedUnseen(AsyncStorage, session);
       if (active) setView(old => ({ session, actor: api.actor, ended: !session && (ended || old.ended) }));
     })().catch(() => { /* these are extra lines: a failed read says nothing rather than something untrue */ });
     return () => { active = false; };
@@ -53,6 +51,8 @@ export function SharedNotices({ share }: { share: ShareView }) {
     finally { setBusy(false); sharingChanged(); }
   }
   const { session, ended } = share;
+  // Said once: the mark goes only when the note is on screen.
+  useEffect(() => { if (ended) void endedNoteShown(AsyncStorage).catch(() => {}); }, [ended]);
   if (ended) return <Text style={type.body}>{ENDED_NOTE}</Text>;
   if (!session) return null;
   const button = (label: string, run: () => void) => <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={run} style={{ minHeight: 48, justifyContent: 'center', paddingRight: space[3] }}><Text style={[type.button, { color: color.blue }]}>{label}</Text></Pressable>;

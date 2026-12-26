@@ -2,7 +2,7 @@
 import { plainDate } from '@core/dated-plan';
 import { taskKey } from '@core/plan-progress';
 import { ownTaskKey } from '../planTasks';
-import { UPDATE_APP, type PlanNotice } from './merge';
+import { sameTask, UPDATE_APP, type PlanNotice } from './merge';
 import { INVITE_MS, OWNER_SHARE_ENDED, type SharedPlan, type ShareSession } from './session';
 
 export const ENDED_NOTE = 'Sharing has ended. Your own checklist is back, with the tasks you wrote.';
@@ -75,7 +75,18 @@ export function taskLabel(plan: SharedPlan, key: string): string {
 export function noticeWords(notice: PlanNotice, plan: SharedPlan): { text: string; undo?: string } | null {
   switch (notice.kind) {
     case 'removed': return { text: `Your partner removed “${notice.task.text}”.`, undo: 'Undo' };
-    case 'edited': return { text: `Your partner changed this too. The other version: “${notice.task.text}”.`, undo: 'Use that version' };
+    case 'edited': {
+      const current = plan.custom?.[notice.taskId]?.value ?? null, old = notice.task;
+      // Someone has since set it back: there is nothing left to undo.
+      if (current && sameTask(current, old)) return null;
+      if (notice.both) return { text: `Your partner changed this too${current ? `. It now says “${current.text}”` : ', and it is now removed'}. The other version: “${old.text}”.`, undo: 'Use that version' };
+      const to = notice.to ?? current;
+      if (!to) return null;
+      const text = to.text !== old.text ? `Your partner changed “${old.text}” to “${to.text}”.`
+        : to.windowId !== old.windowId ? `Your partner moved “${old.text}” to another part of the plan.` : `Your partner changed “${old.text}”.`;
+      // Putting the old one back must never write over something done since.
+      return { text, ...(current && sameTask(current, to) ? { undo: 'Undo' } : {}) };
+    }
     case 'tick': {
       const current = !!plan.ticks[notice.key]?.done;
       // Someone has since set it back: there is nothing left to undo.

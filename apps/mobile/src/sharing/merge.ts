@@ -13,9 +13,16 @@ export const NOTICE_KEPT_MS = 30 * 86400000;
 /** Something the other phone changed that this one might want back. It never leaves this phone. */
 export type PlanNotice =
   | { id: string; kind: 'removed'; at: number; taskId: string; task: NonNullable<SharedCustom['value']>; done: boolean }
-  | { id: string; kind: 'edited'; at: number; taskId: string; task: NonNullable<SharedCustom['value']> }
+  /** `task` is the version that can be put back. `both`: each phone changed it, so neither saw the other's.
+   * `to`, for a change of the partner's alone, is what they made it. */
+  | { id: string; kind: 'edited'; at: number; taskId: string; task: NonNullable<SharedCustom['value']>; both?: boolean; to?: NonNullable<SharedCustom['value']> }
   | { id: string; kind: 'tick'; at: number; key: string; done: boolean }
   | { id: string; kind: 'date'; at: number; date: string };
+
+/** Equal documents whatever order their keys are in, so two phones never rewrite each other's copy for nothing. */
+export const canonical = (value: unknown) => JSON.stringify(value, (_, v) =>
+  v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+export const sameTask = (a: SharedCustom['value'] | undefined, b: SharedCustom['value'] | undefined) => canonical(a ?? null) === canonical(b ?? null);
 
 const pullBack = <T extends { at: number }>(rows: Record<string, T>, serverNow: number): Record<string, T> => {
   const result: Record<string, T> = Object.create(null);
@@ -40,12 +47,14 @@ export interface MergeContext {
   serverNow: number;
   /** For each tick changed here and not yet sent: what it was before. */
   before: Record<string, SharedTick | null>;
+  /** For each own task reworded, moved or removed here and not yet sent: the row as last agreed. */
+  agreed?: Record<string, SharedCustom | null>;
 }
 
 /** Per item the later action wins. Un-ticks and removals are markers, so nothing comes back by itself.
  * The inviting phone alone sets the event and the list. Fields this version does not know are carried. */
 export function mergePlans(mine: SharedPlan, theirs: SharedPlan, context: MergeContext): { plan: SharedPlan; notices: PlanNotice[] } {
-  const { role, actor, serverNow, before } = context;
+  const { role, actor, serverNow, before, agreed = {} } = context;
   const myTicks: SharedTicks = pullBack(mine.ticks, serverNow), theirTicks: SharedTicks = pullBack(theirs.ticks, serverNow);
   const ticks = mergeTicks(myTicks, theirTicks);
   const myCustom = pullBack(mine.custom ?? {}, serverNow), theirCustom = pullBack(theirs.custom ?? {}, serverNow);
@@ -55,12 +64,15 @@ export function mergePlans(mine: SharedPlan, theirs: SharedPlan, context: MergeC
   // Typed words are never lost: the version that did not win can be put back.
   for (const [id, other] of Object.entries(theirCustom)) {
     const held = myCustom[id]?.value;
-    if (held === undefined || other.actor === actor || JSON.stringify(other.value) === JSON.stringify(held)) continue;
+    if (held === undefined || other.actor === actor || sameTask(other.value, held)) continue;
+    const mineChanged = Object.hasOwn(agreed, id), was = agreed[id];
+    // Only this phone changed it: their copy is the old one, and they have done nothing to tell.
+    if (mineChanged && was && sameTask(theirs.custom![id]!.value, was.value)) continue;
     const about = { id: `task:${id}`, at: serverNow, taskId: id };
     if (custom[id] === other) {
-      if (held && other.value) notices.push({ ...about, kind: 'edited', task: held });
+      if (held && other.value) notices.push({ ...about, kind: 'edited', task: held, ...(mineChanged ? { both: true } : { to: other.value }) });
       else if (held) notices.push({ ...about, kind: 'removed', task: held, done: !!myTicks[ownTaskKey(id)]?.done });
-    } else if (other.value && Object.hasOwn(before, ownTaskKey(id))) notices.push({ ...about, kind: 'edited', task: other.value });
+    } else if (other.value && mineChanged) notices.push({ ...about, kind: 'edited', task: other.value, both: true });
   }
   for (const [key, was] of Object.entries(before)) {
     const own = myTicks[key], other = theirTicks[key];
@@ -78,6 +90,11 @@ export function mergePlans(mine: SharedPlan, theirs: SharedPlan, context: MergeC
 /** Newest wins per item; anything older than 30 days is let go. */
 export function keepNotices(old: PlanNotice[], added: PlanNotice[], now: number): PlanNotice[] {
   const byId = new Map(old.map(notice => [notice.id, notice]));
-  for (const notice of added) byId.set(notice.id, notice);
+  for (const notice of added) {
+    const was = byId.get(notice.id);
+    // The partner changed the same task twice before she looked: keep the version she started with.
+    const again = was?.kind === 'edited' && notice.kind === 'edited' && !was.both && !notice.both && sameTask(was.to, notice.task);
+    byId.set(notice.id, again ? { ...notice, task: was.task } : notice);
+  }
   return [...byId.values()].filter(notice => now - notice.at < NOTICE_KEPT_MS);
 }

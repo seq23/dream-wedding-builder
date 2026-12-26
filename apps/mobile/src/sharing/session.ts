@@ -10,7 +10,7 @@ import type { DateStorage } from '../weddingDate';
 import { ShareConflict, ShareMissing, ShareRefused, type Partner, type shareClient } from './client';
 import { parseInvite, SHARE_UNAVAILABLE, validateLink, type ShareLink } from './crypto';
 import { mergeTicks, stampTick, type SharedTick, type SharedTicks } from './ticks';
-import { keepNotices, mergePlans, PLAN_VERSION, UPDATE_APP, type PlanNotice } from './merge';
+import { canonical, sameTask, keepNotices, mergePlans, PLAN_VERSION, UPDATE_APP, type PlanNotice } from './merge';
 import { keepOwnTasks } from './keep';
 import { SharingNotice } from './notice';
 
@@ -28,6 +28,10 @@ export const ENDING_WARNING_MS = 14 * 86400000;
 export const INVITE_MS = 7 * 86400000;
 /** Set when the partner's share ends on its own or they leave, so the screen can say so once. */
 export const SHARE_ENDED_KEY = 'dw.sharing.ended.v1';
+/** Whether that note is still owed. Reading never takes the mark. */
+export const endedUnseen = async (storage: DateStorage, session: ShareSession | null) => !session && !!(await storage.getItem(SHARE_ENDED_KEY));
+/** The mark is taken by the screen that put the note up, and by nothing else. */
+export const endedNoteShown = (storage: DateStorage) => storage.setItem(SHARE_ENDED_KEY, '');
 export interface SharedEvent { id: string; name: string; date: string }
 /** Payment amounts, purchase identities and download credentials never belong here.
  * Completion of payment tasks uses the same stamped ticks as every other task. */
@@ -47,6 +51,8 @@ export interface ShareSession {
   skew?: number;
   /** For each unsent key, the tick as both phones last agreed it. */
   before?: Record<string, SharedTick | null>;
+  /** For each own task reworded, moved or removed and not yet sent: the row as last agreed. */
+  agreed?: Record<string, SharedCustom | null>;
   /** What the other phone replaced, to put back for 30 days. */
   notices?: PlanNotice[];
   /** The other phone writes a newer document than this app understands: read only until updated. */
@@ -116,14 +122,12 @@ function readWire(plaintext: string | null): SharedPlan | 'newer' {
   const { v, ...plan } = record(JSON.parse(plaintext ?? 'null'));
   return typeof v === 'number' && v > PLAN_VERSION ? 'newer' : sharedPlan(plan, true);
 }
-/** Equal documents whatever order their keys are in, so two phones never rewrite each other's copy for nothing. */
-const canonical = (value: unknown) => JSON.stringify(value, (_, v) =>
-  v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
 /** A notice this phone wrote; one that cannot be read is dropped rather than losing the share. */
 function notice(value: unknown): value is PlanNotice {
   const n = value as Record<string, any> | null;
   if (!n || typeof n !== 'object' || typeof n.id !== 'string' || !Number.isSafeInteger(n.at)) return false;
-  if (n.kind === 'removed' || n.kind === 'edited') return typeof n.taskId === 'string' && typeof n.task?.text === 'string' && typeof n.task?.windowId === 'string';
+  if (n.kind === 'removed' || n.kind === 'edited') return typeof n.taskId === 'string' && typeof n.task?.text === 'string' && typeof n.task?.windowId === 'string'
+    && (n.to === undefined || typeof n.to?.text === 'string');
   if (n.kind === 'tick') return typeof n.key === 'string' && typeof n.done === 'boolean';
   return n.kind === 'date' && typeof n.date === 'string' && validEventDate(n.date);
 }
@@ -142,6 +146,7 @@ function parseSession(raw: string | null): ShareSession | null {
       plan: sharedPlan(value.plan, true), revision: Number(value.revision), syncedAt: Number(value.syncedAt),
       ...(partner ? { partner } : {}), ...time('invitedAt'), ...time('renewTriedAt'), ...time('expiresAt'), ...time('skew'), ...time('partnerJoinedAt'),
       ...(value.before && typeof value.before === 'object' ? { before: value.before as Record<string, SharedTick | null> } : {}),
+      ...(value.agreed && typeof value.agreed === 'object' ? { agreed: value.agreed as Record<string, SharedCustom | null> } : {}),
       ...(Array.isArray(value.notices) ? { notices: value.notices.filter(notice) } : {}),
       ...(value.outdated === true ? { outdated: true as const } : {}),
       ...(Array.isArray(value.unsent) && value.unsent.length ? { unsent: value.unsent.filter((k): k is string => typeof k === 'string') } : {}) };
@@ -156,9 +161,14 @@ function edited(session: ShareSession, plan: SharedPlan, keys: string[]): ShareS
   if (!keys.length) return { ...session, plan };
   const before = { ...session.before };
   for (const key of keys) if (!Object.hasOwn(before, key)) before[key] = session.plan.ticks[key] ?? null;
-  return { ...session, plan, before, unsent: [...new Set([...(session.unsent ?? []), ...keys])] };
+  const agreed = { ...session.agreed };
+  for (const [id, row] of Object.entries(plan.custom ?? {})) {
+    const old = session.plan.custom?.[id];
+    if (!sameTask(row.value, old?.value ?? null) && !Object.hasOwn(agreed, id)) agreed[id] = old ?? null;
+  }
+  return { ...session, plan, before, agreed, unsent: [...new Set([...(session.unsent ?? []), ...keys])] };
 }
-const sent = ({ unsent: _, before: __, outdated: ___, notices: ____, ...session }: ShareSession): ShareSession => session;
+const sent = ({ unsent: _, before: __, agreed: _____, outdated: ___, notices: ____, ...session }: ShareSession): ShareSession => session;
 
 /** One instance per phone. UI must use read() as a separate shared-plan overlay,
  * never copy it into the personal plan, purchase ledger or verified download cache.
@@ -265,7 +275,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
           }
           if (remote.event.id !== local.plan.event.id) throw new SharingNotice(SHARE_UNAVAILABLE);
           const serverNow = now() + (skew ?? 0);
-          const merged = mergePlans(local.plan, remote, { role: local.role, actor, serverNow, before: local.before ?? {} });
+          const merged = mergePlans(local.plan, remote, { role: local.role, actor, serverNow, before: local.before ?? {}, agreed: local.agreed ?? {} });
           plan = sharedPlan(merged.plan, true);
           added = merged.notices;
           unchanged = canonical(plan) === canonical(remote);

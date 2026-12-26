@@ -6,10 +6,10 @@ import { randomBytes } from 'node:crypto';
 import { taskKey, toggleDone } from '../../../lib/plan-progress';
 import { shareClient, ShareRefused } from '../src/sharing/client';
 import { inviteLink, newShareKey, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
-import { sharedPlan, sharedProgress, sharingSession,endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan, type ShareSession } from '../src/sharing/session';
+import { sharedPlan, sharedProgress, sharingSession, endedNoteShown, endedUnseen,endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan, type ShareSession } from '../src/sharing/session';
 import { keepInPersonalPlan } from '../src/sharing/keep';
 import { activeSharing } from '../src/sharing/active';
-import { phonesState, phonesWords, statusLine } from '../src/sharing/words';
+import { noticeWords, phonesState, phonesWords, statusLine } from '../src/sharing/words';
 import { progressStore } from '../src/planTasks';
 import { SHARE_INVITE_MS } from '../../../lib/plan-share';
 import { anon, purchase, shareServer } from './shareServer';
@@ -798,4 +798,129 @@ test('the screen never says nobody joined until the server has been asked', asyn
   assert.equal(phonesState({ ...base, expiresAt: at + 1000, skew: 3600000 }, '', at), 'gone');
   assert.equal(phonesState(base, OWNER_SHARE_ENDED, at), 'gone');
   assert.equal(statusLine({ ...base, outdated: true }, false, at), 'Update the app to keep planning together.');
+});
+
+test('the note that sharing ended stays owed until a screen shows it', async () => {
+  const { a, b, partner } = await joinedPair();
+  await a.stop();
+  assert.equal(await b.sync(), null);
+  // Payments is focused and reads the share; then Plan reads it. Neither read takes the note.
+  assert.equal(await endedUnseen(partner.storage, await b.read()), true);
+  assert.equal(await endedUnseen(partner.storage, await b.read()), true);
+  await endedNoteShown(partner.storage);
+  assert.equal(await endedUnseen(partner.storage, await b.read()), false);
+});
+
+test('only the note itself takes the mark, and every screen that reads the share can show it', () => {
+  const source = (file: string) => readFileSync(file, 'utf8');
+  const notes = source('src/sharing/PartnerNotes.tsx');
+  const [reader, shown] = notes.split('export function SharedNotices');
+  assert.doesNotMatch(reader, /endedNoteShown\(|removeItem|setItem/);
+  assert.match(shown, /if \(ended\) void endedNoteShown\(/);
+  for (const file of ['app/(tabs)/plan/index.tsx', 'app/(tabs)/plan/wedding-week.tsx', 'app/(tabs)/payments/index.tsx', 'app/(tabs)/more/sharing.tsx']) {
+    assert.match(source(file), /useShare\(/);
+    assert.match(source(file), /<SharedNotices share=\{share\} \/>/, file);
+  }
+});
+
+const said = async (x: Awaited<ReturnType<typeof joinedPair>>['a']) => {
+  const session = (await x.read())!;
+  return (session.notices ?? []).map(n => ({ id: n.id, ...noticeWords(n, session.plan) }));
+};
+async function shared(text: string) {
+  const pairing = await joinedPair();
+  await pairing.a.updateProgress(add('florist', text));
+  await pairing.a.sync(); await pairing.b.sync();
+  pairing.later(1000);
+  return pairing;
+}
+
+test('a plain change by the partner names both versions, and Undo puts the old one back on both phones', async () => {
+  const { a, b } = await shared('Fictional florist at ten');
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  await b.sync(); await a.sync();
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed “Fictional florist at ten” to “Fictional florist at nine”.');
+  assert.equal(note.undo, 'Undo');
+  await a.undo(note.id);
+  await a.sync(); await b.sync();
+  for (const phone of [a, b]) assert.equal((await seen(phone)).custom[0].text, 'Fictional florist at ten');
+});
+
+test('only when both phones changed it does the line say the partner changed it too', async () => {
+  const { a, b, later } = await shared('Fictional florist at ten');
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  later(1000);
+  await a.updateProgress(reword('florist', 'Fictional florist at eight'));
+  await b.sync(); await a.sync();
+  assert.deepEqual((await said(a)).map(n => [n.text, n.undo]), [['Your partner changed this too. It now says “Fictional florist at eight”. The other version: “Fictional florist at nine”.', 'Use that version']]);
+});
+
+test('the same clash with their words the later ones still says both changed it', async () => {
+  const { a, b, later } = await shared('Fictional florist at ten');
+  await a.updateProgress(reword('florist', 'Fictional florist at eight'));
+  later(1000);
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  await b.sync(); await a.sync();
+  assert.deepEqual((await said(a)).map(n => n.text), ['Your partner changed this too. It now says “Fictional florist at nine”. The other version: “Fictional florist at eight”.']);
+});
+
+test('a task she removed after the partner reworded it says so and can be brought back', async () => {
+  const { a, b, later } = await shared('Fictional florist at ten');
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  later(1000);
+  await a.updateProgress(drop('florist'));
+  await b.sync(); await a.sync();
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed this too, and it is now removed. The other version: “Fictional florist at nine”.');
+  await a.undo(note.id);
+  assert.equal((await seen(a)).custom[0].text, 'Fictional florist at nine');
+});
+
+test('a task only this phone changed raises nothing, even when the partner wrote it first', async () => {
+  const { a, b, later } = await joinedPair();
+  await b.updateProgress(add('florist', 'Fictional words from the partner'));
+  await b.sync(); await a.sync();
+  // Something else of theirs arrives each time, so their old copy of this task is merged too.
+  const meanwhile = async (id: string) => { later(1000); await b.updateProgress(add(id, `Fictional ${id}`)); await b.sync(); };
+  await meanwhile('cake');
+  await a.updateProgress(reword('florist', 'Fictional words from the owner'));
+  await a.sync();
+  assert.deepEqual(await said(a), []);
+  await b.sync();
+  await meanwhile('rings');
+  await a.updateProgress(drop('florist'));
+  await a.sync();
+  assert.deepEqual(await said(a), []);
+});
+
+test('two changes by the partner before she looks still put back the words she started with', async () => {
+  const { a, b, later } = await shared('Fictional first words');
+  await b.updateProgress(reword('florist', 'Fictional second words'));
+  await b.sync(); await a.sync();
+  later(1000);
+  await b.updateProgress(reword('florist', 'Fictional third words'));
+  await b.sync(); await a.sync();
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed “Fictional first words” to “Fictional third words”.');
+  await a.undo(note.id);
+  assert.equal((await seen(a)).custom[0].text, 'Fictional first words');
+});
+
+test('once she has reworded it herself the line keeps the old words but offers no Undo over hers', async () => {
+  const { a, b, later } = await shared('Fictional first words');
+  await b.updateProgress(reword('florist', 'Fictional partner words'));
+  await b.sync(); await a.sync();
+  later(1000);
+  await a.updateProgress(reword('florist', 'Fictional newest words'));
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed “Fictional first words” to “Fictional partner words”.');
+  assert.equal(note.undo, undefined);
+});
+
+test('a task the partner only moved is said to be moved, not reworded', async () => {
+  const { a, b } = await shared('Fictional florist');
+  await b.updateProgress(p => ({ ...p, custom: p.custom.map(t => ({ ...t, windowId: '9-months' })) }));
+  await b.sync(); await a.sync();
+  assert.equal((await said(a))[0].text, 'Your partner moved “Fictional florist” to another part of the plan.');
 });

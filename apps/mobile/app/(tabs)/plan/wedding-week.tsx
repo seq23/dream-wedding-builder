@@ -10,7 +10,7 @@ import { Text, Pressable, View } from 'react-native';
 import { TypingBox, flushFields, useTypedState } from '../../../src/TypingBox';
 import { useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { TickedBy, useShare } from '../../../src/sharing/PartnerNotes';
+import { SharedNotices, TickedBy, useShare } from '../../../src/sharing/PartnerNotes';
 import { emptyProgress, toggleDone, type PlanProgress } from '@core/plan-progress';
 import { PlannedScreen, GoButton } from '../../../src/ui';
 import { savedDate } from '../../../src/savedDate';
@@ -66,6 +66,7 @@ export default function WeddingWeek() {
   const tasks=weekTasks(shared?.list ?? (preview?SAMPLE_PAYMENTS:null),date,progress,allowed||preview);
   return <PlannedScreen route="/plan/wedding-week">
     {error?<Text accessibilityRole="alert">{error}</Text>:null}
+    <SharedNotices share={share} />
     {!ready?(error?null:<Text style={type.body}>Opening your wedding week…</Text>):!date?<GoButton href="/welcome" label="Set your wedding date ›" />:!allowed&&!preview?<><Text style={type.body}>Walk into your wedding week with your final days, who to call and the payment envelopes on one sheet. {partOfFullPlan(price)}.</Text><GoButton href="/more/full-plan" label="See the full plan ›" /></>:<>
       {!shared?<><Text style={type.body}>Sample of a paid screen. Your wedding week is {partOfFullPlan(price, 'part')}. The tasks below are made up so you can try it.</Text><GoButton href="/more/full-plan" label="See the full plan ›" /></>:null}
       {Array.from({length:8},(_,i)=>7-i).filter(day=>tasks.some(t=>t.daysBefore===day)).map(day=><View key={day}><Text style={type.section}>{day===0?'Wedding day':day===1?'1 day before':`${day} days before`}</Text>{tasks.filter(t=>t.daysBefore===day).map(t=><View key={t.key}>
