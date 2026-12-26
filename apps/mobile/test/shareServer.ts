@@ -17,14 +17,14 @@ export function shareServer() {
   rc.buyers.set(anon(2), [purchase(2)]);
   const env = shareEnv(db);
   const calls: string[] = [];
-  let offline = false, outage = false, conflict = false, failReads = 0, clock = Date.now();
+  let offline = false, outage = false, conflict = false, conflictOnce = false, failReads = 0, clock = Date.now();
   const transport: typeof fetch = async (input, init) => {
     calls.push(`${init?.method} ${String(input)}`);
     if (offline) throw Error('No connection');
     if (outage) return Response.json({}, { status: 503 });
     if (init?.method === 'GET' && failReads > 0) { failReads--; throw Error('No connection'); }
     // Another phone saved in between: the server's own revision check answers 409.
-    if (init?.method === 'PUT' && conflict) raw.exec('UPDATE app_plan_shares SET revision = revision + 1');
+    if (init?.method === 'PUT' && (conflict || conflictOnce)) { conflictOnce = false; raw.exec('UPDATE app_plan_shares SET revision = revision + 1'); }
     return planShare(new Request(String(input), init), env, rc.upstream, clock);
   };
   return {
@@ -32,6 +32,7 @@ export function shareServer() {
     rows: () => raw.prepare('SELECT id, ciphertext, revision FROM app_plan_shares ORDER BY id').all() as { id: string; ciphertext: string; revision: number }[],
     offline: (v: boolean) => { offline = v; }, outage: (v: boolean) => { outage = v; }, conflict: (v: boolean) => { conflict = v; },
     failNextRead: () => { failReads = 1; },
+    conflictNextWrite: () => { conflictOnce = true; },
     later: (ms: number) => { clock += ms; },
   };
 }

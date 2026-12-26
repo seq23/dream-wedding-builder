@@ -13,7 +13,9 @@ export const planContentKeys = [
 
 /** Kept on purpose: paid-event history (so purchases can be restored) and the random installation
  * number (docs/APP_MEASUREMENT.md: it survives a delete so a new plan cannot count twice). */
-export const keptKeys = ['dw.billing.events.v1', 'dw.metrics.installation.v1', 'dw.metrics.reached.v1'];
+export const keptKeys = ['dw.billing.events.v1', 'dw.metrics.installation.v1', 'dw.metrics.reached.v1',
+  // A Stop the server has not confirmed yet: deleting it would leave the shared copy online for good.
+  'dw.sharing.pending-stop.v1'];
 
 /** The files kept about a plan: purchased files and the copies of her photos. The web preview keeps neither
  *  (expo-file-system throws there, which once failed the whole delete). */
@@ -28,14 +30,18 @@ export async function deleteLocalPlan(
   stopReminders: () => Promise<void>,
   drainProgress: () => Promise<unknown>,
   removeArchives: () => Promise<void> = async () => {},
-  stopSharing: () => Promise<void> = async () => {},
-) {
+  endSharing: () => Promise<boolean> = async () => true,
+  anyway = false,
+): Promise<boolean> {
   // The inviting phone ends the share first, so the partner's phone does not keep
-  // the paid plan until the link expires. Best effort: offline never blocks deletion.
-  await stopSharing().catch(() => {});
+  // the paid plan. If the server has not confirmed it, nothing is deleted and the
+  // person is told: they can try again, or delete anyway (the pending stop is kept
+  // and retried).
+  if (!(await endSharing().catch(() => false)) && !anyway) return false;
   // A cancellation failure must stay visible; do not claim deletion succeeded.
   await stopReminders();
   await drainProgress();
   await removeArchives();
   await storage.removeMany(planContentKeys);
+  return true;
 }

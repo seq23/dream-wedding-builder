@@ -139,3 +139,16 @@ test('deleting the plan removes purchased files and photo copies; the web previe
 test('"Delete my plan" on the phone hands both file stores to the delete', () => {
   assert.match(readFileSync('app/(tabs)/more/index.tsx', 'utf8'), /removePlanFiles\(Platform\.OS, phoneArchives, phonePhotos\)/);
 });
+
+test('a share that cannot be ended stops the delete until the person says delete anyway', async () => {
+  let removed = 0;
+  const storage = { async getItem() { return null; }, async setItem() {}, async removeMany() { removed++; } };
+  const stuck = async () => { throw Error('No connection'); };
+  assert.equal(await deleteLocalPlan(storage, async () => {}, async () => {}, async () => {}, stuck), false);
+  assert.equal(removed, 0);
+  assert.equal(await deleteLocalPlan(storage, async () => {}, async () => {}, async () => {}, stuck, true), true);
+  assert.equal(removed, 1);
+  const screen = readFileSync('app/(tabs)/more/index.tsx', 'utf8');
+  assert.match(screen, /if \(deleted\) router\.replace\('\/'\);\s*else setStillShared\(true\);/);
+  assert.match(screen, /Nothing has been deleted[\s\S]*void remove\(true\)/);
+});

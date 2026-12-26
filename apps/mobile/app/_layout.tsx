@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { syncSharing } from '../src/sharing/runtime';
+import { syncSharing, watchEdits } from '../src/sharing/runtime';
 import { sharingLifecycle } from '../src/sharing/lifecycle';
 import { SHARING } from '../src/sharingSwitch';
 import { AppState, Platform, StatusBar, View } from 'react-native';
@@ -20,9 +20,10 @@ export default function Layout() {
   useEffect(() => { void rating.opened(); }, []);
   useEffect(() => {
     if (!SHARING) return;
-    const lifecycle = sharingLifecycle(syncSharing, (run, ms) => { const timer = setInterval(run, ms); return () => clearInterval(timer); });
+    const lifecycle = sharingLifecycle(syncSharing, (run, ms) => { const timer = setTimeout(run, ms); return () => clearTimeout(timer); });
+    const unwatch = watchEdits(lifecycle.changed);
     const state = AppState.addEventListener('change', value => { if (value === 'active') void lifecycle.foreground(); });
-    return () => { lifecycle.stop(); state.remove(); };
+    return () => { lifecycle.stop(); unwatch(); state.remove(); };
   }, []);
   const [loaded, fontError] = useFonts({ InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic, InstrumentSans_400Regular, InstrumentSans_600SemiBold, DMMono_500Medium });
   // A font that cannot load must never leave a blank app: draw with the system font instead.

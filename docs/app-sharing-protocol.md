@@ -66,9 +66,20 @@ must drop its event entitlement and paid content when the share is gone.
 - **Renewal**: the inviting phone asks once a day, noting the attempt first. Only a `refunded`
   answer ends the share there, after copying its ticks and added tasks into the phone's own
   plan. Anything unsure changes nothing.
-- **Leave** tells the server when it can and always forgets the secret. **Stop** needs the
-  server's yes, so it can be retried. Deleting the plan tries Stop or Leave first and never
-  waits more than 5 seconds for it.
+- **Leave** and **Stop** work with no connection. The phone writes the secret to
+  `dw.sharing.pending-stop.v1`, drops the shared plan, then asks the server, and asks again on
+  every sync until it answers (success, or "already gone"). Until then the screen says the
+  partner can still see the copy.
+- **Delete my plan** ends sharing first and waits at most 5 seconds. If the inviting phone's
+  Stop is not confirmed, nothing is deleted: the person chooses "Try again" or "Delete from
+  this phone anyway" (the pending stop survives the delete). A joined phone's Leave never holds
+  a delete up.
+- **How often**: on open and on return to the app, five seconds after a change, every minute for
+  the first five minutes, then every five. A sync names the revision it holds, so a quiet one
+  answers 204 and downloads nothing; changes not yet sent are listed on the phone (`unsent`).
+- **End date**: the phone keeps `x-share-expires` and mentions it in the last 14 days.
+- **Errors**: only words written by the app (or the server's named refusals) are shown or
+  stored. Anything else can quote the plan, so it becomes "Could not sync".
 
 The tests (`apps/mobile/test/shareServer.ts`) run the phone against `lib/plan-share.ts` over
 every migration; only the purchase provider is a stand-in.

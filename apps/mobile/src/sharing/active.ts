@@ -29,8 +29,9 @@ export function activeSharing(storage: DateStorage, session: ReturnType<typeof s
       await storage.setItem(OWNER_PLAN_KEY, JSON.stringify(sharedPlan({ ...owner, custom, ticks })));
       return next;
     },
+    /** False while the server has not yet confirmed (no connection). */
     async stop() {
-      await session.stop(plan => storage.setItem(OWNER_PLAN_KEY, JSON.stringify(plan)));
+      return session.stop(plan => storage.setItem(OWNER_PLAN_KEY, JSON.stringify(plan)));
     },
   };
 }
