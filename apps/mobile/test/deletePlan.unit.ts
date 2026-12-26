@@ -142,12 +142,15 @@ test('"Delete my plan" on the phone hands both file stores to the delete', () =>
 
 test('a share that cannot be ended stops the delete until the person says delete anyway', async () => {
   let removed = 0;
-  const storage = { async getItem() { return null; }, async setItem() {}, async removeMany() { removed++; } };
+  const gone: string[] = [];
+  const storage = { async getItem() { return null; }, async setItem() {}, async removeMany(keys: string[]) { removed++; gone.push(...keys); } };
   const stuck = async () => { throw Error('No connection'); };
   assert.equal(await deleteLocalPlan(storage, async () => {}, async () => {}, async () => {}, stuck), false);
   assert.equal(removed, 0);
   assert.equal(await deleteLocalPlan(storage, async () => {}, async () => {}, async () => {}, stuck, true), true);
   assert.equal(removed, 1);
+  // Deleting anyway still keeps the unconfirmed Stop, or the shared copy would stay online.
+  assert.ok(gone.includes('dw.sharing.session.v1') && !gone.includes('dw.sharing.pending-stop.v1'));
   const screen = readFileSync('app/(tabs)/more/index.tsx', 'utf8');
   assert.match(screen, /if \(deleted\) router\.replace\('\/'\);\s*else setStillShared\(true\);/);
   assert.match(screen, /Nothing has been deleted[\s\S]*void remove\(true\)/);

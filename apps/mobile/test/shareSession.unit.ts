@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { sharingProblem, SharingNotice } from '../src/sharing/notice';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { taskKey } from '../../../lib/plan-progress';
+import { taskKey, toggleDone } from '../../../lib/plan-progress';
 import { shareClient, ShareRefused } from '../src/sharing/client';
 import { inviteLink, newShareKey, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
 import { sharedPlan, sharingSession, endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan } from '../src/sharing/session';
@@ -525,6 +525,11 @@ test('a local change asks for an early sync; a failed or empty one does not', as
   assert.equal(asked, 2);
   await assert.rejects(a.tick('no::such task', true));
   assert.equal(asked, 2);
+  // The plan screen saves through updateProgress.
+  await a.updateProgress(p => toggleDone(p, keys[1], '2026-12-26T12:00:00.000Z'));
+  assert.equal(asked, 3);
+  await a.updateProgress(p => p);
+  assert.equal(asked, 3);
 });
 
 test('Stop with no connection is remembered through a restart, and a new invite clears the old share first', async () => {
