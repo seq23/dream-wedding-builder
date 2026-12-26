@@ -196,6 +196,13 @@
       "built": "paid-screens:reminders"
     }
   ],
+  "switched_off": [
+    {
+      "route": "/more/sharing",
+      "lands": "/more",
+      "why": "partner sharing is off in every build (EXPO_PUBLIC_DW_SHARING) until its launch; take this out in the change that turns it on"
+    }
+  ],
   "native_only": [
     {
       "feature": "in-app purchase and Restore purchase",
