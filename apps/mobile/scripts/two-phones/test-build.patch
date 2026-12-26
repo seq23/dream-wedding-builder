@@ -1,0 +1,26 @@
+diff --git a/apps/mobile/src/server.ts b/apps/mobile/src/server.ts
+index 604e2161..19e01ad6 100644
+--- a/apps/mobile/src/server.ts
++++ b/apps/mobile/src/server.ts
+@@ -3,7 +3,7 @@
+ // production: the free web preview (EXPO_PUBLIC_DW_PREVIEW=1, mobile-preview.yml) and
+ // the EAS development and preview profiles (EXPO_PUBLIC_DW_SERVER=staging, eas.json).
+ // scripts/release-gate.mjs stops a store build that carries either flag.
+-export const PRODUCTION_ORIGIN = 'https://weddingplannerfree.com';
++export const PRODUCTION_ORIGIN = 'http://127.0.0.1:8787';
+ export const STAGING_ORIGIN = 'https://dream-wedding-builder-staging.seq-taylor.workers.dev';
+ 
+ export function serverOrigin(flags: { preview?: string; server?: string }): string {
+diff --git a/apps/mobile/src/sharingSwitch.ts b/apps/mobile/src/sharingSwitch.ts
+index 0011327b..9f7d5dcb 100644
+--- a/apps/mobile/src/sharingSwitch.ts
++++ b/apps/mobile/src/sharingSwitch.ts
+@@ -2,7 +2,7 @@
+ // (docs/app-sharing-protocol.md), so the app neither sells sharing nor shows its controls
+ // until EXPO_PUBLIC_DW_SHARING=1 is set for a build. Turning it on is this one env value;
+ // the sharing code under src/sharing stays as it is.
+-export const SHARING = process.env.EXPO_PUBLIC_DW_SHARING === '1';
++export const SHARING = true;
+ 
+ /** What the full plan adds, as listed on the full-plan (paywall) screen. */
+ export function fullPlanLines(sharing: boolean = SHARING): string[] {

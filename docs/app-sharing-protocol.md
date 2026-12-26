@@ -12,7 +12,8 @@ off by default: with it off the app does not list a second phone on the full pla
 no Two phones link, share screen or invite handling. Turn both on together.
 Before enabling: apply migrations 0009, 0019 and 0020 to production through the governed
 deploy and verify two real phones: join, stop, leave, a new link and a conflict retry, end
-to end. The phone half is built and tested against this server code, not yet on two phones.
+to end. The phone half is built and tested against this server code and on two iPhone
+Simulators (below), not yet on two real phones.
 
 ## Server protocol (`/api/plan-share`)
 
@@ -61,11 +62,13 @@ must drop its event entitlement and paid content when the share is gone.
   says the link works once. The secret is saved before the plan is fetched: if the fetch fails,
   Join again uses the same place instead of a used link.
 - **Sync** merges ticks and added tasks by latest timestamp. A joined phone whose share is gone
-  removes the shared plan and keeps its own. The inviting phone is told its shared copy ended
-  and keeps its ticks until Stop.
+  removes the shared plan, keeps its own, and says once that sharing has ended, on whichever
+  of Plan, Payments, Wedding week or Two phones is opened first. The inviting phone is told its
+  shared copy ended and keeps its ticks until Stop.
 - **Who wins**: per tick and per added task the later action wins. Times are corrected by the
   server's clock, and un-ticks and removals are markers. What the other phone replaced or removed
-  can be put back with Undo for 30 days. One case has no note: a task removed here but edited
+  can be put back with Undo for 30 days. When both phones changed the same added task, the note
+  gives the words it has now and the other version, with "Use that version". One case has no note: a task removed here but edited
   later on the other phone comes back.
 - **A newer app on the other phone**: this phone writes nothing to the server. Changes made here
   stay on it and are sent after the update. A new link is refused until then.
@@ -90,3 +93,19 @@ must drop its event entitlement and paid content when the share is gone.
 
 The tests (`apps/mobile/test/shareServer.ts`) run the phone against `lib/plan-share.ts` over
 every migration; only the purchase provider is a stand-in.
+
+## Two phones in CI (`device-gate.yml`, job `two-phones`)
+
+The app's Release build runs on two iPhone Simulators against that same server code on the
+runner (`apps/mobile/scripts/two-phones/server.ts`, this machine only). One phone invites, the
+other joins from the link, the server is taken down, each ticks a different task, and the server
+comes back. `walk.ts` then requires both ticks on both phones, each partner tick named as the
+partner's, and no further writes once both are quiet. `test-build.patch` is what points that one
+build at the test server and switches sharing on in it; the walk refuses to run without it, and
+no store build applies it.
+
+To prove the check can fail, run the workflow by hand with a deliberately broken merge
+(`broken-merge.patch`, the other phone's ticks win outright). The run is green only when the
+walk reports a lost tick:
+
+    gh workflow run device-gate.yml --ref <branch> -f two_phones_break=true
