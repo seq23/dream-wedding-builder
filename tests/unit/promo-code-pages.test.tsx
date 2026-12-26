@@ -343,9 +343,9 @@ describe('promo-code pages', () => {
 
   it('a heading promises discounts only where the list holds one', () => {
     const heading = (slug: string) => text(html(slug).match(/<section[^>]*data-testid="promo-discounts"[\s\S]*?<\/h2>/)![0]).trim();
-    expect(heading('zola-promo-code')).toBe('What we read on Zola’s own pages');
-    expect(heading('the-knot-promo-code')).toBe('What we read in the App Store listings');
-    expect(heading('joy-wedding-promo-code')).toBe('What we read on Joy’s own pages');
+    expect(heading('zola-promo-code')).toBe('What did we read on Zola’s own pages?');
+    expect(heading('the-knot-promo-code')).toBe('What did we read in the App Store listings?');
+    expect(heading('joy-wedding-promo-code')).toBe('What did we read on Joy’s own pages?');
     expect(text(html('joy-wedding-promo-code'))).not.toContain('own discounts are');
     expect(text(html('joy-wedding-promo-code'))).toContain('20% Registry Completion Discount');
     expect(promoCodePages.find((p) => p.slug === 'joy-wedding-promo-code')!.title).toContain('Joy wedding promo code');

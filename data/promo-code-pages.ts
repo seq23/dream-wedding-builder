@@ -174,7 +174,7 @@ export const promoCodePages: PromoCodePage[] = [
     directoryLabel: 'The Knot promo code: a free planner instead',
     rivalFacts: [knotLabels[0], ...knotFacts, knotLabels[1]],
     discountsLead: 'For a current discount on The Knot’s invitations or registry, check The Knot’s own site. We haven’t tested any of its codes. What the App Store listings showed:',
-    factsHeading: 'What we read in the App Store listings',
+    factsHeading: 'What did we read in the App Store listings?',
     codeSearch: { read: READ_TODAY, looked: [
       { label: 'The Knot’s App Store listing', url: 'https://apps.apple.com/us/app/id457941553', saw: 'no code shown' },
       { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: 'on 23 Dec 2026 we saw it list codes for partner brands. Its code for The Knot’s own paper, CYBER50, had ended on 1 Dec 2026. These codes are not tested by us', read: READ_23 }
@@ -194,7 +194,7 @@ export const promoCodePages: PromoCodePage[] = [
     description: 'We don’t sell Zola codes and aren’t affiliated with Zola. Dream Wedding is a free planner: no account, a dated plan from your date, guests and budget.',
     directoryLabel: 'Zola promo code: a free planner instead',
     rivalFacts: zolaFacts,
-    factsHeading: 'What we read on Zola’s own pages',
+    factsHeading: 'What did we read on Zola’s own pages?',
     discountsLead: 'What Zola’s own pages and App Store listing said on the day each was read:',
     faqs: [
       { question: 'Is there a Zola promo code on this page?', answer: 'Only one that Zola showed itself: on 23 Dec 2026 we saw code TINSEL50 on Zola’s own banner, for holiday cards only, not tested by us. It may have ended since. Dream Wedding doesn’t sell or issue Zola codes and is not affiliated with Zola.' },
@@ -210,7 +210,7 @@ export const promoCodePages: PromoCodePage[] = [
     description: 'We don’t sell Joy codes and aren’t affiliated with Joy. Dream Wedding is a free planner: no account, a dated plan from your date, guests and budget.',
     directoryLabel: 'Joy wedding promo code: a free planner instead',
     rivalFacts: joyFacts,
-    factsHeading: 'What we read on Joy’s own pages',
+    factsHeading: 'What did we read on Joy’s own pages?',
     discountsLead: 'What Joy’s own pages said on the day each was read:',
     faqs: [
       { question: 'Is there a Joy wedding promo code on this page?', answer: 'No. Dream Wedding doesn’t sell, issue or list Joy codes, and we are not affiliated with Joy. What we have is a free wedding planner.' },
@@ -246,7 +246,7 @@ export const promoCodePages: PromoCodePage[] = [
     showPlans: true,
     directoryLabel: 'Appy Couple promo code: a free planner instead',
     rivalFacts: appyFacts,
-    factsHeading: 'What Appy Couple costs',
+    factsHeading: 'What does Appy Couple cost?',
     discountsLead: 'From Appy Couple’s own pricing page:',
     codeSearch: { read: READ_24, looked: [
       { label: 'Appy Couple’s pricing page', url: 'https://www.appycouple.com/pricing/', saw: 'no code shown' },
@@ -270,7 +270,7 @@ export const promoCodePages: PromoCodePage[] = [
     showPlans: true,
     directoryLabel: 'planning.wedding promo code: a free planner instead',
     rivalFacts: planningWeddingFacts,
-    factsHeading: 'What planning.wedding costs',
+    factsHeading: 'What does planning.wedding cost?',
     discountsLead: 'From planning.wedding’s own pricing page:',
     codeSearch: { read: READ_24, looked: [
       { label: 'planning.wedding’s pricing page', url: 'https://planning.wedding/pricing', saw: 'no code shown' },
@@ -293,7 +293,7 @@ export const promoCodePages: PromoCodePage[] = [
     description: 'Your dated wedding plan costs $0: no code to hunt for, no account and no email. No current WeddingWire code found on 24 Dec 2026.',
     directoryLabel: 'WeddingWire promo code: a free planner instead',
     rivalFacts: [weddingWireLabels[0], ...weddingWireFacts, weddingWireLabels[1]],
-    factsHeading: 'What WeddingWire costs, where its deals are, and the two privacy labels',
+    factsHeading: 'What does WeddingWire cost, and where are its deals and privacy labels?',
     discountsLead: 'From WeddingWire’s own home page, deals page and App Store listing. WeddingWire is free, so there is no plan price for a code to cut:',
     showPlans: true,
     codeSearch: { read: READ_24, looked: [
@@ -317,7 +317,7 @@ export const promoCodePages: PromoCodePage[] = [
     description: 'Free The Knot alternatives: Zola, Joy, WeddingWire and our dated plan with no account. Which to pick, read 25 Dec 2026. Not affiliated.',
     directoryLabel: 'The Knot alternative: a free planner with no account',
     rivalFacts: knotAlternativeFacts,
-    factsHeading: 'What The Knot costs',
+    factsHeading: 'What does The Knot cost?',
     discountsLead: 'From The Knot’s own App Store listing:',
     planNote: 'The Knot does more with guests and invitations. Pick us for a dated plan with no account.',
     showPlans: true,

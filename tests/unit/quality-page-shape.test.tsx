@@ -14,6 +14,11 @@ import Methodology from '@/app/methodology/page';
 import Shop from '@/app/shop/page';
 import Jewish from '@/app/jewish-wedding-planning-checklist/page';
 import Zola from '@/app/zola-vs-the-knot/page';
+import GuidesIndex from '@/app/guides/page';
+import { PromoCodePage } from '@/components/PromoCodePage';
+import { BookKitPage } from '@/components/BookKitPage';
+import { promoCodePages } from '@/data/promo-code-pages';
+import { bookKits, kitIndexable } from '@/lib/book-kits';
 
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const statements = (html: string) => [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => text(m[1])).filter((h) => !h.includes('?'));
@@ -51,5 +56,23 @@ describe('sampled pages keep the page shape', () => {
     expect(html).toContain('"author":');
   });
 
-  it('shop: a visible FAQ', () => { expectFaq(renderToStaticMarkup(<Shop />)); });
+  it('shop: question headings and a visible FAQ', () => {
+    const html = renderToStaticMarkup(<Shop />);
+    expect(statements(html)).toEqual([]);
+    expectFaq(html);
+  });
+
+  it('guide index: question headings and a visible FAQ', async () => {
+    const html = renderToStaticMarkup(await GuidesIndex());
+    expect(statements(html)).toEqual([]);
+    expectFaq(html);
+  });
+
+  it.each(promoCodePages.map((p) => [p.slug, p] as const))('promo template %s: every H2 is a question', (_slug, page) => {
+    expect(statements(renderToStaticMarkup(<PromoCodePage page={page} />))).toEqual([]);
+  });
+
+  it.each(bookKits.filter(kitIndexable).map((k) => [k.id, k] as const))('kit template %s: every H2 is a question', (_id, kit) => {
+    expect(statements(renderToStaticMarkup(<BookKitPage kit={kit} />))).toEqual([]);
+  });
 });

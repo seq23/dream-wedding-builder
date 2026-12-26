@@ -71,7 +71,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </header>
 
     <section className="rounded-[12px] bg-linen p-6 md:p-8" data-testid="promo-discounts">
-      <h2 className="font-serif text-2xl md:text-3xl">{page.factsHeading ?? `Where ${page.rival}’s own discounts are`}</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">{page.factsHeading ?? `Where are ${page.rival}’s own discounts?`}</h2>
       <p className="mt-3 text-base leading-7 text-charcoal/80">{page.discountsLead}</p>
       {page.rivalFacts.length > 0 && <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">
         {page.rivalFacts.map((fact) => <li key={fact.text}>{fact.text} <span className="text-sm text-charcoal/65">(<a href={fact.sourceUrl} rel="noopener" className="underline underline-offset-4">{fact.sourceLabel}</a>, read {fact.read})</span></li>)}
@@ -81,7 +81,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </section>
 
     {page.comparison && <section className="rounded-[12px] bg-white p-4 md:p-8" data-testid="promo-compare">
-      <h2 className="font-serif text-2xl md:text-3xl">{page.rival} and Dream Wedding, side by side</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">How do {page.rival} and Dream Wedding compare?</h2>
       <table className="mt-3 w-full table-fixed border-collapse text-left text-sm leading-6 text-charcoal/80">
         <thead><tr><th scope="col" className="w-1/3 py-2 pr-2 align-bottom"><span className="sr-only">What you need</span></th><th scope="col" className="py-2 pr-2 align-bottom">{page.rival}</th><th scope="col" className="py-2 align-bottom">Dream Wedding</th></tr></thead>
         <tbody>{page.comparison.rows.map((row) => <tr key={row.what} className="border-t border-charcoal/15 align-top"><th scope="row" className="break-words py-2 pr-2 font-bold">{row.what}</th><td className="break-words py-2 pr-2">{row.theirs}</td><td className="break-words py-2">{row.ours}</td></tr>)}</tbody>
@@ -90,7 +90,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </section>}
 
     {page.others && <section className="rounded-[12px] bg-white p-4 md:p-8" data-testid="promo-others">
-      <h2 className="font-serif text-2xl md:text-3xl">{page.others.map((tool) => tool.name).join(', ')}: what each one has</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">What do {page.others.map((tool) => tool.name).join(', ')} each have?</h2>
       <table className="mt-3 w-full table-fixed border-collapse text-left text-sm leading-6 text-charcoal/80">
         <thead><tr><th scope="col" className="w-[44%] py-2 pr-2 align-bottom md:w-2/5">Tool and price</th><th scope="col" className="py-2 align-bottom">What it has</th></tr></thead>
         <tbody>{page.others.map((tool) => <tr key={tool.name} className="border-t border-charcoal/15 align-top" data-testid="promo-other-row">
@@ -101,20 +101,20 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </section>}
 
     {page.pick && <section className="rounded-[12px] bg-linen p-6 md:p-8" data-testid="promo-pick">
-      <h2 className="font-serif text-2xl md:text-3xl">Which to pick</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">Which one should you pick?</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">{page.pick.map((line) => <li key={line.want}><b>{line.want}:</b> {line.choose}</li>)}</ul>
       <p className="mt-3 text-sm leading-6 text-charcoal/70">We are not affiliated with any of the companies named on this page.</p>
     </section>}
 
     {page.guestMove && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-guest-move">
-      <h2 className="font-serif text-2xl md:text-3xl">Moving your guest list from {page.rival}</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">How do you move your guest list from {page.rival}?</h2>
       <p className="mt-3 text-base leading-7 text-charcoal/80">{page.guestMove.before}</p>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">{page.guestMove.facts.map((fact) => <li key={fact.text} className="break-words">{fact.text} <span className="text-sm text-charcoal/65">(<a href={fact.sourceUrl} rel="noopener" className="underline underline-offset-4">{fact.sourceLabel}</a>, read {fact.read})</span></li>)}</ul>
       <p className="mt-3 text-base leading-7 text-charcoal/80">{page.guestMove.after}</p>
     </section>}
 
     {page.codeSearch && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-looked">
-      <h2 className="font-serif text-2xl md:text-3xl">Where we looked for a code</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">Where did we look for a code?</h2>
       <p className="mt-3 text-sm leading-6 text-charcoal/70">Read {page.codeSearch.read}{page.codeSearch.looked.some((place) => place.read) ? ', unless a line names another day' : ''}. A code can appear or end after that day.</p>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">
         {page.codeSearch.looked.map((place) => <li key={place.label} className="break-words">{place.url ? <a href={place.url} rel="noopener" className="underline underline-offset-4">{place.label}</a> : place.label}: {place.saw}.</li>)}
@@ -122,7 +122,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </section>}
 
     {page.showPlans && <section className="rounded-[12px] bg-linen p-6 md:p-8" data-testid="promo-plans">
-      <h2 className="font-serif text-2xl md:text-3xl">Free here, and what ${APP_FULL_PLAN.priceUsd} once adds</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">What is free here, and what does ${APP_FULL_PLAN.priceUsd} once add?</h2>
       <p className="mt-3 text-base leading-7 text-charcoal/80">Free in our app, with no account: your tasks dated back from your wedding day, ticking them off and adding your own.</p>
       <p className="mt-3 text-base leading-7 text-charcoal/80">The full plan is ${APP_FULL_PLAN.priceUsd} once for one wedding, bought in the app, with no subscription. It adds:</p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-base leading-7 text-charcoal/80">{APP_FULL_PLAN.adds.map((line) => <li key={line}>{line}</li>)}</ul>
@@ -132,7 +132,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </section>}
 
     <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-why">
-      <h2 className="font-serif text-2xl md:text-3xl">Why plan with Dream Wedding</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">Why plan with Dream Wedding?</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-charcoal/80">
         <li>It costs $0 and needs no account.</li>
         <li>You give it your date, guests and budget, and it dates your tasks back from your wedding day.</li>
@@ -142,13 +142,13 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </section>
 
     {pdf && <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-pdf">
-      <h2 className="font-serif text-2xl md:text-3xl">Want it on paper? {pdf.name}, ${pdf.price}</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">Want it on paper with the {pdf.name}, ${pdf.price}?</h2>
       <p className="mt-3 text-base leading-7 text-charcoal/80">A checklist, not invitations or a registry: about 100 tasks dated from your wedding date, an editable spreadsheet and a 13-page printable packet. It is a one-time purchase.</p>
       <SiteLink href={pdf.route} data-testid="promo-pdf-link" className="mt-4 inline-flex min-h-11 items-center rounded-2xl border-2 border-charcoal px-5 py-2 font-bold">See the {pdf.name} ›</SiteLink>
     </section>}
 
     <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-faq">
-      <h2 className="font-serif text-2xl md:text-3xl">Questions</h2>
+      <h2 className="font-serif text-2xl md:text-3xl">What else do couples ask?</h2>
       <dl className="mt-3 space-y-4">{page.faqs.map((item) => <div key={item.question}><dt className="font-bold">{item.question}</dt><dd className="mt-1 text-base leading-7 text-charcoal/80">{item.answer}</dd></div>)}</dl>
       <p className="mt-5 text-sm leading-6 text-charcoal/75">More: {page.related && <><SiteLink href={hrefFrom(HOST, `/${page.related.slug}`)} data-testid="promo-related" className="underline underline-offset-4">{page.related.label}</SiteLink> · </>}<Link href="/zola-vs-the-knot" className="underline underline-offset-4">Zola and The Knot, dated facts</Link> · <Link href="/wedding-checklist" className="underline underline-offset-4">The wedding checklist</Link></p>
     </section>

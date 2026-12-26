@@ -92,7 +92,7 @@ describe('the shop lists every pack sold on its own page', () => {
   it('lists the three packs, each with its price and a link to its page', () => {
     expect(packs.map((k) => k.id).sort()).toEqual(['closeout-kit', 'contract-red-flag-pack', 'day-of-handoff-pack']);
     const html = renderToStaticMarkup(<ShopPage />).replace(/<!-- -->/g, '');
-    const list = html.slice(html.indexOf('Printable packs</h2>'), html.indexOf('Deciding between them?'));
+    const list = html.slice(html.indexOf('Which printable packs can you buy?</h2>'), html.indexOf('Deciding between them?'));
     for (const kit of packs) {
       const item = list.split('<li').find((part) => part.includes(`>${kit.name}</h3>`));
       expect(item, kit.name).toBeDefined();
