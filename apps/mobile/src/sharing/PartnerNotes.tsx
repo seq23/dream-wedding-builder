@@ -11,6 +11,7 @@ import { useSharingRevision } from './useSharing';
 import { sharingProblem } from './notice';
 import { SHARE_ENDED_KEY, type ShareSession } from './session';
 import { ENDED_NOTE, noticeWords, tickedLine } from './words';
+import { UPDATE_APP } from './merge';
 
 export interface ShareView { session: ShareSession | null; actor: string; ended: boolean }
 const NONE: ShareView = { session: null, actor: '', ended: false };
@@ -56,6 +57,8 @@ export function SharedNotices({ share }: { share: ShareView }) {
   if (!session) return null;
   const button = (label: string, run: () => void) => <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={run} style={{ minHeight: 48, justifyContent: 'center', paddingRight: space[3] }}><Text style={[type.button, { color: color.blue }]}>{label}</Text></Pressable>;
   return <>
+    {/* Changes made now stay on this phone and are sent after the update. */}
+    {session.outdated ? <Text style={type.body}>{UPDATE_APP}</Text> : null}
     {(session.notices ?? []).map(notice => {
       const words = noticeWords(notice, session.plan);
       if (!words) return null;

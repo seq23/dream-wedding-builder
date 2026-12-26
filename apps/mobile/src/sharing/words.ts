@@ -3,9 +3,52 @@ import { plainDate } from '@core/dated-plan';
 import { taskKey } from '@core/plan-progress';
 import { ownTaskKey } from '../planTasks';
 import { UPDATE_APP, type PlanNotice } from './merge';
-import type { SharedPlan, ShareSession } from './session';
+import { INVITE_MS, OWNER_SHARE_ENDED, type SharedPlan, type ShareSession } from './session';
 
 export const ENDED_NOTE = 'Sharing has ended. Your own checklist is back, with the tasks you wrote.';
+
+// The Two phones screen, state by state. Each line is a promise the sharing code keeps.
+export const INVITE_WORDS = { title: 'Plan it together', body: 'Send one link to your partner. It works once, for 7 days. They pay nothing.', see: 'They see: tasks, ticks, your date, who is paid and when.', unseen: 'They don’t see: amounts, contacts, your guest and budget notes.', send: 'Send the link ›' };
+export const INVITED_WORDS = { title: 'Your partner invited you', body: 'You’ll see their tasks, ticks, date and who is paid and when, but not the amounts. No account and nothing more to pay.', once: 'The link works once, so join on the phone you will keep using.', join: 'Join this plan', own: 'Your own checklist stays on this phone. You can go back to it.' };
+export const TAKEN_WORDS = 'This plan is already shared from another phone.';
+export const STOP_CONFIRM = 'Your partner loses this plan the next time they open the app online. You keep everything. Tasks they wrote stay on their phone too.';
+export const NEW_LINK_CONFIRM = 'The old link stops working, and a phone that joined with it loses this plan the next time they open the app online. Tasks they wrote stay on their phone.';
+export const LEAVE_CONFIRM = 'You go back to your own checklist, with the tasks you wrote here. Your partner keeps the plan.';
+/** Said with Stop while the other phone is on a newer app: its latest changes are not here to keep. */
+export const STOP_OUTDATED = 'Your partner’s latest changes are not on this phone yet. Update the app first to keep them.';
+
+/** Said beside Leave only while something here has not reached the other phone. */
+export function unsentBeforeLeaving(session: ShareSession): string | null {
+  const waiting = waitingCount(session);
+  return waiting ? `${waiting === 1 ? '1 change has' : `${waiting} changes have`} not been sent yet. ${session.outdated ? 'Update the app before leaving' : 'Leave while online'} so your partner gets ${waiting === 1 ? 'it' : 'them'}.` : null;
+}
+const waitingCount = (session: ShareSession) => (session.unsent ?? []).filter(key => key !== 'join').length;
+
+/** `lapsed`: the link ran out unused. `gone`: the server's copy has ended. */
+export type PhonesState = 'waiting' | 'joined' | 'left' | 'lapsed' | 'gone';
+export function phonesState(session: ShareSession, failure: string, now: number): PhonesState {
+  if (session.role === 'joined') return 'joined';
+  if (failure === OWNER_SHARE_ENDED || (session.expiresAt !== undefined && now + (session.skew ?? 0) > session.expiresAt)) return 'gone';
+  if (session.partner === 'left') return 'left';
+  if (session.partner === 'joined' || session.plan.joined) return 'joined';
+  return now - (session.invitedAt ?? 0) < INVITE_MS ? 'waiting' : 'lapsed';
+}
+
+/** True once the server has been asked since the link ran out. Until then a join cannot be ruled out. */
+export const lapseChecked = (session: ShareSession) => session.syncedAt - (session.invitedAt ?? 0) >= INVITE_MS;
+
+export function phonesWords(session: ShareSession, state: PhonesState): { title: string; lines: string[] } {
+  switch (state) {
+    case 'waiting': {
+      const until = new Date((session.invitedAt ?? 0) + INVITE_MS).toLocaleDateString('en-US', { day: 'numeric', month: 'long' });
+      return { title: 'Nobody has joined yet.', lines: [`Your link works once, until ${until}. Whoever opens it first joins your plan, so send it only to your partner.`] };
+    }
+    case 'joined': return { title: 'Planning together', lines: session.role === 'owner' ? [joinedLine(session.partnerJoinedAt), 'Not them? Stop sharing.'] : ['You joined your partner’s plan.'] };
+    case 'left': return { title: 'Your partner left.', lines: ['What they ticked and added stays on your plan.'] };
+    case 'lapsed': return { title: 'This link has expired.', lines: [lapseChecked(session) ? 'Nobody joined. Your plan is all here.' : 'Open this app online to see whether your partner joined. Your plan is all here.'] };
+    case 'gone': return { title: 'Sharing has ended.', lines: ['Your plan is all here on this phone. Send a new link to plan together again.'] };
+  }
+}
 
 const DAY = 86400000;
 const clock = (at: number) => new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s?(AM|PM)$/, m => ` ${m.trim().toLowerCase()}`);
@@ -50,7 +93,7 @@ export const joinedLine = (joinedAt: number | undefined) => joinedAt
 /** `failed` is true while the last sync did not get through: then nothing says "Up to date". */
 export function statusLine(session: ShareSession, failed: boolean, now: number): string {
   if (session.outdated) return UPDATE_APP;
-  const waiting = (session.unsent ?? []).filter(key => key !== 'join').length;
+  const waiting = waitingCount(session);
   if (waiting && session.role === 'joined') return 'Saved on this phone. Not sent yet.';
   if (waiting) return waiting === 1 ? '1 change waiting to send' : `${waiting} changes waiting to send`;
   return failed ? `Last updated ${whenWords(session.syncedAt, now)}` : 'Up to date';

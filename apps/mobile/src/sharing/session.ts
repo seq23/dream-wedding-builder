@@ -224,11 +224,6 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     if (!session) throw new SharingNotice(SHARE_UNAVAILABLE);
     return session;
   }
-  async function writable() {
-    const session = await requireSession();
-    if (session.outdated) throw new SharingNotice(UPDATE_APP);
-    return session;
-  }
   async function verified(): Promise<VerifiedOwner> {
     const owner = await verifiedOwnerPlan();
     if (!owner) throw new SharingNotice('The full plan is needed to invite your partner.');
@@ -313,6 +308,8 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     newLink: () => serial(async () => {
       const session = await requireSession();
       if (session.role !== 'owner') throw new SharingNotice('Only the inviting phone can make a new link.');
+      // A new link would write this app's older copy over a newer one.
+      if (session.outdated) throw new SharingNotice(UPDATE_APP);
       return open(await verified(), sharedPlan({ ...session.plan, joined: false }), true);
     }),
     /** Checks the invite before the acceptance button. It asks the server nothing: the link is used by Join. */
@@ -359,14 +356,18 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       }
     }),
     tick: (key: string, done: boolean) => serial(async () => {
-      const session = await writable();
+      const session = await requireSession();
+      // Only a task on this plan can be ticked. A stored tick for any other key is kept, but never made here.
+      const onPlan = session.plan.list.tasks.some(t => taskKey(t.window, t.text) === key)
+        || Object.entries(session.plan.custom ?? {}).some(([id, row]) => !!row.value && ownTaskKey(id) === key);
+      if (!onPlan) throw new SharingNotice(SHARE_UNAVAILABLE);
       const plan = sharedPlan({ ...session.plan, ticks: stampTick(session.plan.ticks, key, done, actor, stamp(session)) }, true);
       await save(edited(session, plan, [key]));
       onEdit();
       return plan;
     }),
     updateOwnerEvent: (event: SharedEvent) => serial(async () => {
-      const session = await writable();
+      const session = await requireSession();
       if (session.role !== 'owner' || event.id !== session.plan.event.id) throw new SharingNotice(SHARE_UNAVAILABLE);
       const plan = sharedPlan({ ...session.plan, event }, true);
       if (JSON.stringify(plan.event) === JSON.stringify(session.plan.event)) return;
@@ -374,7 +375,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       onEdit();
     }),
     updateProgress: (change: (p: PlanProgress) => PlanProgress) => serial(async () => {
-      const session = await writable(), before = sharedProgress(session.plan), after = change(before);
+      const session = await requireSession(), before = sharedProgress(session.plan), after = change(before);
       const custom = { ...session.plan.custom }, changed: string[] = [];
       for (const id of new Set([...before.custom.map(t => t.id), ...after.custom.map(t => t.id)])) {
         const value = after.custom.find(t => t.id === id) ?? null;
@@ -394,7 +395,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     sync: () => serial(synchronize),
     /** Puts back what the other phone replaced, as a new change of this phone's. */
     undo: (noticeId: string) => serial(async () => {
-      const session = await writable();
+      const session = await requireSession();
       const found = session.notices?.find(n => n.id === noticeId);
       if (!found) return;
       let { ticks, custom } = session.plan;
@@ -426,7 +427,10 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     leave: () => serial(async () => {
       const session = await requireSession();
       if (session.role !== 'joined') throw new SharingNotice('Stop sharing before leaving the inviting phone.');
-      return end(session);
+      // What she ticked and wrote goes to the shared plan first, when it can. Leaving never waits on that.
+      if (session.unsent?.length) await synchronize().catch(() => {});
+      const latest = await current();
+      return latest ? end(latest) : true;
     }),
   };
 }

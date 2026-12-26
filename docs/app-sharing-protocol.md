@@ -63,6 +63,13 @@ must drop its event entitlement and paid content when the share is gone.
 - **Sync** merges ticks and added tasks by latest timestamp. A joined phone whose share is gone
   removes the shared plan and keeps its own. The inviting phone is told its shared copy ended
   and keeps its ticks until Stop.
+- **Who wins**: per tick and per added task the later action wins. Times are corrected by the
+  server's clock, and un-ticks and removals are markers. What the other phone replaced or removed
+  can be put back with Undo for 30 days. One case has no note: a task removed here but edited
+  later on the other phone comes back.
+- **A newer app on the other phone**: this phone writes nothing to the server. Changes made here
+  stay on it and are sent after the update. A new link is refused until then.
+- **Leave** sends what is waiting first, when it can.
 - **Renewal**: the inviting phone asks once a day, noting the attempt first. Only a `refunded`
   answer ends the share there, after copying its ticks and added tasks into the phone's own
   plan. Anything unsure changes nothing.

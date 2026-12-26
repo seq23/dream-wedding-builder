@@ -16,7 +16,7 @@ const REFUSALS = {
   not_bought: 'Sharing comes with the full plan. Restore your purchase and try again.',
   purchase_unchecked: 'Your purchase could not be checked just now. Try again soon.',
   refunded: 'This purchase was refunded, so sharing has ended. Your ticks are still on this phone.',
-  busy: 'Sharing is busy. Your plan is unchanged. Please try again later.',
+  busy: 'Sharing is busy. Your changes are safe on this phone.',
 } as const;
 export type ShareCode = keyof typeof REFUSALS;
 export class ShareRefused extends SharingNotice {
@@ -80,7 +80,8 @@ export function shareClient(rng: SecureRandom, transport: typeof fetch = fetch, 
           if (!response.ok) {
             const code = object?.code;
             if (typeof code === 'string' && Object.hasOwn(REFUSALS, code)) throw new ShareRefused(code as ShareCode);
-            if (response.status === 429) throw new ShareRefused('busy');
+            // A server that is down or full says nothing about the plan: never "unavailable", never "ended".
+            if (response.status === 429 || response.status >= 500) throw new ShareRefused('busy');
             if (response.status === 409) throw new ShareConflict('Read the latest plan and merge before trying again.');
             if (response.status === 410) throw new ShareMissing();
             throw new SharingNotice(SHARE_UNAVAILABLE);
