@@ -17,7 +17,7 @@ export const PLACE_LIMIT = 'Rules, fees and requirements differ by place and cha
 export function ProductDelivery({ productId, limits }: { productId: string; limits?: string }) {
   const files = deliveredFiles(productId);
   return <section data-testid="product-delivery" className="rounded-[12px] bg-white p-7 md:p-9">
-    <h2 className="font-serif text-4xl">What you get, how it arrives, and its limits</h2>
+    <h2 className="font-serif text-4xl">What do you get, how does it arrive, and what are the limits?</h2>
     <h3 className="mt-6 font-bold">The files</h3>
     <ul className="mt-2 grid gap-2 text-sm leading-6">{files.map((f) => <li key={f.name} data-testid="delivered-file" className="[overflow-wrap:anywhere]">{f.name}: {f.kind}</li>)}</ul>
     <h3 className="mt-6 font-bold">How it arrives</h3>
