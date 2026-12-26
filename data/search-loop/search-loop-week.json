@@ -2,31 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-25T18:42:31.448Z",
+  "generated_at": "2026-12-26T12:19:47.899Z",
   "state": "slow",
   "published": 3,
   "indexed": 13,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 538,
+  "ai_bot_hits": 473,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 3,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "free wedding planning checklist template",
-      "strengthen": "https://weddingplannerfree.com/questions/wedding-planning-checklist-template",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-19"
-    },
-    {
-      "query": "wedding planning for dummies pdf",
-      "strengthen": "https://weddingplannerfree.com/questions/wedding-checklist-pdf",
-      "matched_by": "high token overlap (0.75 >= 0.6)",
-      "at": "2026-12-19"
-    },
     {
       "query": "wedding venue checklist pdf",
       "strengthen": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
@@ -242,5 +230,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/51830848375"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/51946697906"
 }
