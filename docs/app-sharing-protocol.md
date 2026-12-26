@@ -7,6 +7,8 @@ the page says partner sharing is not on yet (`lib/sharing-status.ts`). Turning s
 owner's call. When she does, in the same change: set `EXPO_PUBLIC_DW_SHARING=1` for the store build,
 set `APP_SHARING_ENABLED=true` on the Worker, and change the privacy page's app paragraph
 (`app/privacy/page.tsx`, "Partner sharing is not switched on in the app yet") to say it is on.
+In that change too, take `/more/sharing` out of the `switched_off` list in `tap-through.json`:
+with sharing off that screen sends people to More, and the entry tells the preview walk so.
 The phone has one matching switch, EXPO_PUBLIC_DW_SHARING=1 (apps/mobile/src/sharingSwitch.ts),
 off by default: with it off the app does not list a second phone on the full plan and shows
 no Two phones link, share screen or invite handling. Turn both on together.
