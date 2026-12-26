@@ -68,8 +68,8 @@ must drop its event entitlement and paid content when the share is gone.
 - **Who wins**: per tick and per added task the later action wins. Times are corrected by the
   server's clock, and un-ticks and removals are markers. What the other phone replaced or removed
   can be put back with Undo for 30 days. When both phones changed the same added task, the note
-  gives the words it has now and the other version, with "Use that version". One case has no note: a task removed here but edited
-  later on the other phone comes back.
+  gives the words it has now and the other version, with "Use that version". A task removed here
+  and changed later on the other phone comes back, and this phone says so, with "Remove it again".
 - **A newer app on the other phone**: this phone writes nothing to the server. Changes made here
   stay on it and are sent after the update. A new link is refused until then.
 - **Leave** sends what is waiting first, when it can.

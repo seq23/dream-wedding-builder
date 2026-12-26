@@ -14,8 +14,9 @@ export const NOTICE_KEPT_MS = 30 * 86400000;
 export type PlanNotice =
   | { id: string; kind: 'removed'; at: number; taskId: string; task: NonNullable<SharedCustom['value']>; done: boolean }
   /** `task` is the version that can be put back. `both`: each phone changed it, so neither saw the other's.
-   * `to`, for a change of the partner's alone, is what they made it. */
-  | { id: string; kind: 'edited'; at: number; taskId: string; task: NonNullable<SharedCustom['value']>; both?: boolean; to?: NonNullable<SharedCustom['value']> }
+   * `to`, for a change of the partner's alone, is what they made it.
+   * `back`: this phone removed it and the partner's later change returned it, so undoing removes it again. */
+  | { id: string; kind: 'edited'; at: number; taskId: string; task: NonNullable<SharedCustom['value']>; both?: boolean; to?: NonNullable<SharedCustom['value']>; back?: boolean }
   | { id: string; kind: 'tick'; at: number; key: string; done: boolean }
   | { id: string; kind: 'date'; at: number; date: string };
 
@@ -72,6 +73,7 @@ export function mergePlans(mine: SharedPlan, theirs: SharedPlan, context: MergeC
     if (custom[id] === other) {
       if (held && other.value) notices.push({ ...about, kind: 'edited', task: held, ...(mineChanged ? { both: true } : { to: other.value }) });
       else if (held) notices.push({ ...about, kind: 'removed', task: held, done: !!myTicks[ownTaskKey(id)]?.done });
+      else if (other.value && myCustom[id]!.actor === actor) notices.push({ ...about, kind: 'edited', task: other.value, back: true });
     } else if (other.value && mineChanged) notices.push({ ...about, kind: 'edited', task: other.value, both: true });
   }
   for (const [key, was] of Object.entries(before)) {

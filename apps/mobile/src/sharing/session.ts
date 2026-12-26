@@ -413,7 +413,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       if (found.kind === 'tick') { ticks = stampTick(ticks, found.key, found.done, actor, stamp(session)); changed.push(found.key); }
       else if (found.kind !== 'date') {
         const row = custom?.[found.taskId], key = ownTaskKey(found.taskId);
-        custom = { ...custom, [found.taskId]: { ...(row ?? { by: actor }), value: found.task, actor, at: Math.max(stamp(session), (row?.at ?? -1) + 1) } };
+        custom = { ...custom, [found.taskId]: { ...(row ?? { by: actor }), value: found.kind === 'edited' && found.back ? null : found.task, actor, at: Math.max(stamp(session), (row?.at ?? -1) + 1) } };
         changed.push(key);
         if (found.kind === 'removed' && found.done) ticks = stampTick(ticks, key, true, actor, stamp(session));
       }
