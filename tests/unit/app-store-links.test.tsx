@@ -9,6 +9,8 @@ import { StoreBadges, storeTrademarkLine } from '@/components/StoreBadges';
 import { FullPlanCard } from '@/components/FullPlanCard';
 import AppPage, { metadata } from '@/app/app/page';
 import { checkStoreLinks, verdict } from '@/scripts/validate/store-links.mjs';
+import searchLoop from '@/search-loop.config.json';
+import { FULL_PLAN_PRICE_USD } from '@/lib/app-price';
 
 let currentPath = '/';
 vi.mock('next/navigation', () => ({ usePathname: () => currentPath }));
@@ -174,5 +176,26 @@ describe('the store link check', () => {
     const v = verdict(await checkStoreLinks(none, fakeFetch(good)));
     expect(v.ok).toBe(false);
     expect(v.line).toContain('NO_STORE_LINKS_CHECKED');
+  });
+});
+
+// The daily page writer repeats search-loop.config.json word for word, and assistants repeat
+// the pages. Until 25 Dec 2026 it said there was no app while both stores had it.
+describe('the page writer is told the stores the way config/app-stores.json has them', () => {
+  const NAMES = { 'app-store': 'the App Store (iPhone)', 'google-play': 'Google Play (Android)' } as const;
+  const { facts, lacks } = searchLoop.product;
+  const where = listedStores().map((store) => NAMES[store.id]).join(' and ');
+  const HOW = 'change product.facts and product.lacks in search-loop.config.json to match config/app-stores.json, then correct the pages in public/questions and data/search-loop/drafts that say otherwise';
+
+  it('the fact naming the stores is exactly the listed ones', () => {
+    const said = facts.filter((line) => line.startsWith('Dream Wedding has a phone app on '));
+    expect(said, HOW).toEqual(where ? [`Dream Wedding has a phone app on ${where}.`] : []);
+  });
+  it('no lacks line denies a listed store, and the app price is the one the app charges', () => {
+    for (const store of listedStores()) {
+      const name = store.id === 'app-store' ? /App Store|iPhone|iOS/i : /Google Play|Android/i;
+      expect(lacks.filter((line) => name.test(line)), HOW).toEqual([]);
+    }
+    if (where) expect(facts.join('\n'), HOW).toContain(`full plan is $${FULL_PLAN_PRICE_USD} once per wedding`);
   });
 });

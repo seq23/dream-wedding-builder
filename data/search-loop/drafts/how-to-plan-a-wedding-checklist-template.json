@@ -77,9 +77,9 @@
       "checked_status": 200
     },
     {
-      "claim": "The Dream Wedding Builder does not have an app in the App Store or Google Play.",
-      "source_url": "https://weddingplannerfree.com/about",
-      "source_name": "About Dream Wedding",
+      "claim": "Dream Wedding has a phone app on the App Store (iPhone) and Google Play (Android): free to install, and the full plan is $9.99 once per wedding (US price).",
+      "source_url": "https://weddingplannerfree.com/app",
+      "source_name": "Dream Wedding app",
       "verified": true,
       "checked_status": 200
     }
