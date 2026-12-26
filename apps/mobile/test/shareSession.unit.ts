@@ -646,6 +646,33 @@ test('a phone whose clock is an hour fast does not beat the later tap on the oth
   for (const phone of [a, b]) assert.equal((await seen(phone)).done[keys[0]], undefined);
 });
 
+test('a phone whose clock is an hour slow still wins when its tap is the later one', async () => {
+  const { a, b, later } = await joinedPair(-3600000);
+  await a.tick(keys[0], true);
+  await a.sync(); await b.sync();
+  later(60000);
+  await a.tick(keys[0], false);
+  later(60000);
+  await b.tick(keys[0], false);
+  await b.tick(keys[0], true);
+  await a.sync(); await b.sync(); await a.sync();
+  for (const phone of [a, b]) assert.ok((await seen(phone)).done[keys[0]]);
+});
+
+test('with no server time to correct by, a phone a day ahead cannot park its tap in the future', async () => {
+  const s = server(), owner = phone(), partner = phone(), time = Date.now();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), () => time);
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), paid(), () => time + 86400000);
+  await b.join(inviteLink((await a.invite()).link));
+  await a.sync();
+  await b.tick(keys[0], true);
+  await b.sync();
+  await a.sync();
+  const tick = (await a.read())!.plan.ticks[keys[0]];
+  assert.equal(tick.done, true);
+  assert.ok(tick.at <= time + 3600000);
+});
+
 test('a removal never costs the words: Undo puts the task back as it was, ticked, on both phones', async () => {
   const { a, b, later } = await joinedPair();
   await a.updateProgress(add('florist', 'Fictional robot florist'));
@@ -704,6 +731,9 @@ test('beside a newer app an older one puts nothing, keeps her changes, and sends
   await a.updateOwnerEvent({ ...held.plan.event, name: 'Fictional new name' });
   await a.sync();
   assert.equal(puts(s), before);
+  // What she did while the app was old is still marked as waiting to go.
+  const waiting = (await a.read())!.unsent ?? [];
+  for (const key of [keys[0], 'own::florist', 'event']) assert.ok(waiting.includes(key), key);
   await assert.rejects(a.newLink(), /Update the app/);
   assert.ok((await seen(a)).done[keys[0]]);
   // The update: this code can read the document now.
@@ -732,6 +762,7 @@ test('Leave sends what she ticked and wrote before it goes, and both keep what t
 test('after Stop, her own later ticks are never called her partner’s', async () => {
   const { a, b, owner, now } = await joinedPair();
   await b.tick(keys[0], true);
+  await b.updateProgress(add('florist', 'Fictional robot florist'));
   await b.sync(); await a.sync();
   const shared = activeSharing(owner.storage, a, async () => ({ id: 'event-1' }));
   assert.equal(await shared.stop(), true);
@@ -739,6 +770,11 @@ test('after Stop, her own later ticks are never called her partner’s', async (
   const kept = (await shared.plan())!;
   assert.equal(kept.ticks[keys[0]].actor, 'b'.repeat(32));
   assert.equal(kept.ticks[keys[1]].actor, 'a'.repeat(32));
+  // The same for tasks: theirs stays theirs, hers is signed by her phone.
+  await shared.update(add('cake', 'Fictional robot cake'), async () => assert.fail('the kept shared plan answers'));
+  const rows = (await shared.plan())!.custom!;
+  assert.deepEqual([rows.florist.by, rows.florist.actor], ['b'.repeat(32), 'b'.repeat(32)]);
+  assert.deepEqual([rows.cake.by, rows.cake.actor], ['a'.repeat(32), 'a'.repeat(32)]);
 });
 
 test('the screen never says nobody joined until the server has been asked', async () => {
