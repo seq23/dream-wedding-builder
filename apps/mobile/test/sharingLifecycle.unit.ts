@@ -26,6 +26,7 @@ function timers() {
 test('an open phone syncs every minute for five minutes, then every five, and returning to it starts again', async () => {
   const t = timers(), at: number[] = [];
   const lifecycle = sharingLifecycle(async () => { at.push(t.now() / 1000); }, t.later, t.now);
+  await t.settle(); // the opening sync has finished before the first minute passes
   await t.pass(900000);
   assert.deepEqual(at, [0, 60, 120, 180, 240, 300, 600, 900]);
   at.length = 0;
