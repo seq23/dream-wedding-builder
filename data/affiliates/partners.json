@@ -1,6 +1,6 @@
 {
   "_comment": "The ONE config for affiliate links. Each partner links to plain_url until affiliate_url is filled in. To turn a partner on, paste the tracked link from the network into affiliate_url; every placement picks it up and gains rel=sponsored plus the disclosure line. Guide pages show the guide-pages placement only while guide_links_on is true AND the Boss OS switch is on (/api/posting-switch). lib/affiliates.ts reads this file; lib/__tests__/affiliates.test.ts pins its shape.",
-  "guide_links_on": false,
+  "guide_links_on": true,
   "partners": [
     {
       "id": "zola",
