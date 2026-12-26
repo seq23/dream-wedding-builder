@@ -5,7 +5,7 @@ diff --git a/apps/mobile/src/deletePlan.ts b/apps/mobile/src/deletePlan.ts
 +++ b/apps/mobile/src/deletePlan.ts
 @@ -2,7 +2,7 @@
  export const planContentKeys = [
-   'dw.sharing.session.v1', 'dw.sharing.pending-join.v1', 'dw.sharing.owner-plan.v1', 'dw.sharing.payments.v1', 'dw.sharing.week.v1', 'dw.sharing.error.v1',
+   'dw.sharing.session.v1', 'dw.sharing.pending-join.v1', 'dw.sharing.owner-plan.v1', 'dw.sharing.payments.v1', 'dw.sharing.week.v1', 'dw.sharing.error.v1', 'dw.sharing.ended.v1',
    'dw.billing.downloads.v1', 'dw.event-name.v1', 'dw.new-event-name.v1',
 -  'dw.billing.active-event.v1', 'dw.week.v1', 'dw.week.preview.v1', 'dw.wedding-date.v1', 'dw-plan-progress',
 +  'dw.billing.active-event.v1', 'dw.week.v1', 'dw.week.preview.v1', 'dw-plan-progress',
