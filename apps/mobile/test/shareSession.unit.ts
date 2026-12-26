@@ -777,6 +777,17 @@ test('after Stop, her own later ticks are never called her partner’s', async (
   assert.deepEqual([rows.cake.by, rows.cake.actor], ['a'.repeat(32), 'a'.repeat(32)]);
 });
 
+test('the owner is told that somebody joined, when, and how to end it', async () => {
+  const { a, b, now } = await joinedPair();
+  await b.sync();
+  const mine = (await a.read())!, theirs = (await b.read())!;
+  const told = phonesWords(mine, phonesState(mine, '', now())).lines;
+  // A forwarded link is seen by its date and time, not only by "joined".
+  assert.match(told[0], /^Your partner joined .*\d{1,2}:\d{2}/);
+  assert.match(told[1], /Stop sharing/);
+  assert.doesNotMatch(phonesWords(theirs, phonesState(theirs, '', now())).lines.join(' '), /Not them/);
+});
+
 test('the screen never says nobody joined until the server has been asked', async () => {
   const at = Date.UTC(2027, 0, 1), base = { role: 'owner', plan: fixture(), invitedAt: at, syncedAt: at, partner: 'waiting' } as unknown as ShareSession;
   assert.equal(phonesState(base, '', at + INVITE_MS - 1), 'waiting');
