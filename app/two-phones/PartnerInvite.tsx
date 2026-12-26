@@ -16,7 +16,7 @@ export function PartnerInvite() {
   }
   return <article data-testid="two-phones-page" className="mx-auto max-w-md rounded-[12px] bg-linen p-6 text-center md:p-10">
     <h1 className="font-serif text-4xl">Join this plan</h1>
-    <p className="mt-4 leading-7">Open the Dream Wedding phone app to see your partner’s plan before you join. No account, and nothing more to pay.</p>
+    <p className="mt-4 leading-7">Open the Dream Wedding app to join your partner’s plan. You see it once you join. No account, and nothing more to pay.</p>
     <button type="button" onClick={open} className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-blue px-6 py-3 font-bold text-white">Open Dream Wedding</button>
     {error ? <p role="alert" className="mt-4 font-bold leading-7">{error}</p> : null}
     <p className="mt-4 text-sm leading-6 text-charcoal/70">No app yet? Get it free, then open this same link again.</p>

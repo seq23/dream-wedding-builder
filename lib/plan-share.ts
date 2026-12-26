@@ -32,10 +32,10 @@ const tooOld = () => reply(410, { error: 'This link is too old. Ask for a new on
 const random = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
 type ShareDB = LimitDB & { batch(statements: unknown[]): Promise<{ meta?: { changes?: number } }[]> };
 type Changes = { meta?: { changes?: number } };
-type Share = { revision: number; expires_at: number; created_at: number | null; owner_hash: string | null; partner_hash: string | null; left_at: number | null };
+type Share = { revision: number; expires_at: number; created_at: number | null; joined_at: number | null; owner_hash: string | null; partner_hash: string | null; left_at: number | null };
 
 const held = async (db: ShareDB, id: string) =>
-  await db.prepare(`SELECT s.revision, s.expires_at, k.created_at, k.owner_hash, k.partner_hash, k.left_at
+  await db.prepare(`SELECT s.revision, s.expires_at, k.created_at, k.joined_at, k.owner_hash, k.partner_hash, k.left_at
     FROM app_plan_shares s LEFT JOIN app_share_secrets k ON k.share_id = s.id WHERE s.id = ?`).bind(id).first() as Share | null;
 
 /** Whose secret this is; null for a missing, wrong or left partner's secret. */
@@ -231,6 +231,8 @@ export async function planShare(req: Request, env: ShareEnv, upstream: typeof fe
       const headers = {
         'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-share-expires': String(row.expires_at),
         'x-share-partner': row.partner_hash === null ? 'waiting' : row.left_at === null ? 'joined' : 'left',
+        // When the other phone joined, so the owner can see it and stop sharing if it was not her partner.
+        ...(row.joined_at ? { 'x-share-joined': String(row.joined_at) } : {}),
       };
       // The phone says which revision it holds; if nothing changed there is no body to send.
       if (Number(url.searchParams.get('revision')) === row.revision) return new Response(null, { status: 204, headers });

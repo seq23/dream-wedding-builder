@@ -4,10 +4,10 @@ diff --git a/apps/mobile/app/(tabs)/payments/index.tsx b/apps/mobile/app/(tabs)/
 index a7d0b872..fc89df32 100644
 --- a/apps/mobile/app/(tabs)/payments/index.tsx
 +++ b/apps/mobile/app/(tabs)/payments/index.tsx
-@@ -84,7 +84,7 @@ export default function Payments() {
-   const locked = datedFullPlan({ windows:[{id:'locked',label:'Payments'}], tasks:[FULL_PLAN_TEASER['12-plus'][1],FULL_PLAN_TEASER['3-months'][1]].map((t,i)=>({...t,id:String(i),window:'locked',owner:'',kind:'payment' as const})) },date ?? '',today).flatMap(s=>s.tasks);
+@@ -85,7 +85,7 @@ export default function Payments() {
    return <PlannedScreen route="/payments">
      {error ? <Text accessibilityRole="alert" style={[type.body,{color:color.redPen}]}>{error}</Text> : null}
+     <SharedNotices share={share} />
 -    {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : !preview && !shared ? <>
 +    {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : false ? <>
        <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>Your payment schedule</Text><Text style={type.body}>Know what is due to each vendor before its date passes: every payment with its date, your own payments, and a running total still owed. {partOfFullPlan(price)}.</Text>

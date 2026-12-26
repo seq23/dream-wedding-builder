@@ -5,6 +5,7 @@ import { taskKey, toggleDone } from '@core/plan-progress';
 import { activePlan, retryStart } from '../../../src/sharing/runtime';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import type { SharedPlan } from '../../../src/sharing/session';
+import { SharedNotices, TickedBy, useShare } from '../../../src/sharing/PartnerNotes';
 import { useState, useCallback } from 'react';
 import { Text, Pressable, View } from 'react-native';
 import { TypingBox, flushFields, useTypedState } from '../../../src/TypingBox';
@@ -29,6 +30,7 @@ export default function Payments() {
   const sharingRevision = useSharingRevision();
   const [shared, setShared] = useState<SharedPlan | null>(null);
   const [done,setDone] = useState<Record<string,string>>({});
+  const share = useShare(done);
   const [date,setDate] = useState<string|null>(null);
   const [state,setState] = useState<PaymentState>({ own: [], edits: {} });
   const [ready,setReady] = useState(false); const [busy,setBusy] = useState(false);
@@ -84,6 +86,7 @@ export default function Payments() {
   const locked = datedFullPlan({ windows:[{id:'locked',label:'Payments'}], tasks:[FULL_PLAN_TEASER['12-plus'][1],FULL_PLAN_TEASER['3-months'][1]].map((t,i)=>({...t,id:String(i),window:'locked',owner:'',kind:'payment' as const})) },date ?? '',today).flatMap(s=>s.tasks);
   return <PlannedScreen route="/payments">
     {error ? <Text accessibilityRole="alert" style={[type.body,{color:color.redPen}]}>{error}</Text> : null}
+    <SharedNotices share={share} />
     {loadFailed ? <GoButton href="/plan" label="Back to my plan ›" /> : !ready ? <Text style={type.body}>Loading payments…</Text> : !date ? <GoButton href="/welcome" label="Set your wedding date ›" /> : !preview && !shared ? <>
       <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>Your payment schedule</Text><Text style={type.body}>Know what is due to each vendor before its date passes: every payment with its date, your own payments, and a running total still owed. {partOfFullPlan(price)}.</Text>
       {locked.map(r=><Text key={r.id} style={type.body}>🔒 {r.text} · {r.overdue ? 'Do now' : plainDate(r.date)}</Text>)}
@@ -97,6 +100,7 @@ export default function Payments() {
         {button(`${r.payee} · ${owed(r.cents)} ✎`,()=>{setEditing(r);setAmount((r.cents/100).toFixed(2));})}
         <Text style={type.sub}>{r.detail} · {plainDate(r.date)} · {r.method || 'how it is paid: not added yet'}</Text>
         {r.paidOn ? <Text style={type.sub}>Paid {plainDate(r.paidOn)}</Text> : null}
+        {(task => task ? <TickedBy share={share} id={taskKey(task.window, task.text)} done={!!r.paidOn} /> : null)(shared?.list.tasks.find(t => r.id === `task:${t.id}`))}
         {button(r.paidOn ? 'Undo paid' : 'Mark paid',()=>{void complete(r);})}
       </View>)}</View> : null; })}
       {button('+ Add a payment',()=>{setEditing({id:`own:${Date.now()}`,payee:'',detail:'',date,cents:0,method:''});setAmount('');})}

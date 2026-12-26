@@ -6,8 +6,10 @@ import { randomBytes } from 'node:crypto';
 import { taskKey, toggleDone } from '../../../lib/plan-progress';
 import { shareClient, ShareRefused } from '../src/sharing/client';
 import { inviteLink, newShareKey, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
-import { sharedPlan, sharingSession, endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan } from '../src/sharing/session';
+import { sharedPlan, sharedProgress, sharingSession, endedNoteShown, endedUnseen,endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan, type ShareSession } from '../src/sharing/session';
 import { keepInPersonalPlan } from '../src/sharing/keep';
+import { activeSharing } from '../src/sharing/active';
+import { noticeWords, phonesState, phonesWords, statusLine } from '../src/sharing/words';
 import { progressStore } from '../src/planTasks';
 import { SHARE_INVITE_MS } from '../../../lib/plan-share';
 import { anon, purchase, shareServer } from './shareServer';
@@ -103,7 +105,8 @@ test('temporary outages keep access; stopping removes joined access after sync a
   const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), async () => null);
   await b.join(inviteLink((await a.invite()).link));
   s.outage(true);
-  await assert.rejects(b.sync(), { message: SHARE_UNAVAILABLE });
+  // A server that is down says nothing about the plan: busy, never "unavailable" or "ended".
+  await assert.rejects(b.sync(), { message: 'Sharing is busy. Your changes are safe on this phone.' });
   assert.ok((await b.read())?.plan.list);
   // The server is down: Stop still works on this phone, and says it is not confirmed yet.
   assert.equal(await a.stop(), false);
@@ -145,7 +148,11 @@ test('leave affects only the joined phone, and wrong-key/unknown joins neither o
 });
 
 test('invalid snapshots, conflict exhaustion and storage failures stay visible without discarding pending ticks', async () => {
-  for (const bad of [null, {}, { ...fixture(), event: { ...fixture().event, date: '2028-02-30' } }, { ...fixture(), ticks: { unknown: { at: 1, actor: 'a'.repeat(32), done: true } } }, { ...fixture(), list: { ...list, tasks: [list.tasks[0], list.tasks[0]] } }]) assert.throws(() => sharedPlan(bad));
+  for (const bad of [null, {}, { ...fixture(), event: { ...fixture().event, date: '2028-02-30' } }, { ...fixture(), list: { ...list, tasks: [list.tasks[0], list.tasks[0]] } }]) assert.throws(() => sharedPlan(bad));
+  // A tick for a task this list does not have (a newer app, a changed list) is carried, not refused, and never shown.
+  const unlisted = sharedPlan({ ...fixture(), ticks: { unknown: { at: 1, actor: 'a'.repeat(32), done: true } } }, true);
+  assert.deepEqual(unlisted.ticks.unknown, { at: 1, actor: 'a'.repeat(32), done: true });
+  assert.deepEqual(sharedProgress(unlisted).done, {});
   const extra = sharedPlan({ ...fixture(), payments: [{ amount: 100 }], userId: 'private', event: { ...fixture().event, receipt: 'private' } });
   assert.deepEqual(extra, sharedPlan(fixture()));
   const s = server(), owner = phone();
@@ -582,4 +589,338 @@ test('no error shown or kept can quote what was being read', async () => {
   assert.ok(await sharingSession(owner.storage, s.client, 'a'.repeat(32), paid()).read());
   for (const file of ['src/sharing/runtime.ts', 'app/(tabs)/more/sharing.tsx'])
     assert.doesNotMatch(readFileSync(file, 'utf8'), /\b(e|error)\??\.message(?! === 'READ_TIMEOUT')/);
+});
+
+/** Two joined phones on one server. `ahead` sets the partner's clock wrong. */
+async function joinedPair(ahead = 0) {
+  const s = server(), owner = phone(), partner = phone();
+  s.dated();
+  let time = Date.now();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), () => time);
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), paid(), () => time + ahead);
+  await b.join(inviteLink((await a.invite()).link));
+  await a.sync();
+  const later = (ms: number) => { time += ms; s.later(ms); };
+  return { s, a, b, later, owner, partner, now: () => time };
+}
+const add = (id: string, text: string) => (p: ReturnType<typeof sharedProgress>) => ({ ...p, custom: [...p.custom, { id, windowId: 'wedding-week', text }] });
+const reword = (id: string, text: string) => (p: ReturnType<typeof sharedProgress>) => ({ ...p, custom: p.custom.map(t => t.id === id ? { ...t, text } : t) });
+const drop = (id: string) => (p: ReturnType<typeof sharedProgress>) => ({ done: Object.fromEntries(Object.entries(p.done).filter(([k]) => k !== `own::${id}`)), custom: p.custom.filter(t => t.id !== id) });
+const seen = async (x: Awaited<ReturnType<typeof joinedPair>>['a']) => sharedProgress((await x.read())!.plan);
+const puts = (s: ReturnType<typeof server>) => s.calls.filter(call => call.startsWith('PUT')).length;
+
+test('a week with no signal on one phone loses nothing, and two settled phones stop sending', async () => {
+  const { s, a, b, later } = await joinedPair();
+  s.offline(true);
+  await b.tick(keys[0], true);
+  await b.updateProgress(add('florist', 'Fictional robot florist'));
+  await assert.rejects(b.sync());
+  s.offline(false);
+  later(3 * 86400000);
+  await a.tick(keys[1], true);
+  await a.updateProgress(add('cake', 'Fictional robot cake'));
+  await a.sync();
+  later(4 * 86400000);
+  await b.sync();
+  await a.sync();
+  for (const phone of [a, b]) {
+    const progress = await seen(phone);
+    assert.deepEqual(progress.custom.map(t => t.id).sort(), ['cake', 'florist']);
+    assert.deepEqual(Object.keys(progress.done).sort(), [...keys].sort());
+  }
+  const settled = puts(s);
+  await a.sync(); await b.sync(); await a.sync(); await b.sync();
+  assert.equal(puts(s), settled);
+});
+
+test('a phone whose clock is an hour fast does not beat the later tap on the other phone', async () => {
+  const { s, a, b, later } = await joinedPair(3600000);
+  s.offline(true);
+  await b.tick(keys[0], true);
+  s.offline(false);
+  later(60000);
+  await a.tick(keys[0], true);
+  later(60000);
+  await a.tick(keys[0], false);
+  await a.sync(); await b.sync(); await a.sync();
+  for (const phone of [a, b]) assert.equal((await seen(phone)).done[keys[0]], undefined);
+});
+
+test('a phone whose clock is an hour slow still wins when its tap is the later one', async () => {
+  const { a, b, later } = await joinedPair(-3600000);
+  await a.tick(keys[0], true);
+  await a.sync(); await b.sync();
+  later(60000);
+  await a.tick(keys[0], false);
+  later(60000);
+  await b.tick(keys[0], false);
+  await b.tick(keys[0], true);
+  await a.sync(); await b.sync(); await a.sync();
+  for (const phone of [a, b]) assert.ok((await seen(phone)).done[keys[0]]);
+});
+
+test('with no server time to correct by, a phone a day ahead cannot park its tap in the future', async () => {
+  const s = server(), owner = phone(), partner = phone(), time = Date.now();
+  const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), () => time);
+  const b = sharingSession(partner.storage, s.client, 'b'.repeat(32), paid(), () => time + 86400000);
+  await b.join(inviteLink((await a.invite()).link));
+  await a.sync();
+  await b.tick(keys[0], true);
+  await b.sync();
+  await a.sync();
+  const tick = (await a.read())!.plan.ticks[keys[0]];
+  assert.equal(tick.done, true);
+  assert.ok(tick.at <= time + 3600000);
+});
+
+test('a removal never costs the words: Undo puts the task back as it was, ticked, on both phones', async () => {
+  const { a, b, later } = await joinedPair();
+  await a.updateProgress(add('florist', 'Fictional robot florist'));
+  await a.tick('own::florist', true);
+  await a.sync(); await b.sync();
+  const held = (await seen(a)).custom;
+  later(1000);
+  await a.updateProgress(reword('florist', 'Fictional robot florist at nine'));
+  later(1000);
+  await b.updateProgress(drop('florist'));
+  await b.sync(); await a.sync();
+  assert.deepEqual((await seen(a)).custom, []);
+  const notice = (await a.read())!.notices!.find(n => n.kind === 'removed')!;
+  await a.undo(notice.id);
+  await a.sync(); await b.sync();
+  for (const phone of [a, b]) {
+    const progress = await seen(phone);
+    assert.deepEqual(progress.custom, held.map(t => ({ ...t, text: 'Fictional robot florist at nine' })));
+    assert.ok(progress.done['own::florist']);
+  }
+});
+
+test('both phones pressing Undo end on the same plan and then stay quiet', async () => {
+  const { s, a, b, later } = await joinedPair();
+  await a.updateProgress(add('florist', 'Fictional robot florist'));
+  await a.sync(); await b.sync();
+  later(1000);
+  await b.updateProgress(reword('florist', 'Fictional words from the partner'));
+  later(1000);
+  await a.updateProgress(reword('florist', 'Fictional words from the owner'));
+  await b.sync(); await a.sync(); await b.sync();
+  const mine = (await a.read())!.notices!, theirs = (await b.read())!.notices!;
+  assert.equal(mine.length, 1);
+  assert.equal(theirs.length, 1);
+  later(1000);
+  await a.undo(mine[0].id);
+  await b.undo(theirs[0].id);
+  await a.sync(); await b.sync(); await a.sync();
+  assert.deepEqual(await seen(a), await seen(b));
+  assert.equal((await seen(a)).custom.length, 1);
+  for (const phone of [a, b]) assert.deepEqual((await phone.read())!.notices ?? [], []);
+  const settled = puts(s);
+  await a.sync(); await b.sync();
+  assert.equal(puts(s), settled);
+});
+
+test('beside a newer app an older one puts nothing, keeps her changes, and sends them after the update', async () => {
+  const { s, a } = await joinedPair();
+  const held = (await a.read())!;
+  const theirs = { ...held.plan, futureThing: { kept: 'yes' } };
+  const revision = await s.client.write(held.link, held.secret, JSON.stringify({ v: 2, ...theirs }), held.revision);
+  assert.equal((await a.sync())?.outdated, true);
+  const before = puts(s);
+  await a.tick(keys[0], true);
+  await a.updateProgress(add('florist', 'Fictional robot florist'));
+  await a.updateOwnerEvent({ ...held.plan.event, name: 'Fictional new name' });
+  await a.sync();
+  assert.equal(puts(s), before);
+  // What she did while the app was old is still marked as waiting to go.
+  const waiting = (await a.read())!.unsent ?? [];
+  for (const key of [keys[0], 'own::florist', 'event']) assert.ok(waiting.includes(key), key);
+  await assert.rejects(a.newLink(), /Update the app/);
+  assert.ok((await seen(a)).done[keys[0]]);
+  // The update: this code can read the document now.
+  await s.client.write(held.link, held.secret, JSON.stringify({ v: 1, ...theirs }), revision);
+  const updated = (await a.sync())!;
+  assert.equal(updated.outdated, undefined);
+  const stored = JSON.parse((await s.client.read(held.link, held.secret)).plaintext!);
+  assert.deepEqual(stored.futureThing, { kept: 'yes' });
+  assert.equal(stored.event.name, 'Fictional new name');
+  assert.equal(stored.ticks[keys[0]].done, true);
+  assert.equal(stored.custom.florist.value.text, 'Fictional robot florist');
+});
+
+test('Leave sends what she ticked and wrote before it goes, and both keep what the screen says', async () => {
+  const { a, b, partner } = await joinedPair();
+  await b.updateProgress(add('florist', 'Fictional robot florist'));
+  await b.tick(keys[0], true);
+  assert.equal(await b.leave(), true);
+  await a.sync();
+  const progress = await seen(a);
+  assert.ok(progress.done[keys[0]]);
+  assert.deepEqual(progress.custom.map(t => t.id), ['florist']);
+  assert.ok((await progressStore(partner.storage).read()).custom.some(t => t.id === 'florist'));
+});
+
+test('after Stop, her own later ticks are never called her partner’s', async () => {
+  const { a, b, owner, now } = await joinedPair();
+  await b.tick(keys[0], true);
+  await b.updateProgress(add('florist', 'Fictional robot florist'));
+  await b.sync(); await a.sync();
+  const shared = activeSharing(owner.storage, a, async () => ({ id: 'event-1' }));
+  assert.equal(await shared.stop(), true);
+  await shared.update(p => toggleDone(p, keys[1], new Date(now()).toISOString()), async () => assert.fail('the kept shared plan answers'));
+  const kept = (await shared.plan())!;
+  assert.equal(kept.ticks[keys[0]].actor, 'b'.repeat(32));
+  assert.equal(kept.ticks[keys[1]].actor, 'a'.repeat(32));
+  // The same for tasks: theirs stays theirs, hers is signed by her phone.
+  await shared.update(add('cake', 'Fictional robot cake'), async () => assert.fail('the kept shared plan answers'));
+  const rows = (await shared.plan())!.custom!;
+  assert.deepEqual([rows.florist.by, rows.florist.actor], ['b'.repeat(32), 'b'.repeat(32)]);
+  assert.deepEqual([rows.cake.by, rows.cake.actor], ['a'.repeat(32), 'a'.repeat(32)]);
+});
+
+test('the owner is told that somebody joined, when, and how to end it', async () => {
+  const { a, b, now } = await joinedPair();
+  await b.sync();
+  const mine = (await a.read())!, theirs = (await b.read())!;
+  const told = phonesWords(mine, phonesState(mine, '', now())).lines;
+  // A forwarded link is seen by its date and time, not only by "joined".
+  assert.match(told[0], /^Your partner joined .*\d{1,2}:\d{2}/);
+  assert.match(told[1], /Stop sharing/);
+  assert.doesNotMatch(phonesWords(theirs, phonesState(theirs, '', now())).lines.join(' '), /Not them/);
+});
+
+test('the screen never says nobody joined until the server has been asked', async () => {
+  const at = Date.UTC(2027, 0, 1), base = { role: 'owner', plan: fixture(), invitedAt: at, syncedAt: at, partner: 'waiting' } as unknown as ShareSession;
+  assert.equal(phonesState(base, '', at + INVITE_MS - 1), 'waiting');
+  assert.equal(phonesState(base, '', at + INVITE_MS), 'lapsed');
+  assert.match(phonesWords(base, 'lapsed').lines[0], /^Open this app online/);
+  assert.match(phonesWords({ ...base, syncedAt: at + INVITE_MS }, 'lapsed').lines[0], /^Nobody joined/);
+  // A phone an hour slow still sees an ended share as ended.
+  assert.equal(phonesState({ ...base, expiresAt: at + 1000, skew: 3600000 }, '', at), 'gone');
+  assert.equal(phonesState(base, OWNER_SHARE_ENDED, at), 'gone');
+  assert.equal(statusLine({ ...base, outdated: true }, false, at), 'Update the app to keep planning together.');
+});
+
+test('the note that sharing ended stays owed until a screen shows it', async () => {
+  const { a, b, partner } = await joinedPair();
+  await a.stop();
+  assert.equal(await b.sync(), null);
+  // Payments is focused and reads the share; then Plan reads it. Neither read takes the note.
+  assert.equal(await endedUnseen(partner.storage, await b.read()), true);
+  assert.equal(await endedUnseen(partner.storage, await b.read()), true);
+  await endedNoteShown(partner.storage);
+  assert.equal(await endedUnseen(partner.storage, await b.read()), false);
+});
+
+test('only the note itself takes the mark, and every screen that reads the share can show it', () => {
+  const source = (file: string) => readFileSync(file, 'utf8');
+  const notes = source('src/sharing/PartnerNotes.tsx');
+  const [reader, shown] = notes.split('export function SharedNotices');
+  assert.doesNotMatch(reader, /endedNoteShown\(|removeItem|setItem/);
+  assert.match(shown, /if \(ended\) void endedNoteShown\(/);
+  for (const file of ['app/(tabs)/plan/index.tsx', 'app/(tabs)/plan/wedding-week.tsx', 'app/(tabs)/payments/index.tsx', 'app/(tabs)/more/sharing.tsx']) {
+    assert.match(source(file), /useShare\(/);
+    assert.match(source(file), /<SharedNotices share=\{share\} \/>/, file);
+  }
+});
+
+const said = async (x: Awaited<ReturnType<typeof joinedPair>>['a']) => {
+  const session = (await x.read())!;
+  return (session.notices ?? []).map(n => ({ id: n.id, ...noticeWords(n, session.plan) }));
+};
+async function shared(text: string) {
+  const pairing = await joinedPair();
+  await pairing.a.updateProgress(add('florist', text));
+  await pairing.a.sync(); await pairing.b.sync();
+  pairing.later(1000);
+  return pairing;
+}
+
+test('a plain change by the partner names both versions, and Undo puts the old one back on both phones', async () => {
+  const { a, b } = await shared('Fictional florist at ten');
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  await b.sync(); await a.sync();
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed “Fictional florist at ten” to “Fictional florist at nine”.');
+  assert.equal(note.undo, 'Undo');
+  await a.undo(note.id);
+  await a.sync(); await b.sync();
+  for (const phone of [a, b]) assert.equal((await seen(phone)).custom[0].text, 'Fictional florist at ten');
+});
+
+test('only when both phones changed it does the line say the partner changed it too', async () => {
+  const { a, b, later } = await shared('Fictional florist at ten');
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  later(1000);
+  await a.updateProgress(reword('florist', 'Fictional florist at eight'));
+  await b.sync(); await a.sync();
+  assert.deepEqual((await said(a)).map(n => [n.text, n.undo]), [['Your partner changed this too. It now says “Fictional florist at eight”. The other version: “Fictional florist at nine”.', 'Use that version']]);
+});
+
+test('the same clash with their words the later ones still says both changed it', async () => {
+  const { a, b, later } = await shared('Fictional florist at ten');
+  await a.updateProgress(reword('florist', 'Fictional florist at eight'));
+  later(1000);
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  await b.sync(); await a.sync();
+  assert.deepEqual((await said(a)).map(n => n.text), ['Your partner changed this too. It now says “Fictional florist at nine”. The other version: “Fictional florist at eight”.']);
+});
+
+test('a task she removed after the partner reworded it says so and can be brought back', async () => {
+  const { a, b, later } = await shared('Fictional florist at ten');
+  await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+  later(1000);
+  await a.updateProgress(drop('florist'));
+  await b.sync(); await a.sync();
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed this too, and it is now removed. The other version: “Fictional florist at nine”.');
+  await a.undo(note.id);
+  assert.equal((await seen(a)).custom[0].text, 'Fictional florist at nine');
+});
+
+test('a task only this phone changed raises nothing, even when the partner wrote it first', async () => {
+  const { a, b, later } = await joinedPair();
+  await b.updateProgress(add('florist', 'Fictional words from the partner'));
+  await b.sync(); await a.sync();
+  // Something else of theirs arrives each time, so their old copy of this task is merged too.
+  const meanwhile = async (id: string) => { later(1000); await b.updateProgress(add(id, `Fictional ${id}`)); await b.sync(); };
+  await meanwhile('cake');
+  await a.updateProgress(reword('florist', 'Fictional words from the owner'));
+  await a.sync();
+  assert.deepEqual(await said(a), []);
+  await b.sync();
+  await meanwhile('rings');
+  await a.updateProgress(drop('florist'));
+  await a.sync();
+  assert.deepEqual(await said(a), []);
+});
+
+test('two changes by the partner before she looks still put back the words she started with', async () => {
+  const { a, b, later } = await shared('Fictional first words');
+  await b.updateProgress(reword('florist', 'Fictional second words'));
+  await b.sync(); await a.sync();
+  later(1000);
+  await b.updateProgress(reword('florist', 'Fictional third words'));
+  await b.sync(); await a.sync();
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed “Fictional first words” to “Fictional third words”.');
+  await a.undo(note.id);
+  assert.equal((await seen(a)).custom[0].text, 'Fictional first words');
+});
+
+test('once she has reworded it herself the line keeps the old words but offers no Undo over hers', async () => {
+  const { a, b, later } = await shared('Fictional first words');
+  await b.updateProgress(reword('florist', 'Fictional partner words'));
+  await b.sync(); await a.sync();
+  later(1000);
+  await a.updateProgress(reword('florist', 'Fictional newest words'));
+  const [note] = await said(a);
+  assert.equal(note.text, 'Your partner changed “Fictional first words” to “Fictional partner words”.');
+  assert.equal(note.undo, undefined);
+});
+
+test('a task the partner only moved is said to be moved, not reworded', async () => {
+  const { a, b } = await shared('Fictional florist');
+  await b.updateProgress(p => ({ ...p, custom: p.custom.map(t => ({ ...t, windowId: '9-months' })) }));
+  await b.sync(); await a.sync();
+  assert.equal((await said(a))[0].text, 'Your partner moved “Fictional florist” to another part of the plan.');
 });

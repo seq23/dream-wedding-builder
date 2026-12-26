@@ -24,8 +24,12 @@ export function activeSharing(storage: DateStorage, session: ReturnType<typeof s
       if (!owner) return fallback();
       // After stopping, the owner keeps the full plan and ordinary local edits.
       const next = change(sharedProgress(owner));
-      const custom = Object.fromEntries(next.custom.map(t => [t.id, { value: t, at: Date.now(), actor: '0'.repeat(32) }]));
-      const ticks = Object.fromEntries(Object.entries(next.done).map(([key, at]) => [key, { at: new Date(at).getTime(), actor: '0'.repeat(32), done: true }]));
+      // A row nobody touched keeps who made it, so a later invite never calls her own change her partner's.
+      const custom = Object.fromEntries(next.custom.map(t => {
+        const row = owner.custom?.[t.id];
+        return [t.id, row && JSON.stringify(row.value) === JSON.stringify(t) ? row : { ...(row ?? { by: session.actor }), value: t, at: Date.now(), actor: session.actor }];
+      }));
+      const ticks = Object.fromEntries(Object.entries(next.done).map(([key, at]) => [key, owner.ticks[key]?.done ? owner.ticks[key] : { at: new Date(at).getTime(), actor: session.actor, done: true }]));
       await storage.setItem(OWNER_PLAN_KEY, JSON.stringify(sharedPlan({ ...owner, custom, ticks })));
       return next;
     },

@@ -9,7 +9,9 @@ import { taskKey } from '@core/plan-progress';
 import type { DateStorage } from '../weddingDate';
 import { ShareConflict, ShareMissing, ShareRefused, type Partner, type shareClient } from './client';
 import { parseInvite, SHARE_UNAVAILABLE, validateLink, type ShareLink } from './crypto';
-import { mergeTicks, stampTick, type SharedTicks } from './ticks';
+import { mergeTicks, stampTick, type SharedTick, type SharedTicks } from './ticks';
+import { canonical, sameTask, keepNotices, mergePlans, PLAN_VERSION, UPDATE_APP, type PlanNotice } from './merge';
+import { keepOwnTasks } from './keep';
 import { SharingNotice } from './notice';
 
 export const SHARE_SESSION_KEY = 'dw.sharing.session.v1';
@@ -24,10 +26,17 @@ export const STOP_PENDING_NOTE = 'Sharing is stopped on this phone. The shared c
 export const ENDING_WARNING_MS = 14 * 86400000;
 /** A link can be joined for this long after it was made (SHARE_INVITE_MS on the server). */
 export const INVITE_MS = 7 * 86400000;
+/** Set when the partner's share ends on its own or they leave, so the screen can say so once. */
+export const SHARE_ENDED_KEY = 'dw.sharing.ended.v1';
+/** Whether that note is still owed. Reading never takes the mark. */
+export const endedUnseen = async (storage: DateStorage, session: ShareSession | null) => !session && !!(await storage.getItem(SHARE_ENDED_KEY));
+/** The mark is taken by the screen that put the note up, and by nothing else. */
+export const endedNoteShown = (storage: DateStorage) => storage.setItem(SHARE_ENDED_KEY, '');
 export interface SharedEvent { id: string; name: string; date: string }
 /** Payment amounts, purchase identities and download credentials never belong here.
  * Completion of payment tasks uses the same stamped ticks as every other task. */
-export interface SharedCustom { at: number; actor: string; value: PlanProgress['custom'][number] | null }
+/** `by` is the phone that first wrote the task; `actor` the one that last changed it. */
+export interface SharedCustom { at: number; actor: string; by?: string; value: PlanProgress['custom'][number] | null }
 export interface SharedPlan { history?: EventLedger; custom?: Record<string, SharedCustom>; packs?: TraditionPack[]; event: SharedEvent; list: FullPlanList; ticks: SharedTicks; joined: boolean }
 export interface ShareSession {
   version: 1; role: 'owner' | 'joined'; link: ShareLink; secret: string; plan: SharedPlan;
@@ -38,6 +47,18 @@ export interface ShareSession {
   expiresAt?: number;
   /** What changed here that the server has not taken yet (tick and task keys, 'event', 'join'). */
   unsent?: string[];
+  /** Server clock minus this phone's clock, from the last answer. Stamps are corrected by it. */
+  skew?: number;
+  /** For each unsent key, the tick as both phones last agreed it. */
+  before?: Record<string, SharedTick | null>;
+  /** For each own task reworded, moved or removed and not yet sent: the row as last agreed. */
+  agreed?: Record<string, SharedCustom | null>;
+  /** What the other phone replaced, to put back for 30 days. */
+  notices?: PlanNotice[];
+  /** The other phone writes a newer document than this app understands: read only until updated. */
+  outdated?: true;
+  /** Owner only: when the partner joined, as the server says. */
+  partnerJoinedAt?: number;
 }
 /** The full plan as the server delivered it, the buyer id that proves it, and (for an extra event) its token. */
 export interface VerifiedOwner { plan: SharedPlan; buyer: string; event?: string }
@@ -46,15 +67,17 @@ const record = (value: unknown): Record<string, unknown> => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new SharingNotice(SHARE_UNAVAILABLE);
   return value as Record<string, unknown>;
 };
-export function sharedPlan(value: unknown): SharedPlan {
+export function sharedPlan(value: unknown, keepUnknown = false): SharedPlan {
   const raw = record(value), event = record(raw.event);
+  // A newer app's extra fields travel back untouched. Anything built on this
+  // phone takes the strict path, so amounts and credentials never start travelling.
+  const carried = <T extends object>(from: T): Partial<T> => (keepUnknown ? { ...from } : {});
   const list = parseFullPlan(raw.list);
   if (!list || typeof event.id !== 'string' || !event.id || typeof event.name !== 'string'
     || !event.name.trim() || event.name.length > 140 || !validEventDate(event.date) || typeof raw.joined !== 'boolean') throw new SharingNotice(SHARE_UNAVAILABLE);
   // A strict projection keeps extra fields (including amounts/credentials) out of
   // both the encrypted document and the local shared-access cache.
-  const keys = new Set(list.tasks.map(t => taskKey(t.window, t.text)));
-  if (keys.size !== list.tasks.length) throw new SharingNotice(SHARE_UNAVAILABLE);
+  if (new Set(list.tasks.map(t => taskKey(t.window, t.text))).size !== list.tasks.length) throw new SharingNotice(SHARE_UNAVAILABLE);
   const custom: Record<string, SharedCustom> = Object.create(null);
   if (raw.custom !== undefined) for (const [id, entry] of Object.entries(record(raw.custom))) {
     const item = record(entry);
@@ -64,7 +87,7 @@ export function sharedPlan(value: unknown): SharedPlan {
       const task = record(item.value);
       if (task.id !== id || typeof task.text !== 'string' || !task.text.trim() || task.text.length > 140
         || !PLAN_WINDOWS.some(w => w.id === task.windowId)) throw new SharingNotice(SHARE_UNAVAILABLE);
-      value = { id, text: task.text, windowId: String(task.windowId) };
+      value = { ...carried(task), id, text: task.text, windowId: String(task.windowId) };
       if (task.tradition !== undefined) {
         const tradition = record(task.tradition);
         if (typeof tradition.packId !== 'string' || typeof tradition.taskId !== 'string' || typeof tradition.text !== 'string'
@@ -72,32 +95,41 @@ export function sharedPlan(value: unknown): SharedPlan {
         if (!parseTraditionPack({ id: tradition.packId, tasks: [{ id: tradition.taskId, windowId: tradition.windowId, text: tradition.text, source: tradition.source }] })) throw new SharingNotice(SHARE_UNAVAILABLE);
         value = { ...value, tradition: { packId: tradition.packId, taskId: tradition.taskId, text: tradition.text, windowId: tradition.windowId, source: tradition.source } } as TraditionCustomTask;
       }
-      keys.add(ownTaskKey(id));
-    } else keys.add(ownTaskKey(id)); // tombstones may retain completion history
-    custom[id] = { at: Number(item.at), actor: String(item.actor), value };
+    }
+    const by = typeof item.by === 'string' && /^[a-f0-9]{32}$/.test(item.by) ? { by: item.by } : {};
+    custom[id] = { ...carried(item), at: Number(item.at), actor: String(item.actor), ...by, value };
   }
   let packs: TraditionPack[] | undefined;
   if (raw.packs !== undefined) {
     if (!Array.isArray(raw.packs)) throw new SharingNotice(SHARE_UNAVAILABLE);
-    packs = raw.packs.map(p => { const pack = parseTraditionPack(p); if (!pack) throw new SharingNotice(SHARE_UNAVAILABLE); return pack; });
+    packs = raw.packs.map(p => { const pack = parseTraditionPack(p); if (!pack) throw new SharingNotice(SHARE_UNAVAILABLE); return keepUnknown ? p as TraditionPack : pack; });
   }
   const ticks = mergeTicks({}, record(raw.ticks) as SharedTicks);
-  if (Object.keys(ticks).some(key => !keys.has(key))) throw new SharingNotice(SHARE_UNAVAILABLE);
-  return { event: { id: event.id, name: event.name, date: event.date }, list, ticks, joined: raw.joined, ...(raw.custom !== undefined ? { custom } : {}), ...(packs ? { packs } : {}), ...(raw.history !== undefined ? { history: (() => { const h = parseLedger(JSON.stringify(raw.history)); /* Only this event's unlock record travels (plan: 'inside the event's private shared-plan backup'). Her other events and per-person extras stay on her phone. */ return { firstEventId: h.firstEventId === event.id ? h.firstEventId : null, extras: [], events: h.events.filter(e => e.id === event.id).map(e => ({ id:e.id,name:e.name,date:e.date,dateChanges:e.dateChanges,fullPlan:e.fullPlan })) }; })() } : {}) };
+  // A tick on a task no longer in the list is kept and hidden, never refused.
+  return { ...carried(raw), event: { ...carried(event), id: event.id, name: event.name, date: event.date }, list: keepUnknown ? raw.list as FullPlanList : list, ticks, joined: raw.joined, ...(raw.custom !== undefined ? { custom } : {}), ...(packs ? { packs } : {}), ...(raw.history !== undefined ? { history: (() => { const h = parseLedger(JSON.stringify(raw.history)); /* Only this event's unlock record travels (plan: 'inside the event's private shared-plan backup'). Her other events and per-person extras stay on her phone. */ return { firstEventId: h.firstEventId === event.id ? h.firstEventId : null, extras: [], events: h.events.filter(e => e.id === event.id).map(e => ({ id:e.id,name:e.name,date:e.date,dateChanges:e.dateChanges,fullPlan:e.fullPlan })) }; })() } : {}) };
 }
 export function sharedProgress(plan: SharedPlan): PlanProgress {
   const progress = emptyProgress();
   progress.custom = Object.values(plan.custom ?? {}).flatMap(row => row.value ? [row.value] : []);
-  for (const [key, tick] of Object.entries(plan.ticks)) if (tick.done) progress.done[key] = new Date(tick.at).toISOString();
+  const listed = new Set([...plan.list.tasks.map(t => taskKey(t.window, t.text)), ...Object.keys(plan.custom ?? {}).map(ownTaskKey)]);
+  for (const [key, tick] of Object.entries(plan.ticks)) if (tick.done && listed.has(key)) progress.done[key] = new Date(tick.at).toISOString();
   return progress;
 }
-function mergeCustom(a: SharedPlan['custom'] = {}, b: SharedPlan['custom'] = {}) {
-  const result = { ...a };
-  for (const [id, row] of Object.entries(b)) {
-    const old = result[id];
-    if (!old || row.at > old.at || (row.at === old.at && (row.actor > old.actor || (row.actor === old.actor && JSON.stringify(row.value) > JSON.stringify(old.value))))) result[id] = row;
-  }
-  return result;
+/** The document that travels, with the version that wrote it. */
+const wire = (plan: SharedPlan) => JSON.stringify({ v: PLAN_VERSION, ...plan });
+/** 'newer': written by an app this one must not write over. */
+function readWire(plaintext: string | null): SharedPlan | 'newer' {
+  const { v, ...plan } = record(JSON.parse(plaintext ?? 'null'));
+  return typeof v === 'number' && v > PLAN_VERSION ? 'newer' : sharedPlan(plan, true);
+}
+/** A notice this phone wrote; one that cannot be read is dropped rather than losing the share. */
+function notice(value: unknown): value is PlanNotice {
+  const n = value as Record<string, any> | null;
+  if (!n || typeof n !== 'object' || typeof n.id !== 'string' || !Number.isSafeInteger(n.at)) return false;
+  if (n.kind === 'removed' || n.kind === 'edited') return typeof n.taskId === 'string' && typeof n.task?.text === 'string' && typeof n.task?.windowId === 'string'
+    && (n.to === undefined || typeof n.to?.text === 'string');
+  if (n.kind === 'tick') return typeof n.key === 'string' && typeof n.done === 'boolean';
+  return n.kind === 'date' && typeof n.date === 'string' && validEventDate(n.date);
 }
 function parseSession(raw: string | null): ShareSession | null {
   if (raw === null) return null;
@@ -109,10 +141,14 @@ function parseSession(raw: string | null): ShareSession | null {
       || typeof value.secret !== 'string' || !/^[a-f0-9]{64}$/.test(value.secret)) throw Error();
     const link = record(value.link);
     const partner = value.partner === 'waiting' || value.partner === 'joined' || value.partner === 'left' ? value.partner : undefined;
-    const time = (key: 'invitedAt' | 'renewTriedAt' | 'expiresAt') => Number.isSafeInteger(value[key]) ? { [key]: Number(value[key]) } : {};
+    const time = (key: 'invitedAt' | 'renewTriedAt' | 'expiresAt' | 'skew' | 'partnerJoinedAt') => Number.isSafeInteger(value[key]) ? { [key]: Number(value[key]) } : {};
     return { version: 1, role: value.role, link: validateLink({ id: String(link.id), key: String(link.key) }), secret: value.secret,
-      plan: sharedPlan(value.plan), revision: Number(value.revision), syncedAt: Number(value.syncedAt),
-      ...(partner ? { partner } : {}), ...time('invitedAt'), ...time('renewTriedAt'), ...time('expiresAt'),
+      plan: sharedPlan(value.plan, true), revision: Number(value.revision), syncedAt: Number(value.syncedAt),
+      ...(partner ? { partner } : {}), ...time('invitedAt'), ...time('renewTriedAt'), ...time('expiresAt'), ...time('skew'), ...time('partnerJoinedAt'),
+      ...(value.before && typeof value.before === 'object' ? { before: value.before as Record<string, SharedTick | null> } : {}),
+      ...(value.agreed && typeof value.agreed === 'object' ? { agreed: value.agreed as Record<string, SharedCustom | null> } : {}),
+      ...(Array.isArray(value.notices) ? { notices: value.notices.filter(notice) } : {}),
+      ...(value.outdated === true ? { outdated: true as const } : {}),
       ...(Array.isArray(value.unsent) && value.unsent.length ? { unsent: value.unsent.filter((k): k is string => typeof k === 'string') } : {}) };
   } catch { throw new SharingNotice(SHARE_UNAVAILABLE); }
 }
@@ -121,9 +157,18 @@ function parseSession(raw: string | null): ShareSession | null {
 export function endingSoon(session: Pick<ShareSession, 'expiresAt'>, now: number): number | null {
   return session.expiresAt !== undefined && session.expiresAt - now < ENDING_WARNING_MS ? session.expiresAt : null;
 }
-const edited = (session: ShareSession, plan: SharedPlan, keys: string[]): ShareSession =>
-  ({ ...session, plan, ...(keys.length ? { unsent: [...new Set([...(session.unsent ?? []), ...keys])] } : {}) });
-const sent = ({ unsent: _, ...session }: ShareSession): ShareSession => session;
+function edited(session: ShareSession, plan: SharedPlan, keys: string[]): ShareSession {
+  if (!keys.length) return { ...session, plan };
+  const before = { ...session.before };
+  for (const key of keys) if (!Object.hasOwn(before, key)) before[key] = session.plan.ticks[key] ?? null;
+  const agreed = { ...session.agreed };
+  for (const [id, row] of Object.entries(plan.custom ?? {})) {
+    const old = session.plan.custom?.[id];
+    if (!sameTask(row.value, old?.value ?? null) && !Object.hasOwn(agreed, id)) agreed[id] = old ?? null;
+  }
+  return { ...session, plan, before, agreed, unsent: [...new Set([...(session.unsent ?? []), ...keys])] };
+}
+const sent = ({ unsent: _, before: __, agreed: _____, outdated: ___, notices: ____, ...session }: ShareSession): ShareSession => session;
 
 /** One instance per phone. UI must use read() as a separate shared-plan overlay,
  * never copy it into the personal plan, purchase ledger or verified download cache.
@@ -134,6 +179,14 @@ const sent = ({ unsent: _, ...session }: ShareSession): ShareSession => session;
 export function sharingSession(storage: DateStorage, client: Client, actor: string, verifiedOwnerPlan: () => Promise<VerifiedOwner | null>, now = Date.now, onEdit: () => void = () => {}) {
   let queue: Promise<unknown> = Promise.resolve();
   const save = async (value: ShareSession | null) => { await storage.setItem(SHARE_SESSION_KEY, value ? JSON.stringify(value) : 'null'); };
+  /** This phone's clock, corrected to the server's. */
+  const stamp = (session: ShareSession) => now() + (session.skew ?? 0);
+  /** Before the partner's copy goes: the tasks they wrote go back to their own checklist. */
+  async function release(session: ShareSession) {
+    if (session.role !== 'joined') return;
+    await keepOwnTasks(storage, session.plan, actor);
+    await storage.setItem(SHARE_ENDED_KEY, '1');
+  }
   // Null tombstones use setItem so this store needs only the same atomic write
   // contract as the rest of the app. A deleted key and a null value mean no access.
   const current = async () => {
@@ -172,6 +225,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
   /** Written down first, then the shared plan is dropped, then the server is told: nothing in between can lose it. */
   async function end(session: ShareSession): Promise<boolean> {
     await keepStops([...(await pendingStops()), { link: session.link, secret: session.secret }]);
+    await release(session);
     await save(null);
     return flush();
   }
@@ -187,7 +241,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
   }
   /** Makes the server copy and the new link; a phone that cannot keep the secret takes the copy back down. */
   async function open(owner: VerifiedOwner, plan: SharedPlan, replace: boolean): Promise<ShareSession> {
-    const { link, secret } = await client.create(JSON.stringify(plan), owner.buyer, { replace, event: owner.event });
+    const { link, secret } = await client.create(wire(plan), owner.buyer, { replace, event: owner.event });
     const at = now();
     const session: ShareSession = { version: 1, role: 'owner', link, secret, plan, revision: 1, syncedAt: at, partner: 'waiting', invitedAt: at, renewTriedAt: at };
     try { await save(session); }
@@ -207,39 +261,47 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       let held: number | undefined = local.revision;
       for (let attempt = 0; attempt < 3; attempt++) {
         const latest = await client.read(local.link, local.secret, held);
-        const about = { ...(local.role === 'owner' && latest.partner ? { partner: latest.partner } : {}), ...(latest.expiresAt ? { expiresAt: latest.expiresAt } : {}) };
-        let plan = local.plan, unchanged = latest.plaintext === null && !local.unsent?.length;
+        const skew = latest.serverAt === undefined ? local.skew : latest.serverAt - now();
+        const about = { ...(local.role === 'owner' && latest.partner ? { partner: latest.partner } : {}), ...(local.role === 'owner' && latest.joinedAt ? { partnerJoinedAt: latest.joinedAt } : {}),
+          ...(latest.expiresAt ? { expiresAt: latest.expiresAt } : {}), ...(skew === undefined ? {} : { skew }) };
+        let plan = local.plan, added: PlanNotice[] = [], unchanged = latest.plaintext === null && !local.unsent?.length;
         if (latest.plaintext !== null) {
-          const remote = sharedPlan(JSON.parse(latest.plaintext));
+          const remote = readWire(latest.plaintext);
+          if (remote === 'newer') {
+            // Nothing is taken or written; the revision is left behind so an updated app reads it in full.
+            const held: ShareSession = { ...local, ...about, outdated: true, syncedAt: now() };
+            await save(held);
+            return held;
+          }
           if (remote.event.id !== local.plan.event.id) throw new SharingNotice(SHARE_UNAVAILABLE);
-          // The owner controls event metadata and the delivered list; joining can
-          // only acknowledge acceptance and change ticks. A new owner list is a
-          // separate verified-event update, never accepted from the joined phone.
-          const base = local.role === 'owner' ? local.plan : remote;
-          const ticks = mergeTicks(local.plan.ticks, remote.ticks);
-          const custom = mergeCustom(local.plan.custom, remote.custom);
-          plan = sharedPlan({ ...base, ticks, ...(Object.keys(custom).length ? { custom } : {}), joined: local.role === 'joined' || local.plan.joined || remote.joined });
-          unchanged = JSON.stringify(plan) === JSON.stringify(remote);
+          const serverNow = now() + (skew ?? 0);
+          const merged = mergePlans(local.plan, remote, { role: local.role, actor, serverNow, before: local.before ?? {}, agreed: local.agreed ?? {} });
+          plan = sharedPlan(merged.plan, true);
+          added = merged.notices;
+          unchanged = canonical(plan) === canonical(remote);
         }
         let revision = latest.revision;
         if (!unchanged) {
-          try { revision = await client.write(local.link, local.secret, JSON.stringify(plan), latest.revision); }
+          try { revision = await client.write(local.link, local.secret, wire(plan), latest.revision); }
           // Someone saved in between: read their copy in full and merge again.
           catch (error) { if (error instanceof ShareConflict) { held = undefined; continue; } throw error; }
         }
-        const next = { ...sent(local), ...about, plan, revision, syncedAt: now() };
+        const notices = keepNotices(local.notices ?? [], added, now() + (skew ?? 0));
+        const next: ShareSession = { ...sent(local), ...about, plan, revision, syncedAt: now(), ...(notices.length ? { notices } : {}) };
         await save(next);
         return next;
       }
       throw new SharingNotice('Your ticks are saved on this phone. Try syncing again.');
     } catch (error) {
-      if (error instanceof ShareMissing && local.role === 'joined') { await save(null); return null; }
+      if (error instanceof ShareMissing && local.role === 'joined') { await release(local); await save(null); return null; }
       if (error instanceof ShareMissing) throw new SharingNotice(OWNER_SHARE_ENDED);
       // No access is revoked for an outage or timeout; pending ticks stay local.
       throw error;
     }
   }
   return {
+    /** This phone's number, to tell its own changes from the other phone's. */
+    actor,
     read: current,
     drain: () => serial(current),
     /** Retries any Stop or Leave the server has not confirmed. True when none is left. */
@@ -256,6 +318,8 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     newLink: () => serial(async () => {
       const session = await requireSession();
       if (session.role !== 'owner') throw new SharingNotice('Only the inviting phone can make a new link.');
+      // A new link would write this app's older copy over a newer one.
+      if (session.outdated) throw new SharingNotice(UPDATE_APP);
       return open(await verified(), sharedPlan({ ...session.plan, joined: false }), true);
     }),
     /** Checks the invite before the acceptance button. It asks the server nothing: the link is used by Join. */
@@ -272,8 +336,11 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       try { latest = await client.read(link, secret); }
       catch (error) { if (error instanceof ShareMissing) await storage.setItem(PENDING_JOIN_KEY, 'null'); throw error; }
       // A read that named no revision always carries the plan.
-      const plan = sharedPlan({ ...sharedPlan(JSON.parse(latest.plaintext ?? 'null')), joined: true });
-      await save({ version: 1, role: 'joined', link, secret, plan, revision: latest.revision, syncedAt: now(), unsent: ['join'] });
+      const remote = readWire(latest.plaintext);
+      // The secret stays: after updating, the same link finishes the join.
+      if (remote === 'newer') throw new SharingNotice(UPDATE_APP);
+      const plan: SharedPlan = { ...remote, joined: true };
+      await save({ version: 1, role: 'joined', link, secret, plan, revision: latest.revision, syncedAt: now(), unsent: ['join'], ...(latest.serverAt === undefined ? {} : { skew: latest.serverAt - now() }) });
       await storage.setItem(PENDING_JOIN_KEY, 'null');
       // Join is durable even if the acknowledgement meets a network outage.
       // Let the caller show that syncing is pending and offer a retry.
@@ -300,7 +367,11 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     }),
     tick: (key: string, done: boolean) => serial(async () => {
       const session = await requireSession();
-      const plan = sharedPlan({ ...session.plan, ticks: stampTick(session.plan.ticks, key, done, actor, now()) });
+      // Only a task on this plan can be ticked. A stored tick for any other key is kept, but never made here.
+      const onPlan = session.plan.list.tasks.some(t => taskKey(t.window, t.text) === key)
+        || Object.entries(session.plan.custom ?? {}).some(([id, row]) => !!row.value && ownTaskKey(id) === key);
+      if (!onPlan) throw new SharingNotice(SHARE_UNAVAILABLE);
+      const plan = sharedPlan({ ...session.plan, ticks: stampTick(session.plan.ticks, key, done, actor, stamp(session)) }, true);
       await save(edited(session, plan, [key]));
       onEdit();
       return plan;
@@ -308,7 +379,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     updateOwnerEvent: (event: SharedEvent) => serial(async () => {
       const session = await requireSession();
       if (session.role !== 'owner' || event.id !== session.plan.event.id) throw new SharingNotice(SHARE_UNAVAILABLE);
-      const plan = sharedPlan({ ...session.plan, event });
+      const plan = sharedPlan({ ...session.plan, event }, true);
       if (JSON.stringify(plan.event) === JSON.stringify(session.plan.event)) return;
       await save(edited(session, plan, ['event']));
       onEdit();
@@ -319,19 +390,41 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       for (const id of new Set([...before.custom.map(t => t.id), ...after.custom.map(t => t.id)])) {
         const value = after.custom.find(t => t.id === id) ?? null;
         if (JSON.stringify(value) !== JSON.stringify(before.custom.find(t => t.id === id) ?? null)) {
-          custom[id] = { value, actor, at: Math.max(now(), (custom[id]?.at ?? -1) + 1) };
+          custom[id] = { ...(custom[id] ?? { by: actor }), value, actor, at: Math.max(stamp(session), (custom[id]?.at ?? -1) + 1) };
           changed.push(ownTaskKey(id));
         }
       }
       let ticks = session.plan.ticks;
       for (const key of new Set([...Object.keys(before.done), ...Object.keys(after.done)]))
-        if (!!before.done[key] !== !!after.done[key]) { ticks = stampTick(ticks, key, !!after.done[key], actor, now()); changed.push(key); }
-      const plan = sharedPlan({ ...session.plan, custom, ticks });
+        if (!!before.done[key] !== !!after.done[key]) { ticks = stampTick(ticks, key, !!after.done[key], actor, stamp(session)); changed.push(key); }
+      const plan = sharedPlan({ ...session.plan, custom, ticks }, true);
       await save(edited(session, plan, changed));
       if (changed.length) onEdit();
       return sharedProgress(plan);
     }),
     sync: () => serial(synchronize),
+    /** Puts back what the other phone replaced, as a new change of this phone's. */
+    undo: (noticeId: string) => serial(async () => {
+      const session = await requireSession();
+      const found = session.notices?.find(n => n.id === noticeId);
+      if (!found) return;
+      let { ticks, custom } = session.plan;
+      const changed: string[] = [];
+      if (found.kind === 'tick') { ticks = stampTick(ticks, found.key, found.done, actor, stamp(session)); changed.push(found.key); }
+      else if (found.kind !== 'date') {
+        const row = custom?.[found.taskId], key = ownTaskKey(found.taskId);
+        custom = { ...custom, [found.taskId]: { ...(row ?? { by: actor }), value: found.task, actor, at: Math.max(stamp(session), (row?.at ?? -1) + 1) } };
+        changed.push(key);
+        if (found.kind === 'removed' && found.done) ticks = stampTick(ticks, key, true, actor, stamp(session));
+      }
+      const next = edited(session, sharedPlan({ ...session.plan, ticks, ...(custom ? { custom } : {}) }, true), changed);
+      await save({ ...next, notices: session.notices!.filter(n => n.id !== noticeId) });
+      if (changed.length) onEdit();
+    }),
+    dismiss: (noticeId: string) => serial(async () => {
+      const session = await requireSession();
+      await save({ ...session, notices: (session.notices ?? []).filter(n => n.id !== noticeId) });
+    }),
     /** Ends the share. Works with no connection: the phone remembers and retries. True when the server
      * has confirmed it, false while it is still waiting to. */
     stop: (preserve?: (plan: SharedPlan) => Promise<void>) => serial(async () => {
@@ -344,7 +437,10 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     leave: () => serial(async () => {
       const session = await requireSession();
       if (session.role !== 'joined') throw new SharingNotice('Stop sharing before leaving the inviting phone.');
-      return end(session);
+      // What she ticked and wrote goes to the shared plan first, when it can. Leaving never waits on that.
+      if (session.unsent?.length) await synchronize().catch(() => {});
+      const latest = await current();
+      return latest ? end(latest) : true;
     }),
   };
 }
