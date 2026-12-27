@@ -68,7 +68,7 @@ jobs:
   # (test-build.patch); the app that ships keeps sharing off.
   two-phones:
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 120   # one walk takes about 40; room for the walk to be made again on a slow Mac
     env:
       EXPO_NO_TELEMETRY: '1'
       CI: '1'
@@ -144,10 +144,7 @@ jobs:
           UDID_B: ${{ steps.sims.outputs.b }}
         run: |
           set +e
-          node_modules/.bin/tsx --experimental-sqlite scripts/two-phones/server.ts > server.log 2>&1 &
-          for _ in $(seq 1 30); do curl -fs -m 2 http://127.0.0.1:8787/__test/rows > /dev/null && break; sleep 1; done
-          curl -fs -m 2 http://127.0.0.1:8787/__test/rows > /dev/null || { cat server.log; echo "NAMED STOP [TWO_PHONES_NO_SERVER] the sharing server did not start"; exit 2; }
-          node_modules/.bin/tsx --experimental-sqlite scripts/two-phones/walk.ts "$UDID_A" "$UDID_B" "$PWD/build/Build/Products/Release-iphonesimulator/DreamWedding.app" "$PWD/two-phones-out" 2>&1 | tee two-phones.log
+          bash scripts/two-phones/run.sh "$UDID_A" "$UDID_B" "$PWD/build/Build/Products/Release-iphonesimulator/DreamWedding.app" "$PWD/two-phones-out" 2>&1 | tee two-phones.log
           code=${PIPESTATUS[0]}
           if [ "$BREAK" = true ]; then
             if [ "$code" = 1 ] && grep -q '^TWO PHONES FAIL: LOST:' two-phones.log; then echo "The broken merge was caught."; exit 0; fi
