@@ -123,14 +123,16 @@ async function walk(a: Phone, b: Phone) {
   const phoneData = { 'dw.wedding-date.v1': date, 'dw.reminders.choice.v1': 'off' };
   const { link, entries } = await invite(date);
 
-  // 1. Phone A opens its shared plan.
+  // Finish both installs before either app starts competing for simulator resources.
   seed(a, { ...entries, ...phoneData, 'dw.sharing.actor.v1': 'a'.repeat(32) });
+  seed(b, phoneData);
+
+  // 1. Phone A opens its shared plan.
   a.sim.launch();
   shared(a);
   must(!ticked(row(a, FLORIST)) && !ticked(row(a, CATERER)), 'WRONG: phone A starts with a task already ticked');
 
   // 2. Phone B opens the invite link and joins.
-  seed(b, phoneData);
   b.sim.launch();
   b.ui.waitFor(els => els.length > 3, 120_000, 'phone B to open');
   const url = new URL(link);
