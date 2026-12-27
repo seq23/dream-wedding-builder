@@ -19,6 +19,8 @@ import { PromoCodePage } from '@/components/PromoCodePage';
 import { BookKitPage } from '@/components/BookKitPage';
 import { promoCodePages } from '@/data/promo-code-pages';
 import { bookKits, kitIndexable } from '@/lib/book-kits';
+import { plannerLandings } from '@/data/planner-landings';
+import ledger from '@/data/seo/lastmod_ledger.json';
 
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const statements = (html: string) => [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => text(m[1])).filter((h) => !h.includes('?'));
@@ -55,6 +57,15 @@ describe('sampled pages keep the page shape', () => {
     const items = [...answer.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]));
     expect(items).toHaveLength(4);
     for (const [i, part] of ['ketubah', 'aufruf', 'chuppah', 'civil license'].entries()) expect(items[i]).toContain(part);
+  });
+
+  it('planner landing pages are dated from their words, not only their route file', () => {
+    for (const { slug } of plannerLandings) {
+      const entry = (ledger.paths as Record<string, { source: string }>)[`/${slug}`];
+      // Pages with their own editorial or budget record are dated from that record instead.
+      if (entry && entry.source.startsWith('app/')) expect(entry.source, slug).toContain(`data/planner-landings.ts#slug=${slug}`);
+    }
+    expect((ledger.paths as Record<string, { source: string }>)['/jewish-wedding-planning-checklist'].source).toContain('data/planner-landings.ts');
   });
 
   it('methodology: question headings, a FAQ and a named author', () => {
