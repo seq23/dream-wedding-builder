@@ -1168,7 +1168,11 @@
       "indexnow_at": "2026-11-11",
       "inspected_at": "2026-12-09",
       "indexed": true,
-      "indexed_at": "2026-12-09"
+      "indexed_at": "2026-12-09",
+      "refreshed": {
+        "at": "2026-12-27",
+        "changes": []
+      }
     },
     {
       "slug": "beach-wedding-checklist-pdf",
@@ -1638,7 +1642,7 @@
       "extra_queries": [
         "outdoor wedding planning checklist"
       ],
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-27",
       "indexed": false
     },
     {
@@ -1848,7 +1852,7 @@
         }
       },
       "indexnow_at": "2026-11-18",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-27",
       "indexed": false,
       "label": "outdoor wedding checklist: guests and backup plans"
     },
@@ -2459,7 +2463,7 @@
         }
       },
       "indexnow_at": "2026-12-06",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-27",
       "indexed": false,
       "modified_at": "2026-12-25"
     },
@@ -2624,8 +2628,23 @@
         "https://weddingplannerfree.com/products/operations-suite"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-09"
+      "checks": {
+        "w2": {
+          "at": "2026-12-27",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-27",
+      "indexed": false
     },
     {
       "slug": "how-much-does-a-wedding-planner-cost-in-india",
@@ -2682,7 +2701,20 @@
           "after_hash": "b8f9d3db3b0a46f0ccb13d14c593627acb1b721af9be30185e4eb47492c69ff7"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-27",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b4 direct answer does not define: \"X is ...\""
       ],
@@ -2699,7 +2731,10 @@
         "kevin the wedding planner prices"
       ],
       "indexnow_at": "2026-12-10",
-      "modified_at": "2026-12-25"
+      "modified_at": "2026-12-25",
+      "inspected_at": "2026-12-27",
+      "indexed": true,
+      "indexed_at": "2026-12-27"
     },
     {
       "slug": "wedding-planner-fees-structure",
@@ -2741,12 +2776,28 @@
           "after_hash": "e98750b93cf79d804cf679a98400376372105ac7f7ac0b4ea77a3b0915f8af48"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-27",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 2,
+          "position": 45,
+          "ai_visits_today": 0,
+          "indexed": true,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "indexnow_at": "2026-12-12",
       "extra_queries": [
         "wedding planner fees"
       ],
-      "modified_at": "2026-12-25"
+      "modified_at": "2026-12-25",
+      "inspected_at": "2026-12-27",
+      "indexed": true,
+      "indexed_at": "2026-12-27"
     },
     {
       "slug": "wedding-checklist-pdf",
@@ -2794,7 +2845,20 @@
           "after_hash": "ff16800be4c116f1b42ad9367773256fd8bf07d4767f1a04be1597f5ef382a30"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-27",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": 0,
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "striking",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b1 title does not put the search first"
       ],
@@ -2803,7 +2867,9 @@
         "wedding planning for dummies pdf"
       ],
       "indexnow_at": "2026-12-13",
-      "modified_at": "2026-12-25"
+      "modified_at": "2026-12-25",
+      "inspected_at": "2026-12-27",
+      "indexed": false
     },
     {
       "slug": "what-should-a-paid-wedding-planning-kit-include-to-be-worth-it",
