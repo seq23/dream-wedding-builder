@@ -49,7 +49,7 @@ test('step 1 asks nothing until she chooses, needs no email, and shows her weddi
   expect(posted).toMatchObject({ path: 'dk', season: 'Fall', setting: 'Outdoors', moods: ['Relaxed', 'Garden'] });
   expect(((posted as unknown as { photos: { colours: string[] }[] }).photos[0].colours).length).toBeGreaterThan(0);
   expect(JSON.stringify(posted)).not.toContain('"image"');
-  await expect(page.getByTestId('read-label')).toContainText('Written by an AI planner, not a person');
+  await expect(page.getByTestId('read-label')).toContainText('Written by AI. Confirm details with your vendors.');
   await expect(page.getByTestId('read-venues')).toBeVisible();
   // No place given: no "near you".
   await expect(page.getByTestId('read-venues')).toContainText('Kinds of place that carry this feel');

@@ -245,7 +245,7 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
         </div>
       </details>}
 
-      {path && <p className="text-sm text-midnight-muted">What you tell us goes to a free AI model (Google Gemini or OpenRouter), which may use it to improve its products. We remove emails, phone numbers, street addresses and links first. Photos stay on your phone; only the colours are used. Leave out names.</p>}
+      {path && <p data-testid="ai-data-line" className="text-xs text-midnight-muted">Continue sends your answers to a free AI model (Google Gemini or OpenRouter), which may use them to improve its products. Leave out names. We remove contact details first; photos stay on your phone.</p>}
       {problem && <p role="alert" className="text-sm font-semibold text-red-pen">{problem}</p>}
       <button type="button" data-testid="journey-continue" disabled={!path || busy} onClick={go} className="min-h-12 w-full rounded-xl bg-blue px-4 py-3.5 text-[1.05rem] font-semibold text-white disabled:opacity-40">{busy ? 'Reading your wedding…' : 'Continue · step 1 of 4 ›'}</button>
       <p aria-live="polite" className="sr-only">{busy ? 'Reading your wedding. This takes a few seconds.' : ''}</p>
@@ -274,8 +274,8 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
         <ul className="mt-2 grid list-disc gap-2 pl-5">{read.ideas.map(i => <li key={i.id} data-testid={`read-idea-${i.id}`}><b>{i.name}</b> <span className="font-mono text-[.68rem] uppercase tracking-[.05em] text-midnight-muted">{i.cost}</span><br />{i.why}</li>)}</ul></div>}
       {read.ask.length > 0 && <div><h2 className="font-serif text-2xl">What to ask</h2><ul className="mt-2 grid list-disc gap-2 pl-5">{read.ask.map(q => <li key={q}>{q}</li>)}</ul></div>}
       {read.honest && <div className="rounded-xl border border-rule bg-white p-3"><b>Worth knowing.</b> {read.honest}</div>}
-      <p data-testid="read-label" className="text-sm text-midnight-muted">{read.by === 'ai'
-        ? 'Written by an AI planner, not a person. Check anything that matters with your vendors. Our checks try to keep businesses, prices and availability out of it.'
+      <p data-testid="read-label" className="text-xs text-midnight-muted">{read.by === 'ai'
+        ? 'Written by AI. Confirm details with your vendors.'
         : answer?.reason === 'visitor_limit'
           ? 'You have used today’s three AI answers, so this one comes from our fixed lists, without AI. More tomorrow.'
           : 'The free AI planner could not answer just now, so this comes from our fixed lists, without AI.'}</p>
@@ -286,6 +286,7 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
     {step === 3 && read && groups && <div className="grid gap-5" data-testid="journey-step-3">
       <p className={MONO}>Keep what you love</p>
       <h1 className="font-serif text-[2.05rem] leading-[1.12] md:text-5xl">Tap what belongs in your wedding.</h1>
+      {read.by === 'ai' && <p data-testid="keep-ai-label" className="text-xs text-midnight-muted">Written by AI.</p>}
       {groups.colours.length > 0 && <div className="grid gap-2" data-testid="keep-colours">
         <h2 className="font-serif text-2xl">The colours</h2>
         <p className="text-sm text-midnight-muted">Keep one, or none: nothing is decided for you.</p>
@@ -295,7 +296,6 @@ export function WeddingJourney({ onFacts, onColours, weddingDate = '', onDate, o
         <h2 className="font-serif text-2xl">{title}</h2>
         {items.map(item => <PickButton key={item.pick.key} on={picks.some(p => p.key === item.pick.key)} label={item.label} sub={item.sub} onClick={() => togglePick(item.pick)} />)}
       </div>)}
-      {read.by === 'ai' && <p data-testid="keep-ai-label" className="text-sm text-midnight-muted">These come from the AI planner’s answer: written by AI, not a person.</p>}
       <p className="text-sm text-midnight-muted">Each one you keep becomes a dated task in your plan, marked “Your pick”.{facts.venueBooked ? ' Your venue is booked, so the venue task comes off your plan.' : ''}</p>
       <button type="button" data-testid="journey-continue-3" onClick={() => { keepColours(); goTo(4); }} className="min-h-12 w-full rounded-xl bg-blue px-4 py-3.5 text-[1.05rem] font-semibold text-white">Continue · step 3 of 4 ›</button>
       <button type="button" onClick={() => goTo(2)} className="min-h-11 justify-self-start font-medium underline underline-offset-4">‹ Back to my wedding</button>
