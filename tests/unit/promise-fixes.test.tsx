@@ -133,6 +133,16 @@ describe('the journey labels AI text wherever it reuses it', () => {
     const src = fs.readFileSync('components/WeddingJourney.tsx', 'utf8');
     const step3 = src.slice(src.indexOf("data-testid=\"journey-step-3\""), src.indexOf("data-testid=\"journey-step-4\""));
     expect(step3).toContain("read.by === 'ai' && <p data-testid=\"keep-ai-label\"");
-    expect(step3).toContain('written by AI, not a person');
+    expect(step3).toContain('Written by AI.');
+    // Fine print, once, away from the button (owner, 26 Dec 2026): under the heading, never right above Continue.
+    expect(step3.indexOf('keep-ai-label')).toBeLessThan(step3.indexOf('keep-colours'));
+  });
+  it('step 1 says where the answers go before Continue, and nothing sits between that line and the button but an error', () => {
+    const src = fs.readFileSync('components/WeddingJourney.tsx', 'utf8');
+    const line = src.indexOf('data-testid="ai-data-line"'), button = src.indexOf('data-testid="journey-continue"');
+    expect(line).toBeGreaterThan(0);
+    expect(button).toBeGreaterThan(line);
+    expect(src.slice(line, button)).toMatch(/Google Gemini or OpenRouter[\s\S]*Leave out names/);
+    expect(src.slice(line, button).match(/<p /g) ?? []).toHaveLength(1);
   });
 });

@@ -73,7 +73,7 @@ test('a bad reply or no connection still opens step 2 from our fixed lists, hone
   assert.equal(down.ok && await down.late, null, 'nothing arrives later from a request that failed');
   const downAi = await weddingReadClient(false, async () => { throw new Error('offline'); }, { retryDelayMs: 0 }).request(answers, [], true);
   assert.ok(isFixedPage(downAi));
-  assert.ok(downAi.ok && downAi.reason === 'no_model' && !/Written by an AI/.test(readLabel(downAi.read.by, downAi.reason)), 'AI box on: never claims AI wrote it');
+  assert.ok(downAi.ok && downAi.reason === 'no_model' && !/Written by AI/.test(readLabel(downAi.read.by, downAi.reason)), 'AI box on: never claims AI wrote it');
   let sent = 0;
   const empty = await weddingReadClient(false, async () => { sent++; return { ok: true, json: async () => ({}) }; }).request({ ...answers, path: 'idea', wish: '  ' });
   assert.equal(empty.ok, false); assert.equal(sent, 0);
