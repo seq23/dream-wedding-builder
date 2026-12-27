@@ -77,6 +77,9 @@ export function noticeWords(notice: PlanNotice, plan: SharedPlan): { text: strin
     case 'removed': return { text: `Your partner removed “${notice.task.text}”.`, undo: 'Undo' };
     case 'edited': {
       const current = plan.custom?.[notice.taskId]?.value ?? null, old = notice.task;
+      if (notice.back) return current
+        ? { text: `Your partner brought back “${current.text}”, which you removed.`, ...(sameTask(current, old) ? { undo: 'Remove it again' } : {}) }
+        : null;
       // Someone has since set it back: there is nothing left to undo.
       if (current && sameTask(current, old)) return null;
       if (notice.both) return { text: `Your partner changed this too${current ? `. It now says “${current.text}”` : ', and it is now removed'}. The other version: “${old.text}”.`, undo: 'Use that version' };

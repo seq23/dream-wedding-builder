@@ -1,0 +1,13 @@
+diff --git a/apps/mobile/src/sharing/merge.ts b/apps/mobile/src/sharing/merge.ts
+index e6786142..a312abfd 100644
+--- a/apps/mobile/src/sharing/merge.ts
++++ b/apps/mobile/src/sharing/merge.ts
+@@ -56,7 +56,7 @@ export interface MergeContext {
+ export function mergePlans(mine: SharedPlan, theirs: SharedPlan, context: MergeContext): { plan: SharedPlan; notices: PlanNotice[] } {
+   const { role, actor, serverNow, before, agreed = {} } = context;
+   const myTicks: SharedTicks = pullBack(mine.ticks, serverNow), theirTicks: SharedTicks = pullBack(theirs.ticks, serverNow);
+-  const ticks = mergeTicks(myTicks, theirTicks);
++  const ticks = theirTicks;
+   const myCustom = pullBack(mine.custom ?? {}, serverNow), theirCustom = pullBack(theirs.custom ?? {}, serverNow);
+   const custom = mergeCustom(myCustom, theirCustom);
+   const base: SharedPlan = role === 'owner' ? { ...theirs, ...mine, event: { ...theirs.event, ...mine.event } } : { ...mine, ...theirs };

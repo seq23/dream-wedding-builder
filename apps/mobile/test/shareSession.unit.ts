@@ -877,6 +877,35 @@ test('a task she removed after the partner reworded it says so and can be brough
   assert.equal((await seen(a)).custom[0].text, 'Fictional florist at nine');
 });
 
+test('a task she removed that the partner reworded later comes back with a line, and can be removed again', async () => {
+  // Her removal not yet sent when their words arrive, and already sent.
+  for (const sentFirst of [false, true]) {
+    const { a, b, later } = await shared('Fictional florist at ten');
+    await a.updateProgress(drop('florist'));
+    if (sentFirst) await a.sync();
+    later(1000);
+    await b.updateProgress(reword('florist', 'Fictional florist at nine'));
+    await b.sync(); await a.sync();
+    const [note] = await said(a);
+    assert.deepEqual([note.text, note.undo], ['Your partner brought back “Fictional florist at nine”, which you removed.', 'Remove it again']);
+    await a.undo(note.id);
+    await a.sync(); await b.sync();
+    assert.deepEqual([(await seen(a)).custom, (await seen(b)).custom], [[], []]);
+  }
+});
+
+test('a task the partner removed and put back is never called one she removed', async () => {
+  const { a, b, later } = await shared('Fictional florist at ten');
+  later(1000);
+  await b.updateProgress(drop('florist'));
+  await b.sync(); await a.sync();
+  later(1000);
+  await b.updateProgress(add('florist', 'Fictional florist at ten'));
+  await b.sync(); await a.sync();
+  assert.equal((await said(a)).some(n => !!n.text?.includes('which you removed')), false);
+  assert.equal((await seen(a)).custom.length, 1);
+});
+
 test('a task only this phone changed raises nothing, even when the partner wrote it first', async () => {
   const { a, b, later } = await joinedPair();
   await b.updateProgress(add('florist', 'Fictional words from the partner'));
