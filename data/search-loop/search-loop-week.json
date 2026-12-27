@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W52",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-26T12:19:47.899Z",
+  "generated_at": "2026-12-27T12:20:50.728Z",
   "state": "slow",
-  "published": 3,
-  "indexed": 13,
+  "published": 2,
+  "indexed": 15,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 473,
+  "ai_bot_hits": 478,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -30,7 +30,7 @@
   },
   "notes": [
     "site config lowers the mode to slow",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-21"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 12 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -45,7 +45,7 @@
     },
     "striking": {
       "pages": 33,
-      "measured": 7,
+      "measured": 11,
       "top3": 0,
       "hit_rate": 0
     },
@@ -117,27 +117,27 @@
     "skipped": [
       {
         "id": "0e25b4e57a3962af6e4ff538f5a4403b4e31eb8c",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "mode=slow does not strengthen pages"
       },
       {
         "id": "63f50609db7d93c8703037f00c1759aae94de29e",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "mode=slow does not strengthen pages"
       },
       {
         "id": "75c8102ed91878b252b3e3ec1ff093663cf822a0",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "mode=slow does not strengthen pages"
       },
       {
         "id": "76e76c2d235ccf45d8ebf0c0e901d263acb1c032",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "mode=slow does not strengthen pages"
       },
       {
         "id": "9ebe25f3bbe3ba01b6b7d0acc96842cbf0cc6014",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "mode=slow does not strengthen pages"
       },
       {
         "id": "e08b7306e6443d77c2cd6eb3fe10d813bedf20f5",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
+        "reason": "mode=slow does not strengthen pages"
       }
     ],
     "rejected": [],
@@ -153,7 +153,7 @@
     ]
   },
   "seeds": {
-    "configured": 15,
+    "configured": 20,
     "built": [
       {
         "query": "how to plan a wedding in 3 months",
@@ -227,8 +227,28 @@
       {
         "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
         "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "free month by month wedding checklist by wedding date no sign up",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "4 month wedding checklist printable for a short engagement",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "wedding vendor payment spreadsheet with deposits and final due dates",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "how to arrange wedding tables for 120 guests with divorced parents free",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "backyard wedding day of checklist and schedule without a coordinator",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/51946697906"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52107514647"
 }
