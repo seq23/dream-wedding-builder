@@ -148,7 +148,7 @@ test('a newer ask drops the older one, and a late answer never replaces a page s
 });
 
 test('the label says honestly who wrote it', () => {
-  assert.match(readLabel('ai', 'ai'), /AI planner, not a person/);
+  assert.match(readLabel('ai', 'ai'), /^Written by AI\. Confirm details with your vendors\.$/);
   assert.match(readLabel('fixed', 'visitor_limit'), /three AI answers/);
   assert.match(readLabel('fixed', 'no_model'), /without AI/);
 });
