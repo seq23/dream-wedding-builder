@@ -19,6 +19,8 @@ import { PromoCodePage } from '@/components/PromoCodePage';
 import { BookKitPage } from '@/components/BookKitPage';
 import { promoCodePages } from '@/data/promo-code-pages';
 import { bookKits, kitIndexable } from '@/lib/book-kits';
+import { plannerLandings } from '@/data/planner-landings';
+import ledger from '@/data/seo/lastmod_ledger.json';
 
 const text = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const statements = (html: string) => [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => text(m[1])).filter((h) => !h.includes('?'));
@@ -46,6 +48,24 @@ describe('sampled pages keep the page shape', () => {
 
   it.each([['jewish checklist', Jewish], ['zola vs the knot', Zola]] as const)('%s: FAQ answers are 40 to 60 words', (_name, Page) => {
     expectFaq(renderToStaticMarkup(<Page />));
+  });
+
+  // d2, 27 Dec 2026: the short answer named the ketubah, aufruf, chuppah and license in one running sentence.
+  it('jewish checklist: the parts in the short answer are a list', () => {
+    const html = renderToStaticMarkup(<Jewish />);
+    const answer = html.split('data-testid="landing-direct-answer"')[1].split('</section>')[0];
+    const items = [...answer.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]));
+    expect(items).toHaveLength(4);
+    for (const [i, part] of ['ketubah', 'aufruf', 'chuppah', 'civil license'].entries()) expect(items[i]).toContain(part);
+  });
+
+  it('planner landing pages are dated from their words, not only their route file', () => {
+    for (const { slug } of plannerLandings) {
+      const entry = (ledger.paths as Record<string, { source: string }>)[`/${slug}`];
+      // Pages with their own editorial or budget record are dated from that record instead.
+      if (entry && entry.source.startsWith('app/')) expect(entry.source, slug).toContain(`data/planner-landings.ts#slug=${slug}`);
+    }
+    expect((ledger.paths as Record<string, { source: string }>)['/jewish-wedding-planning-checklist'].source).toContain('data/planner-landings.ts');
   });
 
   it('methodology: question headings, a FAQ and a named author', () => {
