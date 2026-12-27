@@ -5,28 +5,11 @@ on:
       mutate: { description: 'none, all, or patch names', default: none, type: string }
       group: { description: 'all, or group names', default: all, type: string }
       two_phones_break: { description: 'Proof run: break the merge and expect the two-phone walk to go red', default: false, type: boolean }
-  # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
-  # a pull request or a merge to main that touches the app or this gate, a push to device-gate/mutate*, or by
+  # Runs when the app changes, never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code). It
+  # takes about an hour, so it does not start on a pull request push: land starts it once on the final commit
+  # and merges an app change only on a green run of that commit (her yes 22 Dec 2026, ~/bin/device-gate-merge).
+  # It also runs on a merge to main that touches the app or this gate, on a push to device-gate/mutate*, and by
   # hand before each store build. paths = build-paths below + the gate's own folder + this file.
-  pull_request:
-    paths:
-      - 'apps/mobile/app/**'
-      - 'apps/mobile/src/**'
-      - 'apps/mobile/assets/**'
-      - 'apps/mobile/app.config.ts'
-      - 'apps/mobile/package.json'
-      - 'apps/mobile/package-lock.json'
-      - 'apps/mobile/metro.config.js'
-      - 'apps/mobile/tsconfig.json'
-      - 'apps/mobile/release/config.json'
-      - 'lib/**'
-      - 'data/trends.ts'
-      - 'data/planning.ts'
-      - 'data/types.ts'
-      - 'apps/mobile/scripts/device-gate/**'
-      - 'apps/mobile/scripts/two-phones/**'
-      - 'apps/mobile/test/shareServer.ts'
-      - '.github/workflows/device-gate.yml'
   push:
     branches: [main, 'device-gate/mutate**']
     paths:

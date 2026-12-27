@@ -50,7 +50,7 @@ test('every file the app build reads is under the device gate\'s build-paths', (
   assert.deepEqual(files.filter(f => !under(f, BUILD_PATHS)), [], 'bundled files outside build-paths');
 });
 
-test('the device gate runs on app changes, never on a timer: both triggers list every build path', () => {
+test('the device gate runs on app changes, never on a timer or a pull request push: main lists every build path', () => {
   const on = WF.slice(WF.indexOf('\non:'), WF.search(/\n(permissions|concurrency|jobs):/));
   assert.doesNotMatch(on, /^\s*schedule:/m, 'no daily run of unchanged code');
   const pathsOf = (trigger: string) => {
@@ -58,10 +58,12 @@ test('the device gate runs on app changes, never on a timer: both triggers list 
     return { block, paths: [...block.matchAll(/^\s+- '([^']+)'/gm)].map(m => m[1]!) };
   };
   const covers = (paths: string[], p: string) => paths.includes(p) || paths.includes(`${p}/**`);
-  for (const trigger of ['pull_request', 'push']) {
-    const { paths } = pathsOf(trigger);
-    for (const p of [...BUILD_PATHS, 'apps/mobile/scripts/device-gate', '.github/workflows/device-gate.yml'])
-      assert.ok(covers(paths, p), `${trigger} paths miss ${p}`);
-  }
+  // The hour-long run is not a pull request check: land starts it (workflow_dispatch) on the final commit and
+  // reads which changes need it from the push paths.
+  assert.doesNotMatch(on, /^\s*pull_request:/m, 'the Simulator run must not start on every pull request push');
+  assert.match(on, /^\s*workflow_dispatch:/m, 'land must be able to start the run on a pull request\'s commit');
+  const { paths } = pathsOf('push');
+  for (const p of [...BUILD_PATHS, 'apps/mobile/scripts/device-gate', '.github/workflows/device-gate.yml'])
+    assert.ok(covers(paths, p), `push paths miss ${p}`);
   assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
 });

@@ -48,6 +48,15 @@ describe('sampled pages keep the page shape', () => {
     expectFaq(renderToStaticMarkup(<Page />));
   });
 
+  // d2, 27 Dec 2026: the short answer named the ketubah, aufruf, chuppah and license in one running sentence.
+  it('jewish checklist: the parts in the short answer are a list', () => {
+    const html = renderToStaticMarkup(<Jewish />);
+    const answer = html.split('data-testid="landing-direct-answer"')[1].split('</section>')[0];
+    const items = [...answer.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]));
+    expect(items).toHaveLength(4);
+    for (const [i, part] of ['ketubah', 'aufruf', 'chuppah', 'civil license'].entries()) expect(items[i]).toContain(part);
+  });
+
   it('methodology: question headings, a FAQ and a named author', () => {
     const html = renderToStaticMarkup(<Methodology />);
     expect(statements(html)).toEqual([]);

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "92f3c233d46e6ac1b1e6bac25befd657c42b56aa",
+  "generated_from_commit": "3400e0386809b0ccb182cf2accc5463b2c918ba0",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
@@ -54,7 +54,7 @@
       "source": "app/app/page.tsx"
     },
     "/appy-couple-promo-code": {
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "source": "app/appy-couple-promo-code/page.tsx + data/promo-code-pages.ts#slug=appy-couple-promo-code"
     },
     "/catholic-wedding-planning-checklist": {
@@ -86,7 +86,7 @@
       "source": "app/free-wedding-planner/page.tsx"
     },
     "/guides": {
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-26",
       "source": "app/guides/page.tsx + newest listed guide"
     },
     "/guides/bridal-shower-checklist": {
@@ -162,7 +162,7 @@
       "source": "app/jewish-wedding-planning-checklist/page.tsx"
     },
     "/joy-wedding-promo-code": {
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-26",
       "source": "app/joy-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=joy-wedding-promo-code"
     },
     "/maid-of-honor-duties": {
@@ -198,7 +198,7 @@
       "source": "app/photos/page.tsx"
     },
     "/planning-wedding-promo-code": {
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "source": "app/planning-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=planning-wedding-promo-code"
     },
     "/printable-wedding-checklist": {
@@ -266,7 +266,7 @@
       "source": "app/refund-policy/page.tsx"
     },
     "/shop": {
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "source": "app/shop/page.tsx"
     },
     "/shop/compare": {
@@ -278,11 +278,11 @@
       "source": "app/terms/page.tsx"
     },
     "/the-knot-alternative": {
-      "lastmod": "2026-12-25",
+      "lastmod": "2026-12-26",
       "source": "app/the-knot-alternative/page.tsx + data/promo-code-pages.ts#slug=the-knot-alternative"
     },
     "/the-knot-promo-code": {
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-26",
       "source": "app/the-knot-promo-code/page.tsx + data/promo-code-pages.ts#slug=the-knot-promo-code"
     },
     "/wedding-alcohol-calculator": {
@@ -354,7 +354,7 @@
       "source": "app/wedding-without-a-coordinator/page.tsx"
     },
     "/weddingwire-promo-code": {
-      "lastmod": "2026-12-24",
+      "lastmod": "2026-12-26",
       "source": "app/weddingwire-promo-code/page.tsx + data/promo-code-pages.ts#slug=weddingwire-promo-code"
     },
     "/who-pays-for-what-wedding": {
@@ -362,7 +362,7 @@
       "source": "app/who-pays-for-what-wedding/page.tsx"
     },
     "/zola-promo-code": {
-      "lastmod": "2026-12-23",
+      "lastmod": "2026-12-26",
       "source": "app/zola-promo-code/page.tsx + data/promo-code-pages.ts#slug=zola-promo-code"
     },
     "/zola-vs-the-knot": {

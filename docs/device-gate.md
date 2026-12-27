@@ -4,9 +4,10 @@ Dream Wedding's real iPhone app, built in Release for the iOS Simulator from `ma
 
 ## When it runs
 
-`.github/workflows/device-gate.yml` runs when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
+`.github/workflows/device-gate.yml` runs when the app changes (a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), once on a pull request's final commit when it is landed, by hand before each store build, or on a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code):
 
-- **On change:** `pull_request` and `push` to `main`, filtered by `paths`. The build paths hold every file the app's build reads (its imports and the release config app.config.ts loads); `apps/mobile/test/deviceGatePaths.unit.ts` walks the imports and fails when one is outside them or a trigger misses one.
+- **Before merge:** it takes about an hour, so it does not start on pull request pushes. `land` starts it with `workflow_dispatch` on the PR's exact head when the change touches `paths`, and merges only on a green run of that commit, two-phone walk included (her yes 22 Dec 2026). Merging from the GitHub page skips this; land the PR instead.
+- **On change:** `push` to `main`, filtered by `paths`. The build paths hold every file the app's build reads (its imports and the release config app.config.ts loads); `apps/mobile/test/deviceGatePaths.unit.ts` walks the imports and fails when one is outside them or the trigger misses one.
 - **By hand before a store build:** `workflow_dispatch` with optional `group` (`all` or group names `A`, `B`, `C`) and `mutate` (`none`, `all`, or patch names).
 - **Mutation proof:** `push` to any `device-gate/mutate**` branch (runs `mutate=all`).
 

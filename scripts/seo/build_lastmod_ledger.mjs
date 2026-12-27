@@ -35,10 +35,10 @@ const HUBS = 'data/seo/hub_pages.json';
 const CATALOG = 'data/products/product_catalog.json';
 const OWNERSHIP = 'data/seo/route_ownership.json';
 const OUT = 'data/seo/lastmod_ledger.json';
-// The promo and alternative pages are drawn from one data file, so their words change while their route file
-// does not. Node reads the types away itself: the search-loop commit runs this script with nothing installed.
-const PROMO = 'data/promo-code-pages.ts';
-const promoPages = (source) => new Function(`${stripTypeScriptTypes(source).replace(/^export /gm, '')}\nreturn promoCodePages;`)();
+// The promo, alternative and planner landing pages are drawn from data files, so their words change while their
+// route file does not. Node reads the types away itself: the search-loop commit runs this script with nothing installed.
+const dataPages = (file, name) => ({ file, parse: (source) => new Function(`${stripTypeScriptTypes(source).replace(/^export /gm, '')}\nreturn ${name};`)() });
+const DATA_PAGES = [dataPages('data/promo-code-pages.ts', 'promoCodePages'), dataPages('data/planner-landings.ts', 'plannerLandings')];
 
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
@@ -174,7 +174,7 @@ if (fs.existsSync(path.join(root, 'app/questions/page.tsx'))) {
 
 // Everything else route_ownership.json publishes, backed by its own source file.
 const routeFile = (pathname) => (pathname === '/' ? 'app/page.tsx' : `app/${pathname.replace(/^\//, '')}/page.tsx`);
-const promoSlugs = new Set(promoPages(fs.readFileSync(path.join(root, PROMO), 'utf8')).map((page) => page.slug));
+const dataSlugs = new Map(DATA_PAGES.flatMap((data) => data.parse(fs.readFileSync(path.join(root, data.file), 'utf8')).map((page) => [page.slug, data])));
 for (const route of ownership.routes ?? []) {
   if (entries[route.path]) continue;
   // Page file only. A layout is shared chrome, not this route's content, and for
@@ -183,10 +183,11 @@ for (const route of ownership.routes ?? []) {
   // day their canonical tag was added.
   const file = routeFile(route.path);
   const slug = route.path.slice(1);
-  if (!promoSlugs.has(slug)) { record(route.path, fileLastChanged(file), file); continue; }
+  const data = dataSlugs.get(slug);
+  if (!data) { record(route.path, fileLastChanged(file), file); continue; }
   const shell = fileLastChanged(file);
-  const words = lastChanged(PROMO, (pages) => pages.find((page) => page.slug === slug), promoPages);
-  record(route.path, shell && words ? newest(shell, words) : null, `${file} + ${PROMO}#slug=${slug}`);
+  const words = lastChanged(data.file, (pages) => pages.find((page) => page.slug === slug), data.parse);
+  record(route.path, shell && words ? newest(shell, words) : null, `${file} + ${data.file}#slug=${slug}`);
 }
 
 // Authored definitions, subject-specific sections and evidence are visible content.

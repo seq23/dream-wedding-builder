@@ -67,7 +67,7 @@ export interface PlannerLanding {
   /** The exact question a person types. Rendered as the page's stated question. */
   question: string;
   /** The complete general answer, given before anything is asked of the reader. */
-  directAnswer: string[];
+  directAnswer: (string | { lead: string; items: string[] })[];
   sections: LandingSection[];
   steps?: LandingSteps;
   table?: LandingTable;
@@ -283,7 +283,15 @@ const traditionLandings: PlannerLanding[] = [
     question: 'What do we need to do, and by when, to plan a Jewish wedding?',
     directAnswer: [
       'Start with the officiant and the date together. Reform Judaism’s planning guide says to contact your officiant early because clergy schedules fill and some dates are unavailable: weddings are traditionally not held on Shabbat, festivals or High Holy Days, or on days of mourning such as Tishah B’Av. Many couples marry on a Saturday after sundown, beginning with havdalah, and some choose another day of the week.',
-      'Then the Jewish parts: the ketubah (the marriage document) and who will witness it, the aufruf (an optional blessing in the synagogue before the wedding) and what goes under the chuppah, the canopy. A civil license from the county where you marry is separate from the ketubah and has to be arranged too.',
+      {
+        lead: 'Then arrange the Jewish parts, and the civil license beside them:',
+        items: [
+          'The ketubah (the marriage document), and who will witness it.',
+          'The aufruf, an optional blessing in the synagogue before the wedding.',
+          'What goes under the chuppah, the canopy.',
+          'A civil license from the county where you marry. It is separate from the ketubah and has to be arranged too.'
+        ]
+      },
       'The table works back from an example wedding day. Most clergy meet couples several times, so your officiant’s own schedule will set the real one.'
     ],
     table: {

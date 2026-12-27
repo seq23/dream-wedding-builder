@@ -72,7 +72,12 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
         entire reason this page exists. */}
     <section className="rounded-[12px] bg-linen p-7 md:p-9" data-testid="landing-direct-answer">
       <h2 className="font-serif text-4xl">{shape ? "Quick answer: what should you know first?" : "What is the short answer?"}</h2>
-      {landing.directAnswer.map((paragraph) => <p key={paragraph} className="mt-4 text-lg leading-8 text-charcoal/75">{paragraph}</p>)}
+      {landing.directAnswer.map((part) => typeof part === 'string'
+        ? <p key={part} className="mt-4 text-lg leading-8 text-charcoal/75">{part}</p>
+        : <div key={part.lead} className="mt-4 text-lg leading-8 text-charcoal/75">
+          <p>{part.lead}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-6">{part.items.map((item) => <li key={item}>{item}</li>)}</ul>
+        </div>)}
     </section>
 
     <AppAsk host={landing.host} path={`/${landing.slug}`} place="top" seed={landing.seed} />
