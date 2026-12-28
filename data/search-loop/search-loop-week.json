@@ -1,14 +1,14 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W52",
+  "week": "2026-W53",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-27T12:20:50.728Z",
+  "generated_at": "2026-12-28T22:19:35.862Z",
   "state": "slow",
-  "published": 2,
+  "published": 1,
   "indexed": 15,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 478,
+  "ai_bot_hits": 555,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -20,17 +20,41 @@
       "strengthen": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
       "matched_by": "same wording",
       "at": "2026-12-22"
+    },
+    {
+      "query": "wedding checklist with a month by month timeline",
+      "strengthen": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-28"
+    },
+    {
+      "query": "4 month wedding checklist printable for a short engagement",
+      "strengthen": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "matched_by": "same wording",
+      "at": "2026-12-28"
+    },
+    {
+      "query": "backyard wedding day of checklist and schedule without a coordinator",
+      "strengthen": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "matched_by": "same 3 intent words plus modifiers",
+      "at": "2026-12-28"
     }
   ],
   "cap": {
-    "max_live_pages": 48,
+    "max_live_pages": 53,
     "live": 27,
-    "room": 21,
-    "why": "up from 43 to 48: Google impressions 1316 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-24..2026-11-20: the site had no impressions before 2026-11-21)"
+    "room": 26,
+    "why": "up from 48 to 53: Google impressions 2057 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-31..2026-11-27: the site had no impressions before 2026-11-28)"
   },
   "notes": [
     "site config lowers the mode to slow",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 12 page(s) due, 1 checked, 0 changed"
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W51 (status not_read)); could not tell this run",
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "cap: up from 48 to 53: Google impressions 2057 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-31..2026-11-27: the site had no impressions before 2026-11-28)",
+    "BUILD: \"wedding vendor payment spreadsheet with deposits and final due dates\" not written: product-claim check: no free model answered (every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set (gemini_free:gemini-3.1-flash-lite:http_429, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, all::backoff 5s, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); it stays queued for the next run",
+    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD published 0 of quota 1: 2 draft(s) failed the gate and were dropped; 1 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-27"
   ],
   "lanes": {
     "ratio": {
@@ -106,51 +130,46 @@
         "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
       }
     ],
-    "competition": "ok: 15 top-10 read(s) via brave"
+    "competition": "ok: 5 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W51 (status not_read)",
     "week": "2026-W51",
-    "misses": 6,
+    "misses": 0,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [
-      {
-        "id": "0e25b4e57a3962af6e4ff538f5a4403b4e31eb8c",
-        "reason": "mode=slow does not strengthen pages"
-      },
-      {
-        "id": "63f50609db7d93c8703037f00c1759aae94de29e",
-        "reason": "mode=slow does not strengthen pages"
-      },
-      {
-        "id": "75c8102ed91878b252b3e3ec1ff093663cf822a0",
-        "reason": "mode=slow does not strengthen pages"
-      },
-      {
-        "id": "76e76c2d235ccf45d8ebf0c0e901d263acb1c032",
-        "reason": "mode=slow does not strengthen pages"
-      },
-      {
-        "id": "9ebe25f3bbe3ba01b6b7d0acc96842cbf0cc6014",
-        "reason": "mode=slow does not strengthen pages"
-      },
-      {
-        "id": "e08b7306e6443d77c2cd6eb3fe10d813bedf20f5",
-        "reason": "mode=slow does not strengthen pages"
-      }
-    ],
+    "skipped": [],
     "rejected": [],
     "could_not_tell": 1
   },
   "comparison": {
-    "pulled": "ok: 2 row(s)",
+    "pulled": "ok: 4 row(s)",
     "candidates": 2,
     "confirmed": 2,
     "queued": [
       "zola versus the knot",
-      "zola vs the knot"
+      "knot vs zola"
     ]
+  },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-28T22:19:35.862Z",
+    "quota": 1,
+    "reasons": [
+      {
+        "reason": "invented: unsourced price \"…\"",
+        "count": 2
+      },
+      {
+        "reason": "a claim this site never makes: \"…\"",
+        "count": 1
+      },
+      {
+        "reason": "product check not read",
+        "count": 1
+      }
+    ],
+    "red": false
   },
   "seeds": {
     "configured": 20,
@@ -187,6 +206,11 @@
         "query": "free wedding planning app with a checklist",
         "url": "https://weddingplannerfree.com/free-wedding-planner",
         "reason": "same intent as https://weddingplannerfree.com/free-wedding-planner (high token overlap (0.67 >= 0.6)), a page the engine does not edit"
+      },
+      {
+        "query": "backyard wedding day of checklist and schedule without a coordinator",
+        "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+        "reason": "same intent as https://weddingplannerfree.com/guides/day-of-coordinator-checklist (same 3 intent words plus modifiers), a page the engine does not edit"
       }
     ],
     "refused": [
@@ -206,7 +230,7 @@
     "queued": [
       {
         "query": "wedding checklist with a month by month timeline",
-        "reason": "on this week's list for BUILD"
+        "reason": "same intent as the engine page https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline (high token overlap (0.67 >= 0.6)): strengthened there, not a second page"
       },
       {
         "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
@@ -230,25 +254,21 @@
       },
       {
         "query": "free month by month wedding checklist by wedding date no sign up",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"See Free wedding checklist: what is free, and what costs $9 for a breakdown of our offerings.\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       },
       {
         "query": "4 month wedding checklist printable for a short engagement",
-        "reason": "FIND has not read this seed yet"
+        "reason": "same intent as the engine page https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months (same wording): strengthened there, not a second page"
       },
       {
         "query": "wedding vendor payment spreadsheet with deposits and final due dates",
-        "reason": "FIND has not read this seed yet"
+        "reason": "not written yet: product-claim check: no free model answered (every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set (gemini_free:gemini-3.1-flash-lite:http_429, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, all::backoff 5s, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried)"
       },
       {
         "query": "how to arrange wedding tables for 120 guests with divorced parents free",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "backyard wedding day of checklist and schedule without a coordinator",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"For more help, see How to Manage Reception Seating for 120 Guests, Free wedding checklist: what is f\" (drop the amount, or move it into \"facts\" with a dated source that stat"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52107514647"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52397702239"
 }

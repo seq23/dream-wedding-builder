@@ -1362,7 +1362,8 @@
       "indexed_at": "2026-11-27",
       "extra_queries": [
         "wedding planning checklist free printable",
-        "printable wedding checklist free pdf"
+        "printable wedding checklist free pdf",
+        "wedding checklist with a month by month timeline"
       ],
       "label": "free wedding checklist and timeline"
     },
@@ -2590,7 +2591,8 @@
       "indexnow_at": "2026-12-08",
       "extra_queries": [
         "wedding checklist by month",
-        "wedding planning timeline 6 months"
+        "wedding planning timeline 6 months",
+        "4 month wedding checklist printable for a short engagement"
       ],
       "inspected_at": "2026-12-21",
       "indexed": true,
@@ -3980,6 +3982,24 @@
       "reason": [
         "invented: unsourced price \"The Wedding Checklist PDF, which costs nine dollars, includes ten payment trackers to help you monit\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
       ]
+    },
+    {
+      "query": "how to arrange wedding tables for 120 guests with divorced parents free",
+      "at": "2026-12-28",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"For more help, see How to Manage Reception Seating for 120 Guests, Free wedding checklist: what is f\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "rivals: nothing the page says about \"The Knot\" is a verified fact; put it in \"facts\" with a source that states it, or leave The Knot out"
+      ]
+    },
+    {
+      "query": "free month by month wedding checklist by wedding date no sign up",
+      "at": "2026-12-28",
+      "gate": 2,
+      "reason": [
+        "invented: unsourced price \"See Free wedding checklist: what is free, and what costs $9 for a breakdown of our offerings.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+        "a claim this site never makes: \"free PDF\""
+      ]
     }
   ],
   "redirected": [
@@ -5281,6 +5301,36 @@
       "kind": "engine",
       "matched_by": "same wording",
       "matched_text": "wedding venue checklist",
+      "stage": "search"
+    },
+    {
+      "query": "wedding checklist with a month by month timeline",
+      "at": "2026-12-28",
+      "url": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "route": "/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "kind": "page",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "matched_text": "Free wedding checklist and timeline — Wedding Planner Free",
+      "stage": "search"
+    },
+    {
+      "query": "4 month wedding checklist printable for a short engagement",
+      "at": "2026-12-28",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "route": "/questions/how-to-plan-a-wedding-in-3-months",
+      "kind": "engine",
+      "matched_by": "same wording",
+      "matched_text": "how to plan a wedding in 3 months",
+      "stage": "draft"
+    },
+    {
+      "query": "backyard wedding day of checklist and schedule without a coordinator",
+      "at": "2026-12-28",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "route": "/guides/day-of-coordinator-checklist",
+      "kind": "sitemap",
+      "matched_by": "same 3 intent words plus modifiers",
+      "matched_text": "day of coordinator checklist",
       "stage": "search"
     }
   ]
