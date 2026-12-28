@@ -25,7 +25,7 @@ const HOST = PARENT_HOST;
 const FREE_PLANNER_SOURCE = 'https://weddingplannerfree.com/free-wedding-planner';
 const APP_SOURCE = 'https://apps.apple.com/us/app/id6834891267';
 const LINK = 'underline underline-offset-4';
-const BUTTON = 'flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex';
+const BUTTON = 'flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen max-[359px]:px-2 max-[359px]:text-[15px] md:inline-flex';
 const CARD = 'rounded-[12px] bg-white p-4 shadow-soft md:p-8';
 
 export function promoMetadata(slug: string): Metadata {

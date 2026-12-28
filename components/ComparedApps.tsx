@@ -21,7 +21,7 @@ const HEADLINE = `${comparedApps.length} wedding planning apps compared: what is
 const TITLE = 'Wedding planning apps compared: prices, codes and free plans';
 const DESCRIPTION = `Prices, free plans and public codes for ${comparedApps.length} wedding planning apps, read from their own pages and dated. Ours is a $0 dated plan with no account.`;
 const LINK = 'underline underline-offset-4';
-const BUTTON = 'flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen md:inline-flex';
+const BUTTON = 'flex min-h-12 items-center justify-center rounded-2xl bg-charcoal px-6 py-3 text-center font-bold text-linen max-[359px]:px-2 max-[359px]:text-[15px] md:inline-flex';
 
 const PICKS = [
   { want: 'A wedding website with online RSVP', choose: 'Joy or Zola.' },
@@ -54,7 +54,7 @@ export function ComparedApps() {
 
     <header className="rounded-[12px] bg-white p-4 shadow-soft max-[359px]:p-2.5 md:p-10" data-testid="promo-first-screen">
       <h1 className="font-serif text-2xl leading-tight md:text-5xl" data-testid="promo-h1">{HEADLINE}</h1>
-      <p className="mt-3 text-base leading-7 text-charcoal md:text-lg" data-testid="promo-first-line">Our dated plan is free with no account. Below: each app’s price and the offer we saw on its own pages.</p>
+      <p className="mt-3 text-base leading-7 text-charcoal md:text-lg" data-testid="promo-first-line">Our dated plan is free, no account. Each app’s price and offer is below.</p>
       {plannerButton('promo-planner-link', 'mt-3')}
       <p className="mt-2 text-xs leading-5 text-charcoal/70" data-testid="promo-disclosure">We don’t sell other companies’ codes. Dream Wedding is not affiliated with any company named here.</p>
       <StoreBadges compact className="mt-3" testId="promo-store-badges" />
