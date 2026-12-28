@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_at": "2026-12-27T11:22:19.109Z",
+  "run_at": "2026-12-28T11:22:02.149Z",
   "outcome": "HELD_AWAITING_AUTHORING",
   "outcome_kind": "LEGITIMATE_STOP",
   "outcome_reason": "0 seed(s) are not marked ready; 29 backlog topic(s) have a cluster and a scaffold but no author.",

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-28",
   "policy_source": "data/cadence/policy.json",
   "lane": "publish",
   "urls": 86,
   "dated": 86,
   "undated": 0,
-  "stale_over_window": 2,
-  "stale_pct": 2.3,
-  "fresh_within_30d": 65,
-  "lastmod_within_7d": 33,
+  "stale_over_window": 0,
+  "stale_pct": 0,
+  "fresh_within_30d": 74,
+  "lastmod_within_7d": 40,
   "new_since_last_run": 0,
   "ledger_initialised": true,
   "maintainable_ceiling": 13,
@@ -43,7 +43,7 @@
     }
   },
   "refreshes_needed": 0,
-  "projected_stale_pct": 2.3,
+  "projected_stale_pct": 0,
   "blocking": [],
   "hold": null,
   "warnings": [

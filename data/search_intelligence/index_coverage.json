@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "truth_source": "google_search_console_url_inspection",
-  "collected_at": "2026-12-27T11:22:21.084Z",
+  "collected_at": "2026-12-28T11:22:06.315Z",
   "truth_boundary": "URL Inspection reports Google's index state per URL at inspected_at. It is not a ranking or traffic measure; impressions live in gsc_truth.json.",
   "quota": {
     "daily_limit_per_property": 2000,
@@ -40,7 +40,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingseatingchartmaker.com/guides/wedding-seating-chart-template",
           "userCanonical": "https://weddingseatingchartmaker.com/guides/wedding-seating-chart-template",
-          "inspected_at": "2026-12-27T11:22:27.688Z"
+          "inspected_at": "2026-12-28T11:22:12.879Z"
         },
         {
           "url": "https://weddingseatingchartmaker.com/products/seating-chart-maker",
@@ -52,19 +52,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingseatingchartmaker.com/products/seating-chart-maker",
           "userCanonical": "https://weddingseatingchartmaker.com/products/seating-chart-maker",
-          "inspected_at": "2026-12-27T11:22:27.749Z"
+          "inspected_at": "2026-12-28T11:22:12.880Z"
         },
         {
           "url": "https://weddingseatingchartmaker.com/wedding-seating-chart",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-27T02:36:23Z",
+          "lastCrawlTime": "2026-12-28T03:46:36Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingseatingchartmaker.com/wedding-seating-chart",
           "userCanonical": "https://weddingseatingchartmaker.com/wedding-seating-chart",
-          "inspected_at": "2026-12-27T11:22:27.709Z"
+          "inspected_at": "2026-12-28T11:22:12.812Z"
         }
       ]
     },
@@ -100,7 +100,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-calculator",
           "userCanonical": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-calculator",
-          "inspected_at": "2026-12-27T11:22:34.308Z"
+          "inspected_at": "2026-12-28T11:22:19.392Z"
         },
         {
           "url": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-spreadsheet-categories",
@@ -112,7 +112,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-spreadsheet-categories",
           "userCanonical": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-spreadsheet-categories",
-          "inspected_at": "2026-12-27T11:22:34.330Z"
+          "inspected_at": "2026-12-28T11:22:19.467Z"
         },
         {
           "url": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-template",
@@ -124,7 +124,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-template",
           "userCanonical": "https://weddingbudgetspreadsheet.com/guides/wedding-budget-template",
-          "inspected_at": "2026-12-27T11:22:34.243Z"
+          "inspected_at": "2026-12-28T11:22:19.469Z"
         },
         {
           "url": "https://weddingbudgetspreadsheet.com/products/budget-spreadsheet",
@@ -136,7 +136,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingbudgetspreadsheet.com/products/budget-spreadsheet",
           "userCanonical": "https://weddingbudgetspreadsheet.com/products/budget-spreadsheet",
-          "inspected_at": "2026-12-27T11:22:34.280Z"
+          "inspected_at": "2026-12-28T11:22:19.328Z"
         },
         {
           "url": "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
@@ -148,7 +148,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
           "userCanonical": "https://weddingbudgetspreadsheet.com/wedding-budget-spreadsheet",
-          "inspected_at": "2026-12-27T11:22:34.289Z"
+          "inspected_at": "2026-12-28T11:22:19.611Z"
         }
       ]
     },
@@ -177,13 +177,13 @@
           "url": "https://weddingtimelinetemplate.com/guides/wedding-day-timeline-template",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-13T19:08:17Z",
+          "lastCrawlTime": "2026-12-27T23:45:04Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingtimelinetemplate.com/guides/wedding-day-timeline-template",
           "userCanonical": "https://weddingtimelinetemplate.com/guides/wedding-day-timeline-template",
-          "inspected_at": "2026-12-27T11:22:40.892Z"
+          "inspected_at": "2026-12-28T11:22:26.311Z"
         },
         {
           "url": "https://weddingtimelinetemplate.com/products/timeline-template",
@@ -195,19 +195,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingtimelinetemplate.com/products/timeline-template",
           "userCanonical": "https://weddingtimelinetemplate.com/products/timeline-template",
-          "inspected_at": "2026-12-27T11:22:40.929Z"
+          "inspected_at": "2026-12-28T11:22:26.249Z"
         },
         {
           "url": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-19T18:43:45Z",
+          "lastCrawlTime": "2026-12-27T23:15:06Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingtimelinetemplate.com/wedding-timeline-template",
           "userCanonical": "https://weddingtimelinetemplate.com/wedding-timeline-template",
-          "inspected_at": "2026-12-27T11:22:40.935Z"
+          "inspected_at": "2026-12-28T11:22:26.099Z"
         }
       ]
     },
@@ -239,13 +239,13 @@
           "url": "https://weddingplannerfree.com/",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-26T18:03:28Z",
+          "lastCrawlTime": "2026-12-27T20:54:39Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/",
           "userCanonical": "https://weddingplannerfree.com/",
-          "inspected_at": "2026-12-27T11:23:06.683Z"
+          "inspected_at": "2026-12-28T11:22:51.733Z"
         },
         {
           "url": "https://weddingplannerfree.com/about",
@@ -257,19 +257,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/about",
           "userCanonical": "https://weddingplannerfree.com/about",
-          "inspected_at": "2026-12-27T11:23:12.954Z"
+          "inspected_at": "2026-12-28T11:22:57.416Z"
         },
         {
           "url": "https://weddingplannerfree.com/aisle-planner-promo-code",
           "verdict": "NEUTRAL",
-          "coverageState": "Discovered - currently not indexed",
+          "coverageState": "URL is unknown to Google",
           "lastCrawlTime": null,
           "indexingState": "INDEXING_STATE_UNSPECIFIED",
           "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:47.598Z"
+          "inspected_at": "2026-12-28T11:22:32.738Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
@@ -281,7 +281,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
           "userCanonical": "https://weddingplannerfree.com/amazon/courthouse-wedding-planner",
-          "inspected_at": "2026-12-27T11:23:06.612Z"
+          "inspected_at": "2026-12-28T11:22:51.300Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/maid-of-honor-handbook",
@@ -293,7 +293,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/maid-of-honor-handbook",
           "userCanonical": "https://weddingplannerfree.com/amazon/maid-of-honor-handbook",
-          "inspected_at": "2026-12-27T11:23:06.641Z"
+          "inspected_at": "2026-12-28T11:22:51.323Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/wedding-budget-line-by-line",
@@ -305,7 +305,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/wedding-budget-line-by-line",
           "userCanonical": "https://weddingplannerfree.com/amazon/wedding-budget-line-by-line",
-          "inspected_at": "2026-12-27T11:23:12.871Z"
+          "inspected_at": "2026-12-28T11:22:57.386Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
@@ -317,7 +317,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
           "userCanonical": "https://weddingplannerfree.com/amazon/wedding-day-timeline",
-          "inspected_at": "2026-12-27T11:23:06.601Z"
+          "inspected_at": "2026-12-28T11:22:51.273Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/wedding-guest-list-problem",
@@ -329,7 +329,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/wedding-guest-list-problem",
           "userCanonical": "https://weddingplannerfree.com/amazon/wedding-guest-list-problem",
-          "inspected_at": "2026-12-27T11:23:06.601Z"
+          "inspected_at": "2026-12-28T11:22:51.289Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/wedding-seating-chart",
@@ -341,7 +341,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/wedding-seating-chart",
           "userCanonical": "https://weddingplannerfree.com/amazon/wedding-seating-chart",
-          "inspected_at": "2026-12-27T11:23:00.303Z"
+          "inspected_at": "2026-12-28T11:22:45.236Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/wedding-vendor-questions",
@@ -353,7 +353,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/wedding-vendor-questions",
           "userCanonical": "https://weddingplannerfree.com/amazon/wedding-vendor-questions",
-          "inspected_at": "2026-12-27T11:23:19.349Z"
+          "inspected_at": "2026-12-28T11:23:03.915Z"
         },
         {
           "url": "https://weddingplannerfree.com/amazon/wedding-vows",
@@ -365,7 +365,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/amazon/wedding-vows",
           "userCanonical": "https://weddingplannerfree.com/amazon/wedding-vows",
-          "inspected_at": "2026-12-27T11:23:19.207Z"
+          "inspected_at": "2026-12-28T11:23:03.579Z"
         },
         {
           "url": "https://weddingplannerfree.com/app",
@@ -377,7 +377,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/app",
           "userCanonical": "https://weddingplannerfree.com/app",
-          "inspected_at": "2026-12-27T11:23:00.295Z"
+          "inspected_at": "2026-12-28T11:22:45.144Z"
         },
         {
           "url": "https://weddingplannerfree.com/appy-couple-promo-code",
@@ -389,7 +389,7 @@
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:47.571Z"
+          "inspected_at": "2026-12-28T11:22:33.000Z"
         },
         {
           "url": "https://weddingplannerfree.com/catholic-wedding-planning-checklist",
@@ -401,19 +401,19 @@
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:47.558Z"
+          "inspected_at": "2026-12-28T11:22:32.812Z"
         },
         {
           "url": "https://weddingplannerfree.com/chinese-tea-ceremony-wedding-checklist",
           "verdict": "NEUTRAL",
-          "coverageState": "URL is unknown to Google",
+          "coverageState": "Discovered - currently not indexed",
           "lastCrawlTime": null,
           "indexingState": "INDEXING_STATE_UNSPECIFIED",
           "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:47.598Z"
+          "inspected_at": "2026-12-28T11:22:32.743Z"
         },
         {
           "url": "https://weddingplannerfree.com/courthouse-wedding",
@@ -425,7 +425,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/courthouse-wedding",
           "userCanonical": "https://weddingplannerfree.com/courthouse-wedding",
-          "inspected_at": "2026-12-27T11:23:06.672Z"
+          "inspected_at": "2026-12-28T11:22:51.583Z"
         },
         {
           "url": "https://weddingplannerfree.com/day-of-coordinator",
@@ -437,7 +437,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/day-of-coordinator",
           "userCanonical": "https://weddingplannerfree.com/day-of-coordinator",
-          "inspected_at": "2026-12-27T11:22:53.948Z"
+          "inspected_at": "2026-12-28T11:22:39.198Z"
         },
         {
           "url": "https://weddingplannerfree.com/disclaimer",
@@ -449,19 +449,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/disclaimer",
           "userCanonical": "https://weddingplannerfree.com/disclaimer",
-          "inspected_at": "2026-12-27T11:23:13.086Z"
+          "inspected_at": "2026-12-28T11:22:57.941Z"
         },
         {
           "url": "https://weddingplannerfree.com/editorial-policy",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-26T05:55:46Z",
+          "lastCrawlTime": "2026-12-27T18:28:28Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/editorial-policy",
           "userCanonical": "https://weddingplannerfree.com/editorial-policy",
-          "inspected_at": "2026-12-27T11:23:12.958Z"
+          "inspected_at": "2026-12-28T11:22:57.519Z"
         },
         {
           "url": "https://weddingplannerfree.com/free-wedding-planner",
@@ -473,19 +473,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/free-wedding-planner",
           "userCanonical": "https://weddingplannerfree.com/free-wedding-planner",
-          "inspected_at": "2026-12-27T11:23:13.016Z"
+          "inspected_at": "2026-12-28T11:22:57.791Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-27T09:18:27Z",
+          "lastCrawlTime": "2026-12-27T21:19:39Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides",
           "userCanonical": "https://weddingplannerfree.com/guides",
-          "inspected_at": "2026-12-27T11:23:06.645Z"
+          "inspected_at": "2026-12-28T11:22:51.371Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/bridal-shower-checklist",
@@ -497,7 +497,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/bridal-shower-checklist",
           "userCanonical": "https://weddingplannerfree.com/guides/bridal-shower-checklist",
-          "inspected_at": "2026-12-27T11:23:12.928Z"
+          "inspected_at": "2026-12-28T11:22:57.409Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
@@ -509,7 +509,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
           "userCanonical": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
-          "inspected_at": "2026-12-27T11:23:19.267Z"
+          "inspected_at": "2026-12-28T11:23:03.741Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
@@ -521,19 +521,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
           "userCanonical": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
-          "inspected_at": "2026-12-27T11:23:25.643Z"
+          "inspected_at": "2026-12-28T11:23:09.876Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-27T01:48:27Z",
+          "lastCrawlTime": "2026-12-27T22:09:40Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
           "userCanonical": "https://weddingplannerfree.com/guides/destination-wedding-checklist",
-          "inspected_at": "2026-12-27T11:23:12.995Z"
+          "inspected_at": "2026-12-28T11:22:57.520Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
@@ -545,7 +545,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
           "userCanonical": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
-          "inspected_at": "2026-12-27T11:23:12.909Z"
+          "inspected_at": "2026-12-28T11:22:57.394Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
@@ -557,7 +557,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
           "userCanonical": "https://weddingplannerfree.com/guides/rehearsal-dinner-timeline",
-          "inspected_at": "2026-12-27T11:23:19.257Z"
+          "inspected_at": "2026-12-28T11:23:03.565Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/wedding-day-timeline",
@@ -569,7 +569,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/wedding-day-timeline",
           "userCanonical": "https://weddingplannerfree.com/guides/wedding-day-timeline",
-          "inspected_at": "2026-12-27T11:23:19.254Z"
+          "inspected_at": "2026-12-28T11:23:03.562Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
@@ -581,19 +581,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
           "userCanonical": "https://weddingplannerfree.com/guides/wedding-emergency-kit",
-          "inspected_at": "2026-12-27T11:23:19.352Z"
+          "inspected_at": "2026-12-28T11:23:04.104Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-26T15:41:12Z",
+          "lastCrawlTime": "2026-12-28T03:38:28Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
           "userCanonical": "https://weddingplannerfree.com/guides/wedding-planning-timeline",
-          "inspected_at": "2026-12-27T11:23:19.252Z"
+          "inspected_at": "2026-12-28T11:23:03.516Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
@@ -605,7 +605,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
           "userCanonical": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
-          "inspected_at": "2026-12-27T11:23:25.699Z"
+          "inspected_at": "2026-12-28T11:23:10.263Z"
         },
         {
           "url": "https://weddingplannerfree.com/guides/wedding-seating-chart-accessibility",
@@ -617,7 +617,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/guides/wedding-seating-chart-accessibility",
           "userCanonical": "https://weddingplannerfree.com/guides/wedding-seating-chart-accessibility",
-          "inspected_at": "2026-12-27T11:23:25.581Z"
+          "inspected_at": "2026-12-28T11:23:09.748Z"
         },
         {
           "url": "https://weddingplannerfree.com/hindu-wedding-timeline-and-checklist",
@@ -629,7 +629,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/hindu-wedding-timeline-and-checklist",
           "userCanonical": "https://weddingplannerfree.com/hindu-wedding-timeline-and-checklist",
-          "inspected_at": "2026-12-27T11:22:47.578Z"
+          "inspected_at": "2026-12-28T11:22:32.753Z"
         },
         {
           "url": "https://weddingplannerfree.com/jewish-wedding-planning-checklist",
@@ -641,19 +641,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/jewish-wedding-planning-checklist",
           "userCanonical": "https://weddingplannerfree.com/jewish-wedding-planning-checklist",
-          "inspected_at": "2026-12-27T11:22:53.964Z"
+          "inspected_at": "2026-12-28T11:22:39.392Z"
         },
         {
           "url": "https://weddingplannerfree.com/joy-wedding-promo-code",
           "verdict": "NEUTRAL",
-          "coverageState": "URL is unknown to Google",
+          "coverageState": "Discovered - currently not indexed",
           "lastCrawlTime": null,
           "indexingState": "INDEXING_STATE_UNSPECIFIED",
           "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:53.918Z"
+          "inspected_at": "2026-12-28T11:22:39.000Z"
         },
         {
           "url": "https://weddingplannerfree.com/maid-of-honor-duties",
@@ -665,7 +665,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/maid-of-honor-duties",
           "userCanonical": "https://weddingplannerfree.com/maid-of-honor-duties",
-          "inspected_at": "2026-12-27T11:23:25.564Z"
+          "inspected_at": "2026-12-28T11:23:09.664Z"
         },
         {
           "url": "https://weddingplannerfree.com/methodology",
@@ -677,7 +677,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/methodology",
           "userCanonical": "https://weddingplannerfree.com/methodology",
-          "inspected_at": "2026-12-27T11:23:31.950Z"
+          "inspected_at": "2026-12-28T11:23:15.898Z"
         },
         {
           "url": "https://weddingplannerfree.com/mexican-wedding-traditions-checklist",
@@ -689,7 +689,7 @@
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:53.911Z"
+          "inspected_at": "2026-12-28T11:22:39.008Z"
         },
         {
           "url": "https://weddingplannerfree.com/micro-wedding-planning",
@@ -701,7 +701,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/micro-wedding-planning",
           "userCanonical": "https://weddingplannerfree.com/micro-wedding-planning",
-          "inspected_at": "2026-12-27T11:23:19.283Z"
+          "inspected_at": "2026-12-28T11:23:03.644Z"
         },
         {
           "url": "https://weddingplannerfree.com/name-change-after-marriage",
@@ -713,7 +713,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/name-change-after-marriage",
           "userCanonical": "https://weddingplannerfree.com/name-change-after-marriage",
-          "inspected_at": "2026-12-27T11:23:00.296Z"
+          "inspected_at": "2026-12-28T11:22:45.170Z"
         },
         {
           "url": "https://weddingplannerfree.com/nigerian-traditional-and-white-wedding",
@@ -725,43 +725,43 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/nigerian-traditional-and-white-wedding",
           "userCanonical": "https://weddingplannerfree.com/nigerian-traditional-and-white-wedding",
-          "inspected_at": "2026-12-27T11:23:25.590Z"
+          "inspected_at": "2026-12-28T11:23:09.713Z"
         },
         {
           "url": "https://weddingplannerfree.com/nikah-wedding-planning-checklist",
           "verdict": "NEUTRAL",
-          "coverageState": "Discovered - currently not indexed",
+          "coverageState": "URL is unknown to Google",
           "lastCrawlTime": null,
           "indexingState": "INDEXING_STATE_UNSPECIFIED",
           "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:23:00.168Z"
+          "inspected_at": "2026-12-28T11:22:45.128Z"
         },
         {
           "url": "https://weddingplannerfree.com/photos",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-26T22:30:42Z",
+          "lastCrawlTime": "2026-12-27T21:11:56Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/photos",
           "userCanonical": "https://weddingplannerfree.com/photos",
-          "inspected_at": "2026-12-27T11:23:25.608Z"
+          "inspected_at": "2026-12-28T11:23:09.847Z"
         },
         {
           "url": "https://weddingplannerfree.com/planning-wedding-promo-code",
           "verdict": "NEUTRAL",
-          "coverageState": "Discovered - currently not indexed",
+          "coverageState": "URL is unknown to Google",
           "lastCrawlTime": null,
           "indexingState": "INDEXING_STATE_UNSPECIFIED",
           "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:47.559Z"
+          "inspected_at": "2026-12-28T11:22:32.745Z"
         },
         {
           "url": "https://weddingplannerfree.com/printable-wedding-checklist",
@@ -773,7 +773,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/printable-wedding-checklist",
           "userCanonical": "https://weddingplannerfree.com/printable-wedding-checklist",
-          "inspected_at": "2026-12-27T11:23:31.950Z"
+          "inspected_at": "2026-12-28T11:23:15.992Z"
         },
         {
           "url": "https://weddingplannerfree.com/privacy",
@@ -785,19 +785,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/privacy",
           "userCanonical": "https://weddingplannerfree.com/privacy",
-          "inspected_at": "2026-12-27T11:23:31.922Z"
+          "inspected_at": "2026-12-28T11:23:15.871Z"
         },
         {
           "url": "https://weddingplannerfree.com/products/checklist-pdf",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-25T02:31:43Z",
+          "lastCrawlTime": "2026-12-27T22:38:27Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/products/checklist-pdf",
           "userCanonical": "https://weddingplannerfree.com/products/checklist-pdf",
-          "inspected_at": "2026-12-27T11:23:25.582Z"
+          "inspected_at": "2026-12-28T11:23:09.778Z"
         },
         {
           "url": "https://weddingplannerfree.com/products/closeout-kit",
@@ -809,7 +809,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/products/closeout-kit",
           "userCanonical": "https://weddingplannerfree.com/products/closeout-kit",
-          "inspected_at": "2026-12-27T11:22:53.926Z"
+          "inspected_at": "2026-12-28T11:22:39.035Z"
         },
         {
           "url": "https://weddingplannerfree.com/products/contract-red-flag-pack",
@@ -821,7 +821,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/products/contract-red-flag-pack",
           "userCanonical": "https://weddingplannerfree.com/products/contract-red-flag-pack",
-          "inspected_at": "2026-12-27T11:23:00.256Z"
+          "inspected_at": "2026-12-28T11:22:45.135Z"
         },
         {
           "url": "https://weddingplannerfree.com/products/day-of-handoff-pack",
@@ -833,7 +833,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/products/day-of-handoff-pack",
           "userCanonical": "https://weddingplannerfree.com/products/day-of-handoff-pack",
-          "inspected_at": "2026-12-27T11:22:53.922Z"
+          "inspected_at": "2026-12-28T11:22:39.009Z"
         },
         {
           "url": "https://weddingplannerfree.com/products/operations-suite",
@@ -845,7 +845,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/products/operations-suite",
           "userCanonical": "https://weddingplannerfree.com/products/operations-suite",
-          "inspected_at": "2026-12-27T11:23:38.266Z"
+          "inspected_at": "2026-12-28T11:23:22.007Z"
         },
         {
           "url": "https://weddingplannerfree.com/readiness-score",
@@ -857,7 +857,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/readiness-score",
           "userCanonical": "https://weddingplannerfree.com/readiness-score",
-          "inspected_at": "2026-12-27T11:23:25.670Z"
+          "inspected_at": "2026-12-28T11:23:10.049Z"
         },
         {
           "url": "https://weddingplannerfree.com/refund-policy",
@@ -869,19 +869,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/refund-policy",
           "userCanonical": "https://weddingplannerfree.com/refund-policy",
-          "inspected_at": "2026-12-27T11:23:32.043Z"
+          "inspected_at": "2026-12-28T11:23:16.248Z"
         },
         {
           "url": "https://weddingplannerfree.com/shop",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-25T10:08:27Z",
+          "lastCrawlTime": "2026-12-27T16:48:28Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/shop",
           "userCanonical": "https://weddingplannerfree.com/shop",
-          "inspected_at": "2026-12-27T11:23:31.962Z"
+          "inspected_at": "2026-12-28T11:23:16.040Z"
         },
         {
           "url": "https://weddingplannerfree.com/terms",
@@ -893,7 +893,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/terms",
           "userCanonical": "https://weddingplannerfree.com/terms",
-          "inspected_at": "2026-12-27T11:23:31.923Z"
+          "inspected_at": "2026-12-28T11:23:15.940Z"
         },
         {
           "url": "https://weddingplannerfree.com/the-knot-alternative",
@@ -905,7 +905,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/the-knot-alternative",
           "userCanonical": "https://weddingplannerfree.com/the-knot-alternative",
-          "inspected_at": "2026-12-27T11:22:47.531Z"
+          "inspected_at": "2026-12-28T11:22:32.747Z"
         },
         {
           "url": "https://weddingplannerfree.com/the-knot-promo-code",
@@ -917,7 +917,7 @@
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:53.848Z"
+          "inspected_at": "2026-12-28T11:22:39.007Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-alcohol-calculator",
@@ -929,7 +929,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-alcohol-calculator",
           "userCanonical": "https://weddingplannerfree.com/wedding-alcohol-calculator",
-          "inspected_at": "2026-12-27T11:23:00.261Z"
+          "inspected_at": "2026-12-28T11:22:45.204Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-budget-tradeoffs",
@@ -941,7 +941,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-budget-tradeoffs",
           "userCanonical": "https://weddingplannerfree.com/wedding-budget-tradeoffs",
-          "inspected_at": "2026-12-27T11:23:38.308Z"
+          "inspected_at": "2026-12-28T11:23:22.172Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-checklist",
@@ -953,7 +953,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-checklist",
           "userCanonical": "https://weddingplannerfree.com/wedding-checklist",
-          "inspected_at": "2026-12-27T11:23:38.278Z"
+          "inspected_at": "2026-12-28T11:23:22.055Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-checklist-pdf",
@@ -965,7 +965,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-checklist-pdf",
           "userCanonical": "https://weddingplannerfree.com/wedding-checklist-pdf",
-          "inspected_at": "2026-12-27T11:23:38.288Z"
+          "inspected_at": "2026-12-28T11:23:22.210Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-contract-checklist",
@@ -977,7 +977,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-contract-checklist",
           "userCanonical": "https://weddingplannerfree.com/wedding-contract-checklist",
-          "inspected_at": "2026-12-27T11:23:06.480Z"
+          "inspected_at": "2026-12-28T11:22:51.260Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-cost-per-guest",
@@ -989,31 +989,31 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-cost-per-guest",
           "userCanonical": "https://weddingplannerfree.com/wedding-cost-per-guest",
-          "inspected_at": "2026-12-27T11:23:38.347Z"
+          "inspected_at": "2026-12-28T11:23:22.198Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-guest-list-template",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-26T02:23:28Z",
+          "lastCrawlTime": "2026-12-28T07:23:29Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-guest-list-template",
           "userCanonical": "https://weddingplannerfree.com/wedding-guest-list-template",
-          "inspected_at": "2026-12-27T11:23:38.277Z"
+          "inspected_at": "2026-12-28T11:23:22.105Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-mc-script",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-19T00:56:51Z",
+          "lastCrawlTime": "2026-12-27T14:18:27Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-mc-script",
           "userCanonical": "https://weddingplannerfree.com/wedding-mc-script",
-          "inspected_at": "2026-12-27T11:23:00.333Z"
+          "inspected_at": "2026-12-28T11:22:45.414Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-planner-cost",
@@ -1025,7 +1025,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-planner-cost",
           "userCanonical": "https://weddingplannerfree.com/wedding-planner-cost",
-          "inspected_at": "2026-12-27T11:23:38.454Z"
+          "inspected_at": "2026-12-28T11:23:22.569Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-planning-checklist",
@@ -1037,19 +1037,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingchecklistpdf.com/wedding-planning-checklist",
           "userCanonical": "https://weddingplannerfree.com/wedding-planning-checklist",
-          "inspected_at": "2026-12-27T11:23:32.127Z"
+          "inspected_at": "2026-12-28T11:23:16.443Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-planning-reality-check",
           "verdict": "PASS",
           "coverageState": "Submitted and indexed",
-          "lastCrawlTime": "2026-12-22T05:53:27Z",
+          "lastCrawlTime": "2026-12-27T11:48:27Z",
           "indexingState": "INDEXING_ALLOWED",
           "robotsTxtState": "ALLOWED",
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-planning-reality-check",
           "userCanonical": "https://weddingplannerfree.com/wedding-planning-reality-check",
-          "inspected_at": "2026-12-27T11:23:32.004Z"
+          "inspected_at": "2026-12-28T11:23:16.082Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-to-do-list",
@@ -1061,7 +1061,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-to-do-list",
           "userCanonical": "https://weddingplannerfree.com/wedding-to-do-list",
-          "inspected_at": "2026-12-27T11:23:44.609Z"
+          "inspected_at": "2026-12-28T11:23:28.375Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
@@ -1073,7 +1073,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
           "userCanonical": "https://weddingplannerfree.com/wedding-vendor-tipping-guide",
-          "inspected_at": "2026-12-27T11:23:00.362Z"
+          "inspected_at": "2026-12-28T11:22:45.618Z"
         },
         {
           "url": "https://weddingplannerfree.com/wedding-without-a-coordinator",
@@ -1085,7 +1085,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/wedding-without-a-coordinator",
           "userCanonical": "https://weddingplannerfree.com/wedding-without-a-coordinator",
-          "inspected_at": "2026-12-27T11:23:38.371Z"
+          "inspected_at": "2026-12-28T11:23:22.447Z"
         },
         {
           "url": "https://weddingplannerfree.com/weddingwire-promo-code",
@@ -1097,7 +1097,7 @@
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:47.516Z"
+          "inspected_at": "2026-12-28T11:22:33.249Z"
         },
         {
           "url": "https://weddingplannerfree.com/who-pays-for-what-wedding",
@@ -1109,19 +1109,19 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/who-pays-for-what-wedding",
           "userCanonical": "https://weddingplannerfree.com/who-pays-for-what-wedding",
-          "inspected_at": "2026-12-27T11:23:44.614Z"
+          "inspected_at": "2026-12-28T11:23:28.247Z"
         },
         {
           "url": "https://weddingplannerfree.com/zola-promo-code",
           "verdict": "NEUTRAL",
-          "coverageState": "URL is unknown to Google",
+          "coverageState": "Discovered - currently not indexed",
           "lastCrawlTime": null,
           "indexingState": "INDEXING_STATE_UNSPECIFIED",
           "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
           "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED",
           "googleCanonical": null,
           "userCanonical": null,
-          "inspected_at": "2026-12-27T11:22:53.895Z"
+          "inspected_at": "2026-12-28T11:22:39.113Z"
         },
         {
           "url": "https://weddingplannerfree.com/zola-vs-the-knot",
@@ -1133,7 +1133,7 @@
           "pageFetchState": "SUCCESSFUL",
           "googleCanonical": "https://weddingplannerfree.com/zola-vs-the-knot",
           "userCanonical": "https://weddingplannerfree.com/zola-vs-the-knot",
-          "inspected_at": "2026-12-27T11:23:44.629Z"
+          "inspected_at": "2026-12-28T11:23:28.314Z"
         }
       ]
     }
