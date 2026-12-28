@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "weddingplannerfree.com",
-  "week": "2026-W52",
-  "generated_at": "2026-12-21T21:00:31.677Z",
+  "week": "2026-W53",
+  "generated_at": "2026-12-28T22:19:35.862Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -19,53 +19,53 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 40,
-      "ok": 40,
+      "calls": 77,
+      "ok": 77,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 40,
-      "ok": 40,
-      "failed": 0,
+      "calls": 3,
+      "ok": 0,
+      "failed": 3,
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 15,
-      "ok": 15,
+      "calls": 5,
+      "ok": 5,
       "failed": 0,
       "cost_usd": 0
     }
   },
   "sources": {
-    "search_console": "ok: 295 rows",
-    "comparison_pull": "ok: 2 row(s)",
+    "search_console": "ok: 438 rows",
+    "comparison_pull": "ok: 4 row(s)",
     "bing_webmaster": "ok: 0 rows",
     "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 120 of 150 (free model)",
-    "top10": "ok: 15 top-10 read(s) via brave"
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 115 of 150 (free model)",
+    "top10": "ok: 5 top-10 read(s) via brave"
   },
   "seeds": {
     "planned": 178,
-    "asked": 40,
+    "asked": 77,
     "topics": 16,
     "topics_asked": 16,
     "priority_topics": 7,
-    "priority_targets": 99
+    "priority_targets": 98
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 178 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (77 of 178 planned questions asked)"
   ],
-  "competition": "ok: 15 top-10 read(s) via brave",
+  "competition": "ok: 5 top-10 read(s) via brave",
   "comparison": {
-    "pulled": "ok: 2 row(s)",
+    "pulled": "ok: 4 row(s)",
     "candidates": 2,
     "confirmed": 2,
     "queued": [
       "zola versus the knot",
-      "zola vs the knot"
+      "knot vs zola"
     ]
   },
   "lanes": {
@@ -73,23 +73,23 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 65,
-    "striking": 55,
+    "can_be_one": 68,
+    "striking": 47,
     "weights": {
       "neighbour": 35,
-      "unanswered": 24.3,
-      "weak_top10": 29.2,
+      "unanswered": 21.9,
+      "weak_top10": 26.3,
       "demand": 10
     }
   },
   "counts": {
-    "candidates": 423,
-    "targets": 120,
+    "candidates": 333,
+    "targets": 115,
     "strengthen_candidates": 0,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 15,
-    "queued": 7
+    "configured": 20,
+    "queued": 11
   }
 }

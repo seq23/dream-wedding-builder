@@ -1,17 +1,17 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "weddingplannerfree.com",
-  "week": "2026-W52",
-  "generated_at": "2026-12-21T21:00:31.677Z",
+  "week": "2026-W53",
+  "generated_at": "2026-12-28T22:19:35.862Z",
   "sources": {
-    "search_console": "ok: 295 rows",
-    "comparison_pull": "ok: 2 row(s)",
+    "search_console": "ok: 438 rows",
+    "comparison_pull": "ok: 4 row(s)",
     "bing_webmaster": "ok: 0 rows",
     "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 120 of 150 (free model)",
-    "top10": "ok: 15 top-10 read(s) via brave"
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 115 of 150 (free model)",
+    "top10": "ok: 5 top-10 read(s) via brave"
   },
   "targets": [
     {
@@ -41,27 +41,30 @@
       "comparison": true
     },
     {
-      "query": "zola vs the knot",
-      "variants": [],
+      "query": "knot vs zola",
+      "variants": [
+        "the knot vs zola",
+        "zola vs the knot"
+      ],
       "signals": {
-        "words": 4,
+        "words": 3,
         "question": false,
         "comparison_only": true,
         "comparison_pull": true,
-        "comparison_position": 65.8,
-        "comparison_impressions": 24,
+        "comparison_position": 70.2,
+        "comparison_impressions": 45,
         "comparison_page": "https://weddingplannerfree.com/zola-vs-the-knot",
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 10,
+        "striking": 0,
         "can_be_one": 0
       },
-      "score": 10,
+      "score": 0,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "comparison search: Search Console shows people choosing between options here (position 65.8, 24 impressions); built after AI answer misses, before other searches",
+        "comparison search: Search Console shows people choosing between options here (position 70.2, 45 impressions); built after AI answer misses, before other searches",
         "autocomplete demand (google/bing)"
       ],
       "comparison": true
@@ -84,7 +87,21 @@
           "parts_best_position": 3,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 1,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 5
+          },
+          "reasons": [
+            "top 10: 1 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
+          ]
+        }
       },
       "priority": "wedding planning checklist",
       "seed": {
@@ -97,54 +114,54 @@
       },
       "scores": {
         "striking": 10,
-        "can_be_one": 41.8
+        "can_be_one": 43.3
       },
-      "score": 41.8,
+      "score": 43.3,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 5-word question, and the site holds its parts at position 3"
+        "no site page answers this 5-word question, and the site holds its parts at position 3",
+        "weak top 10 (0.15): 1 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
       ]
     },
     {
-      "query": "how to make a wedding schedule to share with photographer and planner",
+      "query": "how to arrange wedding tables for 120 guests with divorced parents free",
       "variants": [],
       "signals": {
         "words": 12,
         "question": true,
         "seed": true,
         "unanswered": {
-          "words": 6,
-          "covered": 0.17,
-          "parts_best_position": 8,
-          "parts_rows": 2
+          "words": 8,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
         },
         "top10": "not read: outside this run's top-10 budget"
       },
-      "priority": "wedding planner cost",
       "seed": {
-        "query": "how to make a wedding schedule to share with photographer and planner",
+        "query": "how to arrange wedding tables for 120 guests with divorced parents free",
         "wants": [
-          "shareable",
+          "free",
           "printable",
-          "hour by hour"
+          "120 guests",
+          "divorced parents"
         ],
-        "key": "make photograph plann schedule share wedd"
+        "key": "120 arrange divorc free guest parent tabl wedd"
       },
       "scores": {
         "striking": 15,
-        "can_be_one": 24.3
+        "can_be_one": 21.9
       },
-      "score": 24.3,
+      "score": 21.9,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 6-word question, and the site holds its parts at position 8"
+        "no site page answers this 8-word question, and the site holds its parts at position 7"
       ]
     },
     {
@@ -174,14 +191,131 @@
       },
       "scores": {
         "striking": 10,
-        "can_be_one": 24.3
+        "can_be_one": 21.9
       },
-      "score": 24.3,
+      "score": 21.9,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
         "no site page answers this 10-word question, and the site holds its parts at position 8"
+      ]
+    },
+    {
+      "query": "free month by month wedding checklist by wedding date no sign up",
+      "variants": [],
+      "signals": {
+        "words": 12,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 10,
+          "covered": 0.2,
+          "parts_best_position": 3,
+          "parts_rows": 4
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "seed": {
+        "query": "free month by month wedding checklist by wedding date no sign up",
+        "wants": [
+          "free",
+          "no account",
+          "enter wedding date",
+          "monthly tasks"
+        ],
+        "key": "checklist date free month month no sign up wedd wedd"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 21.9
+      },
+      "score": 21.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "no site page answers this 10-word question, and the site holds its parts at position 3"
+      ]
+    },
+    {
+      "query": "4 month wedding checklist printable for a short engagement",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 7,
+          "covered": 0.14,
+          "parts_best_position": 3,
+          "parts_rows": 1
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "seed": {
+        "query": "4 month wedding checklist printable for a short engagement",
+        "wants": [
+          "printable",
+          "4 month timeline",
+          "tasks to skip",
+          "tasks to combine"
+        ],
+        "key": "4 checklist engagement month printable short wedd"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 21.9
+      },
+      "score": 21.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "no site page answers this 7-word question, and the site holds its parts at position 3"
+      ]
+    },
+    {
+      "query": "backyard wedding day of checklist and schedule without a coordinator",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 7,
+          "covered": 0.43,
+          "parts_best_position": 3,
+          "parts_rows": 1
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "seed": {
+        "query": "backyard wedding day of checklist and schedule without a coordinator",
+        "wants": [
+          "day-of checklist",
+          "hour by hour schedule",
+          "no coordinator",
+          "shareable with a friend"
+        ],
+        "key": "backyard checklist coordinator day schedule wedd without"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 21.9
+      },
+      "score": 21.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
+        "no site page answers this 7-word question, and the site holds its parts at position 3"
       ]
     },
     {
@@ -301,280 +435,43 @@
       ]
     },
     {
-      "query": "wedding venue checklist template",
+      "query": "wedding vendor payment spreadsheet with deposits and final due dates",
       "variants": [],
       "signals": {
-        "words": 4,
+        "words": 10,
         "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.75,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.31,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 2 thin or old, 1 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 69.6
-      },
-      "score": 69.6,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.31): 1 directories, 0 forums, 0 off-target national, 2 thin or old, 1 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "printable wedding planning checklist",
-      "variants": [
-        "wedding planning checklist printable",
-        "printable wedding checklist planner",
-        "printable wedding planner checklist"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 18,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
+        "seed": true,
         "top10": "not read: outside this run's top-10 budget"
       },
-      "priority": "wedding planner cost",
+      "seed": {
+        "query": "wedding vendor payment spreadsheet with deposits and final due dates",
+        "wants": [
+          "spreadsheet",
+          "deposit tracking",
+          "due dates",
+          "payment reminders"
+        ],
+        "key": "dat deposit due final payment spreadsheet vendor wedd"
+      },
       "scores": {
-        "striking": 65.8,
-        "can_be_one": 27.5
-      },
-      "score": 65.8,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "already ranks 18 in Search Console (1 impressions)",
-        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "wedding venue checklist pdf",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.75,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 67.3
-      },
-      "score": 67.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.23): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding venue checklist free",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.75,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 2,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 2 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 67.3
-      },
-      "score": 67.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.23): 2 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "the wedding planner free",
-      "variants": [
-        "free simple wedding planner",
-        "wedding planner for free",
-        "wedding planner guide free",
-        "best free wedding planner guide"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/shop",
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 64,
+        "striking": 10,
         "can_be_one": 0
       },
-      "score": 64,
+      "score": 10,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "already ranks 8 in Search Console (1 impressions)"
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "wedding venue tour checklist",
+      "query": "printable wedding checklist by month",
       "variants": [],
       "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.75,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 6
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 6 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 67.3
-      },
-      "score": 67.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.23): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 6 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "printable wedding checklist pdf",
-      "variants": [],
-      "signals": {
-        "words": 4,
+        "words": 5,
         "question": false,
         "google_suggest": true,
-        "bing_suggest": true,
         "neighbour": {
           "sim": 0.5,
           "of": "wedding venue checklist",
@@ -595,101 +492,77 @@
             "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 3,
-            "exact_answer": 0
+            "exact_answer": 1
           },
           "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question"
+            "top 10: 1 directories, 0 forums, 0 off-target national, 3 thin or old, 1 answer the exact question"
           ]
         }
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 40,
-        "can_be_one": 65.2
+        "striking": 25,
+        "can_be_one": 61.5
       },
-      "score": 65.2,
+      "score": 61.5,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.46): 1 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question",
+        "weak top 10 (0.46): 1 directories, 0 forums, 0 off-target national, 3 thin or old, 1 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "wedding venue checklist printable",
-      "variants": [],
+      "query": "the wedding planner free",
+      "variants": [
+        "free wedding planner"
+      ],
       "signals": {
         "words": 4,
         "question": false,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/shop",
         "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.75,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 5
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 5 answer the exact question"
-          ]
-        }
+        "top10": "not read: outside this run's top-10 budget"
       },
-      "priority": "wedding planning checklist",
+      "priority": "wedding planner cost",
       "scores": {
-        "striking": 40,
-        "can_be_one": 64.9
+        "striking": 69,
+        "can_be_one": 0
       },
-      "score": 64.9,
+      "score": 69,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.15): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 5 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "already ranks 8 in Search Console (1 impressions)"
       ]
     },
     {
-      "query": "wedding venue checklist excel",
+      "query": "wedding venue checklist template pdf",
       "variants": [],
       "signals": {
-        "words": 4,
+        "words": 5,
         "question": false,
         "google_suggest": true,
         "neighbour": {
-          "sim": 0.75,
+          "sim": 0.6,
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
         "unanswered": {
-          "words": 4,
-          "covered": 0.25,
+          "words": 5,
+          "covered": 0.4,
           "parts_best_position": 3,
           "parts_rows": 1
         },
         "top10": {
           "provider": "brave",
-          "weakness": 0.15,
+          "weakness": 0.23,
           "counts": {
             "results": 10,
             "directories": 1,
@@ -706,16 +579,116 @@
       "priority": "wedding planning checklist",
       "scores": {
         "striking": 25,
-        "can_be_one": 64.9
+        "can_be_one": 58.9
       },
-      "score": 64.9,
+      "score": 58.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "no site page answers this 5-word question, and the site holds its parts at position 3",
+        "weak top 10 (0.23): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "printable wedding checklist australia",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 3,
+          "parts_rows": 1
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.23,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 3,
+            "exact_answer": 2
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 2 answer the exact question"
+          ]
+        }
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 55.4
+      },
+      "score": 55.4,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.15): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
+        "weak top 10 (0.23): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 2 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "printable wedding checklist uk",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 3,
+          "parts_rows": 1
+        },
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.15,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 3,
+            "exact_answer": 3
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 3 answer the exact question"
+          ]
+        }
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 53.3
+      },
+      "score": 53.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 3",
+        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 3 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -744,1304 +717,30 @@
       ]
     },
     {
-      "query": "wedding planning checklist excel",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.38,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 3,
-            "exact_answer": 3
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 3 thin or old, 3 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 62.9
-      },
-      "score": 62.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.38): 1 directories, 0 forums, 0 off-target national, 3 thin or old, 3 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding venue checklist template pdf",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.6,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 62
-      },
-      "score": 62,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.23): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding venue checklist free printable",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.6,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 2,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 2 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 62
-      },
-      "score": 62,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.23): 2 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist pdf",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.31,
-          "counts": {
-            "results": 10,
-            "directories": 2,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 2 directories, 0 forums, 0 off-target national, 2 thin or old, 2 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 60.9
-      },
-      "score": 60.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.31): 2 directories, 0 forums, 0 off-target national, 2 thin or old, 2 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "micro wedding planning checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.31,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 2 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 60.9
-      },
-      "score": 60.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.31): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 2 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding venue questions checklist printable",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "bing_suggest": true,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.6,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 2,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 2 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 59.7
-      },
-      "score": 59.7,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.15): 2 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "destination wedding checklist printable",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 2,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 2 thin or old, 1 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 56.2
-      },
-      "score": 56.2,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 2 thin or old, 1 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "destination wedding checklist pdf",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "day of wedding planner cost",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/wedding-planner-cost",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 50.4,
-        "can_be_one": 0
-      },
-      "score": 50.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "destination wedding checklist packing",
-      "variants": [
-        "destination wedding packing checklist"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding coordinator checklist printable",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding coordinator checklist template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding coordinator checklist free",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "is getting a wedding planner worth it",
-      "variants": [
-        "is it worth getting a wedding planner"
-      ],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "wedding coordinator checklist on the day",
-      "variants": [
-        "wedding day coordinator checklist",
-        "day of wedding coordinator checklist"
-      ],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "day of coordinator alternative",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding reception checklist pdf",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much is a wedding planner cost",
-      "variants": [
-        "how much does a wedding planner cost",
-        "how much does it cost for a wedding planner",
-        "how much wedding planner cost",
-        "how much to wedding planners cost",
-        "how much does wedding planner cost",
-        "how much should wedding planner cost"
-      ],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "bing_suggest": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "wedding reception checklist printable",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding reception checklist free",
-      "variants": [
-        "free wedding reception checklist"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "do i need a wedding planner",
-      "variants": [
-        "do i really need a wedding planner",
-        "do you need a wedding planner",
-        "do you really need a wedding planner",
-        "what do you need to be a wedding planner",
-        "what do i need to be a wedding planner"
-      ],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist book",
+      "query": "wedding venue checklist template",
       "variants": [],
       "signals": {
         "words": 4,
         "question": false,
         "google_suggest": true,
         "neighbour": {
-          "sim": 0.5,
+          "sim": 0.75,
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist uk",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to plan a wedding without a planner",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist advised",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding checklist excel spreadsheet",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much does a wedding planner cost on average",
-      "variants": [
-        "how much does an average wedding planner cost"
-      ],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "wedding checklist uk pdf",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "printable wedding checklist by month",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
         },
         "top10": "not read: outside this run's top-10 budget"
       },
       "priority": "wedding planning checklist",
       "scores": {
         "striking": 25,
-        "can_be_one": 51.8
+        "can_be_one": 36.3
       },
-      "score": 51.8,
+      "score": 36.3,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much does a wedding planner cost uk",
-      "variants": [
-        "how much does wedding planner cost uk"
-      ],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "destination wedding checklist template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding reception checklist template",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding reception planning checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding reception decor checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "planning a wedding ceremony checklist",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding event planning checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 51.8
-      },
-      "score": 51.8,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2054,7 +753,6 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "bing_suggest": true,
         "neighbour": {
           "sim": 0.75,
           "of": "wedding venue checklist",
@@ -2064,7 +762,7 @@
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 40,
+        "striking": 25,
         "can_be_one": 36.3
       },
       "score": 36.3,
@@ -2077,12 +775,12 @@
       ]
     },
     {
-      "query": "wedding venue booking checklist",
+      "query": "wedding venue checklist excel",
       "variants": [],
       "signals": {
         "words": 4,
         "question": false,
-        "bing_suggest": true,
+        "google_suggest": true,
         "neighbour": {
           "sim": 0.75,
           "of": "wedding venue checklist",
@@ -2092,10 +790,275 @@
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 20,
+        "striking": 25,
         "can_be_one": 36.3
       },
       "score": 36.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding venue checklist printable",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.75,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 36.3
+      },
+      "score": 36.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "the wedding planner free online",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 54,
+        "can_be_one": 31.9
+      },
+      "score": 54,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "already ranks 8 in Search Console (1 impressions)",
+        "can-be-#1 score 31.9 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "wedding venue checklist pdf",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.75,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 36.3
+      },
+      "score": 36.3,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to prepare a wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what you need for a wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "do i need a wedding planner",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"do i need a wedding planner\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "free wedding checklist",
+      "variants": [
+        "wedding checklist free"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "gsc_position": 28,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 22.6,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "printable wedding planning checklist",
+      "variants": [
+        "wedding planning checklist printable"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 18,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 50.8,
+        "can_be_one": 27.5
+      },
+      "score": 50.8,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "already ranks 18 in Search Console (1 impressions)",
+        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "wedding reception checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding checklist timeline",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
@@ -2116,674 +1079,52 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 2
+          "parts_best_position": 7,
+          "parts_rows": 3
         },
         "top10": "not read: outside this run's top-10 budget"
       },
       "priority": "wedding planner cost",
       "scores": {
         "striking": 41.3,
-        "can_be_one": 34.3
+        "can_be_one": 31.9
       },
-      "score": 34.3,
+      "score": 41.3,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
+        "already ranks 15 in Search Console (1 impressions)",
+        "can-be-#1 score 31.9 too (taken by the striking lane's turn)"
       ]
     },
     {
-      "query": "wedding planner cost per hour",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "printable wedding checklist free pdf",
+      "query": "wedding checklist printable",
       "variants": [
-        "free printable wedding checklist pdf"
+        "printable wedding checklist"
       ],
       "signals": {
-        "words": 5,
+        "words": 3,
         "question": false,
         "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 2
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
         },
         "top10": "not read: outside this run's top-10 budget"
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
+        "striking": 15,
+        "can_be_one": 33.5
       },
-      "score": 34.3,
+      "score": 33.5,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planner prices near me",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planner prices packages",
-      "variants": [
-        "wedding planner packages and prices"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planner cost average",
-      "variants": [
-        "average cost of a wedding planner",
-        "average cost of wedding planner",
-        "average wedding planner cost"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "average cost of wedding planner uk",
-      "variants": [
-        "average cost of wedding planner in uk"
-      ],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "day of wedding coordinator checklist pdf",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "day of coordinator alternative",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "diy wedding planning checklist",
-      "variants": [
-        "diy checklist for wedding planning"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 27.5
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "day of wedding coordinator checklist template",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "day of coordinator alternative",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding reception checklist printable free",
-      "variants": [
-        "wedding reception checklist free printable"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "diy wedding planning book",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "free wedding planning checklist excel",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "free wedding planning checklist template",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist and timeline",
-      "variants": [
-        "wedding planning timeline checklist"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 27.5
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "do i need a wedding planner for a small wedding",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 8,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planning for dummies pdf",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 29,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/shop",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 15.8,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist free",
-      "variants": [
-        "free wedding planning checklist"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 27.5
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "diy wedding planning checklist pdf",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "diy wedding planning binder printables",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist free printable",
-      "variants": [
-        "free wedding planning checklist printable"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 0
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "diy wedding planning checklist free",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "affordable wedding planning options in diy",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2794,7 +1135,6 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "bing_suggest": true,
         "neighbour": {
           "sim": 0.67,
           "of": "wedding venue checklist",
@@ -2804,73 +1144,74 @@
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 40,
+        "striking": 25,
         "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "dream wedding planner online",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 17,
+        "gsc_impressions": 2,
+        "gsc_page": "https://weddingplannerfree.com/app",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 40,
+        "can_be_one": 31.9
       },
       "score": 40,
       "kind": "new",
       "lane": "striking",
       "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "already ranks 17 in Search Console (2 impressions)",
+        "can-be-#1 score 31.9 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "wedding checklist template",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 33.5 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "most affordable wedding planning options diy",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 6,
-          "covered": 0.33,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 6-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planner print off",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2881,7 +1222,6 @@
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "bing_suggest": true,
         "neighbour": {
           "sim": 0.67,
           "of": "wedding venue checklist",
@@ -2891,67 +1231,7 @@
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 40,
-        "can_be_one": 33.5
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 33.5 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "backyard wedding planning checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 40,
-        "can_be_one": 27.5
-      },
-      "score": 40,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "wedding reception checklist",
-      "variants": [
-        "wedding and reception checklist"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 30,
+        "striking": 25,
         "can_be_one": 33.5
       },
       "score": 33.5,
@@ -2961,124 +1241,6 @@
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding checklist timeline",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding checklist printable",
-      "variants": [
-        "printable wedding checklist",
-        "printable wedding guide checklist"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding checklist template",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planner cost",
-      "variants": [
-        "cost of a wedding planner",
-        "how do wedding planners cost",
-        "wedding planner costs",
-        "cost of wedding planner"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -3104,6 +1266,34 @@
       ]
     },
     {
+      "query": "destination wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
       "query": "is a wedding coordinator worth it",
       "variants": [],
       "signals": {
@@ -3123,6 +1313,62 @@
       "reasons": [
         "priority topic \"is a wedding planner worth it\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "beach wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding coordinator checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -3148,6 +1394,62 @@
       ]
     },
     {
+      "query": "day of wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "major wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
       "query": "is hiring a wedding planner worth it",
       "variants": [],
       "signals": {
@@ -3167,6 +1469,223 @@
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "sample of wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "do i need a wedding planner for a small wedding",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 4
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "is getting a wedding planner worth it",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost on average",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost in chicago",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "is a wedding planner book worth it",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost in california",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost nyc",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -3192,6 +1711,148 @@
       ]
     },
     {
+      "query": "how much does a wedding planner cost in italy",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost for a small wedding",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 6,
+          "covered": 0.33,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 6-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "do i need a wedding planner",
+      "variants": [
+        "do i really need a wedding planner"
+      ],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost uk",
+      "variants": [
+        "how much does wedding planner cost uk"
+      ],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much does wedding planner cost in singapore",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
       "query": "do i need a wedding planner or coordinator",
       "variants": [],
       "signals": {
@@ -3211,6 +1872,64 @@
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how much does wedding planner cost in nigeria",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to make wedding planning less stressful",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -3236,6 +1955,146 @@
       ]
     },
     {
+      "query": "how to make wedding planning fun",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to make wedding planning joyous",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "do i need a wedding planner quiz",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to make wedding planning easier",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to make wedding planning easy",
+      "variants": [
+        "how to make wedding planner"
+      ],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.33,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
       "query": "do i need a wedding coordinator",
       "variants": [],
       "signals": {
@@ -3255,6 +2114,64 @@
       "reasons": [
         "priority topic \"do i need a wedding planner\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to make wedding planning more fun",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how does wedding planner pricing work",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -3280,115 +2197,68 @@
       ]
     },
     {
-      "query": "diy wedding planning",
-      "variants": [
-        "diy wedding planning guide",
-        "wedding planning diy"
-      ],
+      "query": "how much does it cost to hire a wedding planner",
+      "variants": [],
       "signals": {
-        "words": 3,
-        "question": false,
+        "words": 10,
+        "question": true,
         "google_suggest": true,
-        "bing_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
         "top10": "not read: outside this run's top-10 budget"
       },
       "priority": "wedding planner cost",
       "scores": {
         "striking": 30,
-        "can_be_one": 0
+        "can_be_one": 31.9
       },
-      "score": 30,
+      "score": 31.9,
       "kind": "new",
-      "lane": "striking",
+      "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "micro wedding planning",
-      "variants": [
-        "micro wedding planning guide",
-        "micro wedding planning tips",
-        "micro wedding planner"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "backyard wedding planning",
-      "variants": [
-        "backyard wedding planning guide",
-        "backyard wedding planner tips",
-        "backyard wedding planner ideas"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "wedding planner prices",
-      "variants": [
-        "wedding planning prices"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how much does a wedding planner cost in chicago",
+      "query": "what does a wedding planner cost in south africa",
       "variants": [],
       "signals": {
         "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to plan a wedding without a planner",
+      "variants": [],
+      "signals": {
+        "words": 8,
         "question": true,
         "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
@@ -3407,56 +2277,76 @@
       ]
     },
     {
-      "query": "how much does a wedding planner cost in california",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how much does a wedding planner cost in italy",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how much does a wedding planner cost for a small wedding",
+      "query": "what is the average cost of a wedding planner in italy",
       "variants": [],
       "signals": {
         "words": 11,
         "question": true,
         "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what is the average cost of a wedding planner in michigan",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost",
+      "variants": [
+        "how much to wedding planners cost",
+        "how much does wedding planner cost",
+        "how much should wedding planner cost",
+        "how much should a wedding planner cost",
+        "how much cost wedding planner"
+      ],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "priority": "wedding planner cost",
@@ -3469,6 +2359,720 @@
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is the average cost of a wedding planner in ontario",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what is the average cost of a wedding planner in colorado",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much wedding coordinator cost",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is the average cost of hiring a wedding planner",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what is the best free wedding planning website",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to plan your own wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 27.5
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)",
+        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "wedding planner cost per hour",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding planner cost average",
+      "variants": [
+        "average cost of wedding planner",
+        "what is the average wedding planner cost",
+        "what is average cost of wedding planner"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to diy wedding seating chart",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "diy wedding planning",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"diy wedding planning\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "wedding planning for dummies pdf",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 29,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/shop",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 15.8,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding planning checklist free printable",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 3,
+          "parts_rows": 4
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 3",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to find day of wedding coordinator",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "printable wedding checklist free pdf",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 3,
+          "parts_rows": 4
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 3",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to hire a day of wedding coordinator",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how much to tip day of wedding coordinator",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "micro wedding planning list",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much to pay day of wedding coordinator",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "micro wedding planning spreadsheet",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "backyard wedding planning checklist printable",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 3,
+          "parts_rows": 4
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 3",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what does wedding planner cost include",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is a wedding planner fee",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is the average wedding coordinator cost",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is the wedding planning timeline",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is a typical wedding planning timeline",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is a day of wedding coordinator responsible for",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what do day of wedding coordinators charge",
+      "variants": [
+        "what does a day of wedding coordinator charge"
+      ],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is a day of wedding planner",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to ask day of wedding coordinator",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "priority": "day of coordinator alternative",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
       ]
     },
@@ -3495,28 +3099,6 @@
       ]
     },
     {
-      "query": "how to organize a wedding rehearsal",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
       "query": "how long does a rehearsal for a wedding take",
       "variants": [],
       "signals": {
@@ -3535,14 +3117,14 @@
       },
       "scores": {
         "striking": 55.4,
-        "can_be_one": 34.3
+        "can_be_one": 31.9
       },
       "score": 55.4,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "already ranks 10 in Search Console (1 impressions)",
-        "can-be-#1 score 34.3 too (taken by the striking lane's turn)"
+        "can-be-#1 score 31.9 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -3564,277 +3146,178 @@
       },
       "scores": {
         "striking": 54,
-        "can_be_one": 34.3
+        "can_be_one": 31.9
       },
       "score": 54,
       "kind": "new",
       "lane": "striking",
       "reasons": [
         "already ranks 8 in Search Console (1 impressions)",
-        "can-be-#1 score 34.3 too (taken by the striking lane's turn)"
+        "can-be-#1 score 31.9 too (taken by the striking lane's turn)"
       ]
     },
     {
-      "query": "married to dos",
+      "query": "wedding venue questions",
       "variants": [],
       "signals": {
         "words": 3,
         "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 5,
-        "gsc_page": "https://weddingplannerfree.com/wedding-to-do-list",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 50.3,
-        "can_be_one": 0
-      },
-      "score": 50.3,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 8 in Search Console (5 impressions)"
-      ]
-    },
-    {
-      "query": "how to plan wedding day timeline",
-      "variants": [
-        "how to plan your wedding day timeline"
-      ],
-      "signals": {
-        "words": 6,
-        "question": true,
         "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
         },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 45,
-        "can_be_one": 34.3
+        "striking": 15,
+        "can_be_one": 33.5
       },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 34.3 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "how to make wedding day timeline",
-      "variants": [
-        "how to make a wedding day timeline"
-      ],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 45,
-        "can_be_one": 34.3
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 34.3 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "how to make wedding guest list",
-      "variants": [
-        "how to make a wedding guest list"
-      ],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to decide wedding guest list",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 45,
-        "can_be_one": 0
-      },
-      "score": 45,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "hochzeitsplanung checkliste kostenlos",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 2,
-        "gsc_page": "https://weddingplannerfree.com/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 44.5,
-        "can_be_one": 0
-      },
-      "score": 44.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "the knot merger",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/zola-vs-the-knot",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40.4,
-        "can_be_one": 0
-      },
-      "score": 40.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "wedding day timeline for 4pm ceremony",
-      "variants": [
-        "wedding day timeline 4pm ceremony"
-      ],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "google_suggest": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
+      "score": 33.5,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 10",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "wedding day timeline for 5pm ceremony",
-      "variants": [
-        "wedding day timeline 5pm ceremony"
-      ],
+      "query": "wedding day timeline template free",
+      "variants": [],
       "signals": {
-        "words": 6,
+        "words": 5,
         "question": false,
         "google_suggest": true,
-        "bing_suggest": true,
         "unanswered": {
           "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 10,
-          "parts_rows": 1
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 3
         },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 40,
-        "can_be_one": 34.3
+        "striking": 25,
+        "can_be_one": 31.9
       },
-      "score": 34.3,
+      "score": 31.9,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 10",
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "wedding day timeline template",
+      "query": "wedding timeline template free",
       "variants": [],
       "signals": {
         "words": 4,
         "question": false,
         "google_suggest": true,
-        "bing_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 40,
-        "can_be_one": 0
+        "striking": 25,
+        "can_be_one": 31.9
       },
-      "score": 40,
+      "score": 31.9,
       "kind": "new",
-      "lane": "striking",
+      "lane": "can_be_one",
       "reasons": [
-        "autocomplete demand (google/bing)"
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding seating chart maker free",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding seating chart template free",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 3
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
       ]
     }
   ],
   "strengthen": [
     {
-      "query": "wedding venue checklist pdf",
-      "page": "/questions/wedding-venue-checklist",
-      "url": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
-      "score": 67.3,
+      "query": "backyard wedding day of checklist and schedule without a coordinator",
+      "page": "/guides/day-of-coordinator-checklist",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "score": 21.9,
+      "from": "distinct-gate",
+      "matched_by": "same 3 intent words plus modifiers",
+      "at": "2026-12-28"
+    },
+    {
+      "query": "4 month wedding checklist printable for a short engagement",
+      "page": "/questions/how-to-plan-a-wedding-in-3-months",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "score": 21.9,
       "from": "distinct-gate",
       "matched_by": "same wording",
-      "at": "2026-12-22"
+      "at": "2026-12-28"
+    },
+    {
+      "query": "wedding checklist with a month by month timeline",
+      "page": "/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "url": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "score": 43.3,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.67 >= 0.6)",
+      "at": "2026-12-28"
     }
   ]
 }

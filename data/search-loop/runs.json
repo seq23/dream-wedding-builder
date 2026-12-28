@@ -1,4 +1,31 @@
 {
   "last_check": "2026-12-27",
-  "history": []
+  "history": [],
+  "zero_published": {
+    "since": "2026-12-28T22:19:35.862Z",
+    "runs": 1,
+    "last_at": "2026-12-28T22:19:35.862Z",
+    "quota": 1,
+    "drop_reasons": {
+      "rivals: nothing the page says about \"…\" is a verified fact; put it in \"…\" with a source that states": 1,
+      "invented: unsourced price \"…\"": 2,
+      "a claim this site never makes: \"…\"": 1,
+      "same intent as an existing page, so no new page": 1,
+      "product check not read": 1
+    },
+    "reasons": [
+      {
+        "reason": "invented: unsourced price \"…\"",
+        "count": 2
+      },
+      {
+        "reason": "a claim this site never makes: \"…\"",
+        "count": 1
+      },
+      {
+        "reason": "product check not read",
+        "count": 1
+      }
+    ]
+  }
 }

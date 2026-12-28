@@ -13,13 +13,13 @@
       "query": "free ai wedding planner that makes a full plan",
       "status": "refused",
       "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "account app no no plann spam vendor wedd": {
       "query": "wedding planning app with no account and no vendor spam",
       "status": "refused",
       "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "app checklist free plann wedd": {
       "query": "free wedding planning app with a checklist",
@@ -31,15 +31,17 @@
     },
     "checklist month month timeline wedd": {
       "query": "wedding checklist with a month by month timeline",
-      "status": "queued",
-      "reason": "on this week's list for BUILD",
-      "at": "2026-12-21"
+      "status": "strengthen",
+      "reason": "same intent as the engine page https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline (high token overlap (0.67 >= 0.6)): strengthened there, not a second page",
+      "at": "2026-12-28",
+      "url": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
+      "route": "/questions/free-printable-wedding-planning-checklist-and-timeline"
     },
     "between both budget cost couple marriage parent set split spreadsheet": {
       "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "120 apart chart divorc free guest keep reception relativ seat tool": {
       "query": "free reception seating chart tool keep divorced relatives apart 120 guests",
@@ -53,7 +55,7 @@
       "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "include kit paid plann wedd worth": {
       "query": "what should a paid wedding planning kit include to be worth it",
@@ -67,19 +69,19 @@
       "query": "arrange seating for 100 wedding guests and print table list and place cards",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "6 book first month until wedd": {
       "query": "what to book first with 6 months until the wedding",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "30 5 arrive cater ceremony dj photograph time": {
       "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "deposit each gave much paid parent set track wedd": {
       "query": "track wedding deposits paid and how much each set of parents gave",
@@ -93,7 +95,7 @@
       "query": "free wedding cost tracker split between couple and both sets of parents",
       "status": "refused",
       "reason": "not a page-sized search (too short or long, a navigation search, or a find.exclude_words word)",
-      "at": "2026-12-21"
+      "at": "2026-12-28"
     },
     "make photograph plann schedule share wedd": {
       "query": "how to make a wedding schedule to share with photographer and planner",
@@ -102,6 +104,40 @@
       "at": "2026-12-21",
       "url": "https://weddingplannerfree.com/questions/how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner",
       "route": "/questions/how-to-make-a-wedding-schedule-to-share-with-photographer-and-planner"
+    },
+    "120 arrange divorc free guest parent tabl wedd": {
+      "query": "how to arrange wedding tables for 120 guests with divorced parents free",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: invented: unsourced price \"For more help, see How to Manage Reception Seating for 120 Guests, Free wedding checklist: what is f\" (drop the amount, or move it into \"facts\" with a dated source that stat",
+      "at": "2026-12-28"
+    },
+    "checklist date free month month no sign up wedd wedd": {
+      "query": "free month by month wedding checklist by wedding date no sign up",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: invented: unsourced price \"See Free wedding checklist: what is free, and what costs $9 for a breakdown of our offerings.\" (drop the amount, or move it into \"facts\" with a dated source that states it)",
+      "at": "2026-12-28"
+    },
+    "4 checklist engagement month printable short wedd": {
+      "query": "4 month wedding checklist printable for a short engagement",
+      "status": "strengthen",
+      "reason": "same intent as the engine page https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months (same wording): strengthened there, not a second page",
+      "at": "2026-12-28",
+      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
+      "route": "/questions/how-to-plan-a-wedding-in-3-months"
+    },
+    "backyard checklist coordinator day schedule wedd without": {
+      "query": "backyard wedding day of checklist and schedule without a coordinator",
+      "status": "answered_by",
+      "reason": "same intent as https://weddingplannerfree.com/guides/day-of-coordinator-checklist (same 3 intent words plus modifiers), a page the engine does not edit",
+      "at": "2026-12-28",
+      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
+      "route": "/guides/day-of-coordinator-checklist"
+    },
+    "dat deposit due final payment spreadsheet vendor wedd": {
+      "query": "wedding vendor payment spreadsheet with deposits and final due dates",
+      "status": "queued",
+      "reason": "not written yet: product-claim check: no free model answered (every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set (gemini_free:gemini-3.1-flash-lite:http_429, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, all::backoff 5s, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried)",
+      "at": "2026-12-28"
     }
   }
 }
