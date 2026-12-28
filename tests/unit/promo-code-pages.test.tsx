@@ -152,7 +152,10 @@ describe('promo, alternative and comparison pages', () => {
 
   it('planning.wedding’s $9 is told as the price after two projects, never as a plan price', () => {
     for (const slug of ['planning-wedding-promo-code', COMPARED_SLUG]) {
-      for (const said of text(html(slug)).match(/.{0,120}\$9(?!\.?\d).{0,80}/g) ?? []) expect(said).toMatch(/after (your second|two)/);
+      const theirs = text(html(slug)).replace(/Wedding Checklist PDF, \$9 once/g, "");
+      const nines = theirs.match(/.{0,120}\$9(?!\.?\d).{0,80}/g) ?? [];
+      expect(nines.length).toBeGreaterThan(0);
+      for (const said of nines) expect(said, said).toMatch(/after (your second|two)|once you have bought two/i);
     }
     expect(text(html('planning-wedding-promo-code'))).toContain('$29');
   });
@@ -164,10 +167,10 @@ describe('promo, alternative and comparison pages', () => {
     expect(vs).not.toContain('reuters.com');
   });
 
-  it('the Knot alternative keeps no row we lose, and its page says who should stay', () => {
+  it('the Knot alternative keeps no row we lose, and still says when a rival is the better pick', () => {
     const p = page('the-knot-alternative');
     for (const row of p.comparison.rows) expect(row.what).not.toMatch(/rsvp|website|registry|vendor|invitation|seating|guest/i);
-    expect(p.stay).toBeTruthy();
+    expect(p.pick?.some((c) => /Joy|Zola|WeddingWire/.test(c.choose))).toBe(true);
   });
 
   it.each(ALL)('%s: title, description and JSON-LD match what the page shows', (slug) => {
