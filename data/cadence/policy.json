@@ -14,6 +14,15 @@
         "/planning-wedding-promo-code",
         "/weddingwire-promo-code"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "reason": "owner lifted the weekly limit for this promo code review, under her standing ruling: \"yes - u r always allowed to adju the page limits to suit a blitz or special need or whatever\"",
+      "paths": [
+        "/is-zola-free",
+        "/wedding-planning-apps-compared",
+        "/zola-alternative"
+      ]
     }
   ],
   "_why": "13 weeks is the point where pages become markedly more likely to lose AI citations, and recency is the strongest single correlate of being cited. The ceiling is refresh capacity times that window: publish faster than the library can be maintained and the tail ages out of citability.",

@@ -1064,12 +1064,12 @@ export const plannerLandings: PlannerLanding[] = [
     host: 'weddingplannerfree.com',
     productId: 'checklist-pdf',
     title: 'Zola vs The Knot, and the merger news',
-    h1: 'Zola vs The Knot: the dated facts, and what the reported deal changes',
+    h1: 'Zola vs The Knot: the dated facts, and what the agreed sale changes',
     directoryLabel: 'Zola vs The Knot, dated facts',
-    description: 'Zola and The Knot compared on dated, linked facts: who owns what, the reported deal, seating limits, card fees, Android and data sharing. Read 21 Nov 2026.',
-    question: 'Should we plan our wedding with Zola or The Knot, now that The Knot is reported to be buying Zola?',
+    description: 'Zola and The Knot compared on dated, linked facts: who owns what, the agreed sale, seating limits, card fees, Android and data sharing. Read 21 Nov 2026.',
+    question: 'Should we plan our wedding with Zola or The Knot, now that The Knot has agreed to buy Zola?',
     directAnswer: [
-      'On 14 October 2026 Reuters reported, citing two people familiar with the deal, that The Knot Worldwide had agreed to buy Zola, subject to regulatory clearance, with Zola kept as a standalone brand. The companies declined to comment.',
+      'The Knot Worldwide’s agreement to buy Zola was announced on 14 October 2026. PYMNTS reports it is subject to closing conditions, including any necessary regulatory approvals, and that Zola is expected to stay a separate brand. The report we read does not say the sale has closed.',
       'The Knot Worldwide already owns WeddingWire and, since July 2024, the elopement service Simply Eloped. If the deal closes, Zola joins them in one company. That matters less for your checklist than for where your guest list, address book and registry live.',
       'Pick on the thing you need most: a registry and wedding website, a vendor search, or a dated plan. If what you need is a dated plan and paper you can hand to whoever runs the day, you do not need an account for it.'
     ],
@@ -1077,7 +1077,7 @@ export const plannerLandings: PlannerLanding[] = [
       caption: 'How did Zola and The Knot compare on 21 November 2026?',
       columns: ['', 'Zola', 'The Knot'],
       rows: [
-        ['Who owns it', 'Zola, Inc.; The Knot Worldwide agreed to buy it (Reuters, 14 Oct 2026, unconfirmed by the companies)', 'The Knot Worldwide, which also owns WeddingWire and, since July 2024, Simply Eloped'],
+        ['Who owns it', 'Zola, Inc.; The Knot Worldwide agreed to buy it (announced 14 Oct 2026, reported by PYMNTS)', 'The Knot Worldwide, which also owns WeddingWire and, since July 2024, Simply Eloped'],
         ['Seating chart', 'Free for up to 15 guests; Premium to add more (Zola help page)', 'Not compared here'],
         ['Card gifts to cash funds', 'A 2.5% handling fee on card payments (Zola help page)', 'Not compared here'],
         ['Phones', 'iPhone app. Zola’s own post, “An update on the Zola Android app”, says its Android app shut down on 1 January 2023; Zola works in a phone browser', 'iPhone app, and an Android app listed on Google Play'],
@@ -1094,7 +1094,7 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'Is The Knot buying Zola?', answer: 'Reuters reported on 14 October 2026, citing two people familiar with the deal, that The Knot Worldwide agreed to buy Zola, subject to regulatory clearance, with Zola run as a standalone brand. The companies declined to comment, so treat it as reported, not confirmed.' },
+      { question: 'Is The Knot buying Zola?', answer: 'It has agreed to: the deal was announced on 14 October 2026. PYMNTS reports it is subject to closing conditions, including any necessary regulatory approvals, and that Zola is expected to keep operating as a separate brand. The report we read, on 28 December 2026, does not say it has closed.' },
       { question: 'Is Zola free?', answer: 'Its planning tools are free, with limits. Zola’s own help page says the seating chart is free for up to 15 guests and Premium adds more, and card gifts to cash funds carry a 2.5% handling fee. Check both limits before you build a guest list or a cash fund there.' },
       { question: 'Does Zola have an Android app?', answer: 'No. Zola’s own post, “An update on the Zola Android app”, says the Android app shut down on 1 January 2023 and accounts stay on the Zola website, which works in a phone browser. The iPhone app was not affected.' },
       { question: 'Do I need an account to plan a wedding?', answer: 'Not for a dated checklist. Dream Wedding’s free plan opens with no account. You need accounts for a registry or a wedding website, which Dream Wedding does not offer. The free plan dates every task from your wedding date and prints a packet for whoever runs the day.' }
@@ -1106,9 +1106,9 @@ export const plannerLandings: PlannerLanding[] = [
     ],
     ctaLabel: 'Open the free dated plan →',
     seed: { focus: 'Full concept', mode: 'flexible', q: 'We want a dated plan without signing up for a wedding site. Where do we start?' },
-    verificationBoundary: 'Facts about Zola and The Knot come from their own pages, Reuters and Business Wire, each linked with the day we read it (21 November 2026). App Store ratings are as shown on each app’s page that day. Dream Wedding is not affiliated with either company; their names are used only to describe them.',
+    verificationBoundary: 'Facts about Zola and The Knot come from their own pages, PYMNTS and Business Wire, each linked with the day we read it (21 November 2026; the sale report 28 December 2026). App Store ratings are as shown on each app’s page that day. Dream Wedding is not affiliated with either company; their names are used only to describe them.',
     sources: [
-      { label: 'Reuters via The Star: The Knot Worldwide to acquire Zola, sources say (14 Oct 2026)', url: 'https://www.thestar.com.my/tech/tech-news/2026/10/15/the-knot-worldwide-to-acquire-zola-in-wedding-platform-union-sources-say', read: '21 Nov 2026' },
+      { label: 'PYMNTS: The Knot to acquire rival Zola (14 Oct 2026)', url: 'https://www.pymnts.com/cpi-posts/the-knot-to-acquire-rival-zola-amid-growing-regulatory-scrutiny/', read: '28 Dec 2026' },
       { label: 'Business Wire: The Knot Worldwide welcomes Simply Eloped (8 Jul 2024)', url: 'https://www.businesswire.com/news/home/20240708208200/en/The-Knot-Worldwide-Welcomes-Simply-Eloped-Into-Its-Portfolio-of-Brands', read: '21 Nov 2026' },
       { label: 'Zola help: how do I use the seating chart', url: 'https://www.zola.com/faq/360038917171-how-do-i-use-the-zola-seating-chart-', read: '21 Nov 2026' },
       { label: 'Zola help: cash fund card fee', url: 'https://www.zola.com/faq/115002838152', read: '21 Nov 2026' },
@@ -1117,6 +1117,7 @@ export const plannerLandings: PlannerLanding[] = [
       { label: 'The Knot on the App Store', url: 'https://apps.apple.com/us/app/id457941553', read: '21 Nov 2026' },
       { label: 'The Knot Wedding Planner on Google Play', url: 'https://play.google.com/store/apps/details?id=com.xogrp.planner', read: '21 Nov 2026' }
     ],
+    seeAlso: [{ label: 'Wedding planning apps compared: what is free in each', path: '/wedding-planning-apps-compared' }],
     relatedSlugs: ['wedding-to-do-list', 'wedding-planner-cost', 'wedding-without-a-coordinator']
   },
   {

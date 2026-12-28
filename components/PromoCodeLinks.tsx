@@ -1,4 +1,4 @@
-import { promoCodePages } from '@/data/promo-code-pages';
+import { COMPARED_SLUG, promoCodePages } from '@/data/promo-code-pages';
 import { PARENT_HOST, hrefFrom } from '@/lib/site-config';
 import { SiteLink } from '@/components/SiteLink';
 
@@ -10,6 +10,7 @@ export function PromoCodeLinks() {
     <p className="mt-2 text-sm leading-6 text-charcoal/75">We don’t sell other companies’ codes. These pages say what we read about each one, and what our planner does for $0.</p>
     <ul className="mt-3 grid gap-x-6 gap-y-3 md:grid-cols-2">
       {promoCodePages.map((page) => <li key={page.slug}><SiteLink href={hrefFrom(PARENT_HOST, `/${page.slug}`)} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">{page.directoryLabel}</SiteLink></li>)}
+      <li><SiteLink href={hrefFrom(PARENT_HOST, `/${COMPARED_SLUG}`)} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">Wedding planning apps compared</SiteLink></li>
     </ul>
   </section>;
 }
