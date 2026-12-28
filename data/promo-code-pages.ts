@@ -28,7 +28,8 @@ export interface RivalFact {
 }
 
 /** One line of the side-by-side table: their cell is sourced, ours is something we do today. */
-export interface CompareRow { what: string; theirs: string; ours: string; source: Source; read?: string }
+/** `also` is the second page a cell rests on, when one page cannot show all of it. */
+export interface CompareRow { what: string; theirs: string; ours: string; source: Source; also?: Source; read?: string }
 
 export interface PromoCodePage {
   slug: string;
@@ -79,7 +80,6 @@ export const disclosureLine = (rival: string, owner: string = rival) => `We don�
 /** How many days old a dated rival claim may be before the tests warn somebody to re-read the page. */
 export const RIVAL_FACT_WARN_AGE_DAYS = 7;
 
-const READ_23 = '23 Dec 2026';
 const READ_24 = '24 Dec 2026';
 const READ_25 = '25 Dec 2026';
 const READ = '28 Dec 2026';
@@ -136,7 +136,8 @@ const knotLabels: RivalFact[] = [
   fact('Our app’s App Store privacy label has no “Data Used to Track You” section.', 'ours', OUR_APP_LISTING)
 ];
 
-const joyIos = src('Joy’s App Store listing', 'https://apps.apple.com/us/app/joy-wedding-planner-website-id994411720');
+const joyIos = src('Joy’s App Store listing', 'https://apps.apple.com/us/app/joy-wedding-planner-website/id994411720');
+const joyPlay = src('Google Play, Joy', 'https://play.google.com/store/apps/details?id=com.withjoy.joy');
 const joyPricing = src('withjoy.com/pricing', 'https://withjoy.com/pricing/');
 
 const aislePricing = src('aisleplanner.com/pricing', 'https://www.aisleplanner.com/pricing');
@@ -169,7 +170,7 @@ export const promoCodePages: PromoCodePage[] = [
     headline: 'The Knot’s app lists 3 kinds of data used to track you. Ours lists 0.',
     answer: 'The last Knot paper code we saw, CYBER50, ended 1 Dec 2026.',
     answerLinks: [src('The Knot’s code article', 'https://www.theknot.com/content/the-knot-promo-code')],
-    answerNote: `Read ${READ_23}; theknot.com would not open for us on ${READ}.`,
+    answerNote: `Read ${READ} on theknot.com.`,
     labelSources: knotLabels,
     likeHeading: 'Like The Knot? A budget and a free app, with 0 kinds of data used to track you.',
     comparison: { read: READ, rows: knotRows },
@@ -188,12 +189,12 @@ export const promoCodePages: PromoCodePage[] = [
     ],
     codeSearch: { read: READ, looked: [
       { label: 'The Knot’s App Store listing', url: knotIos.url, saw: 'no code shown' },
-      { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: `on ${READ_23} we saw it list codes for partner brands. Its code for The Knot’s own paper, CYBER50, had ended on 1 Dec 2026. We have not tested any of them. It would not open for us on ${READ}`, read: READ_23 }
+      { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: `it lists codes for partner brands. Its code for The Knot’s own paper, CYBER50, ended on 1 Dec 2026. We have not tested any of them`, read: READ }
     ] },
     faqs: [
-      { question: 'Is there a The Knot discount code?', answer: `We saw no current one for The Knot’s own orders. CYBER50 had ended on 1 Dec 2026 when we read The Knot’s article on ${READ_23}. That article listed partner-brand codes; check the dates there.` },
-      { question: 'Does The Knot have a referral code?', answer: `We saw none on The Knot’s App Store listing on ${READ}. We could not open theknot.com that day, so we cannot say what it offers there.` },
-      { question: 'Is there a The Knot student discount?', answer: `We saw none on The Knot’s App Store listing on ${READ}. We could not open theknot.com that day.` },
+      { question: 'Is there a The Knot discount code?', answer: `We saw no current one for The Knot’s own orders. CYBER50 had ended on 1 Dec 2026 when we read The Knot’s article on ${READ}. That article listed partner-brand codes; check the dates there.` },
+      { question: 'Does The Knot have a referral code?', answer: `We saw no referral code on The Knot’s App Store listing or its promo code article on ${READ}.` },
+      { question: 'Is there a The Knot student discount?', answer: `We saw no student discount on The Knot’s App Store listing or its promo code article on ${READ}.` },
       noPromoOfOurs
     ],
     related: [{ slug: 'the-knot-alternative', label: 'The Knot alternative: which to pick' }, { slug: 'weddingwire-promo-code', label: 'WeddingWire promo code: what we found' }, compared]
@@ -245,8 +246,8 @@ export const promoCodePages: PromoCodePage[] = [
       { what: 'Price', theirs: '“Joy is free to use”; upgrades are optional', ours: OURS.price, source: joyPricing },
       { what: 'To start', theirs: 'An account by email or Facebook', ours: OURS.start, source: src('withjoy.com/wedding-website', 'https://withjoy.com/wedding-website/') },
       { what: 'Budget', theirs: 'A free budget tracker: budgeted and actual', ours: OURS.budget, source: src('Joy’s budget article', 'https://withjoy.com/blog/wedding-budget-tracker/') },
-      { what: 'Plus: a dated planning checklist', theirs: 'A registry checklist', ours: OURS.checklist, source: src('Joy help', 'https://withjoy.com/help/en/?q=checklist') },
-      { what: 'App', theirs: 'iPhone and Android', ours: OURS.app, source: joyIos },
+      { what: 'Checklist', theirs: 'A month-by-month planning checklist guide', ours: OURS.checklist, source: src('Joy’s planning timeline article', 'https://withjoy.com/blog/wedding-planning-timeline/') },
+      { what: 'App', theirs: 'iPhone and Android', ours: OURS.app, source: joyIos, also: joyPlay },
       { what: 'Plus: your tasks as a calendar file', theirs: '“Add to Calendar” buttons for wedding events', ours: OURS.calendar, source: src('Joy help', 'https://withjoy.com/help/en/?q=calendar') }
     ] },
     stay: 'You want a free wedding website with RSVPs and unlimited guests, or several people editing together.',
@@ -579,7 +580,7 @@ export const comparedApps: ComparedApp[] = [
   { app: 'Appy Couple', price: '$99 a year or $12 a month', offer: 'None seen', known: 'Wedding website, guest app and digital invites', page: 'appy-couple-promo-code', sources: [on(appyPricing)] },
   { app: 'Joy', price: 'Free to use; upgrades optional', offer: '20% newlywed registry discount', known: 'Wedding website with RSVPs and registry', page: 'joy-wedding-promo-code', sources: [on(joyPricing), on(src('Joy’s registry page', 'https://withjoy.com/registry/'))] },
   { app: 'planning.wedding', price: 'Free; Premium $29 once', offer: '$9 per project after two', known: 'Guest list, seating, website and checklist', page: 'planning-wedding-promo-code', sources: [on(pwPricing)] },
-  { app: 'The Knot', price: 'Free app', offer: 'CYBER50 ended 1 Dec 2026', known: 'Vendors, registry, invitations and website', page: 'the-knot-promo-code', sources: [on(knotIos), on(src('The Knot’s promo code article', 'https://www.theknot.com/content/the-knot-promo-code'), READ_23)] },
+  { app: 'The Knot', price: 'Free app', offer: 'CYBER50 ended 1 Dec 2026', known: 'Vendors, registry, invitations and website', page: 'the-knot-promo-code', sources: [on(knotIos), on(src('The Knot’s promo code article', 'https://www.theknot.com/content/the-knot-promo-code'))] },
   { app: 'WeddingWire', price: 'Free app', offer: 'A vendor deals page', known: 'Vendor search, checklist and seating chart', page: 'weddingwire-promo-code', sources: [on(wwIos), on(src('WeddingWire’s deals page', 'https://www.weddingwire.com/promotions'), READ_24), on(wwTools, READ_25)] },
   { app: 'Zola', price: 'Free; paid app extras', offer: 'TINSEL50 for holiday cards; 20% off registry after the wedding', known: 'Registry, website, invitations and checklist', page: 'zola-promo-code', sources: [on(zolaIos), on(src('zola.com', 'https://www.zola.com/'))] }
 ];
@@ -604,7 +605,7 @@ function datedRivalClaims(page: PromoCodePage): { what: string; read: string; so
   ].map((fact) => ({ what: fact.text.slice(0, 40), read: fact.read, sourceUrl: fact.sourceUrl as string | null })).concat(
     page.codeSearch ? [{ what: 'where we looked for a code', read: page.codeSearch.read, sourceUrl: null }] : [],
     (page.codeSearch?.looked ?? []).flatMap((place) => place.read ? [{ what: place.label, read: place.read, sourceUrl: place.url ?? null }] : []),
-    page.comparison.rows.map((row) => ({ what: row.what, read: row.read ?? page.comparison.read, sourceUrl: row.source.url as string | null })),
+    page.comparison.rows.flatMap((row) => [row.source, ...(row.also ? [row.also] : [])].map((source) => ({ what: row.what, read: row.read ?? page.comparison.read, sourceUrl: source.url as string | null }))),
     (page.guestMove?.facts ?? []).map((fact) => ({ what: fact.text.slice(0, 40), read: fact.read, sourceUrl: fact.sourceUrl as string | null }))
   );
 }

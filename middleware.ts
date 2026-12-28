@@ -23,7 +23,7 @@ export const ROUTE_SEGMENTS = [
   'catholic-wedding-planning-checklist', 'chinese-tea-ceremony-wedding-checklist', 'courthouse-wedding',
   'dashboard', 'day-of-coordinator', 'day-of-handoff', 'disclaimer', 'editorial-policy', 'favicon.ico',
   'free-wedding-planner', 'full-plan', 'go', 'guides', 'hindu-wedding-timeline-and-checklist', 'icon-192.png',
-  'icon-512.png', 'jewish-wedding-planning-checklist', 'is-zola-free', 'joy-wedding-promo-code', 'llms.txt',
+  'icon-512.png', 'is-zola-free', 'jewish-wedding-planning-checklist', 'joy-wedding-promo-code', 'llms.txt',
   'maid-of-honor-duties', 'methodology', 'mexican-wedding-traditions-checklist', 'micro-wedding-planning',
   'name-change-after-marriage', 'nigerian-traditional-and-white-wedding', 'nikah-wedding-planning-checklist',
   'og.png', 'order', 'pack', 'photos', 'pinfeed', 'pinfeed.xml', 'planning-wedding-promo-code', 'printable-wedding-checklist', 'privacy',

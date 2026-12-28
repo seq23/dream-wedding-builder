@@ -92,7 +92,7 @@ describe('promo, alternative and comparison pages', () => {
     expect(p.likeHeading.startsWith(`Like ${p.rival}?`)).toBe(true);
     expect(text(compare.slice(0, compare.indexOf('<table')))).toContain(p.likeHeading);
     expect(p.comparison.rows.length).toBeGreaterThan(2);
-    for (const row of p.comparison.rows) expect(compare).toContain(`href="${row.source.url}"`);
+    for (const row of p.comparison.rows) for (const source of [row.source, ...(row.also ? [row.also] : [])]) expect(compare).toContain(`href="${source.url}"`);
     const under = compare.slice(compare.indexOf('</table>'), compare.indexOf('data-testid="promo-compare-source"'));
     expect(under).toContain('data-testid="promo-planner-link-bottom"');
     expect(under).toContain('data-testid="promo-store-badges-under"');
@@ -215,10 +215,21 @@ describe('promo, alternative and comparison pages', () => {
     expect(Number.isNaN(readDateMs('last week'))).toBe(true);
     const zola = page('zola-promo-code');
     const rows = (change: object) => [{ ...zola, comparison: { read: '28 Dec 2026', rows: [{ ...zola.comparison.rows[0], ...change }] } }];
-    for (const change of [{ read: 'last week' }, { read: '29 Dec 2026' }, { source: { label: 'x', url: '' } }, { source: { label: 'x', url: 'http://zola.com' } }]) {
+    for (const change of [{ read: 'last week' }, { read: '29 Dec 2026' }, { source: { label: 'x', url: '' } }, { source: { label: 'x', url: 'http://zola.com' } }, { also: { label: 'x', url: 'http://zola.com' } }]) {
       expect(brokenRivalClaims(day, rows(change), []), JSON.stringify(change)).toHaveLength(1);
     }
     expect(brokenRivalClaims(day, [], [{ ...comparedApps[1], sources: [] }])).toEqual([`${COMPARED_SLUG}: ${comparedApps[1].app}`]);
+  });
+
+  it('writes every App Store source as a listing address, and backs an Android cell with Google Play', () => {
+    const listings = JSON.stringify([promoCodePages, comparedApps]).match(/https:\/\/apps\.apple\.com[^"\\]*/g) ?? [];
+    expect(listings.length).toBeGreaterThan(5);
+    for (const url of listings) expect(url).toMatch(/^https:\/\/apps\.apple\.com\/us\/app\/([a-z0-9-]+\/)?id\d+$/);
+    const android = promoCodePages.flatMap((p) => (p.comparison?.rows ?? []).filter((row) => row.theirs.includes('Android')));
+    expect(android.length).toBeGreaterThan(1);
+    for (const row of android) {
+      expect([row.source.url, row.also?.url].some((url) => url?.startsWith('https://play.google.com/store/apps/details?id=')), row.source.url).toBe(true);
+    }
   });
 
   it('an old rival claim warns with its page and date, and never fails for age alone', () => {

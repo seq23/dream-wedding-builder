@@ -93,7 +93,7 @@ export function PromoCodePage({ page }: { page: Promo }) {
         <thead className="hidden md:table-header-group"><tr><th scope="col" className="w-1/4 py-2 pr-3 align-bottom"><span className="sr-only">What you need</span></th><th scope="col" className="py-2 pr-3 align-bottom">{page.rival}</th><th scope="col" className="py-2 align-bottom">Dream Wedding</th></tr></thead>
         <tbody className="block md:table-row-group">{page.comparison.rows.map((row) => <tr key={row.what} className="block border-t border-charcoal/15 py-3 align-top md:table-row md:py-0">
           <th scope="row" className="block break-words font-bold text-charcoal md:table-cell md:py-3 md:pr-3 md:align-top">{row.what}</th>
-          <td className="block break-words md:table-cell md:py-3 md:pr-3 md:align-top"><span className="font-bold md:hidden">{page.rival}: </span>{row.theirs}<span className="block text-xs text-charcoal/65"><a href={row.source.url} rel="noopener nofollow" className={LINK}>{row.source.label}</a>{row.read && `, read ${row.read}`}</span></td>
+          <td className="block break-words md:table-cell md:py-3 md:pr-3 md:align-top"><span className="font-bold md:hidden">{page.rival}: </span>{row.theirs}<span className="block text-xs text-charcoal/65"><a href={row.source.url} rel="noopener nofollow" className={LINK}>{row.source.label}</a>{row.also && <>, <a href={row.also.url} rel="noopener nofollow" className={LINK}>{row.also.label}</a></>}{row.read && `, read ${row.read}`}</span></td>
           <td className="block break-words md:table-cell md:py-3 md:align-top"><span className="font-bold md:hidden">Dream Wedding: </span>{row.ours}</td>
         </tr>)}</tbody>
       </table>
