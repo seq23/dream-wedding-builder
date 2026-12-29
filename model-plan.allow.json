@@ -7,6 +7,7 @@
     { "glob": "data/search_intelligence/config.json", "group": "C", "reason": "the citation probe's settings: names the answer engine it measures" },
     { "glob": "data/search_intelligence/citation_occupancy.json", "group": "D", "reason": "recorded probe results: data naming the engine asked, not a caller" },
     { "glob": "data/cadence/refresh_lane_ledger.json", "group": "D", "reason": "recorded refresh runs: data naming the lane used, not a caller" },
+    { "glob": "data/search-loop/*.json", "group": "D", "reason": "the search loop's own run records: a note that a lane was full names the model asked, not a caller" },
     { "glob": "scripts/load/ai-draft-day.mjs", "group": "D", "reason": "load test of the app's draft lanes with fake quotas, not a caller" },
     { "glob": "tests/**", "group": "D", "reason": "tests and fakes: stub lanes and fake model ids" }
   ]

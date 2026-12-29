@@ -2,7 +2,7 @@ import hubs from '@/data/seo/hub_pages.json';
 import products from '@/data/products/product_catalog.json';
 
 import { apexHost, guidesForHost, isCanonicalHost, PARENT_HOST } from '@/lib/site-config';
-import { promoCodePages } from '@/data/promo-code-pages';
+import { COMPARED_SLUG, comparedApps, promoCodePages } from '@/data/promo-code-pages';
 import { plannerLandings } from '@/data/planner-landings';
 import { bookKits, kitIndexable } from '@/lib/book-kits';
 import { PLANNER_ABSOLUTE } from '@/lib/planner-seed';
@@ -31,8 +31,8 @@ export async function GET(request: Request) {
     `- [Constraint-first wedding planning: the method](https://${PARENT_HOST}/methodology)`,
     `- [The planning readiness score: inputs, weights, and what they mean](https://${PARENT_HOST}/readiness-score)`] : []),
     ...(ownedLandings.length ? ['', '## Questions answered in full on this domain', ...ownedLandings.map((landing) => `- [${landing.question}](https://${host}/${landing.slug})`)] : []),
-    ...(promoPages.length ? ['', '## Promo code searches, answered', ...promoPages.filter((page) => page.kind !== 'alternative').map((page) => `- [${page.title}](https://${host}/${page.slug})`)] : []),
-    ...(promoPages.length ? ['', '## Alternatives, compared', ...promoPages.filter((page) => page.kind === 'alternative').map((page) => `- [${page.title}](https://${host}/${page.slug}): ${(page.others ?? []).map((tool) => tool.name).join(', ')} and ${page.rival} compared, with which to pick. Read ${page.comparison?.read}.`)] : []),
+    ...(promoPages.length ? ['', '## Promo code searches, answered', ...promoPages.filter((page) => !page.kind).map((page) => `- [${page.title}](https://${host}/${page.slug})`)] : []),
+    ...(promoPages.length ? ['', '## Free plans and alternatives, compared', ...promoPages.filter((page) => page.kind).map((page) => `- [${page.title}](https://${host}/${page.slug}): ${page.description}`), `- [Wedding planning apps compared](https://${host}/${COMPARED_SLUG}): ${comparedApps.length} apps, what is free in each and what costs money.`] : []),
     ...(ownedKits.length ? ['', '## Printable kits', ...ownedKits.map((kit) => `- [${kit.name}, $${kit.price}: ${kit.headline}](https://${host}${kit.route})`)] : []),
     '',
     '## Priority pages',
