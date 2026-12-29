@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-28",
+  "generated_at": "2026-12-29",
   "policy_source": "data/cadence/policy.json",
   "lane": "publish",
-  "urls": 86,
-  "dated": 86,
+  "urls": 89,
+  "dated": 89,
   "undated": 0,
   "stale_over_window": 0,
   "stale_pct": 0,
-  "fresh_within_30d": 74,
-  "lastmod_within_7d": 40,
+  "fresh_within_30d": 77,
+  "lastmod_within_7d": 43,
   "new_since_last_run": 0,
   "ledger_initialised": true,
   "maintainable_ceiling": 13,
@@ -27,6 +27,15 @@
           "/appy-couple-promo-code",
           "/planning-wedding-promo-code",
           "/weddingwire-promo-code"
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "reason": "owner lifted the weekly limit for this promo code review, under her standing ruling: \"yes - u r always allowed to adju the page limits to suit a blitz or special need or whatever\"",
+        "paths": [
+          "/is-zola-free",
+          "/wedding-planning-apps-compared",
+          "/zola-alternative"
         ]
       }
     ],
@@ -47,7 +56,7 @@
   "blocking": [],
   "hold": null,
   "warnings": [
-    "library_over_ceiling: 86 pages against a ceiling of 13 (1 substantive refreshes per week held inside 91 days). 73 pages cannot be kept current at this capacity."
+    "library_over_ceiling: 89 pages against a ceiling of 13 (1 substantive refreshes per week held inside 91 days). 76 pages cannot be kept current at this capacity."
   ],
   "status": "CLEAR"
 }
