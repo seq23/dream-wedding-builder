@@ -2,25 +2,20 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W53",
   "site": "weddingplannerfree.com",
-  "generated_at": "2026-12-28T22:19:35.862Z",
+  "tier": "own",
+  "generated_at": "2026-12-29T12:21:34.081Z",
   "state": "slow",
-  "published": 1,
+  "published": 0,
   "indexed": 15,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 555,
+  "ai_bot_hits": 551,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 3,
   "held_by_cap": 0,
   "redirected": [
-    {
-      "query": "wedding venue checklist pdf",
-      "strengthen": "https://weddingplannerfree.com/questions/wedding-venue-checklist",
-      "matched_by": "same wording",
-      "at": "2026-12-22"
-    },
     {
       "query": "wedding checklist with a month by month timeline",
       "strengthen": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
@@ -49,11 +44,6 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W51 (status not_read)); could not tell this run",
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "cap: up from 48 to 53: Google impressions 2057 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-31..2026-11-27: the site had no impressions before 2026-11-28)",
-    "BUILD: \"wedding vendor payment spreadsheet with deposits and final due dates\" not written: product-claim check: no free model answered (every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set (gemini_free:gemini-3.1-flash-lite:http_429, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, all::backoff 5s, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); it stays queued for the next run",
-    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
-    "BUILD published 0 of quota 1: 2 draft(s) failed the gate and were dropped; 1 got no answer from the free model and stay queued",
     "CHECK runs weekly in mode=slow; last ran 2026-12-27"
   ],
   "lanes": {
@@ -140,7 +130,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 1
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 4 row(s)",
@@ -150,26 +140,6 @@
       "zola versus the knot",
       "knot vs zola"
     ]
-  },
-  "zero_published": {
-    "runs": 1,
-    "since": "2026-12-28T22:19:35.862Z",
-    "quota": 1,
-    "reasons": [
-      {
-        "reason": "invented: unsourced price \"…\"",
-        "count": 2
-      },
-      {
-        "reason": "a claim this site never makes: \"…\"",
-        "count": 1
-      },
-      {
-        "reason": "product check not read",
-        "count": 1
-      }
-    ],
-    "red": false
   },
   "seeds": {
     "configured": 20,
@@ -270,5 +240,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52397702239"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52519399013"
 }
