@@ -5,7 +5,7 @@ import config from '@/config/app-stores.json';
 // so a click is one countable request and a store that is not listed is never shown.
 
 export type StoreId = keyof typeof config.stores;
-export interface Store { id: StoreId; label: string; url: string; badge: string; width: number; height: number }
+export interface Store { id: StoreId; label: string; url: string; listingName?: string; badge: string; width: number; height: number }
 
 /** Badge art (public/badges): Apple's black SVG, and Google's PNG with its transparent margin trimmed. */
 const BADGES: Record<StoreId, { badge: string; ratio: number }> = {
@@ -17,7 +17,7 @@ export const BADGE_HEIGHT = 48;
 /** Apple: when other platforms' badges appear, the App Store badge goes first. */
 const ORDER: StoreId[] = ['app-store', 'google-play'];
 
-type StoreEntry = { label: string; listed: boolean; url: string };
+type StoreEntry = { label: string; listed: boolean; url: string; listing_name?: string };
 
 /** A store is shown only when listed is exactly true and its URL is an https store page. */
 export function isListed(entry: unknown): entry is StoreEntry {
@@ -31,7 +31,7 @@ export function isListed(entry: unknown): entry is StoreEntry {
 export function listedStores(stores: Record<string, unknown> = config.stores): Store[] {
   return ORDER.filter((id) => isListed(stores[id])).map((id) => {
     const entry = stores[id] as StoreEntry;
-    return { id, label: entry.label, url: entry.url, badge: BADGES[id].badge, height: BADGE_HEIGHT, width: Math.round(BADGE_HEIGHT * BADGES[id].ratio) };
+    return { id, label: entry.label, url: entry.url, listingName: entry.listing_name, badge: BADGES[id].badge, height: BADGE_HEIGHT, width: Math.round(BADGE_HEIGHT * BADGES[id].ratio) };
   });
 }
 

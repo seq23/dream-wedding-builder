@@ -28,6 +28,7 @@ export async function GET(request: Request) {
     '',
     ...(host === PARENT_HOST ? ['## Free tool',
     `- [Free wedding planner, no account: constraint-first planning in your browser](${PLANNER_ABSOLUTE}): free with no account and no email; the printable copy asks an email once; the app’s full plan and the planning files cost money.`,
+    `- [Dream Wedding phone app, dated wedding plan](https://${PARENT_HOST}/app): free to download, no account or email; optional one-time full plan per wedding, not a subscription. The app page distinguishes free and paid features and links the available app stores.`,
     `- [Constraint-first wedding planning: the method](https://${PARENT_HOST}/methodology)`,
     `- [The planning readiness score: inputs, weights, and what they mean](https://${PARENT_HOST}/readiness-score)`] : []),
     ...(ownedLandings.length ? ['', '## Questions answered in full on this domain', ...ownedLandings.map((landing) => `- [${landing.question}](https://${host}/${landing.slug})`)] : []),
