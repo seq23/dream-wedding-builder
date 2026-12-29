@@ -90,6 +90,14 @@ describe('sitemap publishes only URLs that render', () => {
     expect([...expected].filter((slug) => !published.has(slug))).toEqual([]);
   });
 
+  it('points answer engines to the separate phone app on its canonical host', async () => {
+    const host = 'weddingplannerfree.com';
+    const body = await (await llms(new Request(`https://${host}/llms.txt`, { headers: { host } }))).text();
+    expect(body).toContain('](https://weddingplannerfree.com/app)');
+    expect(body).toContain('](https://weddingplannerfree.com/free-wedding-planner)');
+    expect(await locsFor(host)).toContain('https://weddingplannerfree.com/app');
+  });
+
   it('keeps llms.txt to the same renderable set', async () => {
     const broken: string[] = [];
     for (const host of CANONICAL_HOSTS) {

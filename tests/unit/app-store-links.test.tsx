@@ -129,6 +129,17 @@ describe('weddingplannerfree.com/app', () => {
     expect(String(metadata.description).length).toBeGreaterThanOrEqual(120);
     expect(String(metadata.description).length).toBeLessThanOrEqual(160);
   });
+  it('identifies the phone app by its listed store names and official URLs', () => {
+    const html = renderToStaticMarkup(<AppPage />);
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const app = nodes.find((node) => node['@type'] === 'MobileApplication');
+    expect(app).toBeDefined();
+    expect(app.alternateName).toEqual(['Dream Wedding', APPLE.listing_name, PLAY.listing_name]);
+    expect(app.sameAs).toEqual([APPLE.url, PLAY.url]);
+    expect(app.installUrl).toEqual(app.sameAs);
+    expect(html).toContain(APPLE.listing_name);
+    expect(html).toContain('Dream Wedding Planner &amp; Budget');
+  });
   it('never claims partner sharing, which is not switched on in the app', () => {
     expect(renderToStaticMarkup(<AppPage />)).not.toMatch(/partner|second phone|two phones/i);
   });

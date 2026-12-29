@@ -46,12 +46,17 @@ const PRIVATE = [
 
 export default function AppPage() {
   const stores = listedStores();
+  const listingNames = stores.filter((store) => store.listingName);
   const app = {
     '@context': 'https://schema.org', '@type': 'MobileApplication', '@id': `${CANONICAL}#app`,
     name: 'Dream Wedding Builder', url: CANONICAL, description: DESCRIPTION,
     applicationCategory: 'LifestyleApplication',
     operatingSystem: stores.map((store) => (store.id === 'app-store' ? 'iOS' : 'Android')).join(', '),
     installUrl: stores.map((store) => store.url),
+    // The app and the publisher are different entities. Store listing aliases
+    // come from the same live-store config as the badges; hidden stores stay out.
+    alternateName: ['Dream Wedding', ...stores.flatMap((store) => store.listingName ? [store.listingName] : [])],
+    sameAs: stores.map((store) => store.url),
     publisher: { '@id': ORGANIZATION_ID }
   };
   return <article className="mx-auto max-w-4xl space-y-10 md:space-y-14">
@@ -62,7 +67,10 @@ export default function AppPage() {
       <h1 className="mt-4 font-serif text-5xl leading-tight md:text-7xl">Your wedding plan, dated to your day</h1>
       <p className="mt-6 max-w-3xl text-xl leading-9 text-charcoal/70">Give the app your wedding date and it works the whole plan back from it, so you always know what to do this week. Free to download, with no account and no email.</p>
       {stores.length
-        ? <StoreBadges testId="app-store-badges" className="mt-8" />
+        ? <>
+          <StoreBadges testId="app-store-badges" className="mt-8" />
+          {listingNames.length ? <p className="mt-3 text-sm leading-6 text-charcoal/70">Find it as {listingNames.map((store) => `${store.listingName} on ${store.label}`).join('; ')}.</p> : null}
+        </>
         : <p data-testid="app-no-store" className="mt-8 text-base leading-7">The app is not in a store right now. <SiteA href={PLANNER_ABSOLUTE} className="font-bold text-blue underline underline-offset-4">Open the free wedding planner ›</SiteA></p>}
     </header>
 
