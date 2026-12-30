@@ -22,6 +22,11 @@ export const OWNER_SHARE_ENDED = 'The shared copy has ended. Stop sharing, then 
  * including across "Delete my plan", so an offline Stop is never forgotten. */
 export const PENDING_STOP_KEY = 'dw.sharing.pending-stop.v1';
 export const STOP_PENDING_NOTE = 'Sharing is stopped on this phone. The shared copy is removed the next time you open the app online. Until then your partner can still see it.';
+/** A damaged pending queue is moved here whole, never deleted. */
+export const UNREADABLE_STOPS_KEY = 'dw.sharing.unreadable-stops.v1';
+export const UNREADABLE_STOP_NOTE = 'An earlier sharing change on this phone could not be read, so the server has not confirmed it. Your partner may still see that shared plan.';
+/** The server deletes a share this long after its last renewal (SHARE_LIFE_MS in lib/plan-share.ts). */
+const SHARE_LIFE_MS = 90 * 86400000;
 /** Both phones are warned this long before the server deletes an unrenewed share. */
 export const ENDING_WARNING_MS = 14 * 86400000;
 /** A link can be joined for this long after it was made (SHARE_INVITE_MS on the server). */
@@ -201,32 +206,67 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
   interface PendingStop { link: ShareLink; secret: string; role?: ShareSession['role'] }
   async function pendingStops(): Promise<PendingStop[] | null> {
     try {
-      const raw = await storage.getItem(PENDING_STOP_KEY);
-      const value: unknown = JSON.parse(raw ?? '[]');
-      if (!Array.isArray(value)) return null;
-      return value.map(row => {
+      const raw = (await storage.getItem(PENDING_STOP_KEY)) ?? '[]';
+      const { stops, whole } = readStops(raw);
+      // A damaged queue never blocks Stop or Leave for good: the original is set aside first, then
+      // only the readable rows stay queued.
+      if (!whole) { await setAside(raw); await keepStops(stops); }
+      return stops;
+    } catch { return null; }
+  }
+  function readStops(raw: string): { stops: PendingStop[]; whole: boolean } {
+    let value: unknown;
+    try { value = JSON.parse(raw); } catch { return { stops: [], whole: false }; }
+    if (!Array.isArray(value)) return { stops: [], whole: false };
+    const stops: PendingStop[] = [];
+    let whole = true;
+    for (const row of value) {
+      try {
         const item = record(row);
         const link = record(item.link);
         const { secret, role } = item;
-        if (typeof secret !== 'string' || !/^[a-f0-9]{64}$/.test(secret)
-          || (role !== undefined && role !== 'owner' && role !== 'joined')) throw Error();
-        return { link: validateLink({ id: String(link.id), key: String(link.key) }), secret, role };
-      });
-    } catch { return null; }
+        if (typeof secret !== 'string' || !/^[a-f0-9]{64}$/.test(secret)) throw Error();
+        stops.push({ link: validateLink({ id: String(link.id), key: String(link.key) }), secret,
+          role: role === 'owner' || role === 'joined' ? role : undefined });
+      } catch { whole = false; }
+    }
+    return { stops, whole };
+  }
+  async function setAside(raw: string): Promise<void> {
+    const kept = await storage.getItem(UNREADABLE_STOPS_KEY);
+    let held: unknown[] = [];
+    if (kept !== null) {
+      try {
+        const { raws } = record(JSON.parse(kept));
+        held = Array.isArray(raws) ? raws : [kept];
+      } catch { held = [kept]; }
+    }
+    await storage.setItem(UNREADABLE_STOPS_KEY,
+      JSON.stringify({ at: now(), raws: held.includes(raw) ? held : [...held, raw] }));
+  }
+  /** A share nobody renews is deleted by the server within one share life, and a phone that pressed
+   * Stop no longer renews it. Until then a set-aside change still counts as unconfirmed. */
+  async function unreadStop(): Promise<boolean> {
+    try {
+      const kept = await storage.getItem(UNREADABLE_STOPS_KEY);
+      if (kept === null) return false;
+      const { at } = record(JSON.parse(kept));
+      return typeof at !== 'number' || now() - at < SHARE_LIFE_MS;
+    } catch { return true; }
   }
   const keepStops = (stops: PendingStop[]) => storage.setItem(PENDING_STOP_KEY, JSON.stringify(stops));
   /** True when the server has confirmed every share this phone ended. */
   async function flush(): Promise<boolean> {
     const stops = await pendingStops();
     if (stops === null) return false;
-    if (!stops.length) return true;
+    if (!stops.length) return !(await unreadStop());
     const left: PendingStop[] = [];
     for (const stop of stops) {
       try { await client.remove(stop.link, stop.secret); }
       catch (error) { if (!(error instanceof ShareMissing)) left.push(stop); }
     }
     await keepStops(left);
-    return !left.length;
+    return !left.length && !(await unreadStop());
   }
   /** Written down first, then the shared plan is dropped, then the server is told: nothing in between can lose it. */
   async function end(session: ShareSession): Promise<boolean> {
@@ -317,13 +357,17 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     stopPending: () => serial(async () => (await pendingStops())?.length !== 0),
     pendingEndNote: () => serial(async () => {
       const stops = await pendingStops();
+      if (stops !== null && await unreadStop()) return UNREADABLE_STOP_NOTE;
       if (stops?.length === 0) return null;
       if (stops?.every(stop => stop.role === 'owner')) return STOP_PENDING_NOTE;
       if (stops?.every(stop => stop.role === 'joined')) {
         return 'You left the plan on this phone. The server has not confirmed that yet.';
       }
-      return 'The server has not confirmed all sharing changes.';
+      // No role, mixed roles or a queue that cannot be read: any of them may be an unfinished Stop.
+      return 'Sharing is stopped on this phone, but the server has not confirmed it yet. Until it does, your partner can still see the shared plan.';
     }),
+    /** True while a set-aside change could not be read, so no retry can confirm it. */
+    stopUnreadable: () => serial(unreadStop),
     /** `replace` ends a share this purchase already has, for a phone that lost its secret. */
     invite: (options: { replace?: boolean } = {}) => serial(async () => {
       if (await current()) throw new SharingNotice('Leave or stop the current shared plan first.');

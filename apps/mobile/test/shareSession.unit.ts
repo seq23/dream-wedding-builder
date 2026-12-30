@@ -6,7 +6,7 @@ import { randomBytes } from 'node:crypto';
 import { taskKey, toggleDone } from '../../../lib/plan-progress';
 import { shareClient, ShareRefused } from '../src/sharing/client';
 import { inviteLink, newShareKey, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
-import { sharedPlan, sharedProgress, sharingSession, endedNoteShown, endedUnseen,endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, PENDING_STOP_KEY, SHARE_SESSION_KEY, type SharedPlan, type ShareSession } from '../src/sharing/session';
+import { sharedPlan, sharedProgress, sharingSession, endedNoteShown, endedUnseen,endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, PENDING_STOP_KEY, UNREADABLE_STOPS_KEY, SHARE_SESSION_KEY, type SharedPlan, type ShareSession } from '../src/sharing/session';
 import { keepInPersonalPlan } from '../src/sharing/keep';
 import { activeSharing } from '../src/sharing/active';
 import { noticeWords, phonesState, phonesWords, statusLine } from '../src/sharing/words';
@@ -554,22 +554,69 @@ test('Stop with no connection is remembered through a restart, and a new invite 
   assert.equal(await b.sync(), null);
 });
 
-test('unreadable pending Stops stay unconfirmed and are never overwritten', async () => {
+test('an unreadable saved queue is set aside, so Stop goes through, and the warning stays', async () => {
+  for (const raw of ['[', '{}', '[{}]']) {
+    const { s, owner } = await pair();
+    let time = Date.now();
+    const a = sharingSession(owner.storage, s.client, 'a'.repeat(32), paid(), () => time);
+    owner.data.set(PENDING_STOP_KEY, raw);
+    assert.equal(await a.stop(), false, raw);
+    assert.equal(await a.read(), null, raw);
+    assert.equal(s.rows().length, 0, raw);
+    assert.equal(owner.data.get(PENDING_STOP_KEY), '[]', raw);
+    assert.deepEqual(JSON.parse(owner.data.get(UNREADABLE_STOPS_KEY)!).raws, [raw]);
+    assert.match(await a.pendingEndNote() ?? '', /could not be read.*may still see/i);
+    time += 90 * 86_400_000 - 1;
+    assert.equal(await a.flushStops(), false, 'the share that may be lost can still be live');
+    time += 1;
+    assert.equal(await a.flushStops(), true);
+    assert.equal(await a.pendingEndNote(), null);
+    assert.deepEqual(JSON.parse(owner.data.get(UNREADABLE_STOPS_KEY)!).raws, [raw], 'never destroyed');
+  }
+});
+
+test('the readable rows of a damaged queue are still stopped, and a second damaged queue keeps the first', async () => {
   const { s, a, owner } = await pair();
   const active = await a.read();
-  const valid = { link: active!.link, secret: active!.secret };
-  for (const raw of ['[', '{}', JSON.stringify([valid, {}])]) {
-    owner.data.set(PENDING_STOP_KEY, raw);
-    const calls = s.calls.length;
-    assert.equal(await a.flushStops(), false);
-    assert.equal(await a.stopPending(), true);
-    await assert.rejects(a.stop(), SharingNotice);
-    assert.equal(owner.data.get(PENDING_STOP_KEY), raw);
-    assert.deepEqual(await a.read(), active);
-    assert.equal(s.calls.length, calls);
+  owner.data.set(PENDING_STOP_KEY, JSON.stringify([{ link: active!.link, secret: active!.secret }, {}]));
+  const first = owner.data.get(PENDING_STOP_KEY)!;
+  assert.equal(await a.flushStops(), false);
+  assert.equal(s.rows().length, 0);
+  owner.data.set(PENDING_STOP_KEY, '[');
+  assert.equal(await a.stopPending(), false);
+  assert.deepEqual(JSON.parse(owner.data.get(UNREADABLE_STOPS_KEY)!).raws, [first, '[']);
+  owner.data.set(UNREADABLE_STOPS_KEY, 'damaged');
+  owner.data.set(PENDING_STOP_KEY, '{}');
+  assert.equal(await a.stopPending(), false);
+  assert.deepEqual(JSON.parse(owner.data.get(UNREADABLE_STOPS_KEY)!).raws, ['damaged', '{}']);
+});
+
+test('a queue that cannot be set aside is left exactly as it was', async () => {
+  const { s, a, owner } = await pair();
+  const active = await a.read();
+  const write = owner.storage.setItem;
+  owner.data.set(PENDING_STOP_KEY, '[');
+  owner.storage.setItem = async (key: string, value: string) => {
+    if (key === UNREADABLE_STOPS_KEY) throw new Error('full');
+    await write(key, value);
+  };
+  const calls = s.calls.length;
+  assert.equal(await a.flushStops(), false);
+  assert.equal(await a.stopPending(), true);
+  await assert.rejects(a.stop(), SharingNotice);
+  assert.equal(owner.data.get(PENDING_STOP_KEY), '[');
+  assert.deepEqual(await a.read(), active);
+  assert.equal(s.calls.length, calls);
+});
+
+test('a pending Stop with no role, or mixed roles, still says the partner can see the plan', async () => {
+  const { a, owner } = await pair();
+  const active = await a.read();
+  const row = { link: active!.link, secret: active!.secret };
+  for (const rows of [[row], [{ ...row, role: 'owner' }, { ...row, role: 'joined' }], [{ ...row, role: 'owner' }, row], [{ ...row, role: 'someone-new' }]]) {
+    owner.data.set(PENDING_STOP_KEY, JSON.stringify(rows));
+    assert.match(await a.pendingEndNote() ?? '', /your partner can still see/i, JSON.stringify(rows.map(r => Object.keys(r))));
   }
-  owner.data.set(PENDING_STOP_KEY, JSON.stringify([valid]));
-  assert.equal(await a.flushStops(), true);
 });
 
 test('Leave with no connection still ends it here and tells the inviting phone later', async () => {

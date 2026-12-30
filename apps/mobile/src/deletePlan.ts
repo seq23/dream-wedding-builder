@@ -15,7 +15,7 @@ export const planContentKeys = [
  * number (docs/APP_MEASUREMENT.md: it survives a delete so a new plan cannot count twice). */
 export const keptKeys = ['dw.billing.events.v1', 'dw.metrics.installation.v1', 'dw.metrics.reached.v1',
   // A Stop the server has not confirmed yet: deleting it would leave the shared copy online for good.
-  'dw.sharing.pending-stop.v1'];
+  'dw.sharing.pending-stop.v1', 'dw.sharing.unreadable-stops.v1'];
 
 /** The files kept about a plan: purchased files and the copies of her photos. The web preview keeps neither
  *  (expo-file-system throws there, which once failed the whole delete). */
