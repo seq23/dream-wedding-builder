@@ -198,21 +198,27 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     queue = result.catch(() => {});
     return result;
   }
-  interface PendingStop { link: ShareLink; secret: string }
-  async function pendingStops(): Promise<PendingStop[]> {
-    const raw = await storage.getItem(PENDING_STOP_KEY);
+  interface PendingStop { link: ShareLink; secret: string; role?: ShareSession['role'] }
+  async function pendingStops(): Promise<PendingStop[] | null> {
     try {
+      const raw = await storage.getItem(PENDING_STOP_KEY);
       const value: unknown = JSON.parse(raw ?? '[]');
-      return !Array.isArray(value) ? [] : value.flatMap(row => {
-        try { const item = record(row), link = record(item.link); return typeof item.secret === 'string' && /^[a-f0-9]{64}$/.test(item.secret) ? [{ link: validateLink({ id: String(link.id), key: String(link.key) }), secret: item.secret }] : []; }
-        catch { return []; }
+      if (!Array.isArray(value)) return null;
+      return value.map(row => {
+        const item = record(row);
+        const link = record(item.link);
+        const { secret, role } = item;
+        if (typeof secret !== 'string' || !/^[a-f0-9]{64}$/.test(secret)
+          || (role !== undefined && role !== 'owner' && role !== 'joined')) throw Error();
+        return { link: validateLink({ id: String(link.id), key: String(link.key) }), secret, role };
       });
-    } catch { return []; }
+    } catch { return null; }
   }
   const keepStops = (stops: PendingStop[]) => storage.setItem(PENDING_STOP_KEY, JSON.stringify(stops));
   /** True when the server has confirmed every share this phone ended. */
   async function flush(): Promise<boolean> {
     const stops = await pendingStops();
+    if (stops === null) return false;
     if (!stops.length) return true;
     const left: PendingStop[] = [];
     for (const stop of stops) {
@@ -224,7 +230,9 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
   }
   /** Written down first, then the shared plan is dropped, then the server is told: nothing in between can lose it. */
   async function end(session: ShareSession): Promise<boolean> {
-    await keepStops([...(await pendingStops()), { link: session.link, secret: session.secret }]);
+    const stops = await pendingStops();
+    if (stops === null) throw new SharingNotice('Could not read pending sharing changes. Try again.');
+    await keepStops([...stops, { link: session.link, secret: session.secret, role: session.role }]);
     await release(session);
     await save(null);
     return flush();
@@ -306,7 +314,16 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
     drain: () => serial(current),
     /** Retries any Stop or Leave the server has not confirmed. True when none is left. */
     flushStops: () => serial(flush),
-    stopPending: () => serial(async () => (await pendingStops()).length > 0),
+    stopPending: () => serial(async () => (await pendingStops())?.length !== 0),
+    pendingEndNote: () => serial(async () => {
+      const stops = await pendingStops();
+      if (stops?.length === 0) return null;
+      if (stops?.every(stop => stop.role === 'owner')) return STOP_PENDING_NOTE;
+      if (stops?.every(stop => stop.role === 'joined')) {
+        return 'You left the plan on this phone. The server has not confirmed that yet.';
+      }
+      return 'The server has not confirmed all sharing changes.';
+    }),
     /** `replace` ends a share this purchase already has, for a phone that lost its secret. */
     invite: (options: { replace?: boolean } = {}) => serial(async () => {
       if (await current()) throw new SharingNotice('Leave or stop the current shared plan first.');
