@@ -34,6 +34,15 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci
       - run: npm run validate:all
+      # The free-sample form is refused on any domain missing from the Turnstile widget's
+      # hostname list, which lives in Cloudflare. Fork and Dependabot PRs get no secrets, so
+      # the step is skipped there and runs on the push to main instead.
+      - name: Turnstile hostname list covers every form domain
+        if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+        run: npm run validate:turnstile-hosts
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       # A day of 3,000 AI drafts against the real handler with mocked providers:
       # fails on any error, any passed ceiling, or any route that is not $0.
       - run: npm run load:ai-draft

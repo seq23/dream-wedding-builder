@@ -319,6 +319,13 @@
   "repair_contract": "Two fields, and the difference is load-bearing. `repair_command` is EXECUTED verbatim by scripts/selfheal/heal_until_clean.mjs on failure, so it must be a real command: an npm script that exists in package.json, or a node script whose file exists. `manual_repair` is prose for a human and is never executed - it is printed by the loop and named in the job summary. Putting prose in repair_command is what broke the daily authority lane: the loop shelled out \"add the route's label to lib/site-directory.ts (or a hub/landing record) ...\", bash died on the unbalanced quote in \"route's\" with exit 2, and the loop burned all three attempts calling that a failed repair instead of reporting NO_REPAIR_AVAILABLE with the instruction a human could act on. Eight of thirteen repair_commands were prose. scripts/validators/validate_repair_contract.mjs now enforces this split. A validator may declare repair_command only when that command fixes the same defect this validator detects; pairing a repair with a validator it does not actually fix would turn the self-heal loop into a way of making failures disappear, so an unpaired validator is the correct and honest default.",
   "scheduled_checks": [
     {
+      "id": "turnstile-hosts",
+      "npmScript": "validate:turnstile-hosts",
+      "command": "node scripts/validate/turnstile-hosts.mjs",
+      "workflow": ".github/workflows/ci.yml",
+      "reason": "Every domain that serves the free-sample form must be on the Turnstile widget's hostname list, or Cloudflare refuses the challenge there (error 110200). The list lives in Cloudflare, not in the repo, so it needs the network and the repo's Cloudflare token: it is its own CI step (pull request, push and daily), not part of the offline gate. A list it cannot read is a NAMED STOP, never a pass."
+    },
+    {
       "id": "entity-backlink-watch",
       "npmScript": "entity:watch",
       "command": "node scripts/entity/entity_backlink_watch.mjs",
