@@ -50,7 +50,9 @@ jobs:
   # sharing server on the runner. Sharing is switched on and pointed at that server only inside this job
   # (test-build.patch); the app that ships keeps sharing off.
   two-phones:
-    runs-on: macos-26
+    # Intel on purpose: 4 CPUs and 14 GB against the Apple Silicon runner's 3 and 7, and two Simulators need it
+    # (scripts/two-phones/runner-check.sh says why). A standard runner, so free on this public repo.
+    runs-on: macos-26-intel
     timeout-minutes: 120   # one walk takes about 40; room for the walk to be made again on a slow Mac
     env:
       EXPO_NO_TELEMETRY: '1'
@@ -61,6 +63,8 @@ jobs:
         working-directory: apps/mobile
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse a runner too small for two Simulators
+        run: bash scripts/two-phones/runner-check.sh
       - name: Use the newest Xcode on the runner
         run: |
           XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
@@ -89,7 +93,7 @@ jobs:
         run: |
           xcodebuild -workspace ios/DreamWedding.xcworkspace -scheme DreamWedding -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO COMPILER_INDEX_STORE_ENABLE=NO \
+            ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO COMPILER_INDEX_STORE_ENABLE=NO \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > xcodebuild.log 2>&1 \
             || { grep -E 'error:|BUILD FAILED' xcodebuild.log | head -40; tail -40 xcodebuild.log; exit 1; }
       - name: Install AXe
