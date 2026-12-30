@@ -12,6 +12,7 @@ import { HubPage } from '@/components/seo/HubPage';
 import Guide from '@/app/guides/[slug]/page';
 import Methodology from '@/app/methodology/page';
 import Shop from '@/app/shop/page';
+import ProductPage from '@/app/products/[slug]/page';
 import Jewish from '@/app/jewish-wedding-planning-checklist/page';
 import Zola from '@/app/zola-vs-the-knot/page';
 import GuidesIndex from '@/app/guides/page';
@@ -80,6 +81,12 @@ describe('sampled pages keep the page shape', () => {
     const html = renderToStaticMarkup(<Shop />);
     expect(statements(html)).toEqual([]);
     expectFaq(html);
+  });
+
+  it.each(['checklist-pdf', 'budget-spreadsheet'])('product %s: the sample signup invites the reader with one question', async (slug) => {
+    const html = renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ slug }) }));
+    const heading = html.match(/data-testid="sample-signup"[^>]*>[\s\S]*?<h2[^>]*>(.*?)<\/h2>/)?.[1];
+    expect(heading).toMatch(/^Want to try 3 pages of (?:this|the) checklist free\?$/);
   });
 
   it('guide index: question headings and a visible FAQ', async () => {

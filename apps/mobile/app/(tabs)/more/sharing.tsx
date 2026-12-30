@@ -9,7 +9,7 @@ import { useSharingRevision } from '../../../src/sharing/useSharing';
 import { inviteLink, SHARE_UNAVAILABLE } from '../../../src/sharing/crypto';
 import { SHARED_PAYMENTS_NOTE } from '../../../src/sharing/details';
 import { ShareRefused } from '../../../src/sharing/client';
-import { endingSoon, OWNER_SHARE_ENDED, STOP_PENDING_NOTE, type ShareSession } from '../../../src/sharing/session';
+import { endingSoon, OWNER_SHARE_ENDED, type ShareSession } from '../../../src/sharing/session';
 import { sharingProblem } from '../../../src/sharing/notice';
 import { SharedNotices, useShare } from '../../../src/sharing/PartnerNotes';
 import { INVITE_WORDS, INVITED_WORDS, TAKEN_WORDS, STOP_CONFIRM, NEW_LINK_CONFIRM, LEAVE_CONFIRM, STOP_OUTDATED, lapseChecked, phonesState, phonesWords, statusLine, unsentBeforeLeaving } from '../../../src/sharing/words';
@@ -30,7 +30,7 @@ function SharingScreen() {
   const [session, setSession] = useState<ShareSession | null>(null);
   const [invited, setInvited] = useState(false), [taken, setTaken] = useState(false);
   const [confirm, setConfirm] = useState<'stop' | 'newLink' | 'leave' | null>(null);
-  const [stopPending, setStopPending] = useState(false);
+  const [pendingEndNote, setPendingEndNote] = useState<string | null>(null);
   const [ready, setReady] = useState(false), [busy, setBusy] = useState(false);
   // `error` is what the last button press hit; `failure` is why the last read or sync did not get through.
   const [error, setError] = useState(''), [failure, setFailure] = useState('');
@@ -40,9 +40,9 @@ function SharingScreen() {
       const api = await phoneSharing();
       const current = await api.read();
       if (invite && !current) await api.inspect(invite);
-      return { current, pending: await api.stopPending(), stored: await AsyncStorage.getItem(ERROR_KEY) };
+      return { current, pending: await api.pendingEndNote(), stored: await AsyncStorage.getItem(ERROR_KEY) };
     }, undefined, retryStart).then(({ current, pending, stored }) => {
-      if (active) { setSession(current); setStopPending(pending); setInvited(!!invite && !current); setReady(true); setFailure(current ? stored ?? '' : ''); }
+      if (active) { setSession(current); setPendingEndNote(pending); setInvited(!!invite && !current); setReady(true); setFailure(current ? stored ?? '' : ''); }
     }).catch(e => { if (active) { setReady(true); setFailure(e?.message === 'READ_TIMEOUT' ? 'Could not open sharing. Reopen this screen to try again.' : sharingProblem(e, SHARE_UNAVAILABLE)); } });
     return () => { active = false; };
   }, [invite, revision]));
@@ -72,7 +72,7 @@ function SharingScreen() {
       try {
         const api = await phoneSharing();
         const current = await api.read();
-        setSession(current); setStopPending(await api.stopPending()); setFailure(current ? await AsyncStorage.getItem(ERROR_KEY) ?? '' : '');
+        setSession(current); setPendingEndNote(await api.pendingEndNote()); setFailure(current ? await AsyncStorage.getItem(ERROR_KEY) ?? '' : '');
         if (current) setInvited(false);
       } catch { /* the error above stays on screen */ }
       setBusy(false); sharingChanged();
@@ -116,7 +116,7 @@ function SharingScreen() {
   const shown = error || (failure === OWNER_SHARE_ENDED ? '' : failure);
   return <PlannedScreen route="/more/sharing">
     {shown ? <Text accessibilityRole="alert" style={type.body}>{shown}</Text> : null}
-    {stopPending ? <Text accessibilityRole="alert" style={type.body}>{STOP_PENDING_NOTE}</Text> : null}
+    {pendingEndNote ? <Text accessibilityRole="alert" style={type.body}>{pendingEndNote}</Text> : null}
     {!ready ? <Text style={type.body}>Opening sharing…</Text> : session ? shared(session) : invited ? <>
       <SharedNotices share={share} />
       <Text style={type.title} maxFontSizeMultiplier={TITLE_MAX_SCALE}>{INVITED_WORDS.title}</Text>

@@ -6,7 +6,7 @@ import { randomBytes } from 'node:crypto';
 import { taskKey, toggleDone } from '../../../lib/plan-progress';
 import { shareClient, ShareRefused } from '../src/sharing/client';
 import { inviteLink, newShareKey, SHARE_UNAVAILABLE } from '../src/sharing/crypto';
-import { sharedPlan, sharedProgress, sharingSession, endedNoteShown, endedUnseen,endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, SHARE_SESSION_KEY, type SharedPlan, type ShareSession } from '../src/sharing/session';
+import { sharedPlan, sharedProgress, sharingSession, endedNoteShown, endedUnseen,endingSoon, ENDING_WARNING_MS, INVITE_MS, OWNER_SHARE_ENDED, PENDING_JOIN_KEY, PENDING_STOP_KEY, SHARE_SESSION_KEY, type SharedPlan, type ShareSession } from '../src/sharing/session';
 import { keepInPersonalPlan } from '../src/sharing/keep';
 import { activeSharing } from '../src/sharing/active';
 import { noticeWords, phonesState, phonesWords, statusLine } from '../src/sharing/words';
@@ -554,10 +554,29 @@ test('Stop with no connection is remembered through a restart, and a new invite 
   assert.equal(await b.sync(), null);
 });
 
+test('unreadable pending Stops stay unconfirmed and are never overwritten', async () => {
+  const { s, a, owner } = await pair();
+  const active = await a.read();
+  const valid = { link: active!.link, secret: active!.secret };
+  for (const raw of ['[', '{}', JSON.stringify([valid, {}])]) {
+    owner.data.set(PENDING_STOP_KEY, raw);
+    const calls = s.calls.length;
+    assert.equal(await a.flushStops(), false);
+    assert.equal(await a.stopPending(), true);
+    await assert.rejects(a.stop(), SharingNotice);
+    assert.equal(owner.data.get(PENDING_STOP_KEY), raw);
+    assert.deepEqual(await a.read(), active);
+    assert.equal(s.calls.length, calls);
+  }
+  owner.data.set(PENDING_STOP_KEY, JSON.stringify([valid]));
+  assert.equal(await a.flushStops(), true);
+});
+
 test('Leave with no connection still ends it here and tells the inviting phone later', async () => {
   const { s, a, b } = await pair();
   s.offline(true);
   assert.equal(await b.leave(), false);
+  assert.match(await b.pendingEndNote() ?? '', /left.*has not confirmed/i);
   assert.equal(await b.read(), null);
   s.offline(false);
   assert.equal(await b.flushStops(), true);
