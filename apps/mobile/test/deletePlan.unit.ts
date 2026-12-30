@@ -152,6 +152,9 @@ test('a share that cannot be ended stops the delete until the person says delete
   // Deleting anyway still keeps the unconfirmed Stop, or the shared copy would stay online.
   assert.ok(gone.includes('dw.sharing.session.v1') && !gone.includes('dw.sharing.pending-stop.v1'));
   const screen = readFileSync('app/(tabs)/more/index.tsx', 'utf8');
-  assert.match(screen, /if \(deleted\) router\.replace\('\/'\);\s*else setStillShared\(true\);/);
+  assert.match(screen, /if \(deleted\) router\.replace\('\/'\);\s*else \{[^}]*setStillShared\(true\);/);
+  // A damaged stop queue can never be re-sent, so the warning must not promise a retry or a later removal.
+  assert.match(screen, /setUnreadable\(await phoneSharing\(\)\.then\(api => api\.stopUnreadable\(\)\)/);
+  assert.match(screen, /unreadable \? `\$\{UNREADABLE_STOP_NOTE\} Nothing has been deleted/);
   assert.match(screen, /Nothing has been deleted[\s\S]*void remove\(true\)/);
 });

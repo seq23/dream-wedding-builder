@@ -1,6 +1,7 @@
 import { fullPlanSummary, sharingControlsShown, twoPhonesLink } from '../../../src/sharingSwitch';
 import { retryStart, phoneSharing, pauseSharing, activePlan, sharedAccess } from '../../../src/sharing/runtime';
 import { sharingDeadline } from '../../../src/sharing/deadline';
+import { UNREADABLE_STOP_NOTE } from '../../../src/sharing/session';
 import { useSharingRevision } from '../../../src/sharing/useSharing';
 import release from '../../../release/config.json';
 import { useCallback, useState } from 'react';
@@ -41,6 +42,7 @@ export default function More() {
   const [reminders, setReminders] = useState('');
   const [confirm, setConfirm] = useState(false);
   const [stillShared, setStillShared] = useState(false);
+  const [unreadable, setUnreadable] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const price = useFullPlanPrice();
@@ -86,7 +88,11 @@ export default function More() {
         return sharingDeadline(async () => role === 'owner' ? (await sharedAccess()).stop() : api.flushStops(), 5000);
       }, anyway);
       if (deleted) router.replace('/');
-      else setStillShared(true);
+      else {
+        // A damaged change can never be re-sent, so "try again" and "removed later" would be untrue for it.
+        setUnreadable(await phoneSharing().then(api => api.stopUnreadable()).catch(() => false));
+        setStillShared(true);
+      }
     } catch { setError('Deletion could not finish. Please try again.'); }
     finally { resume?.(); setBusy(false); }
   }
@@ -125,7 +131,7 @@ export default function More() {
         <Text style={type.body}>This removes the date, task ticks, your own tasks, tradition tasks, saved payments, downloaded files, planning details and saved AI signup and marketing choices from this phone, and turns off its reminders. It cannot be undone. Purchases are kept. Copies on other phones and signups already sent to the website stay there.</Text>
         {button('Keep my plan', () => { setConfirm(false); setStillShared(false); })}
         {stillShared ? <>
-          <Text accessibilityRole="alert" style={type.body}>Sharing could not be ended yet, so your partner can still see the shared copy. Nothing has been deleted. Check your connection and try again. If you delete anyway, the shared copy is removed the next time you open the app online.</Text>
+          <Text accessibilityRole="alert" style={type.body}>{unreadable ? `${UNREADABLE_STOP_NOTE} Nothing has been deleted. You can still delete from this phone.` : 'Sharing could not be ended yet, so your partner can still see the shared copy. Nothing has been deleted. Check your connection and try again. If you delete anyway, the shared copy is removed the next time you open the app online.'}</Text>
           {button('Try again', () => { void remove(); })}
           {button('Delete from this phone anyway', () => { void remove(true); })}
         </> : button('Yes, delete from this phone', () => { void remove(); })}

@@ -367,7 +367,7 @@ export function sharingSession(storage: DateStorage, client: Client, actor: stri
       return 'Sharing is stopped on this phone, but the server has not confirmed it yet. Until it does, your partner can still see the shared plan.';
     }),
     /** True while a set-aside change could not be read, so no retry can confirm it. */
-    stopUnreadable: () => serial(unreadStop),
+    stopUnreadable: unreadStop,
     /** `replace` ends a share this purchase already has, for a phone that lost its secret. */
     invite: (options: { replace?: boolean } = {}) => serial(async () => {
       if (await current()) throw new SharingNotice('Leave or stop the current shared plan first.');
