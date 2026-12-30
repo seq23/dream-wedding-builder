@@ -11,7 +11,7 @@ function harness(replies: { ok: boolean; [key: string]: unknown }[]) {
     const reply = replies.shift();
     if (!reply) throw new Error('offline');
     return { ok: reply.ok, async json() { return reply; } };
-  });
+  }, 0);
   return { client, calls, storage };
 }
 test('no consent sends nothing', async () => {
@@ -39,7 +39,7 @@ test('one dropped connection is asked again by itself, and she gets her draft', 
   const client = aiDraftClient(null, async () => {
     if (++calls === 1) throw new TypeError('Network request failed');
     return { ok: true, async json() { return { ok: true, draft: { guestCount: '120' }, note: 'Ready' }; } };
-  });
+  }, 0);
   assert.deepEqual(await client.request(input), { ok: true, message: 'Ready', draft: { guestCount: '120' } });
   assert.equal(calls, 2);
 });
@@ -106,7 +106,7 @@ test('opening details and saving an unrelated field preserves the onboarding dat
 });
 
 
-test('requests use phone-compatible cancellation and clear settled deadlines', async (t) => {
+test('requests use phone-compatible cancellation and clear settled deadlines', { timeout: 5000 }, async (t) => {
   t.mock.method(AbortSignal, 'timeout', () => { throw new Error('Unavailable on phone'); });
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const storage = { async getItem() { return null; }, async setItem() {} };
@@ -133,7 +133,9 @@ test('requests use phone-compatible cancellation and clear settled deadlines', a
   const request = stalled.request(input);
   await ready;
   t.mock.timers.tick(60000);
-  assert.equal((await request).ok, false);
+  const late = await request;
+  assert.equal(late.ok, false);
+  assert.match(late.message, /taking too long/, 'a slow answer is not blamed on her connection');
   assert.equal(stalls, 1, 'the one-minute limit is not started again');
 });
 
