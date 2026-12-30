@@ -74,9 +74,9 @@ export default function AiDraft() {
         <TypingBox accessibilityLabel="Describe your wedding" placeholder="e.g. 120 guests in Austin next October, about 25,000" value={sentence} onChangeText={setSentence} editable={!busy} multiline maxLength={1600} style={{ minHeight: 96, borderColor: color.rule, borderWidth: 1, padding: space[3] }} />
         <Text style={type.sub}>No email needed. Three free drafts a day.</Text>
         <CheckRow label="Send my sentence to a free AI model outside the app. Nothing is sent until I tick this and press the button." checked={consent} disabled={busy} onPress={() => setConsent(!consent)} />
-        {button('Privacy policy', () => { void Linking.openURL('https://weddingplannerfree.com/privacy'); })}
         {message ? <Text accessibilityRole="alert" style={type.body}>{message}</Text> : null}
         {button(busy ? 'Preparing your draft…' : 'Send for a free draft', request, !ready || !consent || !sentence.trim())}
+        {button('Privacy policy', () => { void Linking.openURL('https://weddingplannerfree.com/privacy'); })}
       </> : null}
     </>}
     {message && (!helper || review) ? <Text accessibilityRole="alert" style={type.body}>{message}</Text> : null}
