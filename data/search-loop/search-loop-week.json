@@ -3,17 +3,17 @@
   "week": "2026-W53",
   "site": "weddingplannerfree.com",
   "tier": "own",
-  "generated_at": "2026-12-29T12:21:34.081Z",
+  "generated_at": "2026-12-30T12:21:55.669Z",
   "state": "slow",
   "published": 0,
   "indexed": 15,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 551,
+  "ai_bot_hits": 615,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
-  "merged": 3,
+  "merged": 0,
   "held_by_cap": 0,
   "redirected": [
     {
@@ -130,7 +130,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 2
+    "could_not_tell": 3
   },
   "comparison": {
     "pulled": "ok: 4 row(s)",
@@ -240,5 +240,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52519399013"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52748826865"
 }

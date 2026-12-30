@@ -958,6 +958,26 @@
           "GPTBot (OpenAI training)": 10
         }
       }
+    },
+    "2026-12-30": {
+      "ai_visitors": {
+        "total": 0,
+        "by_engine": {},
+        "by_path": {},
+        "source": "web-analytics"
+      },
+      "ai_bot_hits": {
+        "total": 64,
+        "by_bot": {
+          "OAI-SearchBot (ChatGPT search)": 28,
+          "ClaudeBot": 9,
+          "ChatGPT-User (ChatGPT fetch)": 8,
+          "Bytespider": 6,
+          "Meta-ExternalAgent": 1,
+          "Amazonbot": 10,
+          "GPTBot (OpenAI training)": 2
+        }
+      }
     }
   }
 }
