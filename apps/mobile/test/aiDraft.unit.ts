@@ -34,11 +34,32 @@ test('disabled, busy, connection and daily-limit server replies survive unchange
     assert.deepEqual(await h.client.request(input), { ok: false, message: error });
   }
 });
-test('network failure releases busy state so a retry is sent', async () => {
+test('one dropped connection is asked again by itself, and she gets her draft', async () => {
+  let calls = 0;
+  const client = aiDraftClient(null, async () => {
+    if (++calls === 1) throw new TypeError('Network request failed');
+    return { ok: true, async json() { return { ok: true, draft: { guestCount: '120' }, note: 'Ready' }; } };
+  });
+  assert.deepEqual(await client.request(input), { ok: true, message: 'Ready', draft: { guestCount: '120' } });
+  assert.equal(calls, 2);
+});
+test('no connection at all stops after two tries, says to send again, and the button works again', async () => {
   const h = harness([]);
+  const reply = await h.client.request(input);
+  assert.equal(reply.ok, false);
+  assert.match(reply.message, /send it again/);
+  assert.equal(h.calls.length, 2);
   assert.equal((await h.client.request(input)).ok, false);
-  assert.equal((await h.client.request(input)).ok, false);
-  assert.deepEqual(h.calls.map(c => new URL(c.url).pathname), ['/api/ai-draft', '/api/ai-draft']);
+  assert.equal(h.calls.length, 4);
+});
+test('a server refusal and a reply that cannot be read are never sent twice', async () => {
+  const h = harness([{ ok: false, error: 'Busy.' }]);
+  await h.client.request(input);
+  assert.equal(h.calls.length, 1);
+  let calls = 0;
+  const cut = aiDraftClient(null, async () => { calls++; return { ok: true, async json() { throw new Error('cut off'); } }; });
+  assert.equal((await cut.request(input)).ok, false);
+  assert.equal(calls, 1);
 });
 
 test('phone source contains no direct model endpoints or provider credentials', async () => {
@@ -100,7 +121,10 @@ test('requests use phone-compatible cancellation and clear settled deadlines', a
   assert.ok(signals.every(signal => !signal.aborted));
   let started!: () => void;
   const ready = new Promise<void>(resolve => { started = resolve; });
+  let stalls = 0;
   const stalled = aiDraftClient(storage, async (_url, init) => {
+    stalls++;
+    if (init.signal!.aborted) throw new Error('asked again after the limit');
     started();
     return new Promise((_resolve, reject) => {
       init.signal!.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
@@ -110,6 +134,7 @@ test('requests use phone-compatible cancellation and clear settled deadlines', a
   await ready;
   t.mock.timers.tick(60000);
   assert.equal((await request).ok, false);
+  assert.equal(stalls, 1, 'the one-minute limit is not started again');
 });
 
 test('finding 4: guests, town and budget from the journey fill the details, never over her own', async () => {
