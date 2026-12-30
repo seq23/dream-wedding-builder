@@ -28,7 +28,7 @@ test('a runner too small for two Simulators is refused before the build', () => 
 
   const workflow = readFileSync(new URL('../../../.github/workflows/device-gate.yml', import.meta.url), 'utf8');
   const job = workflow.slice(workflow.indexOf('\n  two-phones:'));
-  const check = job.indexOf('runner-check.sh');
+  const check = job.indexOf('run: bash scripts/two-phones/runner-check.sh');
   assert.ok(check >= 0 && check < job.indexOf('xcodebuild -workspace'), 'two-phones must check its runner before building');
 });
 
