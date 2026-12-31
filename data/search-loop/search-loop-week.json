@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "weddingplannerfree.com",
   "tier": "own",
-  "generated_at": "2026-12-30T12:21:55.669Z",
+  "generated_at": "2026-12-31T12:21:14.455Z",
   "state": "slow",
-  "published": 0,
+  "published": 1,
   "indexed": 15,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 615,
+  "ai_bot_hits": 614,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -37,14 +37,17 @@
   ],
   "cap": {
     "max_live_pages": 53,
-    "live": 27,
-    "room": 26,
+    "live": 28,
+    "room": 25,
     "why": "up from 48 to 53: Google impressions 2057 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-31..2026-11-27: the site had no impressions before 2026-11-28)"
   },
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W51 (status not_read)); could not tell this run",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-27"
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "FIND top10: not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-27",
+    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
   ],
   "lanes": {
     "ratio": {
@@ -52,7 +55,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 18,
+      "pages": 19,
       "measured": 13,
       "top3": 0,
       "hit_rate": 0
@@ -120,7 +123,7 @@
         "why": "0% of 7 can-be-#1 pages picked on it reached the top 3"
       }
     ],
-    "competition": "ok: 5 top-10 read(s) via brave"
+    "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "ai_misses": {
     "read": "not read: Boss OS did not read AI answers in 2026-W51 (status not_read)",
@@ -130,20 +133,22 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 4
   },
   "comparison": {
     "pulled": "ok: 4 row(s)",
-    "candidates": 2,
-    "confirmed": 2,
-    "queued": [
-      "zola versus the knot",
-      "knot vs zola"
-    ]
+    "candidates": 1,
+    "confirmed": 0,
+    "queued": []
   },
   "seeds": {
     "configured": 20,
     "built": [
+      {
+        "query": "free ai wedding planner that makes a full plan",
+        "url": "https://weddingplannerfree.com/questions/free-ai-wedding-planner-that-makes-a-full-plan",
+        "at": "2026-12-31"
+      },
       {
         "query": "how to plan a wedding in 3 months",
         "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
@@ -185,11 +190,11 @@
     ],
     "refused": [
       {
-        "query": "free ai wedding planner that makes a full plan",
+        "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       },
       {
-        "query": "wedding planning app with no account and no vendor spam",
+        "query": "arrange seating for 100 wedding guests and print table list and place cards",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       },
       {
@@ -200,10 +205,10 @@
     "queued": [
       {
         "query": "wedding checklist with a month by month timeline",
-        "reason": "same intent as the engine page https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline (high token overlap (0.67 >= 0.6)): strengthened there, not a second page"
+        "reason": "on this week's list for BUILD"
       },
       {
-        "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
+        "query": "wedding planning app with no account and no vendor spam",
         "reason": "on this week's list for BUILD"
       },
       {
@@ -215,30 +220,26 @@
         "reason": "on this week's list for BUILD"
       },
       {
-        "query": "arrange seating for 100 wedding guests and print table list and place cards",
-        "reason": "on this week's list for BUILD"
-      },
-      {
         "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
         "reason": "on this week's list for BUILD"
       },
       {
         "query": "free month by month wedding checklist by wedding date no sign up",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"See Free wedding checklist: what is free, and what costs $9 for a breakdown of our offerings.\" (drop the amount, or move it into \"facts\" with a dated source that states it)"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "4 month wedding checklist printable for a short engagement",
-        "reason": "same intent as the engine page https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months (same wording): strengthened there, not a second page"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "wedding vendor payment spreadsheet with deposits and final due dates",
-        "reason": "not written yet: product-claim check: no free model answered (every $0 lane of kind 4 is out — workers_ai_cf2: not read: CF2_ACCOUNT_ID or CF2_WORKERS_AI_TOKEN is not set (gemini_free:gemini-3.1-flash-lite:http_429, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty, all::backoff 5s, openrouter_free:nemotron-3-ultra-550b-a55b:free:http_404, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried)"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "how to arrange wedding tables for 120 guests with divorced parents free",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced price \"For more help, see How to Manage Reception Seating for 120 Guests, Free wedding checklist: what is f\" (drop the amount, or move it into \"facts\" with a dated source that stat"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52748826865"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52963528903"
 }

@@ -2,7 +2,7 @@
   "schema": "search-loop-discovery-v1",
   "site": "weddingplannerfree.com",
   "week": "2026-W53",
-  "generated_at": "2026-12-28T22:19:35.862Z",
+  "generated_at": "2026-12-31T12:21:14.455Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -31,21 +31,21 @@
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 5,
-      "ok": 5,
+      "calls": 0,
+      "ok": 0,
       "failed": 0,
       "cost_usd": 0
     }
   },
   "sources": {
-    "search_console": "ok: 438 rows",
+    "search_console": "ok: 446 rows",
     "comparison_pull": "ok: 4 row(s)",
     "bing_webmaster": "ok: 0 rows",
     "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 115 of 150 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "relevance_screen": "ok: kept 105 of 150 (free model)",
+    "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "seeds": {
     "planned": 178,
@@ -53,28 +53,25 @@
     "topics": 16,
     "topics_asked": 16,
     "priority_topics": 7,
-    "priority_targets": 98
+    "priority_targets": 92
   },
   "notes": [
     "autocomplete stopped at its budget of 80 calls (77 of 178 planned questions asked)"
   ],
-  "competition": "ok: 5 top-10 read(s) via brave",
+  "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
   "comparison": {
     "pulled": "ok: 4 row(s)",
-    "candidates": 2,
-    "confirmed": 2,
-    "queued": [
-      "zola versus the knot",
-      "knot vs zola"
-    ]
+    "candidates": 1,
+    "confirmed": 0,
+    "queued": []
   },
   "lanes": {
     "ratio": {
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 68,
-    "striking": 47,
+    "can_be_one": 63,
+    "striking": 42,
     "weights": {
       "neighbour": 35,
       "unanswered": 21.9,
@@ -83,13 +80,13 @@
     }
   },
   "counts": {
-    "candidates": 333,
-    "targets": 115,
+    "candidates": 330,
+    "targets": 105,
     "strengthen_candidates": 0,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
     "configured": 20,
-    "queued": 11
+    "queued": 10
   }
 }

@@ -2,73 +2,18 @@
   "schema": "search-loop-targets-v1",
   "site": "weddingplannerfree.com",
   "week": "2026-W53",
-  "generated_at": "2026-12-28T22:19:35.862Z",
+  "generated_at": "2026-12-31T12:21:14.455Z",
   "sources": {
-    "search_console": "ok: 438 rows",
+    "search_console": "ok: 446 rows",
     "comparison_pull": "ok: 4 row(s)",
     "bing_webmaster": "ok: 0 rows",
     "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
-    "relevance_screen": "ok: kept 115 of 150 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "relevance_screen": "ok: kept 105 of 150 (free model)",
+    "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "targets": [
-    {
-      "query": "zola versus the knot",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "comparison_only": true,
-        "comparison_pull": true,
-        "comparison_position": 42,
-        "comparison_impressions": 1,
-        "comparison_page": "https://weddingplannerfree.com/zola-vs-the-knot",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "comparison search: Search Console shows people choosing between options here (position 42, 1 impressions); built after AI answer misses, before other searches",
-        "autocomplete demand (google/bing)"
-      ],
-      "comparison": true
-    },
-    {
-      "query": "knot vs zola",
-      "variants": [
-        "the knot vs zola",
-        "zola vs the knot"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "comparison_only": true,
-        "comparison_pull": true,
-        "comparison_position": 70.2,
-        "comparison_impressions": 45,
-        "comparison_page": "https://weddingplannerfree.com/zola-vs-the-knot",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 0,
-        "can_be_one": 0
-      },
-      "score": 0,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "comparison search: Search Console shows people choosing between options here (position 70.2, 45 impressions); built after AI answer misses, before other searches",
-        "autocomplete demand (google/bing)"
-      ],
-      "comparison": true
-    },
     {
       "query": "wedding checklist with a month by month timeline",
       "variants": [],
@@ -87,21 +32,7 @@
           "parts_best_position": 3,
           "parts_rows": 1
         },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 5
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
-          ]
-        }
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "seed": {
@@ -114,17 +45,17 @@
       },
       "scores": {
         "striking": 10,
-        "can_be_one": 43.3
+        "can_be_one": 39.4
       },
-      "score": 43.3,
+      "score": 39.4,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.15): 1 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
+        "no site page answers this 5-word question, and the site holds its parts at position 3"
       ]
     },
     {
@@ -137,10 +68,10 @@
         "unanswered": {
           "words": 8,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "seed": {
         "query": "how to arrange wedding tables for 120 guests with divorced parents free",
@@ -158,36 +89,36 @@
       },
       "score": 21.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "no site page answers this 8-word question, and the site holds its parts at position 7"
+        "no site page answers this 8-word question, and the site holds its parts at position 8"
       ]
     },
     {
-      "query": "arrange seating for 100 wedding guests and print table list and place cards",
+      "query": "free ai wedding planner that makes a full plan",
       "variants": [],
       "signals": {
-        "words": 13,
+        "words": 9,
         "question": false,
         "seed": true,
         "unanswered": {
-          "words": 10,
-          "covered": 0.2,
+          "words": 7,
+          "covered": 0.14,
           "parts_best_position": 8,
-          "parts_rows": 1
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
+      "priority": "wedding planner cost",
       "seed": {
-        "query": "arrange seating for 100 wedding guests and print table list and place cards",
+        "query": "free ai wedding planner that makes a full plan",
         "wants": [
           "free",
-          "seating chart",
-          "print",
-          "place cards"
+          "full plan"
         ],
-        "key": "100 arrange card guest list place print seat table wedd"
+        "key": "ai free full mak plan plann wedd"
       },
       "scores": {
         "striking": 10,
@@ -195,10 +126,50 @@
       },
       "score": 21.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "no site page answers this 10-word question, and the site holds its parts at position 8"
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 7-word question, and the site holds its parts at position 8"
+      ]
+    },
+    {
+      "query": "wedding planning app with no account and no vendor spam",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 8,
+          "covered": 0.13,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "seed": {
+        "query": "wedding planning app with no account and no vendor spam",
+        "wants": [
+          "no account",
+          "no vendor emails"
+        ],
+        "key": "account app no no plann spam vendor wedd"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 21.9
+      },
+      "score": 21.9,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 8-word question, and the site holds its parts at position 8"
       ]
     },
     {
@@ -212,9 +183,9 @@
           "words": 10,
           "covered": 0.2,
           "parts_best_position": 3,
-          "parts_rows": 4
+          "parts_rows": 3
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "seed": {
@@ -233,6 +204,7 @@
       },
       "score": 21.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
@@ -253,7 +225,7 @@
           "parts_best_position": 3,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "seed": {
@@ -272,49 +244,11 @@
       },
       "score": 21.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "no site page answers this 7-word question, and the site holds its parts at position 3"
-      ]
-    },
-    {
-      "query": "backyard wedding day of checklist and schedule without a coordinator",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": false,
-        "seed": true,
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "day of coordinator alternative",
-      "seed": {
-        "query": "backyard wedding day of checklist and schedule without a coordinator",
-        "wants": [
-          "day-of checklist",
-          "hour by hour schedule",
-          "no coordinator",
-          "shareable with a friend"
-        ],
-        "key": "backyard checklist coordinator day schedule wedd without"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 21.9
-      },
-      "score": 21.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
         "no site page answers this 7-word question, and the site holds its parts at position 3"
       ]
     },
@@ -325,7 +259,7 @@
         "words": 10,
         "question": true,
         "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "seed": {
         "query": "what to book first with 6 months until the wedding",
@@ -341,6 +275,7 @@
       },
       "score": 15,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
@@ -354,7 +289,7 @@
         "words": 12,
         "question": true,
         "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "seed": {
         "query": "what time should photographer dj and caterer arrive for 5 30 ceremony",
@@ -369,36 +304,7 @@
       },
       "score": 15,
       "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
-      "variants": [],
-      "signals": {
-        "words": 13,
-        "question": false,
-        "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "seed": {
-        "query": "budget spreadsheet to split marriage costs between couple and both sets of parents",
-        "wants": [
-          "free",
-          "split costs",
-          "track payments"
-        ],
-        "key": "between both budget cost couple marriage parent set split spreadsheet"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
@@ -412,7 +318,7 @@
         "words": 11,
         "question": false,
         "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "seed": {
         "query": "hour by hour timeline 4pm ceremony hair makeup photographer vendor schedule",
@@ -428,6 +334,7 @@
       },
       "score": 10,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
@@ -441,7 +348,7 @@
         "words": 10,
         "question": false,
         "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "seed": {
         "query": "wedding vendor payment spreadsheet with deposits and final due dates",
@@ -459,87 +366,11 @@
       },
       "score": 10,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
         "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "printable wedding checklist by month",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 3,
-          "parts_rows": 1
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.46,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 3,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 3 thin or old, 1 answer the exact question"
-          ]
-        }
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 61.5
-      },
-      "score": 61.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.46): 1 directories, 0 forums, 0 off-target national, 3 thin or old, 1 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "the wedding planner free",
-      "variants": [
-        "free wedding planner"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/shop",
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 69,
-        "can_be_one": 0
-      },
-      "score": 69,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "already ranks 8 in Search Console (1 impressions)"
       ]
     },
     {
@@ -560,35 +391,85 @@
           "parts_best_position": 3,
           "parts_rows": 1
         },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 1
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
-          ]
-        }
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
         "striking": 25,
-        "can_be_one": 58.9
+        "can_be_one": 52.9
       },
-      "score": 58.9,
+      "score": 52.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.23): 1 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "the wedding planner free",
+      "variants": [
+        "free wedding planner"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/shop",
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 69,
+        "can_be_one": 0
+      },
+      "score": 69,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "already ranks 8 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "printable wedding checklist uk",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 3,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 49.4
+      },
+      "score": 49.4,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "no site page answers this 4-word question, and the site holds its parts at position 3",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -610,43 +491,29 @@
           "parts_best_position": 3,
           "parts_rows": 1
         },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 3,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 2 answer the exact question"
-          ]
-        }
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
         "striking": 25,
-        "can_be_one": 55.4
+        "can_be_one": 49.4
       },
-      "score": 55.4,
+      "score": 49.4,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.23): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 2 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "printable wedding checklist uk",
+      "query": "printable wedding checklist by month",
       "variants": [],
       "signals": {
-        "words": 4,
+        "words": 5,
         "question": false,
         "google_suggest": true,
         "neighbour": {
@@ -660,60 +527,22 @@
           "parts_best_position": 3,
           "parts_rows": 1
         },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.15,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 3,
-            "exact_answer": 3
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 3 thin or old, 3 answer the exact question"
-          ]
-        }
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
         "striking": 25,
-        "can_be_one": 53.3
+        "can_be_one": 49.4
       },
-      "score": 53.3,
+      "score": 49.4,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "no site page answers this 4-word question, and the site holds its parts at position 3",
-        "weak top 10 (0.15): 0 directories, 0 forums, 0 off-target national, 3 thin or old, 3 answer the exact question",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what do you need for a courthouse wedding",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/guides/courthouse-wedding-checklist",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "do i need a wedding planner",
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"do i need a wedding planner\" (find.priority_topics): built before other searches",
-        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -728,7 +557,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -737,6 +566,7 @@
       },
       "score": 36.3,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -758,7 +588,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -767,62 +597,7 @@
       },
       "score": 36.3,
       "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding venue checklist excel",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.75,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 36.3
-      },
-      "score": 36.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding venue checklist printable",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.75,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 36.3
-      },
-      "score": 36.3,
-      "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -842,10 +617,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -854,11 +629,70 @@
       },
       "score": 54,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
         "already ranks 8 in Search Console (1 impressions)",
         "can-be-#1 score 31.9 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "wedding venue checklist excel",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.75,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 36.3
+      },
+      "score": 36.3,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding venue checklist printable",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.75,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 36.3
+      },
+      "score": 36.3,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -873,7 +707,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -882,6 +716,7 @@
       },
       "score": 36.3,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -901,7 +736,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -910,67 +745,7 @@
       },
       "score": 33.5,
       "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what you need for a wedding checklist",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "do i need a wedding planner",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"do i need a wedding planner\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "free wedding checklist",
-      "variants": [
-        "wedding checklist free"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "gsc_position": 28,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 22.6,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -995,7 +770,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1004,6 +779,7 @@
       },
       "score": 50.8,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -1012,143 +788,61 @@
       ]
     },
     {
-      "query": "wedding reception checklist",
+      "query": "what you need for a wedding checklist",
       "variants": [],
       "signals": {
-        "words": 3,
-        "question": false,
+        "words": 7,
+        "question": true,
         "google_suggest": true,
         "neighbour": {
           "sim": 0.67,
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
-      "priority": "wedding planning checklist",
+      "priority": "do i need a wedding planner",
       "scores": {
-        "striking": 15,
+        "striking": 30,
         "can_be_one": 33.5
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "priority topic \"do i need a wedding planner\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "wedding checklist timeline",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 15,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "kevin the wedding planner prices",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 15,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/wedding-planner-cost",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 41.3,
-        "can_be_one": 31.9
-      },
-      "score": 41.3,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "already ranks 15 in Search Console (1 impressions)",
-        "can-be-#1 score 31.9 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "wedding checklist printable",
+      "query": "free wedding checklist",
       "variants": [
-        "printable wedding checklist"
+        "wedding checklist free"
       ],
       "signals": {
         "words": 3,
         "question": false,
+        "gsc_position": 28,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
         "google_suggest": true,
         "neighbour": {
           "sim": 0.67,
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 15,
+        "striking": 22.6,
         "can_be_one": 33.5
       },
       "score": 33.5,
       "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding checklist for bride",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -1168,10 +862,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1180,6 +874,7 @@
       },
       "score": 40,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -1188,7 +883,7 @@
       ]
     },
     {
-      "query": "wedding checklist template",
+      "query": "wedding reception checklist",
       "variants": [],
       "signals": {
         "words": 3,
@@ -1199,7 +894,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -1208,6 +903,7 @@
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -1216,10 +912,10 @@
       ]
     },
     {
-      "query": "wedding checklist by month",
+      "query": "wedding checklist timeline",
       "variants": [],
       "signals": {
-        "words": 4,
+        "words": 3,
         "question": false,
         "google_suggest": true,
         "neighbour": {
@@ -1227,15 +923,16 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
-        "striking": 25,
+        "striking": 15,
         "can_be_one": 33.5
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -1250,7 +947,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1259,6 +956,223 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "wedding checklist for bride",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding checklist template",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "is a wedding coordinator worth it",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "is a wedding planner worth it",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"is a wedding planner worth it\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "wedding checklist by month",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding checklist day of",
+      "variants": [
+        "day of wedding checklist"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "is a wedding planner worth the money",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "printable wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.67,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 15,
+        "can_be_one": 33.5
+      },
+      "score": 33.5,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "is hiring a wedding planner worth it",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -1277,7 +1191,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -1286,33 +1200,12 @@
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "is a wedding coordinator worth it",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "is a wedding planner worth it",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"is a wedding planner worth it\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -1327,7 +1220,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -1336,11 +1229,35 @@
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
         "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "is getting a wedding planner worth it",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -1355,7 +1272,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -1364,56 +1281,7 @@
       },
       "score": 33.5,
       "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "is a wedding planner worth the money",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "day of wedding checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "google_suggest": true,
-        "neighbour": {
-          "sim": 0.67,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 33.5
-      },
-      "score": 33.5,
-      "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -1433,7 +1301,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -1442,6 +1310,7 @@
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -1450,13 +1319,13 @@
       ]
     },
     {
-      "query": "is hiring a wedding planner worth it",
+      "query": "is a wedding planner book worth it",
       "variants": [],
       "signals": {
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1465,6 +1334,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -1483,7 +1353,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planning checklist",
       "scores": {
@@ -1492,6 +1362,7 @@
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
@@ -1509,10 +1380,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 4
+          "parts_best_position": 8,
+          "parts_rows": 3
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1521,21 +1392,22 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "is getting a wedding planner worth it",
+      "query": "is a partial wedding planner worth it",
       "variants": [],
       "signals": {
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1544,6 +1416,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -1560,10 +1433,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1572,10 +1445,11 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1589,10 +1463,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1601,21 +1475,25 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "is a wedding planner book worth it",
-      "variants": [],
+      "query": "do i need a wedding planner",
+      "variants": [
+        "do i really need a wedding planner",
+        "what do you need for wedding planning"
+      ],
       "signals": {
-        "words": 7,
+        "words": 6,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1624,6 +1502,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -1640,10 +1519,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1652,10 +1531,11 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1669,10 +1549,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1681,21 +1561,22 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "is a partial wedding planner worth it",
+      "query": "do i need a wedding planner or coordinator",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 8,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1704,39 +1585,11 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how much does a wedding planner cost in italy",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -1749,10 +1602,10 @@
         "unanswered": {
           "words": 6,
           "covered": 0.33,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1761,35 +1614,12 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 6-word question, and the site holds its parts at position 7",
+        "no site page answers this 6-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "do i need a wedding planner",
-      "variants": [
-        "do i really need a wedding planner"
-      ],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -1804,10 +1634,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1816,10 +1646,64 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "do i need a wedding planner book",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how much does a wedding planner cost in ontario",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1833,10 +1717,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1845,21 +1729,22 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "do i need a wedding planner or coordinator",
+      "query": "do i need a wedding planner quiz",
       "variants": [],
       "signals": {
-        "words": 8,
+        "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1868,6 +1753,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -1884,10 +1770,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1896,10 +1782,11 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1913,10 +1800,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1925,32 +1812,34 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "do i need a wedding planner book",
+      "query": "do i need a wedding coordinator",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 6,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
-      "priority": "wedding planner cost",
+      "priority": "do i need a wedding planner",
       "scores": {
         "striking": 30,
         "can_be_one": 0
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "priority topic \"do i need a wedding planner\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
       ]
     },
@@ -1964,10 +1853,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -1976,10 +1865,11 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1993,10 +1883,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2005,21 +1895,22 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "do i need a wedding planner quiz",
+      "query": "do i need to hire a wedding planner",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 8,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2028,6 +1919,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -2044,10 +1936,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2056,10 +1948,11 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2075,10 +1968,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.33,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2087,62 +1980,35 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "do i need a wedding coordinator",
+      "query": "how to plan a wedding without a planner",
       "variants": [],
       "signals": {
-        "words": 6,
+        "words": 8,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
-      "priority": "do i need a wedding planner",
+      "priority": "wedding planner cost",
       "scores": {
         "striking": 30,
         "can_be_one": 0
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
-        "priority topic \"do i need a wedding planner\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how to make wedding planning more fun",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2155,10 +2021,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2167,33 +2033,12 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "do i need to hire a wedding planner",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2206,10 +2051,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2218,119 +2063,11 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what does a wedding planner cost in south africa",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to plan a wedding without a planner",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "what is the average cost of a wedding planner in italy",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what is the average cost of a wedding planner in michigan",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2347,7 +2084,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2356,86 +2093,7 @@
       },
       "score": 30,
       "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "what is the average cost of a wedding planner in ontario",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what is the average cost of a wedding planner in colorado",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much wedding coordinator cost",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -2452,10 +2110,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2464,10 +2122,11 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -2481,10 +2140,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2493,39 +2152,35 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "how to plan your own wedding checklist",
+      "query": "how much wedding coordinator cost",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 5,
         "question": true,
         "google_suggest": true,
-        "neighbour": {
-          "sim": 0.5,
-          "of": "wedding venue checklist",
-          "why": "top 3 with 1 impressions"
-        },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
-      "priority": "wedding planning checklist",
+      "priority": "wedding planner cost",
       "scores": {
         "striking": 30,
-        "can_be_one": 27.5
+        "can_be_one": 0
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)",
-        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2538,10 +2193,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2550,11 +2205,67 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding planning for dummies pdf",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 29,
+        "gsc_impressions": 1,
+        "gsc_page": "https://weddingplannerfree.com/shop",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 15.8,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to create event planning checklist",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2571,10 +2282,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2583,11 +2294,71 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "wedding planning checklist printable free",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 3,
+          "parts_rows": 3
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 5-word question, and the site holds its parts at position 3",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to plan your own wedding checklist",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "neighbour": {
+          "sim": 0.5,
+          "of": "wedding venue checklist",
+          "why": "top 3 with 1 impressions"
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planning checklist",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 27.5
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)",
+        "can-be-#1 score 27.5 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -2597,7 +2368,7 @@
         "words": 6,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "diy wedding planning",
       "scores": {
@@ -2606,70 +2377,11 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"diy wedding planning\" (find.priority_topics): built before other searches",
         "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "wedding planning for dummies pdf",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 29,
-        "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/shop",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 15.8,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "wedding planning checklist free printable",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 4
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -2679,7 +2391,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "day of coordinator alternative",
       "scores": {
@@ -2688,79 +2400,7 @@
       },
       "score": 30,
       "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "printable wedding checklist free pdf",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 3,
-          "parts_rows": 4
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planning checklist",
-      "scores": {
-        "striking": 25,
-        "can_be_one": 31.9
-      },
-      "score": 31.9,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "priority topic \"wedding planning checklist\" (find.priority_topics): built before other searches",
-        "no site page answers this 5-word question, and the site holds its parts at position 3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to hire a day of wedding coordinator",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "day of coordinator alternative",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
-      ]
-    },
-    {
-      "query": "how much to tip day of wedding coordinator",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "day of coordinator alternative",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
@@ -2777,10 +2417,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2789,21 +2429,52 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "how much to pay day of wedding coordinator",
+      "query": "micro wedding planning book",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to hire a day of wedding coordinator",
       "variants": [],
       "signals": {
         "words": 8,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "day of coordinator alternative",
       "scores": {
@@ -2812,6 +2483,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
@@ -2828,10 +2500,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2840,11 +2512,65 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "micro wedding planning app",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 25,
+        "can_be_one": 31.9
+      },
+      "score": 31.9,
+      "kind": "new",
+      "screened": true,
+      "lane": "can_be_one",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what does wedding planner cost include",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2858,9 +2584,9 @@
           "words": 5,
           "covered": 0.4,
           "parts_best_position": 3,
-          "parts_rows": 4
+          "parts_rows": 3
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2869,33 +2595,12 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
         "no site page answers this 5-word question, and the site holds its parts at position 3",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what does wedding planner cost include",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "priority": "wedding planner cost",
-      "scores": {
-        "striking": 30,
-        "can_be_one": 0
-      },
-      "score": 30,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
-        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2905,7 +2610,7 @@
         "words": 6,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2914,6 +2619,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -2927,7 +2633,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2936,6 +2642,30 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
+      "lane": "striking",
+      "reasons": [
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what is wedding planning",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "priority": "wedding planner cost",
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -2949,7 +2679,7 @@
         "words": 6,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2958,6 +2688,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -2971,7 +2702,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -2980,6 +2711,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -2993,7 +2725,7 @@
         "words": 9,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "day of coordinator alternative",
       "scores": {
@@ -3002,6 +2734,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
@@ -3017,7 +2750,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "day of coordinator alternative",
       "scores": {
@@ -3026,6 +2759,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
@@ -3039,7 +2773,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "wedding planner cost",
       "scores": {
@@ -3048,6 +2782,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
@@ -3061,7 +2796,7 @@
         "words": 7,
         "question": true,
         "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "priority": "day of coordinator alternative",
       "scores": {
@@ -3070,6 +2805,7 @@
       },
       "score": 30,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "priority topic \"day of coordinator alternative\" (find.priority_topics): built before other searches",
@@ -3077,25 +2813,26 @@
       ]
     },
     {
-      "query": "how to permit ceremony",
+      "query": "how to organize a wedding rehearsal",
       "variants": [],
       "signals": {
-        "words": 4,
+        "words": 6,
         "question": true,
-        "gsc_position": 8,
+        "gsc_position": 9,
         "gsc_impressions": 1,
-        "gsc_page": "https://weddingplannerfree.com/guides/elopement-planning-checklist",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://weddingplannerfree.com/guides/wedding-rehearsal-timeline",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 59,
+        "striking": 57.2,
         "can_be_one": 0
       },
-      "score": 59,
+      "score": 57.2,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
-        "already ranks 8 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -3113,7 +2850,7 @@
           "parts_best_position": 9,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3121,6 +2858,7 @@
       },
       "score": 55.4,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "already ranks 10 in Search Console (1 impressions)",
@@ -3142,7 +2880,7 @@
           "parts_best_position": 8,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54,
@@ -3150,6 +2888,7 @@
       },
       "score": 54,
       "kind": "new",
+      "screened": true,
       "lane": "striking",
       "reasons": [
         "already ranks 8 in Search Console (1 impressions)",
@@ -3168,7 +2907,7 @@
           "of": "wedding venue checklist",
           "why": "top 3 with 1 impressions"
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 15,
@@ -3176,6 +2915,7 @@
       },
       "score": 33.5,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
         "easy-win neighbour of \"wedding venue checklist\" (top 3 with 1 impressions)",
@@ -3192,10 +2932,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 25,
@@ -3203,9 +2943,10 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -3219,10 +2960,10 @@
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 25,
@@ -3230,9 +2971,10 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -3246,10 +2988,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 25,
@@ -3257,9 +2999,10 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -3273,10 +3016,10 @@
         "unanswered": {
           "words": 5,
           "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 3
+          "parts_best_position": 8,
+          "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 25,
@@ -3284,40 +3027,13 @@
       },
       "score": 31.9,
       "kind": "new",
+      "screened": true,
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     }
   ],
-  "strengthen": [
-    {
-      "query": "backyard wedding day of checklist and schedule without a coordinator",
-      "page": "/guides/day-of-coordinator-checklist",
-      "url": "https://weddingplannerfree.com/guides/day-of-coordinator-checklist",
-      "score": 21.9,
-      "from": "distinct-gate",
-      "matched_by": "same 3 intent words plus modifiers",
-      "at": "2026-12-28"
-    },
-    {
-      "query": "4 month wedding checklist printable for a short engagement",
-      "page": "/questions/how-to-plan-a-wedding-in-3-months",
-      "url": "https://weddingplannerfree.com/questions/how-to-plan-a-wedding-in-3-months",
-      "score": 21.9,
-      "from": "distinct-gate",
-      "matched_by": "same wording",
-      "at": "2026-12-28"
-    },
-    {
-      "query": "wedding checklist with a month by month timeline",
-      "page": "/questions/free-printable-wedding-planning-checklist-and-timeline",
-      "url": "https://weddingplannerfree.com/questions/free-printable-wedding-planning-checklist-and-timeline",
-      "score": 43.3,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.67 >= 0.6)",
-      "at": "2026-12-28"
-    }
-  ]
+  "strengthen": []
 }

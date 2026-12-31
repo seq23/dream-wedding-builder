@@ -3251,6 +3251,56 @@
         "into": "/questions/wedding-venue-questions-checklist-pdf",
         "reason": "same intent as the kept page"
       }
+    },
+    {
+      "slug": "free-ai-wedding-planner-that-makes-a-full-plan",
+      "query": "free ai wedding planner that makes a full plan",
+      "lane": "can_be_one",
+      "priority": "wedding planner cost",
+      "seed": true,
+      "score": 21.9,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 21.9
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "priority topic \"wedding planner cost\" (find.priority_topics): built before other searches",
+        "no site page answers this 7-word question, and the site holds its parts at position 8"
+      ],
+      "signals": {
+        "words": 9,
+        "question": false,
+        "seed": true,
+        "unanswered": {
+          "words": 7,
+          "covered": 0.14,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "rel": "public/questions/free-ai-wedding-planner-that-makes-a-full-plan.html",
+      "route": "/questions/free-ai-wedding-planner-that-makes-a-full-plan",
+      "url": "https://weddingplannerfree.com/questions/free-ai-wedding-planner-that-makes-a-full-plan",
+      "published_at": "2026-12-31",
+      "status": "live",
+      "hash": "e8e8a331f8e2ccc15a0e9bd93417f38187de520685ebf1e53cca478779966979",
+      "model": "free-route",
+      "facts": [
+        "https://weddingplannerfree.com/app",
+        "https://weddingplannerfree.com/products/checklist-pdf",
+        "https://weddingplannerfree.com/products/operations-suite"
+      ],
+      "linked_from": [
+        {
+          "rel": "public/questions/how-to-plan-a-wedding-checklist-template.html",
+          "route": "/questions/how-to-plan-a-wedding-checklist-template",
+          "before_hash": "ef5e8552d7ca0e2510c7bc72f627f0276d6f9b2c0830bbb0cb7ccf1f18aebd20",
+          "after_hash": "4d19171f398066729eb1a34a19035449464c3a51afbc10860663577895652423"
+        }
+      ],
+      "checks": {}
     }
   ],
   "dropped": [
