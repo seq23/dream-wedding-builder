@@ -10,17 +10,17 @@ word into `store/google-play.json` (`test/storeFiles.unit.ts` holds them equal).
 a second phone at no extra cost": partner sharing is switched off in store builds (`EXPO_PUBLIC_DW_SHARING` is
 not set in the EAS production environment; read 27 Nov 2026: only the two RevenueCat keys are set there).
 
-## Title (≤ 30) — 21 characters
+## Title (≤ 30) — 28 characters
 
-Dream Wedding Builder
+Dream Wedding Planner & Kits
 
-## Short description (≤ 80) — 78 characters
+## Short description (≤ 80) — 80 characters
 
-A wedding checklist dated to your day. Free, no account, never a subscription.
+Build your wedding plan and budget on one page, with printable kits. No account.
 
 ## Full description (≤ 4000)
 
-`store/google-play.json` › `full` (2,202 characters), the App Store description word for word. One source, so the two stores never drift.
+`store/google-play.json` › `full` (2,969 characters), the App Store description word for word. One source, so the two stores never drift.
 
 ## Other listing fields
 

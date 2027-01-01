@@ -18,17 +18,16 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
   `store/in-app-products.json`: `iap-a-first-purchase.png` on `dw_full_plan` and `dw_planner_printables`,
   `iap-b-owner-extras.png` on `dw_printables_topup` and `dw_day_of_kit`, `iap-c-new-event.png` on
   `dw_new_event`. All three are 1320 × 2868, from the store build on the iOS simulator with App Store prices.
-- **IAP names:** set each IAP's en-US display name to `name` in `store/in-app-products.json`, the buy
-  screen's own words (App Store Connect says "Printables Add-on", "Day-of Kit", "New Event", "Full Plan",
-  "Planner + Printables" today, and Apple's purchase sheet shows those). The descriptions already match.
+- **IAP names and descriptions:** with this version, set each IAP's en-US display name to `name` and its
+  description to `appStore` in `store/in-app-products.json`. The names are the buy screen's own words, which
+  changed on 1 Jan 2027, so Apple's purchase sheet shows the older names until they are set.
 - **App Privacy:** add **Sensitive Info** to the label: not linked to you, not used for tracking, purposes
   App Functionality and Other Purposes (the tradition pick sent to the free AI model; the row is in
   `docs/app-privacy.md`, the same choice Play declares as Religious beliefs and Race and ethnicity).
 - **Keywords:** replace them with the line under "Keywords" in `store/app-store-next-version.md`.
 - **Build:** select the new build uploaded from main (its number is on line 1 of the task sheet), not build 12.
-- **Screen recording:** the one attached shows builds 8 to 11. The flows it shows (free description and
-  plan, printing, Payments, the Full plan screen and Apple's purchase sheet) have the same names in the new
-  build; re-record it from the new build if App Review asks.
+- **Screen recording:** the one attached shows builds 8 to 11, with the older purchase names; re-record it
+  from the new build before submitting.
 
 ---
 
@@ -45,7 +44,7 @@ Dream Wedding turns a wedding date into a checklist with a real date on every ta
 - First screen "What should your wedding feel like?": choose "I have an idea" or "I don’t know yet", then "Continue · step 1 of 4 ›". The app describes the wedding, then "Keep what you love", then "When is it?": pick any future date and tap "Continue · step 4 of 4 ›". To skip, tap "I already know what I want. Just give me my plan ›".
 - Plan tab: the dated tasks ("Do these next"), ticks, "+ Add your own task", "Print or send my plan ›" (free PDF).
 - Traditions tab: optional tradition packs; one free example task each.
-- Paid content (one-time In-App Purchases, no subscription): More tab > "See the full plan ›" (also from the Payments tab). Choose "Full plan" and tap "Get Full plan · <price> ›". The Full plan unlocks the Payments tab, "Your wedding week ›", the hand-over packet, every tradition pack and reminders. "Planner + printables" is the Full plan plus PDF and spreadsheet files and the Day-of kit, which open from More. Full plan owners are then offered "Printables" and "Day-of kit".
+- Paid content (one-time In-App Purchases, no subscription): More tab > "See the full plan ›" (also from the Payments tab). Choose "Full wedding plan" and tap "Get Full wedding plan · <price> ›". The Full plan unlocks the Payments tab, "Your wedding week ›", the hand-over packet, every tradition pack and reminders. "Full plan + printables" is the Full plan plus PDF and spreadsheet files and the Day-of kit, which open from More. Full plan owners are then offered "Printables kit" and "Wedding day-of kit".
 - New event: More > "Start a new event ›" sells "Full plan for a new event", button "Start my new event ›".
 - Sandbox: sign in with a sandbox Apple Account to buy. Restore: on the same screen, "I already bought this: restore it ›". It restores every purchase.
 

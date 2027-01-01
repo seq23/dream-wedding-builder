@@ -14,15 +14,15 @@
   },
   "storeText": {
     "dw_planner_printables": [
-      "Full plan, every printable and the day-of kit"
+      "Full plan, every printable and the day-of kit",
+      "Full plan + printables adds the seating chart maker, budget spreadsheet, timeline, venue comparison, vendor and payment trackers, checklist PDF and the day-of kit."
     ],
     "dw_printables_topup": [
-      "Every printable, for Full Plan owners",
-      "Planner + Printables adds the printable checklist, budget, timeline and seating planners."
+      "Seating, budget, timeline and venue planners"
     ],
     "dw_day_of_kit": [
       "Run sheet, contact list and day-of checklists",
-      "The Day-of kit adds the day's run sheet and a handoff sheet to print."
+      "The day-of kit has your run sheet, contact list, day-of checklists and handoff sheet."
     ]
   },
   "promises": {
@@ -83,6 +83,13 @@
       },
       {
         "says": "venue comparison",
+        "files": [
+          "DWB-VENUE-001_v1.0.0.pdf",
+          "DWB-VENUE-001_v1.0.0.xlsx"
+        ]
+      },
+      {
+        "says": "venue planners",
         "files": [
           "DWB-VENUE-001_v1.0.0.pdf",
           "DWB-VENUE-001_v1.0.0.xlsx"
