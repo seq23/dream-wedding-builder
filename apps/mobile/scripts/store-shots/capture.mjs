@@ -213,11 +213,19 @@ const SHOTS = {
     const send = button(page, /^Print or send/);
     await send.waitFor({ timeout: 20000 });
     const [sheet] = await Promise.all([page.context().waitForEvent('page'), send.click()]);
-    await sheet.setViewportSize(VIEW);
     await sheet.waitForLoadState('domcontentloaded');
-    await toTop(sheet.getByText('9 to 6 months before').first(), 10);
-    await sheet.evaluate(() => { const h = [...document.querySelectorAll('h1,h2,h3')].find(el => el.textContent.includes('9 to 6 months before')); h?.scrollIntoView({ block: 'start' }); });
-    await shot(sheet, 'packet', ['9 to 6 months before']);
+    // The printed copy is a paper page, not a phone screen: it names no viewport, so a phone context zooms it
+    // differently from one machine to the next and cut its lines off on GitHub. It is drawn here at paper
+    // width, outside phone emulation, at the same pixel width as every other shot.
+    const paper = { width: 612, height: Math.round(612 * VIEW.height / VIEW.width) };
+    const desk = await browser.newContext({ viewport: paper, deviceScaleFactor: VIEW.width * SCALE / paper.width, colorScheme: 'light', locale: 'en-US' });
+    await desk.route('**', r => r.abort());
+    const printed = await desk.newPage();
+    await printed.setContent(await sheet.content());
+    await printed.evaluate(() => { document.body.style.padding = '0 28px'; });
+    await printed.evaluate(() => { const h = [...document.querySelectorAll('h1,h2,h3')].find(el => el.textContent.includes('9 to 6 months before')); h?.scrollIntoView({ block: 'start' }); });
+    if (await printed.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw Error('the printed copy is cut off at the right');
+    await shot(printed, 'packet', ['9 to 6 months before']);
   },
 };
 
