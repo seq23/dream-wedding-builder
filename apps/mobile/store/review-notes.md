@@ -1,16 +1,15 @@
 # App Review notes (App Store Connect › App Review Information › Notes)
 
-Paste the block below as it stands, with the 1.0 resubmission. It describes the store build, which is the
+Paste the block below as it stands, with version 1.0.4. It describes the store build, which is the
 build everyone gets. `test/storeFiles.unit.ts` checks that every screen name and button quoted in it is
 in the app's code, so a renamed button turns the test red before it reaches a reviewer. Google Play's
 reviewer access (the review code) is in `store/play-console-answers.md` › App access. Nothing here is
 sent by an agent.
 
 Before pasting (App Store Connect, done by the owner or coordinator, never an agent):
-- **In-app purchases:** attach all five to version 1.0: `dw_full_plan`, `dw_planner_printables`,
-  `dw_printables_topup`, `dw_day_of_kit`, `dw_new_event`. Read from App Store Connect on 27 Nov 2026: all
-  five are `READY_TO_SUBMIT`, so they are not in the current 1.0 submission, and a reviewer could not buy
-  what the notes describe. US prices to set in the store (18 Dec 2026, the full plan at $9.99 for good): $9.99, $29.99,
+- **In-app purchases:** `dw_full_plan`, `dw_planner_printables`, `dw_printables_topup`, `dw_day_of_kit`,
+  `dw_new_event`. Read each one's state in App Store Connect first; any that is not Approved is attached to
+  version 1.0.4, or a reviewer cannot buy what the notes describe. US prices to set in the store (18 Dec 2026, the full plan at $9.99 for good): $9.99, $29.99,
   $19.99, $9.99, $9.99, the same as `src/billing/offers.ts`.
 - **IAP review screenshots:** replace the review screenshot on all five IAPs with
   `store/app-store/iap-review/` (the ones in App Store Connect on 27 Nov show 'A second phone for your
@@ -35,7 +34,7 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
 ---
 
 1. SCREEN RECORDING
-Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan) and the Full plan screen with Apple's purchase sheet, where it ends. All options are In-App Purchases submitted with this version. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
+Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan) and the Full plan screen with Apple's purchase sheet, where it ends. All options are In-App Purchases. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
 
 2. AI CONTENT AND REPORTING (Guideline 1.2)
 AI writes two things: the wedding description ("Your wedding, described", after step 1) and the optional draft (Plan > "Add my guests, place and budget ›" > "Fill it in from a sentence (free AI)"). Both are marked as AI. "Report this answer" under each opens a pre-filled email to info@weddingplannerfree.com quoting the AI text; the app stores nothing. No email app: the address is shown. Both ask first: nothing goes to AI without a tick (step 1: "Yes, send my answers to the free AI model", under a note naming the providers). Unticked, fixed lists are used.
