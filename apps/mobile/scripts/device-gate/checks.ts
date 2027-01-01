@@ -591,31 +591,88 @@ export const CHECKS: Record<string, Check> = {
   'promo-send': {
     min: 1,
     run(c) {
-      openSeeded(c, { [WEDDING_DATE_KEY]: '2027-10-16' });
-      const shot = (name: string) => { pause(1500); c.sim.screenshot(join(c.work, `${name}.png`)); };
-      shot('01-plan-top');
-      c.ui.tab(TAB_MORE);
-      waitScreen(c, 'Print or send my plan ›', 'More tab');
-      shot('02-more');
-      c.ui.tab(TAB_PLAN);
-      waitScreen(c, /tasks done/, 'Plan tab again');
-      reach(c, 'Print or send my plan ›');
-      shot('03-plan-button');
-      c.ui.tap('Print or send my plan ›');
-      waitScreen(c, 'A copy to print or send', 'Printable copy screen');
-      want(c, 'Print or send ›', 'Printable copy screen shows the send button');
-      shot('04-packet');
-      const pdfName = packetFileName({ names: '', date: '2027-10-16' });
-      const pdfPath = join(c.sim.container(), 'Library', 'Caches', pdfName);
-      rmSync(pdfPath, { force: true });
-      c.ui.tap('Print or send ›');
-      waitLines(c, 'share', lines => distinct(lines, SHARE_ACTIONS) >= 2, 60_000)
-        ?? fail('Print or send did not open the iOS Share Sheet');
-      shot('05-share-sheet');
-      if (!existsSync(pdfPath)) fail(`no PDF at Library/Caches/${pdfName}`);
-      writeFileSync(join(c.work, 'plan.pdf'), readFileSync(pdfPath));
-      writeFileSync(join(c.work, 'plan-name.txt'), pdfName);
-      return `captured the free plan and exported "${pdfName}"`;
+      const act = (name: string, args: string[]) => (c.ui as unknown as { act(n: string, a: string[]): void }).act(name, args);
+      const shot = (name: string) => {
+        pause(1500);
+        c.sim.screenshot(join(c.work, `${name}.png`));
+        writeFileSync(join(c.work, `${name}.json`), JSON.stringify(c.ui.tree().map(e => ({ t: e.text, b: e.box }))));
+      };
+      const selectWindow = (id: string) => {
+        const label = PLAN_WINDOWS.find(w => w.id === id)!.label;
+        reach(c, label);
+        for (let k = 0; k < 6; k++) {
+          const e = c.ui.anywhere(label);
+          if (e && e.box.x1 >= 0 && e.box.x2 <= 402) { const p = center(e.box); c.ui.tapPoint(p.x, p.y, `window-${id}`); return; }
+          const y = String(Math.round(e ? center(e.box).y : 400));
+          act('swipe', ['swipe', '--start-x', '340', '--start-y', y, '--end-x', '120', '--end-y', y, '--duration', '0.8']);
+          pause(1200);
+        }
+        fail(`window tab "${label}" never came on screen`);
+      };
+      type Story = { id: string; date: string; window: string; states: number[][]; add?: string };
+      const oct = '2027-10-16';
+      const stories: Story[] = [
+        { id: '55', date: oct, window: '9-months', states: [[]], add: 'Talk to Mom about champagne' },
+        { id: '57', date: '2027-04-03', window: '1-month', states: [[], [0], [0, 1], [0, 1, 2]] },
+        { id: '80', date: oct, window: '12-plus', states: [[], [1]] },
+        { id: '81', date: oct, window: '1-month', states: [[], [1]] },
+        { id: '82', date: oct, window: '9-months', states: [[1], []] },
+        { id: '83', date: oct, window: '6-months', states: [[], [3]] },
+        { id: '84', date: oct, window: 'wedding-week', states: [[], [0]] },
+        { id: '85', date: oct, window: 'wedding-week', states: [[], [3]] },
+        { id: '86', date: oct, window: 'wedding-week', states: [[], [2]] },
+        { id: '87', date: oct, window: '9-months', states: [[]], add: 'Emergency kit and snacks' },
+      ];
+      const failed: string[] = [];
+      for (const s of stories) {
+        try {
+          const texts = PLAN_WINDOWS.find(w => w.id === s.window)!.tasks;
+          for (const [n, ticks] of s.states.entries()) {
+            const done = Object.fromEntries(ticks.map(i => [`${s.window}::${texts[i]}`, '2027-01-01T12:00:00.000Z']));
+            openSeeded(c, { [WEDDING_DATE_KEY]: s.date, 'dw-plan-progress': JSON.stringify({ done, custom: [], identityVersion: 1 }) });
+            shot(`${s.id}-s${n}-top`);
+            selectWindow(s.window);
+            shot(`${s.id}-s${n}-tabs`);
+            reach(c, '+ Add your own task');
+            shot(`${s.id}-s${n}-list`);
+          }
+          if (s.add) {
+            c.ui.tap('+ Add your own task');
+            waitScreen(c, 'Save task', 'Add task screen');
+            shot(`${s.id}-form`);
+            c.ui.type('Task', s.add);
+            shot(`${s.id}-typed`);
+            reach(c, 'Save task');
+            c.ui.tap('Save task');
+            waitScreen(c, /tasks done/, 'Plan after saving');
+            shot(`${s.id}-added-top`);
+            selectWindow(s.window);
+            shot(`${s.id}-added-tabs`);
+            reach(c, '+ Add your own task');
+            shot(`${s.id}-added-list`);
+          }
+          reach(c, 'Print or send my plan ›');
+          shot(`${s.id}-plan-button`);
+          c.ui.tap('Print or send my plan ›');
+          waitScreen(c, 'A copy to print or send', 'Printable copy screen');
+          reach(c, 'Print or send ›');
+          shot(`${s.id}-packet`);
+          const pdfName = packetFileName({ names: '', date: s.date });
+          const pdfPath = join(c.sim.container(), 'Library', 'Caches', pdfName);
+          rmSync(pdfPath, { force: true });
+          c.ui.tap('Print or send ›');
+          waitLines(c, 'share', lines => distinct(lines, SHARE_ACTIONS) >= 2, 60_000)
+            ?? fail('Print or send did not open the iOS Share Sheet');
+          shot(`${s.id}-share`);
+          if (!existsSync(pdfPath)) fail(`no PDF at Library/Caches/${pdfName}`);
+          writeFileSync(join(c.work, `${s.id}-plan.pdf`), readFileSync(pdfPath));
+        } catch (error) {
+          failed.push(`${s.id}: ${error instanceof Error ? error.message : String(error)}`);
+          c.log(`story ${s.id} not captured: ${failed[failed.length - 1]}`);
+        }
+      }
+      if (failed.length) fail(failed.join(' | '));
+      return `captured ${stories.length} stories`;
     },
   },
 };
