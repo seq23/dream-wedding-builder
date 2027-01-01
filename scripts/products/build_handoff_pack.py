@@ -1,6 +1,6 @@
 """Builds the private Day-of Handoff and Cue Pack PDF (DWB-HANDOFF-001).
 
-Manual: needs reportlab. Writes $DW_PRODUCTS_DIR/product-builds/releases/DWB-HANDOFF-001_v1.0.0.pdf
+Manual: needs reportlab. Writes $DW_PRODUCTS_DIR/product-builds/releases/DWB-HANDOFF-001_v1.0.1.pdf
 (default ~/.boss-os/dream-wedding/products). The bytes are the same on every build, so the SHA-256 it
 prints must match download_manifest.json and book_kits.json. Then `npm run release:package` makes
 products/day-of-handoff-pack/current.zip the same way as every other product.
@@ -15,7 +15,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.colors import Color
 from reportlab.pdfgen import canvas
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PDF_NAME = f"DWB-HANDOFF-001_v{VERSION}.pdf"
 OUT = Path(os.environ.get("DW_PRODUCTS_DIR") or Path.home() / ".boss-os/dream-wedding/products")
 REL = OUT / "product-builds/releases"

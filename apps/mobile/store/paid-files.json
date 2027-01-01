@@ -121,7 +121,7 @@
       {
         "says": "handoff sheet",
         "files": [
-          "DWB-HANDOFF-001_v1.0.0.pdf"
+          "DWB-HANDOFF-001_v1.0.1.pdf"
         ]
       }
     ]
@@ -195,9 +195,9 @@
       ]
     },
     "day_of_kit": {
-      "key": "app/day-of-kit-v3.zip",
-      "bytes": 44176,
-      "sha256": "3c9fa2219d1f666d5c8f7c4c9fe4ae8f301e336b18969e187064520fa0c5658d",
+      "key": "app/day-of-kit-v4.zip",
+      "bytes": 44217,
+      "sha256": "e99e8f037357a301d847ecb469a6c5572842591b525d64fd0fc5228a57973d7c",
       "files": [
         {
           "name": "DWB-TIMELINE-001_starter_v2.0.0.csv",
@@ -225,9 +225,9 @@
           "sha256": "0f91f9fd3120969164ed30fef8b4f37dad6aa24b1e323c39cd87a7cae65b6187"
         },
         {
-          "name": "DWB-HANDOFF-001_v1.0.0.pdf",
-          "bytes": 17774,
-          "sha256": "0a79094c3cb54f93c1824e61a26763111db5ae74feb7736d7cb7312ce89a6219"
+          "name": "DWB-HANDOFF-001_v1.0.1.pdf",
+          "bytes": 17836,
+          "sha256": "9a21e959eeb8f3bfa7464c348dfced2280db69cbfc569b60df5e395a7cce678f"
         }
       ]
     }

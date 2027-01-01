@@ -262,9 +262,9 @@ it('a redirected RevenueCat reply is never followed and unlocks nothing', async 
   expect(upstream).toHaveBeenCalledTimes(2);
 });
 
-it('the paid-files manifest names the day-of kit the app serves first, and v2 stays behind it', () => {
+it('the paid-files manifest names the day-of kit the app serves first, and v3 stays behind it', () => {
   const dayOf = APP_ASSETS.find(a => a.id === 'day-of-kit');
-  expect(dayOf).toMatchObject({ key: 'app/day-of-kit-v3.zip', previousKey: 'app/day-of-kit-v2.zip' });
+  expect(dayOf).toMatchObject({ key: 'app/day-of-kit-v4.zip', previousKey: 'app/day-of-kit-v3.zip' });
   const manifest = JSON.parse(readFileSync('apps/mobile/store/paid-files.json', 'utf8'));
   expect(manifest.archives.day_of_kit.key).toBe(dayOf?.key);
   expect(manifest.archives.day_of_kit.files).toHaveLength(6);
@@ -282,21 +282,21 @@ async function download(id: string, product: string) {
   return call(new Request('https://weddingplannerfree.com' + list.downloads.find(d => d.id === id)!.path));
 }
 
-it('a day-of kit buyer gets the v3 file when the bucket has it, and v2 is not read', async () => {
+it('a day-of kit buyer gets the v4 file when the bucket has it, and v3 is not read', async () => {
   const get = vi.fn(async (key: string) => object(key));
   env.PRODUCT_RELEASES!.get = get;
   const response = await download('day-of-kit', 'dw_day_of_kit');
-  expect(await response.text()).toBe('app/day-of-kit-v3.zip');
-  expect(get.mock.calls).toEqual([['app/day-of-kit-v3.zip']]);
+  expect(await response.text()).toBe('app/day-of-kit-v4.zip');
+  expect(get.mock.calls).toEqual([['app/day-of-kit-v4.zip']]);
 });
 
-it.each(Object.entries(absent))('a day-of kit buyer gets the whole v2 file when v3 is %s', async (_, v3) => {
-  env.PRODUCT_RELEASES!.get = vi.fn(async (key: string) => key === 'app/day-of-kit-v3.zip' ? v3() : object('fictional v2 kit'));
+it.each(Object.entries(absent))('a day-of kit buyer gets the whole v3 file when v4 is %s', async (_, v4) => {
+  env.PRODUCT_RELEASES!.get = vi.fn(async (key: string) => key === 'app/day-of-kit-v4.zip' ? v4() : object('fictional v3 kit'));
   const log = vi.spyOn(console, 'error').mockImplementation(() => {});
   const response = await download('day-of-kit', 'dw_day_of_kit');
   expect(response.status).toBe(200);
   expect(response.headers.get('content-length')).toBe('16');
-  expect(await response.text()).toBe('fictional v2 kit');
+  expect(await response.text()).toBe('fictional v3 kit');
   expect(log).toHaveBeenCalledWith(expect.stringContaining('APP_PAID_ASSET_FALLBACK'));
 });
 
