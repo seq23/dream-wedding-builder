@@ -585,4 +585,37 @@ export const CHECKS: Record<string, Check> = {
       return `Owner added payment (TEST Florist $1,250.00), added contact (TEST Coordinator 555-0199), and exported "${pdfName}" (${pdfSize} bytes, Full plan PDF verified with payment & contact); iOS Share Sheet opened (${matchedActions.join(', ')}) and dismissed cleanly`;
     },
   },
+
+  // CAPTURE ONLY (branch capture/dw1-send-52, never merged): real screens and the real free PDF for the
+  // promo video, filmed on the released code. Free install: no purchase, no owner data.
+  'promo-send': {
+    min: 1,
+    run(c) {
+      openSeeded(c, { [WEDDING_DATE_KEY]: '2027-10-16' });
+      const shot = (name: string) => { pause(1500); c.sim.screenshot(join(c.work, `${name}.png`)); };
+      shot('01-plan-top');
+      c.ui.tab(TAB_MORE);
+      waitScreen(c, 'Print or send my plan ›', 'More tab');
+      shot('02-more');
+      c.ui.tab(TAB_PLAN);
+      waitScreen(c, /tasks done/, 'Plan tab again');
+      reach(c, 'Print or send my plan ›');
+      shot('03-plan-button');
+      c.ui.tap('Print or send my plan ›');
+      waitScreen(c, 'A copy to print or send', 'Printable copy screen');
+      want(c, 'Print or send ›', 'Printable copy screen shows the send button');
+      shot('04-packet');
+      const pdfName = packetFileName({ names: '', date: '2027-10-16' });
+      const pdfPath = join(c.sim.container(), 'Library', 'Caches', pdfName);
+      rmSync(pdfPath, { force: true });
+      c.ui.tap('Print or send ›');
+      waitLines(c, 'share', lines => distinct(lines, SHARE_ACTIONS) >= 2, 60_000)
+        ?? fail('Print or send did not open the iOS Share Sheet');
+      shot('05-share-sheet');
+      if (!existsSync(pdfPath)) fail(`no PDF at Library/Caches/${pdfName}`);
+      writeFileSync(join(c.work, 'plan.pdf'), readFileSync(pdfPath));
+      writeFileSync(join(c.work, 'plan-name.txt'), pdfName);
+      return `captured the free plan and exported "${pdfName}"`;
+    },
+  },
 };
