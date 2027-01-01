@@ -54,7 +54,9 @@ Category: **Utility, Productivity, Communication or other** (a wedding planner).
 | Question | Answer | Why |
 |---|---|---|
 | Violence, blood, sexual content, nudity, profanity, crude humour | No | Planning text only; AI answers come from `/lib/wedding-read.ts` and, past the daily three, from our fixed lists (`store/google-play.md`, Full description) |
-| Drugs, alcohol, tobacco | No | No such content; planning tasks only |
+| Alcohol: any reference (text or images) | **Yes** | The budget spreadsheet in "Full plan + printables" and the printables kit has a "Bar and drinks" tab (`data/products/product_catalog.json`, `budget-spreadsheet` › `inventory.sheets`), and a full-plan task names alcohol among a venue's rules. Google counts text as a reference: <https://support.google.com/googleplay/android-developer/answer/6161114> |
+| Alcohol: anyone drinking; encouraged or made glamorous | No | A drinks count for a budget; nobody is shown drinking and nothing urges it (same source) |
+| Drugs, tobacco | No | No such content; planning tasks only |
 | Gambling, simulated gambling | No | |
 | Users can interact or exchange content with each other | No | Partner sharing is off in store builds (`src/sharingSwitch.ts:5`) |
 | Shares the user's current physical location | No | No location permission (`app.config.ts:18`) |
@@ -62,7 +64,11 @@ Category: **Utility, Productivity, Communication or other** (a wedding planner).
 | Unrestricted internet access | No | Fixed links (terms, privacy, disclaimer, tradition sources) open the phone's browser |
 | Generative AI content | Yes, the wedding description and the AI draft (see "AI-generated content" below) | |
 
-Expected rating: Everyone / PEGI 3.
+**Change on the next Play submission (1 Jan 2027):** the answer given before was "No" to alcohol. Retake the
+questionnaire (App content › Content rating) and answer as above. The question's exact wording is shown only
+inside Play Console; the definition of a "reference" is Google's help article above. Google works out the
+rating when the answers are saved, and it can differ by region (Google's rating descriptions put alcohol
+references at 10+ in Brazil: <https://support.google.com/googleplay/android-developer/answer/9859655>).
 
 ## Target audience and content
 

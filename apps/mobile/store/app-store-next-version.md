@@ -103,3 +103,11 @@ Just got the ring? Start with what you love.
 ## What's New in This Version (≤ 4000)
 
 Clearer names on the buy screen, so you can see what each purchase gets you.
+
+## Also on the next submission
+
+- **Play, content rating:** retake the questionnaire with alcohol references "Yes" (`play-console-answers.md` › Content rating).
+- **Apple, age rating, NOT DECIDED:** the live app is rated 4+ with no advisories (public App Store lookup, 1 Jan 2027).
+  Apple counts "References to or depictions of the consumption of alcohol", and lists infrequent references at 13+
+  (<https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions>).
+  A new rating is Sequoia's call: settle it before submitting.
