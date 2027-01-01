@@ -101,7 +101,7 @@ Existing objects: `plans/checklist-full-plan-v2.json` (116 tasks, from 18 Dec 20
 `packs/traditions/<id>-v1.json` in `dream-wedding-builder-products`.
 The full-plan entitlement authorizes those eight JSON assets.
 
-These private files were uploaded on 13 Nov 2026 (the day-of kit again as v4 on 1 Jan 2027) and read back byte for byte
+These private files were uploaded on 1 Jan 2027 (first uploaded on 13 Nov 2026) and read back byte for byte
 (contents: `docs/APP_PLAN.md`, "Paid content is never in the public repo"; fictional
 bytes exercise delivery in tests; no paid text is committed):
 
@@ -114,7 +114,6 @@ bytes exercise delivery in tests; no paid text is committed):
 one while the newer key is missing, empty or unreadable, and logs `APP_PAID_ASSET_FALLBACK`. It
 does not notice a wrong file, so each upload is checked against `apps/mobile/store/paid-files.json`
 before it is sent and again when it is read back. An empty object is never served.
-`printables-v2.zip` and `day-of-kit-v4.zip` are not uploaded yet.
 
 Reference contract: [RevenueCat Customer Info](https://www.revenuecat.com/docs/api-v1/customer-info-model)
 and [customer lookup](https://www.revenuecat.com/docs/api-v1/customers).
