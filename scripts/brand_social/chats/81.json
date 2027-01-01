@@ -2,110 +2,31 @@
   "id": "81",
   "title": "We'll see how I feel",
   "slug": "81-well-see-how-i-feel",
-  "seconds": 21.1,
+  "seconds": 29.6,
   "seed": 81,
   "clock": "2:10",
   "hook": "Her whole RSVP:",
-  "hookUntil": 6.4,
+  "hookUntil": 9.4,
   "weddingDate": "2027-10-16",
   "beats": [
-    {
-      "at": 0,
-      "screen": "chat",
-      "who": "Aunt Bev"
-    },
-    {
-      "at": 0,
-      "say": "me",
-      "thread": "Aunt Bev",
-      "photo": "ring-cc0.jpg"
-    },
-    {
-      "at": 0,
-      "say": "me",
-      "thread": "Aunt Bev",
-      "text": "are you coming to my wedding?"
-    },
-    {
-      "at": 1.3,
-      "typing": "Aunt Bev",
-      "until": 2.3
-    },
-    {
-      "at": 2.3,
-      "say": "them",
-      "thread": "Aunt Bev",
-      "text": "we'll see how I feel."
-    },
-    {
-      "at": 4.5,
-      "banner": "Cousin Jay",
-      "text": "what are you serving?",
-      "for": 1.9
-    },
-    {
-      "at": 6.4,
-      "screen": "app",
-      "head": [
-        "Chase the",
-        "RSVPs."
-      ]
-    },
-    {
-      "at": 10.9,
-      "screen": "chat",
-      "who": "Caterer"
-    },
-    {
-      "at": 10.9,
-      "say": "me",
-      "thread": "Caterer",
-      "shot": "r1"
-    },
-    {
-      "at": 11.6,
-      "say": "me",
-      "thread": "Caterer",
-      "text": "112. and one \"we'll see how I feel.\""
-    },
-    {
-      "at": 13.9,
-      "typing": "Caterer",
-      "until": 14.7
-    },
-    {
-      "at": 14.7,
-      "say": "them",
-      "thread": "Caterer",
-      "text": "...chicken or salmon for that one?"
-    },
-    {
-      "at": 16.5,
-      "banner": "Aunt Bev",
-      "text": "I feel like the salmon.",
-      "for": 2.2
-    },
-    {
-      "at": 18.8,
-      "screen": "end"
-    }
+    { "at": 0, "screen": "chat", "who": "Aunt Bev" },
+    { "at": 0, "say": "me", "thread": "Aunt Bev", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "me", "thread": "Aunt Bev", "text": "are you coming to my wedding?" },
+    { "at": 3.2, "typing": "Aunt Bev", "until": 4.2 },
+    { "at": 4.2, "say": "them", "thread": "Aunt Bev", "text": "we'll see how I feel." },
+    { "at": 7, "banner": "Cousin Jay", "text": "what are you serving?", "for": 2.4 },
+    { "at": 9.4, "screen": "app", "head": ["Chase the","RSVPs."] },
+    { "at": 14.4, "screen": "chat", "who": "Caterer" },
+    { "at": 14.4, "say": "me", "thread": "Caterer", "shot": "r1" },
+    { "at": 16.9, "say": "me", "thread": "Caterer", "text": "112. and one \"we'll see how I feel.\"" },
+    { "at": 19.9, "typing": "Caterer", "until": 20.7 },
+    { "at": 20.7, "say": "them", "thread": "Caterer", "text": "...chicken or salmon for that one?" },
+    { "at": 23.8, "banner": "Aunt Bev", "text": "I feel like the salmon.", "for": 3.3 },
+    { "at": 26.6, "screen": "end" }
   ],
   "app": [
-    {
-      "at": 6.4,
-      "do": "section",
-      "window": "1-month",
-      "shot": "r0"
-    },
-    {
-      "at": 8.4,
-      "do": "section",
-      "window": "1-month",
-      "shot": "r1",
-      "tick": [
-        1
-      ]
-    }
+    { "at": 9.4, "do": "section", "window": "1-month", "shot": "r0" },
+    { "at": 11.9, "do": "section", "window": "1-month", "shot": "r1", "tick": [1] }
   ],
   "post": {
     "caption": "Every RSVP list has one. Free planner at weddingplannerfree.com. #rsvp #weddinghumor",

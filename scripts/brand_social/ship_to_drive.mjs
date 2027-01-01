@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// A finished video goes to Google Drive and comes off this Mac (owner ask, 1 Jan 2027).
+// A finished video goes to Google Drive and its Mac copies go to the Trash (owner ask, 1 Jan 2027).
 //   node scripts/brand_social/ship_to_drive.mjs <video dir>
 // <video dir> holds video.mp4, cover.jpg, caption.txt, contact-sheet.jpg and post.json (number, title).
-// The Mac copies and that video's work folder are removed only when Drive reports the same md5 for
-// all four. Anything else (no listing, a different file already there, a bad copy) keeps everything.
+// The four files are moved to the Trash, and that video's work folder removed, only when Drive reports
+// the same md5 for all four. Anything else (no listing, a different file already there, a bad copy) keeps everything.
 import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,6 +21,11 @@ const runRclone = (args) => {
 
 const md5 = (file) => crypto.createHash('md5').update(fs.readFileSync(file)).digest('hex');
 
+/** One new folder in the Trash for each file, under the file's Drive name, so nothing there is replaced. */
+function toTrash(file, name) {
+  fs.renameSync(file, path.join(fs.mkdtempSync(path.join(os.homedir(), '.Trash', 'dw-video-')), name));
+}
+
 /** Drive allows two files with one name, so a name maps to every md5 listed under it. */
 function listing(rclone, dest) {
   const byName = new Map();
@@ -30,7 +36,7 @@ function listing(rclone, dest) {
   return byName;
 }
 
-export function shipToDrive(dir, { rclone = runRclone, dest = DRIVE } = {}) {
+export function shipToDrive(dir, { rclone = runRclone, dest = DRIVE, trash = toTrash } = {}) {
   const { number, title } = JSON.parse(fs.readFileSync(path.join(dir, 'post.json'), 'utf8'));
   if (!number || !title || /[/\n]/.test(`${number}${title}`)) throw new Error('post.json needs a number and a title that can be a file name');
   const name = `${number} - ${title}`;
@@ -52,7 +58,7 @@ export function shipToDrive(dir, { rclone = runRclone, dest = DRIVE } = {}) {
   const after = listing(rclone, dest);
   const wrong = files.filter((f) => !same(after, f));
   if (wrong.length) throw new Error(`Drive does not match, Mac copies kept: ${wrong.map((f) => f.remote).join(', ')}`);
-  for (const f of files) fs.rmSync(f.local);
+  for (const f of files) trash(f.local, f.remote);
   // Only a work folder the renderer made (it holds its stage page) is removed.
   const work = path.join(dir, 'work');
   if (fs.existsSync(path.join(work, 'stage.html'))) fs.rmSync(work, { recursive: true });

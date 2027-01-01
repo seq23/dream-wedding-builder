@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { forbiddenInClip, longestStill, timelineProblems } from './chat_checks.mjs';
+import { forbiddenInClip, longestStill, stillLimit, timelineProblems } from './chat_checks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FONTS = path.join(HERE, '..', 'pinterest', 'fonts');
@@ -173,7 +173,8 @@ function stage(spec, shots) {
     <div class="store" style="top:940px"><b>Dream Wedding: Checklist</b><br>on the App Store</div>
     <div class="store" style="top:1085px"><b>Dream Wedding Planner &amp; Budget</b><br>on Google Play</div>
     <div class="official">Official Dream Wedding account</div>`);
-  const tag = el('label', root, 'Dramatized story');
+  // The disclosure as one lockup that reads "Dramatized story", DRAMA loud (her ask on 52 and 53).
+  const tag = el('label', root, '<b>DRAMA</b><span>tized story</span>');
 
   const screens = spec.beats.filter((b) => b.screen);
   const last = (arr, t) => arr.filter((b) => b.at <= t + 1e-6).pop();
@@ -249,7 +250,9 @@ function stage(spec, shots) {
 
   window.render = async (t) => {
     const screen = last(screens, t);
-    tag.classList.toggle('inhead', screen.screen === 'chat');
+    // Big with the hook for the first two seconds, settles for the chat, small over the planner and end card.
+    tag.classList.toggle('small', screen.screen !== 'chat');
+    tag.style.transform = screen.screen === 'chat' ? `scale(${1 - 0.28 * ease((t - 2) / 0.35)})` : 'none';
     chat.style.display = screen.screen === 'chat' ? 'block' : 'none';
     app.style.display = screen.screen === 'app' ? 'block' : 'none';
     $('.end').style.display = screen.screen === 'end' ? 'block' : 'none';
@@ -276,16 +279,29 @@ function stage(spec, shots) {
       range.selectNodeContents(n);
       const r = range.getBoundingClientRect();
       const inThread = parent.closest('.thread');
-      if (inThread && r.bottom <= 430) continue;
-      if (parent.closest('.banner') && r.top < 430) continue;
+      if (inThread && r.bottom <= 514) continue;
+      if (parent.closest('.banner') && r.top < 514) continue;
       if (r.width && (r.left < 60 || r.right > 920 || r.top < 220 || r.bottom > 1440)) out.push(`"${n.textContent.trim().slice(0, 30)}" at ${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`);
     }
     const newest = chat.style.display !== 'none' && list.lastElementChild;
-    if (newest && !newest.style.transform && newest.getBoundingClientRect().top < 428 && !list.style.transform.match(/[1-9]/)) out.push('the newest message is cut off by the header');
+    if (newest && !newest.style.transform && newest.getBoundingClientRect().top < 512 && !list.style.transform.match(/[1-9]/)) out.push('the newest message is cut off by the header');
     const label = root.querySelector('.label');
-    const box = label && label.getBoundingClientRect();
-    const onTop = box && document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === label;
-    if (!onTop || !label.checkVisibility({ opacityProperty: true })) out.push('the "Dramatized story" label is not on screen');
+    const box = label.getBoundingClientRect();
+    const parts = [...label.children];
+    const onTop = parts.every((part) => {
+      const r = part.getBoundingClientRect();
+      return part.checkVisibility({ opacityProperty: true }) && r.width && label.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    });
+    if (!onTop || label.textContent.toLowerCase() !== 'dramatized story') out.push('the "Dramatized story" label is not on screen in full');
+    // It never covers anything the viewer reads or looks at.
+    const thread = clipBox.getBoundingClientRect();
+    for (const other of root.querySelectorAll('.hook, .head, .banner, .bubble, .title, .card, .big')) {
+      if (!other.checkVisibility({ opacityProperty: true })) continue;
+      const r = other.getBoundingClientRect();
+      const top = other.closest('.thread') ? Math.max(r.top, thread.top) : r.top;
+      if (r.left < box.right && r.right > box.left && top < box.bottom && r.bottom > box.top) out.push(`the label covers the ${other.className.split(' ')[0]}`);
+    }
+    if (hook.checkVisibility() && hook.getBoundingClientRect().bottom > head.getBoundingClientRect().top) out.push('the hook line runs into the chat name');
     return out;
   };
 }
@@ -299,19 +315,22 @@ const CSS = `
 body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Sans;color:#1B1F3B}
 .chat,.app,.end{position:absolute;inset:0}
 .chat{background:#ebe6dd}
-.chat:before{content:"";position:absolute;left:0;top:0;width:1080px;height:428px;background:#1B1F3B;z-index:2}
+.chat:before{content:"";position:absolute;left:0;top:0;width:1080px;height:512px;background:#1B1F3B;z-index:2}
 .status{position:absolute;left:75px;right:40px;top:36px;z-index:3;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:40px}
 .sig{display:flex;align-items:flex-end;gap:5px}.sig i{width:9px;background:#fff;border-radius:2px}
 .sig i:nth-child(1){height:12px}.sig i:nth-child(2){height:18px}.sig i:nth-child(3){height:25px}.sig i:nth-child(4){height:32px}
 .sig em{width:62px;height:30px;background:#fff;border-radius:8px;margin-left:16px}
-.label.inhead{left:auto;right:160px;top:362px}
-.label{position:absolute;left:60px;top:232px;z-index:9;font:34px/1 Mono;padding:13px 22px;border-radius:999px;background:#FAF7F2;color:#1B1F3B;border:2px solid #8A8799}
-.hook{position:absolute;left:60px;width:860px;top:232px;z-index:3;font:68px/1.15 DWSerif;color:#FAF7F2}
-.head{position:absolute;left:60px;top:338px;height:86px;z-index:3;display:flex;align-items:center;gap:20px;color:#fff;font-size:46px}
+.label{position:absolute;left:60px;top:224px;z-index:9;display:flex;align-items:baseline;white-space:nowrap;transform-origin:left top;line-height:1;padding:10px 30px 12px;border-radius:30px;background:#FAF7F2;color:#1B1F3B;border:3px solid #2747D9}
+.label b{font:700 102px/1 Sans;color:#2747D9;-webkit-text-stroke:2px #2747D9}
+.label span{font:600 50px/1 Sans}
+.label.small{padding:8px 20px 10px;border-radius:22px}
+.label.small b{font-size:50px;-webkit-text-stroke:1px #2747D9}.label.small span{font-size:34px}
+.hook{position:absolute;left:60px;width:860px;top:346px;z-index:3;font:68px/1.1 DWSerif;color:#FAF7F2}
+.head{position:absolute;left:60px;top:426px;height:76px;z-index:3;display:flex;align-items:center;gap:20px;color:#fff;font-size:46px}
 .back{font-size:70px;line-height:60px}
 .av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:66px;height:66px;border-radius:50%;color:#fff;font-weight:700;font-size:32px}
 .av.big{width:74px;height:74px;font-size:36px}
-.thread{position:absolute;left:0;top:428px;width:1080px;height:842px;overflow:hidden}
+.thread{position:absolute;left:0;top:512px;width:1080px;height:758px;overflow:hidden}
 .list{position:absolute;left:0;bottom:0;width:1080px;display:flex;flex-direction:column;gap:18px;padding-bottom:8px}
 .msg{display:flex;align-items:flex-end;gap:18px;padding:0 180px 0 56px}
 .msg.me{justify-content:flex-end;padding:0 180px 0 120px}
@@ -330,7 +349,7 @@ body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-fa
 .key{width:96px;height:104px;border-radius:14px;background:#f7f5f1;display:flex;align-items:center;justify-content:center;font-size:46px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .key.kwide{width:138px;background:#bdb9b1}.r4 .key.kwide{width:200px}.key.kspace{width:628px}
 .key.down{background:#9aa9ec}
-.banners{position:absolute;left:60px;top:440px;width:860px;z-index:1;display:flex;flex-direction:column;gap:18px}
+.banners{position:absolute;left:60px;top:524px;width:860px;z-index:1;display:flex;flex-direction:column;gap:18px}
 .banner{background:#fff;border-radius:36px;padding:26px 30px;display:flex;gap:24px;align-items:flex-start;box-shadow:0 14px 40px rgba(27,31,59,.35)}
 .banner b{font-size:40px;display:block}.banner p{font-size:50px;line-height:1.2;font-weight:500}
 .banners:empty{display:none}
@@ -465,14 +484,14 @@ async function main() {
     if (errors.length) stop(errors.join('; '));
     if (bad.size) stop([...bad].slice(0, 8).join('; '));
     const still = longestStill(changed, FPS);
-    if (still > 3) stop(`the picture stands still for ${still.toFixed(2)}s`);
+    if (still > stillLimit(spec)) stop(`the picture stands still for ${still.toFixed(2)}s, more than the ${stillLimit(spec).toFixed(2)}s the slowest read needs`);
 
     fs.renameSync(tmp, path.join(out, 'video.mp4'));
     run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(work, 'cover.png'), '-q:v', '2', path.join(out, 'cover.jpg')]);
     const post = { number: spec.id, title: spec.title, ...spec.post };
     fs.writeFileSync(path.join(out, 'post.json'), `${JSON.stringify(post, null, 2)}\n`);
     fs.writeFileSync(path.join(out, 'caption.txt'), captionText(post));
-    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(out, 'video.mp4'), '-vf', 'fps=1/2,scale=270:480,tile=6x2:color=white', '-frames:v', '1', '-q:v', '3', path.join(out, 'contact-sheet.jpg')]);
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(out, 'video.mp4'), '-vf', `fps=1/2,scale=270:480,tile=6x${Math.ceil(spec.seconds / 12)}:color=white`, '-frames:v', '1', '-q:v', '3', path.join(out, 'contact-sheet.jpg')]);
     console.log(JSON.stringify({ video: path.join(out, 'video.mp4'), seconds: spec.seconds, longestStill: Number(still.toFixed(2)), filmSeconds: Math.round((filmed - started) / 1000), renderSeconds: Math.round((Date.now() - filmed) / 1000) }));
   } finally {
     await browser.close();

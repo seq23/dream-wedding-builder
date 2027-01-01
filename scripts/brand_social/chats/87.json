@@ -2,137 +2,36 @@
   "id": "87",
   "title": "Maid of honor invoice",
   "slug": "87-maid-of-honor",
-  "seconds": 22.9,
+  "seconds": 36.3,
   "seed": 87,
   "clock": "4:19",
   "hook": "Maid of honor. Then a bill.",
-  "hookUntil": 7.2,
+  "hookUntil": 13.6,
   "weddingDate": "2027-10-16",
   "beats": [
-    {
-      "at": 0,
-      "screen": "chat",
-      "who": "Tasha"
-    },
-    {
-      "at": 0,
-      "say": "them",
-      "thread": "Tasha",
-      "photo": "ring-cc0.jpg"
-    },
-    {
-      "at": 0,
-      "say": "them",
-      "thread": "Tasha",
-      "text": "Maid of honor!! Your share is $2,300."
-    },
-    {
-      "at": 1.8,
-      "say": "them",
-      "thread": "Tasha",
-      "text": "plus the villa."
-    },
-    {
-      "at": 2.7,
-      "say": "them",
-      "thread": "Tasha",
-      "text": "plus my dress steaming."
-    },
-    {
-      "at": 4,
-      "typing": "Tasha",
-      "until": 4.5
-    },
-    {
-      "at": 4.5,
-      "say": "me",
-      "thread": "Tasha",
-      "text": "I make coffee for a living, Tasha."
-    },
-    {
-      "at": 7.2,
-      "screen": "app",
-      "head": [
-        "What I",
-        "can do."
-      ]
-    },
-    {
-      "at": 8.2,
-      "tap": [
-        330,
-        760
-      ]
-    },
-    {
-      "at": 13.8,
-      "screen": "chat",
-      "who": "Tasha"
-    },
-    {
-      "at": 13.8,
-      "say": "me",
-      "thread": "Tasha",
-      "shot": "added"
-    },
-    {
-      "at": 14.5,
-      "say": "me",
-      "thread": "Tasha",
-      "text": "this I can do like nobody else. I can't do the villa."
-    },
-    {
-      "at": 17.4,
-      "typing": "Tasha",
-      "until": 18.5
-    },
-    {
-      "at": 18.5,
-      "say": "them",
-      "thread": "Tasha",
-      "text": "ok. villa request cancelled."
-    },
-    {
-      "at": 20.6,
-      "screen": "end"
-    }
+    { "at": 0, "screen": "chat", "who": "Tasha" },
+    { "at": 0, "say": "them", "thread": "Tasha", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "them", "thread": "Tasha", "text": "Maid of honor!! Your share is $2,300." },
+    { "at": 5.6, "say": "them", "thread": "Tasha", "text": "plus the villa." },
+    { "at": 7.7, "say": "them", "thread": "Tasha", "text": "plus my dress steaming." },
+    { "at": 9.6, "typing": "Tasha", "until": 10.1 },
+    { "at": 10.1, "say": "me", "thread": "Tasha", "text": "I make coffee for a living, Tasha." },
+    { "at": 13.6, "screen": "app", "head": ["What I","can do."] },
+    { "at": 14.6, "tap": [330,760] },
+    { "at": 23.2, "screen": "chat", "who": "Tasha" },
+    { "at": 23.2, "say": "me", "thread": "Tasha", "shot": "added" },
+    { "at": 25.7, "say": "me", "thread": "Tasha", "text": "this I can do like nobody else. I can't do the villa." },
+    { "at": 29.8, "typing": "Tasha", "until": 30.9 },
+    { "at": 30.9, "say": "them", "thread": "Tasha", "text": "ok. villa request cancelled." },
+    { "at": 33.3, "screen": "end" }
   ],
   "app": [
-    {
-      "at": 7.2,
-      "do": "tasks",
-      "shot": "tasks"
-    },
-    {
-      "at": 8.1,
-      "do": "tasks",
-      "shot": "add"
-    },
-    {
-      "at": 8.7,
-      "do": "tasks",
-      "shot": "form"
-    },
-    {
-      "at": 8.9,
-      "until": 10.7,
-      "do": "type",
-      "text": "Emergency kit and snacks"
-    },
-    {
-      "at": 11.1,
-      "do": "added",
-      "shot": "added"
-    },
-    {
-      "at": 11.3,
-      "do": "added",
-      "shot": "added",
-      "pan": [
-        11.3,
-        12
-      ]
-    }
+    { "at": 13.6, "do": "tasks", "shot": "tasks" },
+    { "at": 14.5, "do": "tasks", "shot": "add" },
+    { "at": 15.1, "do": "tasks", "shot": "form" },
+    { "at": 15.3, "until": 17.1, "do": "type", "text": "Emergency kit and snacks" },
+    { "at": 17.5, "do": "added", "shot": "added" },
+    { "at": 20, "do": "added", "shot": "added", "pan": [20,20.7] }
   ],
   "post": {
     "caption": "Give what you can give. Free planner at weddingplannerfree.com. #maidofhonor #bridesmaid",

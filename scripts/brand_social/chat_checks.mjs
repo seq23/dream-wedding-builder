@@ -1,40 +1,107 @@
 // The pass lines a chat-story video must meet, checked on the spec and on what was filmed.
 // Pure functions, so tests/unit/chat-video.test.ts can break each one.
 
-/** Seconds a viewer needs for one message: 0.8 s plus 0.25 s a word, never more than 3 s. */
+/** Seconds a first-time viewer needs to read new words once at an easy pace (her ruling on 52 and 53). */
 export function readSeconds(text) {
   const words = String(text).trim().split(/\s+/).filter(Boolean).length;
-  return Math.min(3, 0.8 + 0.25 * words);
+  return 1 + 0.35 * words;
 }
 
-/** Seconds the planner must sit still after a scroll, so the line scrolled to can be read. */
-const PAN_HOLD = 1.5;
+const PLANNER_HOLD = 2.5; // a planner view sits still this long before it moves or leaves
+const END_HOLD = 3; // the end card
+const QUICK_GAP = 0.5; // two lines of a burst still land one after the other
+/** App steps that show a finished planner view to be read; the others are the viewer watching typing and taps. */
+const READING_STEPS = ['result', 'added', 'section'];
+const secs = (n) => `${n.toFixed(2)}s`;
+
+/**
+ * Every wait the pace rule asks of a spec, as {from, to, needs, what}: something new to read lands
+ * at `from`, and `to` is when the next thing lands, it is taken down, or the video ends.
+ */
+export function holds(spec) {
+  const beats = spec.beats || [];
+  const moments = new Map();
+  const add = (at, text, min = 0, quick = false) => {
+    const m = moments.get(at) || { at, words: [], min: 0, quick: false };
+    if (text) m.words.push(text);
+    m.min = Math.max(m.min, min);
+    m.quick = m.quick || quick;
+    moments.set(at, m);
+  };
+  if (spec.hook) add(0, spec.hook);
+  for (const b of beats) {
+    if (b.say) add(b.at, b.text, b.shot ? PLANNER_HOLD : 0, Boolean(b.quick));
+    else if (b.banner) add(b.at, b.text);
+    else if (b.type) add(b.at, b.type);
+    else if (b.screen === 'app') add(b.at, (b.head || []).join(' '), PLANNER_HOLD);
+  }
+  const screens = beats.filter((b) => b.screen).map((b) => b.at);
+  const edges = [...new Set([...moments.keys(), ...screens])].sort((a, b) => a - b);
+  const after = (t) => edges.find((e) => e > t + 1e-9) ?? spec.seconds;
+  const list = [...moments.values()].sort((a, b) => a.at - b.at);
+  const out = [];
+  for (let i = 0; i < list.length; i += 1) {
+    const m = list[i];
+    const label = m.words.join(' / ') || 'picture';
+    const own = Math.max(m.min, readSeconds(m.words.join(' ')));
+    if (!m.quick) out.push({ from: m.at, to: after(m.at), needs: own, what: label });
+    else {
+      // A burst: the lines may land close together, but all of them must be readable before what follows.
+      const run = [m];
+      while (run[run.length - 1].quick && list[i + 1]) run.push(list[(i += 1)]);
+      for (let k = 1; k < run.length; k += 1) out.push({ from: run[k - 1].at, to: run[k].at, needs: QUICK_GAP, what: run[k - 1].words.join(' ') });
+      const all = run.flatMap((r) => r.words).join(' ');
+      const last = run[run.length - 1];
+      out.push({ from: m.at, to: after(last.at), needs: readSeconds(all), what: all });
+      out.push({ from: last.at, to: after(last.at), needs: Math.max(last.min, readSeconds(last.words.join(' '))), what: last.words.join(' ') });
+    }
+  }
+  for (const b of beats.filter((x) => x.banner && x.for)) {
+    out.push({ from: b.at, to: b.at + b.for, needs: readSeconds(b.text), what: b.text, banner: true });
+  }
+  const app = [...(spec.app || [])].sort((a, b) => a.at - b.at);
+  const nextScreen = (t) => screens.find((s) => s > t + 1e-9) ?? spec.seconds;
+  for (let i = 0; i < app.length; i += 1) {
+    const first = app[i];
+    if (!READING_STEPS.includes(first.do)) continue;
+    // Steps that show the same picture are one view; its scroll is the only time it moves.
+    const view = [first];
+    while (app[i + 1] && app[i + 1].shot === first.shot && app[i + 1].at < nextScreen(first.at)) view.push(app[(i += 1)]);
+    const leaves = Math.min(app[i + 1] ? app[i + 1].at : spec.seconds, nextScreen(first.at));
+    let from = first.at;
+    for (const s of view.filter((v) => v.pan)) {
+      out.push({ from, to: s.pan[0], needs: PLANNER_HOLD, what: `planner view ${first.shot}` });
+      from = s.pan[1];
+    }
+    out.push({ from, to: leaves, needs: PLANNER_HOLD, what: `planner view ${first.shot}` });
+  }
+  const end = beats.find((b) => b.screen === 'end');
+  if (end) out.push({ from: end.at, to: spec.seconds, needs: END_HOLD, what: 'end card' });
+  return out;
+}
+
+/** The longest the picture may stand still: as long as the slowest read in this video, and no longer. */
+export function stillLimit(spec) {
+  return Math.max(3, ...holds(spec).map((h) => h.needs)) + 0.5;
+}
 
 /** Every reason this spec must not be rendered; an empty list means go. */
 export function timelineProblems(spec) {
   const problems = [];
   const beats = spec.beats || [];
   const screens = beats.filter((b) => b.screen);
-  if (!(spec.seconds >= 18 && spec.seconds <= 24)) problems.push(`length ${spec.seconds}s is outside 18 to 24 s`);
   if (!spec.hook) problems.push('no hook line');
   if (!screens.length || screens[0].at !== 0) problems.push('no screen at 0 s, so frame 0 would be blank');
   if (!beats.some((b) => b.say && b.text && b.at === 0)) problems.push('no message on screen at frame 0');
-  const end = screens.find((b) => b.screen === 'end');
-  if (!end) problems.push('no end card');
-  else if (spec.seconds - end.at < 2) problems.push('the end card holds for less than 2 s');
+  if (!screens.some((b) => b.screen === 'end')) problems.push('no end card');
   for (const b of beats) {
     if (!(b.at >= 0 && b.at < spec.seconds)) problems.push(`a beat at ${b.at}s is outside the video`);
-    if (!(b.text && (b.say || b.banner))) continue;
-    const next = screens.find((s) => s.at > b.at);
-    const gone = Math.min(next ? next.at : spec.seconds, b.for ? b.at + b.for : spec.seconds);
-    const seen = gone - b.at;
-    if (seen + 1e-9 < readSeconds(b.text)) problems.push(`"${b.text}" is on screen ${seen.toFixed(2)}s, needs ${readSeconds(b.text).toFixed(2)}s`);
   }
-  for (const step of spec.app || []) {
-    if (!step.pan) continue;
-    const next = screens.find((s) => s.at > step.pan[0]);
-    const held = (next ? next.at : spec.seconds) - step.pan[1];
-    if (held + 1e-9 < PAN_HOLD) problems.push(`the planner scroll ending at ${step.pan[1]}s holds ${held.toFixed(2)}s, needs ${PAN_HOLD}s`);
+  const landing = beats.filter((b) => b.text && (b.say || b.banner)).map((b) => b.at);
+  for (const at of new Set(landing.filter((t, i) => landing.indexOf(t) !== i))) problems.push(`two messages land together at ${at}s`);
+  for (const h of holds(spec)) {
+    const held = h.to - h.from;
+    if (held + 1e-9 < h.needs) problems.push(`beat at ${h.from}s ("${h.what}") is held ${secs(held)}, needs ${secs(h.needs)}`);
   }
   return problems;
 }

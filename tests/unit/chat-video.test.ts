@@ -1,12 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { forbiddenInClip, longestStill, readSeconds, timelineProblems } from '../../scripts/brand_social/chat_checks.mjs';
+import { forbiddenInClip, longestStill, readSeconds, stillLimit, timelineProblems } from '../../scripts/brand_social/chat_checks.mjs';
 
 const dir = path.resolve(__dirname, '../../scripts/brand_social/chats');
 const specs = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 const spec52 = () => JSON.parse(fs.readFileSync(path.join(dir, '52.json'), 'utf8'));
 const broken = (change: (s: any) => void) => { const s = spec52(); change(s); return timelineProblems(s); };
+const spec53 = () => JSON.parse(fs.readFileSync(path.join(dir, '53.json'), 'utf8'));
+const beat = (s: any, text: string) => s.beats.find((b: any) => b.text === text);
 
 describe('chat video specs', () => {
   it('every committed spec passes its own rules and carries the label and the AI flags', () => {
@@ -18,29 +20,42 @@ describe('chat video specs', () => {
     }
   });
 
-  it('refuses a message that leaves before it can be read', () => {
-    expect(broken((s) => { s.beats.find((b: any) => b.text === 'obviously.').at = 9.0; }).join()).toContain('"obviously." is on screen 0.40s');
+  it('names a beat that is held less than 1 s plus 0.35 s a word', () => {
+    expect(broken((s) => { beat(s, 'obviously.').at = 13.5; })).toContain('beat at 13.5s ("obviously.") is held 0.50s, needs 1.35s');
+    // Frame 0 is the hook and the message together: ten words, 4.5 s.
+    expect(broken((s) => { beat(s, 'You two can wait.').at = 4.4; }).join()).toContain(`"Mom saw the ring. / Engaged? But it's your sister's year.") is held 4.40s, needs 4.50s`);
+    expect(readSeconds('one')).toBeCloseTo(1.35);
+    expect(readSeconds('a b c d e f g h i j')).toBeCloseTo(4.5);
   });
 
   it('refuses a banner that is taken down before it can be read', () => {
-    expect(broken((s) => { s.beats.find((b: any) => b.banner === 'Him').for = 0.5; }).join()).toContain('is on screen 0.50s');
+    expect(broken((s) => { s.beats.find((b: any) => b.banner === 'Him').for = 0.5; }).join()).toContain('is held 0.50s, needs 1.35s');
   });
 
-  it('refuses a video with no hook, no message at frame 0, no end card or the wrong length', () => {
+  it('lets a burst land quickly only when all of it can still be read', () => {
+    expect(timelineProblems(spec53())).toEqual([]);
+    const slowed = spec53(); for (const b of slowed.beats) delete b.quick;
+    expect(timelineProblems(slowed).join()).toContain('("YES") is held 0.50s, needs 1.35s');
+    const rushed = spec53(); beat(rushed, "I'm in the car").at -= 0.5;
+    expect(timelineProblems(rushed).join()).toContain(`("YES I'm crying what do I WEAR") is held 3.00s, needs 3.45s`);
+    const together = spec53(); beat(together, "I'm crying").at = beat(together, 'YES').at;
+    expect(timelineProblems(together).join()).toContain('two messages land together');
+  });
+
+  it('refuses a video with no hook, no message at frame 0 or no end card', () => {
     expect(broken((s) => { s.hook = ''; })).toContain('no hook line');
     expect(broken((s) => { s.beats.filter((b: any) => b.say && b.at === 0).forEach((b: any) => { b.at = 0.5; }); })).toContain('no message on screen at frame 0');
     expect(broken((s) => { s.beats = s.beats.filter((b: any) => b.screen !== 'end'); })).toContain('no end card');
-    expect(broken((s) => { s.seconds = 24.5; })).toContain('length 24.5s is outside 18 to 24 s');
-    expect(broken((s) => { s.seconds = 17.9; }).join()).toContain('outside 18 to 24 s');
+    expect(broken((s) => { s.seconds -= 0.2; }).join()).toContain('("end card") is held 2.80s, needs 3.00s');
   });
 
-  it('refuses a planner scroll that is cut away before the line can be read', () => {
-    expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [11.9, 13.5]; }).join()).toContain('holds 0.90s');
+  it('holds every planner view at least 2.5 s, before it scrolls and after', () => {
+    expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [18, 19.5]; }).join()).toContain('("planner view result") is held 2.00s, needs 2.50s');
+    expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [17, 18]; }).join()).toContain('("planner view result") is held 1.50s, needs 2.50s');
   });
 
-  it('caps the read time of a long message at 3 s', () => {
-    expect(readSeconds('one')).toBeCloseTo(1.05);
-    expect(readSeconds('a b c d e f g h i j k l m')).toBe(3);
+  it('lets the picture stand still as long as the slowest read, and no longer', () => {
+    expect(stillLimit(spec52())).toBeCloseTo(5);
   });
 });
 

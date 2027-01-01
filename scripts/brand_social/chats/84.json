@@ -2,122 +2,33 @@
   "id": "84",
   "title": "Flowers at the wrong church",
   "slug": "84-wrong-church",
-  "seconds": 23.6,
+  "seconds": 35.5,
   "seed": 84,
   "clock": "11:10",
   "hook": "Our flowers are at a funeral.",
-  "hookUntil": 8.3,
+  "hookUntil": 14.6,
   "weddingDate": "2027-10-16",
   "beats": [
-    {
-      "at": 0,
-      "screen": "chat",
-      "who": "Dani"
-    },
-    {
-      "at": 0,
-      "say": "me",
-      "thread": "Dani",
-      "photo": "ring-cc0.jpg"
-    },
-    {
-      "at": 0,
-      "say": "them",
-      "thread": "Dani",
-      "text": "We're at the church. There's a funeral."
-    },
-    {
-      "at": 2,
-      "typing": "Dani",
-      "until": 2.5
-    },
-    {
-      "at": 2.5,
-      "say": "me",
-      "thread": "Dani",
-      "text": "WHICH church??"
-    },
-    {
-      "at": 3.4,
-      "say": "them",
-      "thread": "Dani",
-      "text": "St. Mark's."
-    },
-    {
-      "at": 4.3,
-      "say": "me",
-      "thread": "Dani",
-      "text": "it's St. MARY'S."
-    },
-    {
-      "at": 5.5,
-      "banner": "Aunt Jo",
-      "text": "...I may have called them. To help.",
-      "for": 2.7
-    },
-    {
-      "at": 8.3,
-      "screen": "app",
-      "head": [
-        "Every arrival",
-        "time."
-      ]
-    },
-    {
-      "at": 12.8,
-      "screen": "chat",
-      "who": "Dani"
-    },
-    {
-      "at": 12.8,
-      "say": "me",
-      "thread": "Dani",
-      "shot": "w1"
-    },
-    {
-      "at": 13.5,
-      "say": "me",
-      "thread": "Dani",
-      "text": "texting you the street, the door and the time."
-    },
-    {
-      "at": 15.8,
-      "typing": "Dani",
-      "until": 16.7
-    },
-    {
-      "at": 16.7,
-      "say": "them",
-      "thread": "Dani",
-      "text": "found it. nine minutes."
-    },
-    {
-      "at": 18.4,
-      "say": "them",
-      "thread": "Dani",
-      "text": "the funeral kept one bouquet. they asked nicely."
-    },
-    {
-      "at": 21.3,
-      "screen": "end"
-    }
+    { "at": 0, "screen": "chat", "who": "Dani" },
+    { "at": 0, "say": "me", "thread": "Dani", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "them", "thread": "Dani", "text": "We're at the church. There's a funeral." },
+    { "at": 5.1, "typing": "Dani", "until": 5.6 },
+    { "at": 5.6, "say": "me", "thread": "Dani", "text": "WHICH church??" },
+    { "at": 7.3, "say": "them", "thread": "Dani", "text": "St. Mark's." },
+    { "at": 9, "say": "me", "thread": "Dani", "text": "it's St. MARY'S." },
+    { "at": 11.1, "banner": "Aunt Jo", "text": "...I may have called them. To help.", "for": 4.2 },
+    { "at": 14.6, "screen": "app", "head": ["Every arrival","time."] },
+    { "at": 19.6, "screen": "chat", "who": "Dani" },
+    { "at": 19.6, "say": "me", "thread": "Dani", "shot": "w1" },
+    { "at": 22.1, "say": "me", "thread": "Dani", "text": "texting you the street, the door and the time." },
+    { "at": 25.4, "typing": "Dani", "until": 26.3 },
+    { "at": 26.3, "say": "them", "thread": "Dani", "text": "found it. nine minutes." },
+    { "at": 28.7, "say": "them", "thread": "Dani", "text": "the funeral kept one bouquet. they asked nicely." },
+    { "at": 32.5, "screen": "end" }
   ],
   "app": [
-    {
-      "at": 8.3,
-      "do": "section",
-      "window": "wedding-week",
-      "shot": "w0"
-    },
-    {
-      "at": 10.3,
-      "do": "section",
-      "window": "wedding-week",
-      "shot": "w1",
-      "tick": [
-        0
-      ]
-    }
+    { "at": 14.6, "do": "section", "window": "wedding-week", "shot": "w0" },
+    { "at": 17.1, "do": "section", "window": "wedding-week", "shot": "w1", "tick": [0] }
   ],
   "post": {
     "caption": "Send every vendor the door and the time. Free planner at weddingplannerfree.com. #weddingday #weddingflowers",
