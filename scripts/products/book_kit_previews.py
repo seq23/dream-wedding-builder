@@ -28,17 +28,22 @@ def font(size, bold=False):
     for name in (["Helvetica.ttc", "Arial Bold.ttf", "DejaVuSans-Bold.ttf"] if bold else ["Helvetica.ttc", "Arial.ttf", "DejaVuSans.ttf"]):
         for base in ("/System/Library/Fonts/", "/Library/Fonts/", "/usr/share/fonts/truetype/dejavu/"):
             try:
-                return ImageFont.truetype(base + name, size)
+                # In Helvetica.ttc face 0 is regular and face 1 is bold.
+                return ImageFont.truetype(base + name, size, index=1 if bold and name.endswith(".ttc") else 0)
             except OSError:
                 pass
     return ImageFont.load_default()
+
+ENV = dict(os.environ)
+if sys.platform == "darwin":
+    ENV["FONTCONFIG_FILE"] = str(Path(__file__).with_name("preview-fonts.conf"))
 
 for pid, (pdf, name, pages) in ((k, KITS[k]) for k in WANTED):
     out = ROOT / "public/product-previews" / pid
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         for i, (n, label) in enumerate(pages, 1):
-            subprocess.run(["pdftoppm", "-r", "90", "-f", str(n), "-l", str(n), "-png", str(REL / pdf), f"{tmp}/p"], check=True)
+            subprocess.run(["pdftoppm", "-r", "90", "-f", str(n), "-l", str(n), "-png", str(REL / pdf), f"{tmp}/p"], check=True, env=ENV)
             page = Image.open(next(Path(tmp).glob("p*.png"))).convert("RGB")
             for f in Path(tmp).glob("p*.png"):
                 f.unlink()

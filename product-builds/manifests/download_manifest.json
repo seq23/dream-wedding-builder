@@ -5,11 +5,11 @@
     {
       "product_id": "seating-chart-maker",
       "sku": "DWB-SEATING-001",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "files": [
         {
-          "path": "DWB-SEATING-001_v2.0.0.pdf",
-          "sha256": "1be76ae610552367fc51b9c7a30dcb7d10607de5bb8966e46ec3ec0ed7af6de5",
+          "path": "DWB-SEATING-001_v2.0.1.pdf",
+          "sha256": "409c078829b703a5db5cc4a76bd06bdd0d432afc4b7f459b259ffca1d989b1d9",
           "content_type": "application/pdf",
           "delivery": "private-r2-required"
         },
@@ -30,11 +30,11 @@
     {
       "product_id": "budget-spreadsheet",
       "sku": "DWB-BUDGET-001",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "files": [
         {
-          "path": "DWB-BUDGET-001_v2.0.0.pdf",
-          "sha256": "73a119146d73d21e9ace705a4ab75d59f3d8e403d3ffb44eab17dde0d61390db",
+          "path": "DWB-BUDGET-001_v2.0.1.pdf",
+          "sha256": "9553ba2343e6362b412959d26bf7a1d0c18c1b86bfd711a35e4fba06d3d51b61",
           "content_type": "application/pdf",
           "delivery": "private-r2-required"
         },
@@ -55,11 +55,11 @@
     {
       "product_id": "timeline-template",
       "sku": "DWB-TIMELINE-001",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "files": [
         {
-          "path": "DWB-TIMELINE-001_v2.0.0.pdf",
-          "sha256": "f61e20a4d41c0496e6e836c13ac9b19d97cb7d0f14648f96c86cdb242f5c8231",
+          "path": "DWB-TIMELINE-001_v2.0.1.pdf",
+          "sha256": "f8eb6763525f926c5d15e033c7fe3affbc8f2645d81f345273860b50f3cb3e0c",
           "content_type": "application/pdf",
           "delivery": "private-r2-required"
         },
@@ -80,11 +80,11 @@
     {
       "product_id": "checklist-pdf",
       "sku": "DWB-CHECKLIST-001",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "files": [
         {
-          "path": "DWB-CHECKLIST-001_v2.0.0.pdf",
-          "sha256": "a4df683b3d815b6b7b41e40f4500e7107601823e145944cd1d653cccbcbfb30d",
+          "path": "DWB-CHECKLIST-001_v2.0.1.pdf",
+          "sha256": "c3a877107925770db748028e33d25db80b40a68472dfde9507f506efe7264ad1",
           "content_type": "application/pdf",
           "delivery": "private-r2-required"
         },
@@ -105,11 +105,11 @@
     {
       "product_id": "operations-suite",
       "sku": "DWB-SUITE-001",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "files": [
         {
-          "path": "DWB-SUITE-001_v2.0.0.pdf",
-          "sha256": "2014a3f1c85933b85d9e66cbaf9deb238d5b874bb3444ab1e2225b49ca4a63f4",
+          "path": "DWB-SUITE-001_v2.0.1.pdf",
+          "sha256": "846c978e459c940030758429cd7b9b2238ac72ab88750d15df38f3ef7ec114dc",
           "content_type": "application/pdf",
           "delivery": "private-r2-required"
         },
@@ -120,8 +120,8 @@
           "delivery": "private-r2-required"
         },
         {
-          "path": "DWB-SUITE-001_complete_v2.0.0.zip",
-          "sha256": "1f20f11880279041b724ebbef1f472595d6a1a393a951e24b037f8ada75cccb1",
+          "path": "DWB-SUITE-001_complete_v2.0.1.zip",
+          "sha256": "69602018ba6d3db924e74b958ca542920e46c328bf390185afe4fa1f29248f62",
           "content_type": "application/zip",
           "delivery": "private-r2-required"
         },
