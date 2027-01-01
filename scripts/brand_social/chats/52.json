@@ -1,0 +1,48 @@
+{
+  "id": "52",
+  "slug": "52-its-your-sisters-year",
+  "seconds": 23.8,
+  "seed": 52,
+  "clock": "7:04",
+  "hook": "Mom saw the ring.",
+  "hookUntil": 9.4,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    { "at": 0, "screen": "chat", "who": "Mom" },
+    { "at": 0, "say": "me", "thread": "Mom", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "them", "thread": "Mom", "text": "Engaged? But it's your sister's year." },
+    { "at": 1.9, "typing": "Mom", "until": 3.0 },
+    { "at": 3.0, "say": "them", "thread": "Mom", "text": "You two can wait." },
+    { "at": 4.6, "until": 5.9, "type": "ok" },
+    { "at": 6.0, "banner": "Him", "text": "♥", "for": 1.1 },
+    { "at": 6.7, "tap": [490, 530] },
+    { "at": 7.1, "screen": "chat", "who": "Him" },
+    { "at": 7.2, "say": "me", "thread": "Him", "text": "still the 16th of October?" },
+    { "at": 8.2, "say": "them", "thread": "Him", "text": "obviously." },
+    { "at": 9.4, "screen": "app", "head": ["Our plan", "starts today."] },
+    { "at": 9.6, "tap": [320, 850] },
+    { "at": 13.8, "screen": "chat", "who": "Mom" },
+    { "at": 13.8, "say": "me", "thread": "Mom", "shot": "window" },
+    { "at": 15.0, "say": "me", "thread": "Mom", "text": "We're not waiting. We're just not fighting." },
+    { "at": 16.8, "banner": "Sis", "text": "mom sent me that. you're booking a VENUE?? I'm coming" },
+    { "at": 19.2, "banner": "Sis", "text": "ignore mom. it can be OUR year" },
+    { "at": 20.6, "typing": "Mom", "until": 21.8 },
+    { "at": 21.8, "screen": "end" }
+  ],
+  "app": [
+    { "at": 9.4, "do": "date", "shot": "date-0" },
+    { "at": 9.9, "do": "date", "shot": "date-m", "keys": "10" },
+    { "at": 10.4, "do": "date", "shot": "date-d", "keys": "16" },
+    { "at": 10.9, "do": "result", "shot": "result" },
+    { "at": 11.9, "do": "result", "shot": "result", "pan": [11.9, 12.9] }
+  ],
+  "post": {
+    "caption": "The sister understood the assignment. Free planner at the link in bio. #engaged #weddingdrama",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "Would you wait a year?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}
