@@ -127,3 +127,7 @@ export function longestStill(changed, fps) {
   }
   return worst / fps;
 }
+
+/** The chat area under the header, and the largest planner card that may be sent into it. A taller card is shrunk whole, never cut by the header (55 and 57 were). */
+export const THREAD = { top: 512, height: 758 };
+export const CARD = { maxWidth: 660, maxHeight: 720, bubblePad: 10 };

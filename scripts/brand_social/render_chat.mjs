@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { forbiddenInClip, longestStill, stillLimit, timelineProblems } from './chat_checks.mjs';
+import { CARD, THREAD, forbiddenInClip, longestStill, stillLimit, timelineProblems } from './chat_checks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FONTS = path.join(HERE, '..', 'pinterest', 'fonts');
@@ -330,15 +330,15 @@ body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-fa
 .back{font-size:70px;line-height:60px}
 .av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:66px;height:66px;border-radius:50%;color:#fff;font-weight:700;font-size:32px}
 .av.big{width:74px;height:74px;font-size:36px}
-.thread{position:absolute;left:0;top:512px;width:1080px;height:758px;overflow:hidden}
+.thread{position:absolute;left:0;top:${THREAD.top}px;width:1080px;height:${THREAD.height}px;overflow:hidden}
 .list{position:absolute;left:0;bottom:0;width:1080px;display:flex;flex-direction:column;gap:18px;padding-bottom:8px}
 .msg{display:flex;align-items:flex-end;gap:18px;padding:0 180px 0 56px}
 .msg.me{justify-content:flex-end;padding:0 180px 0 120px}
 .bubble{background:#fff;border-radius:42px;border-bottom-left-radius:10px;padding:24px 34px;font-size:60px;font-weight:600;line-height:1.18;max-width:740px;box-shadow:0 3px 8px rgba(27,31,59,.12)}
 .me .bubble{background:#2747D9;color:#fff;border-radius:42px;border-bottom-right-radius:10px}
-.bubble.media{padding:10px}.bubble.media p{padding:12px 24px 10px}
+.bubble.media{padding:${CARD.bubblePad}px}.bubble.media p{padding:12px 24px 10px}
 .photo{display:block;width:600px;border-radius:34px}
-.grab{display:block;width:660px;border-radius:30px;background:#fff}
+.grab{display:block;max-width:${CARD.maxWidth}px;max-height:${CARD.maxHeight}px;border-radius:30px;background:#fff}
 .dots .bubble{display:flex;align-items:center;gap:14px;font-size:34px;color:#6b6f85;padding:24px 30px}
 .dots i{width:22px;height:22px;border-radius:50%;background:#8a8ea3}
 .field{position:absolute;left:49px;top:1290px;width:982px;height:100px;background:#fff;border-radius:50px;display:flex;align-items:center;padding:0 40px;font-size:52px}

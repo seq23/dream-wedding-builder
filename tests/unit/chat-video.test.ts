@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { forbiddenInClip, longestStill, readSeconds, stillLimit, timelineProblems } from '../../scripts/brand_social/chat_checks.mjs';
+import { CARD, THREAD, forbiddenInClip, longestStill, readSeconds, stillLimit, timelineProblems } from '../../scripts/brand_social/chat_checks.mjs';
 
 const dir = path.resolve(__dirname, '../../scripts/brand_social/chats');
 const specs = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
@@ -53,6 +53,11 @@ describe('chat video specs', () => {
     expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [18, 19.5]; }).join()).toContain('("planner view result") is held 2.00s, needs 2.50s');
     expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [17, 18]; }).join()).toContain('("planner view result") is held 1.50s, needs 2.50s');
   });
+
+  it('keeps the largest planner card inside the chat area, so the header never cuts it', () => {
+    expect(CARD.maxHeight + 2 * CARD.bubblePad).toBeLessThanOrEqual(THREAD.height);
+  });
+
 
   it('lets the picture stand still as long as the slowest read, and no longer', () => {
     expect(stillLimit(spec52())).toBeCloseTo(5);
