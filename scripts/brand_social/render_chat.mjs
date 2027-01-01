@@ -271,6 +271,10 @@ function stage(spec, shots) {
     }
     const newest = chat.style.display !== 'none' && list.lastElementChild;
     if (newest && !newest.style.transform && newest.getBoundingClientRect().top < 428 && !list.style.transform.match(/[1-9]/)) out.push('the newest message is cut off by the header');
+    const label = root.querySelector('.label');
+    const box = label && label.getBoundingClientRect();
+    const onTop = box && document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === label;
+    if (!onTop || !label.checkVisibility({ opacityProperty: true })) out.push('the "Dramatized story" label is not on screen');
     return out;
   };
 }
