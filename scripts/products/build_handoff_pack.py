@@ -1,6 +1,6 @@
 """Builds the private Day-of Handoff and Cue Pack PDF (DWB-HANDOFF-001).
 
-Manual: needs reportlab. Writes $DW_PRODUCTS_DIR/product-builds/releases/DWB-HANDOFF-001_v1.0.0.pdf
+Manual: needs reportlab. Writes $DW_PRODUCTS_DIR/product-builds/releases/DWB-HANDOFF-001_v1.0.1.pdf
 (default ~/.boss-os/dream-wedding/products). The bytes are the same on every build, so the SHA-256 it
 prints must match download_manifest.json and book_kits.json. Then `npm run release:package` makes
 products/day-of-handoff-pack/current.zip the same way as every other product.
@@ -8,6 +8,7 @@ The PDF is a paid product: it is never committed. Example names in it are invent
 Usage: python scripts/products/build_handoff_pack.py         the website's PDF
        python scripts/products/build_handoff_pack.py --app   the app's PDF, in product-builds/app
 The app buyer has no order email and no share link, so the app's copy tells them to print and hand out pages.
+The app's copy is also signed with the app's name; the website's copy keeps the website's name.
 """
 import hashlib, os, sys
 from pathlib import Path
@@ -15,7 +16,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.colors import Color
 from reportlab.pdfgen import canvas
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PDF_NAME = f"DWB-HANDOFF-001_v{VERSION}.pdf"
 OUT = Path(os.environ.get("DW_PRODUCTS_DIR") or Path.home() / ".boss-os/dream-wedding/products")
 REL = OUT / "product-builds/releases"
@@ -28,6 +29,8 @@ IVORY = Color(250 / 255, 247 / 255, 242 / 255)
 RULE = Color(0.78, 0.78, 0.82)
 SOFT = Color(0.42, 0.43, 0.5)
 TOTAL = 12
+WEB_NAME = "Dream Wedding Builder"
+APP_NAME = "Dream Wedding Planner & Builder Kits"
 LAST_WEB = "The handoff link and final checks"
 LAST_APP = "Copies and final checks"
 
@@ -51,7 +54,7 @@ def header(c, n, kicker, title, intro=None):
         y -= 6
     c.setFont("Helvetica", 8)
     c.setFillColor(SOFT)
-    c.drawString(M, 30, "Day-of Handoff and Cue Pack · Dream Wedding Builder · weddingplannerfree.com")
+    c.drawString(M, 30, f"Day-of Handoff and Cue Pack · {c.brand} · weddingplannerfree.com")
     c.drawRightString(W - M, 30, f"Page {n} of {TOTAL}")
     c.setFillColor(MID)
     return y
@@ -120,15 +123,16 @@ def checks(c, y, items, x=M, size=10, gap=19):
 
 def build(path, app=False):
     c = canvas.Canvas(str(path), pagesize=letter, invariant=1)  # same bytes on every build
+    c.brand = APP_NAME if app else WEB_NAME
     c.setTitle("The Day-of Handoff and Cue Pack")
-    c.setAuthor("Dream Wedding Builder")
+    c.setAuthor(c.brand)
 
     # 1 Cover
     c.setFillColor(MID)
     c.rect(0, 0, W, H, fill=1, stroke=0)
     c.setFillColor(Color(1, 1, 1))
     c.setFont("Helvetica-Bold", 10)
-    c.drawString(M, H - 90, "DREAM WEDDING BUILDER · PRINTABLE PACK")
+    c.drawString(M, H - 90, f"{c.brand.upper()} · PRINTABLE PACK")
     c.setFont("Helvetica-Bold", 40)
     c.drawString(M, H - 160, "The Day-of Handoff")
     c.drawString(M, H - 205, "and Cue Pack")

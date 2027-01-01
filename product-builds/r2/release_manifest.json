@@ -75,11 +75,11 @@
       "r2_key": "products/operations-suite/current.zip",
       "bucket": "dream-wedding-builder-products",
       "local_path": "product-builds/r2/products/operations-suite/current.zip",
-      "bytes": 100309,
-      "sha256": "ddfd12fb859256d4878f72e7d3956dac667f4d6ac3580560715cd8cb8dfedfd4",
+      "bytes": 100354,
+      "sha256": "76bdc2f5e84495c45a011107d34c56d5daa2fa3c72d900fe428fdd9b027d0ccd",
       "file_count": 4,
       "files": [
-        "DWB-HANDOFF-001_v1.0.0.pdf",
+        "DWB-HANDOFF-001_v1.0.1.pdf",
         "DWB-SUITE-001_complete_v2.0.0.zip",
         "DWB-SUITE-001_starter_v2.0.0.csv",
         "DWB-SUITE-001_v2.0.0.pdf"
@@ -130,43 +130,43 @@
     {
       "product_id": "day-of-handoff-pack",
       "sku": "DWB-HANDOFF-001",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "r2_key": "products/day-of-handoff-pack/current.zip",
       "bucket": "dream-wedding-builder-products",
       "local_path": "product-builds/r2/products/day-of-handoff-pack/current.zip",
-      "bytes": 11726,
-      "sha256": "0cfb5f0e87131154e5053dc5874a3223d0b54b9a1bfe3996b00da518c15646fe",
+      "bytes": 11780,
+      "sha256": "6a7f369b7125b75d6516339d7427d88abe1676809ada91ae46b6d89e47440c24",
       "file_count": 1,
       "files": [
-        "DWB-HANDOFF-001_v1.0.0.pdf"
+        "DWB-HANDOFF-001_v1.0.1.pdf"
       ]
     },
     {
       "product_id": "contract-red-flag-pack",
       "sku": "DWB-CONTRACT-001",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "r2_key": "products/contract-red-flag-pack/current.zip",
       "bucket": "dream-wedding-builder-products",
       "local_path": "product-builds/r2/products/contract-red-flag-pack/current.zip",
-      "bytes": 14113,
-      "sha256": "dbe54585da1a9fdf760f3db17ae8b78e5851c38599fd958b153d0dd43191831d",
+      "bytes": 14186,
+      "sha256": "d843f0f9c455a349703e7e2caff641816447e76612c7f619348dc51c14e6a21a",
       "file_count": 1,
       "files": [
-        "DWB-CONTRACT-001_v1.0.0.pdf"
+        "DWB-CONTRACT-001_v1.0.1.pdf"
       ]
     },
     {
       "product_id": "closeout-kit",
       "sku": "DWB-CLOSEOUT-001",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "r2_key": "products/closeout-kit/current.zip",
       "bucket": "dream-wedding-builder-products",
       "local_path": "product-builds/r2/products/closeout-kit/current.zip",
-      "bytes": 10911,
-      "sha256": "6d266cd11a65e5a1119080b6d62b91cb9f0ccb97939e24b36ee57cfc2261c675",
+      "bytes": 10909,
+      "sha256": "7842e9cb58ee025318c3d52f38a6291f698a3e04317b2709fc7362e6b9b33203",
       "file_count": 1,
       "files": [
-        "DWB-CLOSEOUT-001_v1.0.1.pdf"
+        "DWB-CLOSEOUT-001_v1.0.2.pdf"
       ]
     }
   ]

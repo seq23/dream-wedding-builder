@@ -13,9 +13,9 @@ KITS = {
     "courthouse-wedding-kit": ("DWB-COURTHOUSE-001_v1.0.0.pdf", "The Courthouse Wedding Kit", [(3, "License steps, in order"), (4, "Questions to call the clerk"), (6, "The courthouse day")]),
     "wedding-vows-workbook": ("DWB-VOWS-001_v1.0.0.pdf", "The Wedding Vows Workbook", [(6, "A five-part structure"), (7, "Fill-in template"), (10, "Length and timing guide")]),
     "maid-of-honor-kit": ("DWB-MOH-001_v1.0.0.pdf", "The Maid of Honor Kit", [(3, "Duties timeline"), (8, "Budget split sheet"), (9, "Speech builder")]),
-    "day-of-handoff-pack": ("DWB-HANDOFF-001_v1.0.0.pdf", "The Day-of Handoff and Cue Pack", [(3, "Run of show"), (8, "Cue sheet"), (10, "Say each name right")]),
-    "contract-red-flag-pack": ("DWB-CONTRACT-001_v1.0.0.pdf", "The Vendor Contract Red-Flag Pack", [(3, "The 20 checks for every contract"), (5, "Catering and bar"), (11, "Real total and payment tracker")]),
-    "closeout-kit": ("DWB-CLOSEOUT-001_v1.0.1.pdf", "The Wedding Closeout Kit", [(2, "The first 90 days, in order"), (3, "Thank-you note tracker"), (7, "Name change: the order that usually works")]),
+    "day-of-handoff-pack": ("DWB-HANDOFF-001_v1.0.1.pdf", "The Day-of Handoff and Cue Pack", [(3, "Run of show"), (8, "Cue sheet"), (10, "Say each name right")]),
+    "contract-red-flag-pack": ("DWB-CONTRACT-001_v1.0.1.pdf", "The Vendor Contract Red-Flag Pack", [(3, "The 20 checks for every contract"), (5, "Catering and bar"), (11, "Real total and payment tracker")]),
+    "closeout-kit": ("DWB-CLOSEOUT-001_v1.0.2.pdf", "The Wedding Closeout Kit", [(2, "The first 90 days, in order"), (3, "Thank-you note tracker"), (7, "Name change: the order that usually works")]),
 }
 PRICES = {k["id"]: k["price"] for k in json.loads((ROOT / "data/products/book_kits.json").read_text())["kits"]}
 WANTED = sys.argv[1:] or list(KITS)

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -34,12 +35,25 @@ describe('the web names the app Dream Wedding Builder', () => {
     const view = read('app/day-of-handoff/view/page.tsx');
     expect(view).toContain('The couple wrote this with Dream Wedding;');
     expect(view).not.toMatch(/wedding planner free/i);
-    for (const kit of ['closeout', 'contract', 'handoff']) {
+    for (const kit of ['closeout', 'contract']) {
       const source = read(`scripts/products/build_${kit}_pack.py`);
       expect(source, kit).toContain('c.setAuthor("Dream Wedding Builder")');
       expect(source, kit).toContain('· Dream Wedding Builder ·');
       expect(source, kit).not.toMatch(/wedding planner free/i);
     }
+  });
+
+  // The handoff pack has two editions: the one the website sells, and the one inside the store app.
+  it.each([
+    ['web', 'Dream Wedding Builder', 'Dream Wedding Planner'],
+    ['app', 'Dream Wedding Planner & Builder Kits', 'Dream Wedding Builder'],
+  ])('the %s edition of the handoff pack is signed %s on its cover, footers and author field', (edition, mine, other) => {
+    const out = execFileSync('python3', ['tests/fixtures/handoff_words.py', edition], { cwd: root, encoding: 'utf8' });
+    const { author, drawn } = JSON.parse(out) as { author: string; drawn: string[] };
+    expect(author).toBe(mine);
+    expect(drawn).toContain(`${mine.toUpperCase()} · PRINTABLE PACK`);
+    expect(drawn.filter((line) => line.includes(`· ${mine} ·`))).toHaveLength(11);
+    expect(drawn.join('\n').toLowerCase()).not.toContain(other.toLowerCase());
   });
 
   it('the home page names the three kits and links to each', () => {

@@ -8,7 +8,7 @@ import catalog from '@/data/products/product_catalog.json';
 import preview from '@/data/products/product_preview_manifest.json';
 
 const dl = (id: string) => (downloads as any).products.find((p: any) => p.product_id === id);
-const HANDOFF = 'DWB-HANDOFF-001_v1.0.0.pdf';
+const HANDOFF = 'DWB-HANDOFF-001_v1.0.1.pdf';
 
 describe('operations suite contents', () => {
   it('lists the handoff PDF with the same checksum as the stand-alone pack, in the manifest and the packaged zip', () => {

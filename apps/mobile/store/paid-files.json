@@ -121,31 +121,31 @@
       {
         "says": "handoff sheet",
         "files": [
-          "DWB-HANDOFF-001_v1.0.0.pdf"
+          "DWB-HANDOFF-001_v1.0.1.pdf"
         ]
       }
     ]
   },
   "archives": {
     "printables": {
-      "key": "app/printables-v1.zip",
-      "bytes": 104151,
-      "sha256": "9325698491e87aaf62c0b9ce673d17df641daaafca64ca1eea1299ee48efc168",
+      "key": "app/printables-v2.zip",
+      "bytes": 109853,
+      "sha256": "0a302e2e045862d15e3bd0b3203a759d495d944a100822f6dedfa10c44f90a0a",
       "files": [
         {
           "name": "DWB-BUDGET-001_v2.0.0.pdf",
-          "bytes": 16985,
-          "sha256": "73a119146d73d21e9ace705a4ab75d59f3d8e403d3ffb44eab17dde0d61390db"
+          "bytes": 16933,
+          "sha256": "fbb020e7da5b389c5339bef6f87f1cdc017a8be073471835dfb2ba1c31f90c19"
         },
         {
           "name": "DWB-BUDGET-001_v2.0.0.xlsx",
-          "bytes": 8243,
-          "sha256": "3ed621c4466ca3c8f9667a6fb4a794d9cd4c5c9db327ae222b406728b892d501"
+          "bytes": 13863,
+          "sha256": "70702b680f3f2e271f3f8835136c636bad31024f0df3693bca68b7cdb65238d9"
         },
         {
           "name": "DWB-CHECKLIST-001_v2.0.0.pdf",
-          "bytes": 19101,
-          "sha256": "a4df683b3d815b6b7b41e40f4500e7107601823e145944cd1d653cccbcbfb30d"
+          "bytes": 19043,
+          "sha256": "bd60398806c6a4a0510a32e8e3e3d3b750fd4659e1bb360e2145be560c8d2b6f"
         },
         {
           "name": "DWB-CHECKLIST-001_v2.0.0.xlsx",
@@ -154,8 +154,8 @@
         },
         {
           "name": "DWB-SEATING-001_v2.0.0.pdf",
-          "bytes": 16757,
-          "sha256": "1be76ae610552367fc51b9c7a30dcb7d10607de5bb8966e46ec3ec0ed7af6de5"
+          "bytes": 16703,
+          "sha256": "b9a8ffaedc580733c0f39574ef0da88fed07da9e56bae0da68897cb08b42c4d8"
         },
         {
           "name": "DWB-SEATING-001_v2.0.0.xlsx",
@@ -164,8 +164,8 @@
         },
         {
           "name": "DWB-TIMELINE-001_v2.0.0.pdf",
-          "bytes": 17782,
-          "sha256": "f61e20a4d41c0496e6e836c13ac9b19d97cb7d0f14648f96c86cdb242f5c8231"
+          "bytes": 17728,
+          "sha256": "8529395af6aff0fc62605aada75ba18b0bccda36ad152cd506279de978534b53"
         },
         {
           "name": "DWB-TIMELINE-001_v2.0.0.xlsx",
@@ -174,30 +174,30 @@
         },
         {
           "name": "DWB-VENUE-001_v1.0.0.pdf",
-          "bytes": 10330,
-          "sha256": "d3ee6dbcd6d3c131fefc12830d61351a26d17791e7b31f05d2b3ef3ba703f8cc"
+          "bytes": 10376,
+          "sha256": "a7bb551f16366cabdb65971b3362da68a6ceb45472a818c94f84ae90fab6eac8"
         },
         {
           "name": "DWB-VENUE-001_v1.0.0.xlsx",
-          "bytes": 10779,
-          "sha256": "b40b9e161d361521d126925aad2ffd23bbefbd436adfd63fca685e90c60fd0ac"
+          "bytes": 10796,
+          "sha256": "679e9a63e7d35cd268bd04d067310f0e78c344b6d989ce447f519f5d24342a8d"
         },
         {
           "name": "DWB-VENDORS-001_v1.0.0.pdf",
-          "bytes": 7934,
-          "sha256": "bc91cbfbbebd7033a14c1ca26185635280725f88ff9b1643cec22f67ab428f23"
+          "bytes": 7982,
+          "sha256": "b82ec00a447a98e1dbba77f97421b03d68be6a302f35a2c981cd33a8994332fe"
         },
         {
           "name": "DWB-VENDORS-001_v1.0.0.xlsx",
-          "bytes": 9689,
-          "sha256": "3ca028d82acb6ce9e25a98dcdd9a6e0c8a6c5be4dd708e147971d0c3dc3d145a"
+          "bytes": 9708,
+          "sha256": "cf549ddd63635998fd29b7a0a41518aea1abfffe5d3ffaff579a10a4c49af0d3"
         }
       ]
     },
     "day_of_kit": {
-      "key": "app/day-of-kit-v3.zip",
-      "bytes": 44176,
-      "sha256": "3c9fa2219d1f666d5c8f7c4c9fe4ae8f301e336b18969e187064520fa0c5658d",
+      "key": "app/day-of-kit-v4.zip",
+      "bytes": 44447,
+      "sha256": "d6b2d19e2e18b077a008e3376e663e4fc398d3d27c51423b3f04c28cddd27fc9",
       "files": [
         {
           "name": "DWB-TIMELINE-001_starter_v2.0.0.csv",
@@ -206,8 +206,8 @@
         },
         {
           "name": "DWB-TIMELINE-001_v2.0.0.pdf",
-          "bytes": 17782,
-          "sha256": "f61e20a4d41c0496e6e836c13ac9b19d97cb7d0f14648f96c86cdb242f5c8231"
+          "bytes": 17728,
+          "sha256": "8529395af6aff0fc62605aada75ba18b0bccda36ad152cd506279de978534b53"
         },
         {
           "name": "DWB-TIMELINE-001_v2.0.0.xlsx",
@@ -216,18 +216,18 @@
         },
         {
           "name": "DWB-DAYOF-001_v1.0.0.pdf",
-          "bytes": 8702,
-          "sha256": "235cc36454585f32ec3b6015337a1d9e7575ca0aca854cd14e746be162ad2e04"
+          "bytes": 8749,
+          "sha256": "2c869ab362f254d930fa66099128525b3a81fd73fbb025ef0f6975c5af60fbf6"
         },
         {
           "name": "DWB-DAYOF-001_v1.0.0.xlsx",
-          "bytes": 9254,
-          "sha256": "0f91f9fd3120969164ed30fef8b4f37dad6aa24b1e323c39cd87a7cae65b6187"
+          "bytes": 9268,
+          "sha256": "bd8c0c4b5f32c5b9f122b9bd3958da107f2185147a8edd91894d9f54a8bce293"
         },
         {
-          "name": "DWB-HANDOFF-001_v1.0.0.pdf",
-          "bytes": 17774,
-          "sha256": "0a79094c3cb54f93c1824e61a26763111db5ae74feb7736d7cb7312ce89a6219"
+          "name": "DWB-HANDOFF-001_v1.0.1.pdf",
+          "bytes": 18007,
+          "sha256": "649bbe731002fcac42a0e6cf488539b29ab0a3cb47ab819df7e432dcff64b0c5"
         }
       ]
     }

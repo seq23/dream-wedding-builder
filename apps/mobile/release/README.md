@@ -52,7 +52,7 @@ The coordinator must supply these private files to the private R2 bucket
 
 | Private source | Bucket key |
 |---|---|
-| `~/.boss-os/dream-wedding/printables-v1.zip` | `app/printables-v1.zip` |
+| `~/.boss-os/dream-wedding/printables-v2.zip` | `app/printables-v2.zip` |
 | `~/.boss-os/dream-wedding/day-of-kit-v1.zip` | `app/day-of-kit-v1.zip` |
 
 Both are built by the private generator (`products/scripts/app_extras.py`) and listed by name and
