@@ -320,12 +320,12 @@ body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-fa
 .sig{display:flex;align-items:flex-end;gap:5px}.sig i{width:9px;background:#fff;border-radius:2px}
 .sig i:nth-child(1){height:12px}.sig i:nth-child(2){height:18px}.sig i:nth-child(3){height:25px}.sig i:nth-child(4){height:32px}
 .sig em{width:62px;height:30px;background:#fff;border-radius:8px;margin-left:16px}
-.label{position:absolute;left:60px;top:224px;z-index:9;display:flex;align-items:baseline;white-space:nowrap;transform-origin:left top;line-height:1;padding:10px 30px 12px;border-radius:30px;background:#FAF7F2;color:#1B1F3B;border:3px solid #2747D9}
+.label{position:absolute;left:60px;top:222px;z-index:9;display:flex;align-items:baseline;white-space:nowrap;transform-origin:left top;line-height:1;padding:6px 30px 8px;border-radius:30px;background:#FAF7F2;color:#1B1F3B;border:3px solid #2747D9}
 .label b{font:700 102px/1 Sans;color:#2747D9;-webkit-text-stroke:2px #2747D9}
 .label span{font:600 50px/1 Sans}
 .label.small{padding:8px 20px 10px;border-radius:22px}
 .label.small b{font-size:50px;-webkit-text-stroke:1px #2747D9}.label.small span{font-size:34px}
-.hook{position:absolute;left:60px;width:860px;top:346px;z-index:3;font:68px/1.1 DWSerif;color:#FAF7F2}
+.hook{position:absolute;left:60px;width:860px;top:350px;z-index:3;font:68px/1.1 DWSerif;color:#FAF7F2}
 .head{position:absolute;left:60px;top:426px;height:76px;z-index:3;display:flex;align-items:center;gap:20px;color:#fff;font-size:46px}
 .back{font-size:70px;line-height:60px}
 .av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:66px;height:66px;border-radius:50%;color:#fff;font-weight:700;font-size:32px}
