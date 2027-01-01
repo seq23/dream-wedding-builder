@@ -94,6 +94,8 @@ async function open(route, storage = {}) {
   await context.route(url => url.origin !== base, r => r.abort());
   const page = await context.newPage();
   await page.goto(base + route, { waitUntil: 'networkidle' });
+  // A phone's own header sets "← Back" in from the edge; the web build these are taken from does not.
+  await page.addStyleTag({ content: '[aria-label="Back"]{margin-left:16px}' });
   return page;
 }
 const settle = async page => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(900); };

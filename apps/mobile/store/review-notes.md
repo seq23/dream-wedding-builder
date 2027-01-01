@@ -18,6 +18,9 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
   `store/in-app-products.json`: `iap-a-first-purchase.png` on `dw_full_plan` and `dw_planner_printables`,
   `iap-b-owner-extras.png` on `dw_printables_topup` and `dw_day_of_kit`, `iap-c-new-event.png` on
   `dw_new_event`. All three are 1320 × 2868, from the store build on the iOS simulator with App Store prices.
+  **Retake them before this:** the three files were taken on 27 Nov and show the old buy-screen names and
+  prices. After this change is merged, run "iOS store build" on main with simulator ticked, update the names in
+  `apps/mobile/.maestro/iap/`, then run "iOS IAP review shots" and commit the three new files.
 - **IAP names and descriptions:** with this version, set each IAP's en-US display name to `name` and its
   description to `appStore` in `store/in-app-products.json`. The names are the buy screen's own words, which
   changed on 1 Jan 2027, so Apple's purchase sheet shows the older names until they are set.

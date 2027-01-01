@@ -98,3 +98,7 @@ Just got the ring? Start with what you love.
 
 ## End of description
 
+
+## What's New in This Version (≤ 4000)
+
+Clearer names on the buy screen, so you can see what each purchase gets you.
