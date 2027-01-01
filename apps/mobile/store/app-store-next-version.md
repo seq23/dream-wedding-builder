@@ -107,7 +107,8 @@ Clearer names on the buy screen, so you can see what each purchase gets you.
 ## Also on the next submission
 
 - **Play, content rating:** retake the questionnaire with alcohol references "Yes" (`play-console-answers.md` › Content rating).
-- **Apple, age rating, NOT DECIDED:** the live app is rated 4+ with no advisories (public App Store lookup, 1 Jan 2027).
-  Apple counts "References to or depictions of the consumption of alcohol", and lists infrequent references at 13+
-  (<https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions>).
-  A new rating is Sequoia's call: settle it before submitting.
+- **Apple, age rating:** on the next iPhone submission answer "Alcohol, Tobacco, or Drug Use or References" as
+  **Infrequent** (alcohol references only). Why: it is true (the "Bar and drinks" tab and a task that names alcohol),
+  it matches Play's answer, and the rating it gives, 13+ (4+ live on 1 Jan 2027), suits a wedding app. Apple's
+  definition: <https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions>.
+  Decided by the coordinating session on 1 Jan 2027.
