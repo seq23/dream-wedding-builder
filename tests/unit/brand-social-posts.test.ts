@@ -1,11 +1,12 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { NamedStop, bufferClient, planWeek, postInput, readState, waitLive } from '../../scripts/brand_social/buffer_queue.mjs';
-import { carouselFor, carouselPages, hashtagsFresh, postLink, postText, roomInQueue, sentenceCase, videoFor } from '../../scripts/brand_social/posts.mjs';
+import { aiRecord, carouselFor, carouselPages, hashtagsFresh, postLink, postText, roomInQueue, sentenceCase, videoFor } from '../../scripts/brand_social/posts.mjs';
 import { concatSeconds, synth } from '../../scripts/brand_social/music.mjs';
+import { readAiAnswer } from '../../scripts/brand_social/render_posts.mjs';
 
 const angles = JSON.parse(readFileSync('data/pinterest/angles.json', 'utf8'));
 const plan = JSON.parse(readFileSync('data/brand-social/plan.json', 'utf8'));
@@ -49,8 +50,8 @@ describe('brand social posts are made from the approved pin copy (spry brain, 8 
 });
 
 describe('the Buffer queue stays inside the free plan', () => {
-  const carousels = ['a', 'b', 'c', 'd'].map((id) => ({ id, type: 'carousel' }));
-  const video = { id: 'v', type: 'video' };
+  const carousels = ['a', 'b', 'c', 'd'].map((id) => ({ id, type: 'carousel', madeWithAI: false }));
+  const video = { id: 'v', type: 'video', madeWithAI: true };
   const state = (ig: number, tt: number, org = ig + tt) => ({ orgLimit: 10, orgScheduled: org, channels: { instagram: { scheduled: ig }, tiktok: { scheduled: tt } } });
 
   it('never queues past 3 per channel or 10 in the organisation', () => {
@@ -75,7 +76,7 @@ describe('the Buffer queue stays inside the free plan', () => {
     expect(ig.metadata.instagram.type).toBe('post'); // Buffer refuses 'carousel' (18 Nov 2026 live run)
     expect(ig.assets).toHaveLength(6);
     expect(ig.mode).toBe('addToQueue');
-    const reel = postInput(videoFor(0, tags), 'instagram', 'ch1', url);
+    const reel = postInput({ ...videoFor(0, tags), madeWithAI: true }, 'instagram', 'ch1', url);
     expect(reel.metadata.instagram.type).toBe('reel');
     expect(reel.assets[0].video.url).toMatch(/video\.mp4$/);
     expect(Object.keys(reel.assets[0].video)).toEqual(['url']); // Buffer refuses thumbnailUrl (18 Nov 2026 live run)
@@ -103,6 +104,96 @@ describe('the Buffer queue stays inside the free plan', () => {
     writeFileSync(file, JSON.stringify({ ...plan, enabled: false }));
     const out = execFileSync('node', ['scripts/brand_social/queue_posts.mjs', '--queue'], { encoding: 'utf8', env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_BRANDS_ACCESS_TOKEN: '' } });
     expect(out).toMatch(/^OUTPUT brand-social queue \(Dream Wedding\): OFF/);
+  });
+});
+
+describe('every post answers "made with AI: yes or no"; no answer, no load', () => {
+  const url = (p: { id: string }, f: string) => `https://weddingplannerfree.com/social/${p.id}/${f}`;
+  const video = videoFor(0, tags);
+  const state = { orgLimit: 10, orgScheduled: 0, channels: { instagram: { scheduled: 0 }, tiktok: { scheduled: 0 } } };
+
+  it('refuses a post with no true or false answer on either channel, and never reads it as "no"', () => {
+    for (const platform of ['instagram', 'tiktok'] as const) {
+      for (const madeWithAI of [undefined, null, 'no']) {
+        expect(() => postInput({ ...video, madeWithAI } as never, platform, 'ch', url)).toThrow(/BRAND_SOCIAL_NO_AI_ANSWER/);
+      }
+    }
+  });
+
+  it('sends Buffer the answer on the record, yes or no', () => {
+    for (const madeWithAI of [true, false]) {
+      expect(postInput({ ...video, madeWithAI }, 'instagram', 'ch', url).metadata.instagram.isAiGenerated).toBe(madeWithAI);
+      expect(postInput({ ...video, madeWithAI }, 'tiktok', 'ch', url).metadata.tiktok.isAiGenerated).toBe(madeWithAI);
+    }
+    const carousel = carouselFor('/guides/wedding-day-timeline', angles, 'Wedding Day Timeline', tags)!;
+    expect(carousel.madeWithAI).toBe(false);
+  });
+
+  it('ends an AI-made caption with "Made with AI" and adds nothing to the others', () => {
+    for (const platform of ['instagram', 'tiktok'] as const) {
+      expect(postText({ ...video, madeWithAI: true }, platform).split('\n').at(-1)).toBe('Made with AI');
+      expect(postText({ ...video, madeWithAI: false }, platform)).not.toContain('Made with AI');
+    }
+  });
+
+  it('holds only the unanswered post and plans the rest', () => {
+    const picks = planWeek({ plan, carousels: [{ id: 'a', type: 'carousel', madeWithAI: false }, { id: 'old', type: 'carousel' }], video: { id: 'v', type: 'video' }, ledger: { posts: {} }, week: 5, state, roomInQueue });
+    expect(picks.instagram.map((p: { id: string }) => p.id)).toEqual(['a']);
+    expect(picks.tiktok.map((p: { id: string }) => p.id)).toEqual(['a']);
+  });
+
+  it('takes the video answer from what the recorded screen said, or has none', () => {
+    expect(aiRecord('ai')).toEqual({ madeWithAI: true, readBy: 'ai' });
+    expect(aiRecord('fixed')).toEqual({ madeWithAI: false, readBy: 'fixed' });
+    expect(aiRecord(null)).toBeNull();
+    expect(aiRecord('')).toBeNull();
+    const out = mkdtempSync(join(tmpdir(), 'bs-ai-'));
+    const put = (id: string, body: string) => { mkdirSync(join(out, id)); writeFileSync(join(out, id, 'ai.json'), body); };
+    put('yes', JSON.stringify(aiRecord('ai')));
+    put('no', JSON.stringify(aiRecord('fixed')));
+    put('word', '{"madeWithAI":"no"}');
+    put('broken', '{');
+    expect([readAiAnswer('yes', out), readAiAnswer('no', out)]).toEqual([true, false]);
+    for (const id of ['word', 'broken', 'never-recorded']) expect(readAiAnswer(id, out)).toBeUndefined();
+  });
+
+  // The real entrypoint, with Buffer and the media files stood in for: nothing leaves this machine, and
+  // createPost answers with an error so the ledger is never written.
+  it('the real queue run holds a video with no answer, says so, is red, and still loads the rest', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'bs-'));
+    const file = join(dir, 'plan.json');
+    writeFileSync(file, JSON.stringify({ ...plan, enabled: true }));
+    const stub = join(dir, 'buffer-stub.mjs');
+    writeFileSync(stub, `
+      let clock = ${Date.parse('2026-04-06T12:00:00Z')}; // a week with no recorded video
+      Date.now = () => clock;
+      globalThis.fetch = async (url, init) => {
+        if (!String(url).includes('api.buffer.com')) {
+          clock += 3_600_000; // the media wait is over after one look
+          return new Response('', { status: Number(process.env.STUB_MEDIA) });
+        }
+        const { query, variables } = JSON.parse(init.body);
+        const reply = (data) => new Response(JSON.stringify(data), { status: 200 });
+        if (query.includes('account')) return reply({ data: { account: { organizations: [{ id: 'o', limits: { scheduledPosts: 10 } }] } } });
+        if (query.includes('channels(')) return reply({ data: { channels: ${JSON.stringify(Object.values(plan.channels).map((c, i) => ({ id: `ch${i}`, ...(c as object) })))} } });
+        if (query.includes('posts(')) return reply({ data: { posts: { edges: [] } } });
+        console.log('SENT ' + JSON.stringify(variables));
+        return reply({ errors: [{ message: 'stub stops here' }] });
+      };
+    `);
+    const queue = (media: string) => spawnSync('node', ['--import', stub, 'scripts/brand_social/queue_posts.mjs', '--queue'], {
+      encoding: 'utf8',
+      env: { ...process.env, BRAND_SOCIAL_PLAN: file, BUFFER_BRANDS_ACCESS_TOKEN: 'stub', BRAND_SOCIAL_DEFER_MEDIA: '1', STUB_MEDIA: media },
+    });
+    const run = queue('200');
+    expect(run.stderr).toMatch(/NAMED STOP: BRAND_SOCIAL_NO_AI_ANSWER - dw-planner-video-w13 held/);
+    expect(run.stdout).toMatch(/^SENT .*"isAiGenerated":false/m);
+    expect(run.stdout).not.toContain('dw-planner-video-w13');
+    expect(run.status).toBe(1);
+    // A run that would otherwise end quietly (the files deploy later, exit 0) stays red while a post is held.
+    const later = queue('404');
+    expect(later.stderr).toMatch(/NAMED STOP: BRAND_SOCIAL_MEDIA_NOT_LIVE/);
+    expect(later.status).toBe(1);
   });
 });
 

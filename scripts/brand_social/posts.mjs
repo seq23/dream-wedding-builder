@@ -78,7 +78,8 @@ export function carouselFor(pagePath, angles, pageName, hashtags) {
     '',
     'Free wedding planner, no account: link in bio.'
   ].join('\n');
-  return { id, type: 'carousel', page: pagePath, title: clean(pageName), slides, caption, hashtags };
+  // No AI: the words are the hand-written pin angles (data/pinterest/angles.json) and code draws the slides.
+  return { id, type: 'carousel', page: pagePath, title: clean(pageName), slides, caption, hashtags, madeWithAI: false };
 }
 
 /**
@@ -101,6 +102,12 @@ export function videoFor(week, hashtags) {
     'Free, with no account and no email: link in bio.'
   ].join('\n');
   return { id, type: 'video', page: PLANNER_PATH, title: 'The free wedding planner', week, picks, caption, hashtags };
+}
+
+/** What the recorded planner screen says wrote the reading (journey-step-2 data-by): the video's AI answer. */
+export function aiRecord(readBy) {
+  if (readBy !== 'ai' && readBy !== 'fixed') return null;
+  return { madeWithAI: readBy === 'ai', readBy };
 }
 
 /** ISO week number since 2026-01-05 (a Monday), so the same day always gives the same week. */
@@ -126,7 +133,8 @@ export function tagsForPlatform(post, platform, tiktokMax = 5) {
 /** The exact text a platform posts: the caption, a blank line, its hashtags. */
 export function postText(post, platform, tiktokMax = 5) {
   const tags = tagsForPlatform(post, platform, tiktokMax);
-  return tags.length ? `${post.caption}\n\n${tags.join(' ')}` : post.caption;
+  const text = tags.length ? `${post.caption}\n\n${tags.join(' ')}` : post.caption;
+  return post.madeWithAI === true ? `${text}\n\nMade with AI` : text;
 }
 
 /** NAMED STOP BRAND_SOCIAL_HASHTAGS_STALE once the researched set passes its refresh date. */

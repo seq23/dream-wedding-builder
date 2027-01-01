@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { carouselFor, carouselPages, videoFor } from './posts.mjs';
+import { aiRecord, carouselFor, carouselPages, videoFor } from './posts.mjs';
 import { pinBoards } from '../../lib/pinboards.mjs';
 import { concatSeconds, muxArgs, writeTrack } from './music.mjs';
 import { pageSource } from '../pinterest/pin_sources.mjs';
@@ -127,11 +127,22 @@ async function band(page, text) {
   }, { text, css: bandCss });
 }
 
+/** A video's recorded AI answer (public/social/<id>/ai.json); undefined when there is none to read. */
+export function readAiAnswer(id, out = OUT) {
+  try {
+    const { madeWithAI } = JSON.parse(fs.readFileSync(path.join(out, id, 'ai.json'), 'utf8'));
+    return typeof madeWithAI === 'boolean' ? madeWithAI : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** The planner, used live: each beat is (caption, action, seconds held). */
 async function drawVideo(browser, post) {
   const dir = path.join(OUT, post.id);
   const frames = path.join(dir, 'frames');
   fs.rmSync(frames, { recursive: true, force: true });
+  fs.rmSync(path.join(dir, 'ai.json'), { force: true }); // an old answer never outlives a redraw
   fs.mkdirSync(frames, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: 405, height: 720 }, deviceScaleFactor: 8 / 3 });
   const page = await ctx.newPage();
@@ -153,6 +164,7 @@ async function drawVideo(browser, post) {
   await page.getByRole('button', { name: /step 1 of 4/ }).click();
   await page.waitForFunction(() => !/Reading your wedding/.test(document.body.innerText), null, { timeout: 90000 });
   await page.waitForTimeout(1200); await page.evaluate(() => window.scrollTo(0, 0));
+  const ai = aiRecord(await page.getByTestId('journey-step-2').getAttribute('data-by', { timeout: 10000 }).catch(() => null));
   await band(page, 'It reads your wedding back to you'); await shot(2.4);
   await scroll(1400, 8, 0.35);
   await page.getByRole('button', { name: /step 2 of 4/ }).click(); await page.waitForTimeout(1500); await page.evaluate(() => window.scrollTo(0, 0));
@@ -182,6 +194,8 @@ async function drawVideo(browser, post) {
   const cover = path.join(dir, 'cover.jpg');
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(frames, '000.png'), '-vf', 'scale=1080:1920', '-q:v', '3', cover]);
   fs.rmSync(frames, { recursive: true, force: true });
+  if (ai) fs.writeFileSync(path.join(dir, 'ai.json'), `${JSON.stringify(ai)}\n`);
+  else console.error(`BRAND_SOCIAL_NO_AI_ANSWER: the recorded screen did not say who wrote the reading; ${post.id} will be held`);
   return [mp4, cover];
 }
 
