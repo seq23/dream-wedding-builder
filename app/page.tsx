@@ -5,6 +5,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import { BinderTabs } from '@/components/BinderTabs';
 import { PLANNER_ROUTE } from '@/lib/planner-seed';
+import { bookKitById, kitOnSale } from '@/lib/book-kits';
 import { products, suite, suiteCompared, suitePacks, supportEmail } from '@/lib/products';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SiteDefinition } from '@/components/seo/SiteDefinition';
@@ -20,6 +21,8 @@ import { SiteA, SiteLink } from '@/components/SiteLink';
 // redirecting to a hub, so it shares the hub template's homepage node set through
 // lib/site-home.ts rather than keeping its own (it had none until 2026-10-11).
 const HOST = 'weddingplannerfree.com' as const;
+// The three kits the hero names. One that is taken off sale drops out of the line.
+const HOME_KITS = ['courthouse-wedding-kit', 'maid-of-honor-kit', 'closeout-kit'].map((id) => bookKitById(id)).filter(kitOnSale).map((kit) => kit!);
 const home = siteHome(HOST);
 // 66 characters until 2026-10-25, which is past the band a desktop result shows
 // (Search Readiness item b1). Until 2026-12-18 the title and description sold the
@@ -75,6 +78,7 @@ export default function HomePage(){return <div className="space-y-16 md:space-y-
         <p className="mt-6 max-w-xl text-[15px] leading-[23px] text-charcoal/70 sm:text-base sm:leading-7 md:text-lg md:leading-8">{checklist.promise}</p>
         <ul className="mt-5 grid gap-2 text-sm font-semibold text-charcoal/75">{checklist.features.slice(0, 4).map((f) => <li key={f}>✓ {f}</li>)}</ul>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold"><SiteLink href={checklist.route} className="underline underline-offset-4">Look inside the checklist first →</SiteLink><Link href="/shop" className="underline underline-offset-4">{suite.name}: all four tools — ${suite.price}</Link></div>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 text-sm font-bold" data-testid="home-kits"><span>Printable kits:</span>{HOME_KITS.map((kit) => <Link key={kit.id} href={kit.route} className="inline-flex min-h-11 items-center underline underline-offset-4">{kit.name.replace(/^The /, '')}</Link>)}</div>
         <p className="mt-6 text-xs font-bold uppercase tracking-[.2em] text-midnight-muted">Or pick the tool you need</p>
         <div className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
           <SiteA href="https://weddingseatingchartmaker.com/products/seating-chart-maker" className="rounded-xl border border-charcoal/10 bg-linen/70 px-4 py-3 font-bold transition hover:border-charcoal/25 hover:bg-linen">Wedding Seating Chart Maker — ${seating.price}</SiteA>
