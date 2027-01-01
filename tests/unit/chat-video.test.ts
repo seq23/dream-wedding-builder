@@ -71,7 +71,8 @@ describe('chat video specs', () => {
   });
 
   it('holds the rolling credits long enough to read every line once', () => {
-    expect(broken((s) => { s.beats.find((b: any) => b.screen === 'end').at -= 0.5; }).join()).toContain('is held 4.70s, needs 5.20s');
+    // A shorter roll goes faster, so the first line leaves before it can be read.
+    expect(broken((s) => { s.beats.find((b: any) => b.screen === 'end').at -= 4; }).join()).toMatch(/credit "Starring: Mom" is on screen [\d.]+s, needs 1\.70s/);
   });
 
   it('keeps the largest planner card inside the chat area, so the header never cuts it', () => {

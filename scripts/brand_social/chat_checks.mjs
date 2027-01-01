@@ -21,9 +21,8 @@ const secs = (n) => `${n.toFixed(2)}s`;
 export function holds(spec) {
   const beats = spec.beats || [];
   const moments = new Map();
-  const add = (at, text, min = 0, quick = false, rolls = false) => {
+  const add = (at, text, min = 0, quick = false) => {
     const m = moments.get(at) || { at, words: [], min: 0, quick: false };
-    m.rolls = m.rolls || rolls;
     if (text) m.words.push(text);
     m.min = Math.max(m.min, min);
     m.quick = m.quick || quick;
@@ -36,7 +35,6 @@ export function holds(spec) {
     else if (b.type) add(b.at, b.type);
     else if (b.sheet) add(b.at, '', PLANNER_HOLD);
     else if (b.screen === 'app') add(b.at, (b.head || []).join(' '), PLANNER_HOLD);
-    else if (b.screen === 'credits') add(b.at, (b.lines || []).join(' '), 0, false, true);
   }
   const screens = beats.filter((b) => b.screen).map((b) => b.at);
   const edges = [...new Set([...moments.keys(), ...screens])].sort((a, b) => a - b);
@@ -47,7 +45,7 @@ export function holds(spec) {
     const m = list[i];
     const label = m.words.join(' / ') || 'picture';
     const own = Math.max(m.min, readSeconds(m.words.join(' ')));
-    if (!m.quick) out.push({ from: m.at, to: after(m.at), needs: own, what: label, rolls: m.rolls });
+    if (!m.quick) out.push({ from: m.at, to: after(m.at), needs: own, what: label });
     else {
       // A burst: the lines may land close together, but all of them must be readable before what follows.
       const run = [m];
@@ -86,8 +84,7 @@ export function holds(spec) {
 
 /** The longest the picture may stand still: as long as the slowest read in this video, and no longer. */
 export function stillLimit(spec) {
-  // Rolling credits move the whole time, so their long read never allows a longer frozen picture.
-  return Math.max(3, ...holds(spec).filter((h) => !h.rolls).map((h) => h.needs)) + 0.5;
+  return Math.max(3, ...holds(spec).map((h) => h.needs)) + 0.5;
 }
 
 /** Every reason this spec must not be rendered; an empty list means go. */
@@ -114,7 +111,46 @@ export function timelineProblems(spec) {
     const held = h.to - h.from;
     if (held + 1e-9 < h.needs) problems.push(`beat at ${h.from}s ("${h.what}") is held ${secs(held)}, needs ${secs(h.needs)}`);
   }
+  for (const roll of beats.filter((b) => b.screen === 'credits')) {
+    const end = Math.min(spec.seconds, ...screens.map((s) => s.at).filter((at) => at > roll.at));
+    creditsShown(roll.lines, end - roll.at).forEach((shown, i) => {
+      const words = roll.lines[i].part || roll.lines[i];
+      if (shown + 1e-9 < readSeconds(words)) problems.push(`credit "${words}" is on screen ${secs(shown)}, needs ${secs(readSeconds(words))}`);
+    });
+  }
   return problems;
+}
+
+/** Movie credits: one steady roll between `top` and `bottom`; each line fades at the two edges. */
+export const CREDITS = { top: 380, bottom: 1420, start: 560, end: 1180, fade: 50, lead: 200, part: 90, gap: 40, pitch: 112, height: 106, holdIn: 1.2, holdOut: 1.9, ease: 0.06 };
+
+/**
+ * Where every credits line is `p` seconds into a roll of `length` seconds, as {y, o}. A line is a
+ * string, or {part} for a heading. The renderer draws with this same function, so it takes no outer names.
+ */
+export function creditsAt(lines, p, length, c) {
+  let next = 0;
+  const tops = lines.map((line, i) => {
+    const y = next + (i && line.part ? c.gap : 0);
+    next = y + (i === 0 ? c.lead : line.part ? c.part : c.pitch);
+    return y;
+  });
+  const distance = Math.max(0, c.start + tops[tops.length - 1] - c.end);
+  const u = Math.max(0, Math.min(1, (p - c.holdIn) / (length - c.holdIn - c.holdOut)));
+  const a = c.ease;
+  const gone = u < a ? (u * u) / (2 * a * (1 - a)) : u > 1 - a ? 1 - ((1 - u) * (1 - u)) / (2 * a * (1 - a)) : (u - a / 2) / (1 - a);
+  return tops.map((top) => {
+    const y = c.start + top - distance * gone;
+    return { y, o: Math.max(0, Math.min(1, (y - c.top) / c.fade, (c.bottom - c.height - y) / c.fade)) };
+  });
+}
+
+/** Seconds each credits line is on screen at full strength. */
+export function creditsShown(lines, length) {
+  const step = 1 / 30;
+  const seen = lines.map(() => 0);
+  for (let p = 0; p < length; p += step) creditsAt(lines, p, length, CREDITS).forEach((l, i) => { if (l.o === 1) seen[i] += step; });
+  return seen;
 }
 
 // What the recording of the planner may never show (panel MUST-FIX H): the locked paid tasks,

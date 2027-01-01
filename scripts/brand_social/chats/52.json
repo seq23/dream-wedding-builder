@@ -2,7 +2,7 @@
   "id": "52",
   "title": "Mom saw the ring",
   "slug": "52-its-your-sisters-year",
-  "seconds": 41.9,
+  "seconds": 47.5,
   "seed": 52,
   "clock": "7:04",
   "hook": "Mom saw the ring.",
@@ -30,8 +30,8 @@
     { "at": 25.7, "banner": "Sis", "text": "mom sent me that. you're booking a VENUE?? I'm coming" },
     { "at": 30.2, "banner": "Sis", "text": "ignore mom. it can be OUR year" },
     { "at": 32.3, "typing": "Mom", "until": 33.5 },
-    { "at": 33.7, "screen": "credits", "lines": ["Starring: Mom", "Dated tasks", "Add your own", "Print or send", "No account"] },
-    { "at": 38.9, "screen": "end" }
+    { "at": 33.7, "screen": "credits", "lines": ["Starring: Mom", {"part": "Free"}, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", {"part": "Pay once"}, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 44.5, "screen": "end" }
   ],
   "app": [
     { "at": 13.9, "do": "phone", "shot": "app-plan.png", "crop": [0, 380, 1206] },

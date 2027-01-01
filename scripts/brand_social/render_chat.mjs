@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import { CARD, THREAD, forbiddenInClip, longestStill, stillLimit, timelineProblems } from './chat_checks.mjs';
+import { CARD, CREDITS, THREAD, creditsAt, forbiddenInClip, longestStill, stillLimit, timelineProblems } from './chat_checks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FONTS = path.join(HERE, '..', 'pinterest', 'fonts');
@@ -274,14 +274,12 @@ function stage(spec, shots) {
     img.style.transform = `translateY(${-pan * (831 / spec.cropWidth)}px)`;
   }
 
-  // Movie credits: each line comes in and they all roll up together, slowly enough to read once.
+  // Movie credits: one steady roll, placed by creditsAt so the pace check reads the same movement.
   function drawCredits(t, screen) {
-    if (!credits.innerHTML) credits.innerHTML = screen.lines.map((line, i) => `<div class="line ${i ? '' : 'lead'}">${esc(line)}</div>`).join('');
-    const p = t - screen.at;
+    if (!credits.innerHTML) credits.innerHTML = screen.lines.map((line, i) => `<div class="line ${line.part ? 'part' : i ? '' : 'lead'}">${esc(line.part || line)}</div>`).join('');
     const length = (screens[screens.indexOf(screen) + 1]?.at ?? spec.seconds) - screen.at;
-    [...credits.children].forEach((d, i) => {
-      d.style.top = `${860 + i * 135 - (360 * p) / length}px`;
-      d.style.opacity = ease((p - i * 0.3) / 0.3);
+    window.creditsAt(screen.lines, t - screen.at, length, window.CREDITS).forEach((at, i) => {
+      Object.assign(credits.children[i].style, { top: `${at.y}px`, opacity: at.o });
     });
   }
 
@@ -422,6 +420,7 @@ body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-fa
 .credits{position:absolute;inset:0;background:#FAF7F2}
 .line{position:absolute;left:49px;width:837px;text-align:center;font:96px/1.1 DWSerif;white-space:nowrap}
 .line.lead{font-style:italic;color:#2747D9}
+.line.part{font:500 48px/106px Mono;letter-spacing:10px;text-transform:uppercase;color:#2747D9}
 .big{top:350px;font:124px/1.1 DWSerif;white-space:nowrap}
 .pill{top:540px;height:150px;line-height:150px;border-radius:40px;background:#2747D9;color:#fff;font-size:66px;font-weight:700}
 .end hr{position:absolute;left:49px;width:837px;top:778px;border:0;border-top:3px solid #c9c5bd}
@@ -507,6 +506,7 @@ async function main() {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(pathToFileURL(html).href);
+    await page.evaluate(`window.CREDITS=${JSON.stringify(CREDITS)};window.creditsAt=${creditsAt.toString()}`);
     await page.evaluate(`(${stage.toString()})(${JSON.stringify(spec)}, ${JSON.stringify(shots)})`);
     // A brand face that does not load must stop the render, never fall back to the browser's own.
     const unloaded = await page.evaluate(async () => {
