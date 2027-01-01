@@ -1,5 +1,6 @@
 {
   "id": "52",
+  "title": "Mom saw the ring",
   "slug": "52-its-your-sisters-year",
   "seconds": 23.8,
   "seed": 52,
@@ -21,8 +22,8 @@
     { "at": 8.2, "say": "them", "thread": "Him", "text": "obviously." },
     { "at": 9.4, "screen": "app", "head": ["Our plan", "starts today."] },
     { "at": 9.6, "tap": [320, 850] },
-    { "at": 13.8, "screen": "chat", "who": "Mom" },
-    { "at": 13.8, "say": "me", "thread": "Mom", "shot": "window" },
+    { "at": 14.4, "screen": "chat", "who": "Mom" },
+    { "at": 14.4, "say": "me", "thread": "Mom", "shot": "window" },
     { "at": 15.0, "say": "me", "thread": "Mom", "text": "We're not waiting. We're just not fighting." },
     { "at": 16.8, "banner": "Sis", "text": "mom sent me that. you're booking a VENUE?? I'm coming" },
     { "at": 19.2, "banner": "Sis", "text": "ignore mom. it can be OUR year" },
@@ -37,7 +38,7 @@
     { "at": 11.9, "do": "result", "shot": "result", "pan": [11.9, 12.9] }
   ],
   "post": {
-    "caption": "The sister understood the assignment. Free planner at the link in bio. #engaged #weddingdrama",
+    "caption": "The sister understood the assignment. Free planner at weddingplannerfree.com. #engaged #weddingdrama",
     "isAiGenerated": true,
     "isBrandOrganic": true,
     "isBrandedContent": false,

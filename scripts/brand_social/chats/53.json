@@ -1,5 +1,6 @@
 {
   "id": "53",
+  "title": "Her best friend's whole reply",
   "slug": "53-wow-that-was-fast",
   "seconds": 21.2,
   "seed": 53,
@@ -16,8 +17,8 @@
     { "at": 3.3, "say": "them", "thread": "Jade", "text": "wow. that was fast" },
     { "at": 5.6, "screen": "app", "head": ["Dress shopping", "with..."] },
     { "at": 6.9, "tap": [330, 760] },
-    { "at": 12.4, "screen": "chat", "who": "Mom" },
-    { "at": 13.0, "say": "me", "thread": "Mom", "text": "come dress shopping with me?" },
+    { "at": 13.1, "screen": "chat", "who": "Mom" },
+    { "at": 13.1, "say": "me", "thread": "Mom", "text": "come dress shopping with me?" },
     { "at": 14.4, "say": "them", "thread": "Mom", "text": "YES" },
     { "at": 14.9, "say": "them", "thread": "Mom", "text": "I'm crying" },
     { "at": 15.4, "say": "them", "thread": "Mom", "text": "what do I WEAR" },
@@ -32,11 +33,11 @@
     { "at": 7.3, "until": 8.8, "do": "type", "text": "Dress shopping with Jade" },
     { "at": 9.2, "until": 9.6, "do": "erase", "count": 4 },
     { "at": 9.8, "until": 10.3, "do": "type", "text": "Mom" },
-    { "at": 10.8, "do": "added", "shot": "added" },
-    { "at": 11.0, "do": "added", "shot": "added", "pan": [11.0, 11.9] }
+    { "at": 10.6, "do": "added", "shot": "added" },
+    { "at": 10.8, "do": "added", "shot": "added", "pan": [10.8, 11.6] }
   ],
   "post": {
-    "caption": "Ask the person who picks up on the first ring. Free planner at the link in bio. #engaged #weddingplanning",
+    "caption": "Ask the person who picks up on the first ring. Free planner at weddingplannerfree.com. #engaged #weddingplanning",
     "isAiGenerated": true,
     "isBrandOrganic": true,
     "isBrandedContent": false,

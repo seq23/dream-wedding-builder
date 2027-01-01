@@ -7,6 +7,9 @@ export function readSeconds(text) {
   return Math.min(3, 0.8 + 0.25 * words);
 }
 
+/** Seconds the planner must sit still after a scroll, so the line scrolled to can be read. */
+const PAN_HOLD = 1.5;
+
 /** Every reason this spec must not be rendered; an empty list means go. */
 export function timelineProblems(spec) {
   const problems = [];
@@ -26,6 +29,12 @@ export function timelineProblems(spec) {
     const gone = Math.min(next ? next.at : spec.seconds, b.for ? b.at + b.for : spec.seconds);
     const seen = gone - b.at;
     if (seen + 1e-9 < readSeconds(b.text)) problems.push(`"${b.text}" is on screen ${seen.toFixed(2)}s, needs ${readSeconds(b.text).toFixed(2)}s`);
+  }
+  for (const step of spec.app || []) {
+    if (!step.pan) continue;
+    const next = screens.find((s) => s.at > step.pan[0]);
+    const held = (next ? next.at : spec.seconds) - step.pan[1];
+    if (held + 1e-9 < PAN_HOLD) problems.push(`the planner scroll ending at ${step.pan[1]}s holds ${held.toFixed(2)}s, needs ${PAN_HOLD}s`);
   }
   return problems;
 }

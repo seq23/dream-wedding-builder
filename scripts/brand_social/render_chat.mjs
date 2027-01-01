@@ -127,6 +127,16 @@ async function film(browser, spec, work) {
     await shoot('added', top, bottom + 10);
     shots.added.pan = Math.max(0, bottom + 10 - top - CROP.view);
   }
+  // One named window of the free plan, with the couple's own ticks if the story has them.
+  for (const s of spec.app.filter((a) => a.do === 'section')) {
+    const section = id(`dated-window-${s.window}`);
+    for (const i of s.tick || []) await page.locator(`${section} ${id('dated-task-toggle')}`).nth(i).click();
+    const win = await box(section);
+    const lock = page.locator(`${section} ${id('full-plan-locked')}`);
+    const end = (await lock.count()) ? (await box(`${section} ${id('full-plan-locked')}`)).top - 6 : win.bottom;
+    await shoot(s.shot, win.top, end);
+    shots[s.shot].pan = Math.max(0, end - win.top - CROP.view);
+  }
   await context.close();
   return shots;
 }
@@ -163,7 +173,7 @@ function stage(spec, shots) {
     <div class="store" style="top:940px"><b>Dream Wedding: Checklist</b><br>on the App Store</div>
     <div class="store" style="top:1085px"><b>Dream Wedding Planner &amp; Budget</b><br>on Google Play</div>
     <div class="official">Official Dream Wedding account</div>`);
-  el('label', root, 'Dramatized story');
+  const tag = el('label', root, 'Dramatized story');
 
   const screens = spec.beats.filter((b) => b.screen);
   const last = (arr, t) => arr.filter((b) => b.at <= t + 1e-6).pop();
@@ -239,6 +249,7 @@ function stage(spec, shots) {
 
   window.render = async (t) => {
     const screen = last(screens, t);
+    tag.classList.toggle('inhead', screen.screen === 'chat');
     chat.style.display = screen.screen === 'chat' ? 'block' : 'none';
     app.style.display = screen.screen === 'app' ? 'block' : 'none';
     $('.end').style.display = screen.screen === 'end' ? 'block' : 'none';
@@ -253,8 +264,8 @@ function stage(spec, shots) {
     await Promise.all([...document.images].filter((i) => i.getAttribute("src")).map((i) => i.decode().catch(() => { throw new Error(`picture did not load: ${i.src.slice(-40)}`); })));
   };
 
-  // Words a viewer must read stay inside x 60..920, y 180..1440 (clear of the app's own buttons
-  // and caption), and the newest message is never cut off by the header. "furn" is decoration.
+  // Words a viewer must read stay inside x 60..920, y 220..1440 (clear of the buttons, top bar and
+  // caption on TikTok, Reels and Threads), and the newest message is never cut off by the header. "furn" is decoration.
   window.problems = () => {
     const out = [];
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -267,7 +278,7 @@ function stage(spec, shots) {
       const inThread = parent.closest('.thread');
       if (inThread && r.bottom <= 430) continue;
       if (parent.closest('.banner') && r.top < 430) continue;
-      if (r.width && (r.left < 60 || r.right > 920 || r.top < 180 || r.bottom > 1440)) out.push(`"${n.textContent.trim().slice(0, 30)}" at ${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`);
+      if (r.width && (r.left < 60 || r.right > 920 || r.top < 220 || r.bottom > 1440)) out.push(`"${n.textContent.trim().slice(0, 30)}" at ${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}`);
     }
     const newest = chat.style.display !== 'none' && list.lastElementChild;
     if (newest && !newest.style.transform && newest.getBoundingClientRect().top < 428 && !list.style.transform.match(/[1-9]/)) out.push('the newest message is cut off by the header');
@@ -293,8 +304,9 @@ body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-fa
 .sig{display:flex;align-items:flex-end;gap:5px}.sig i{width:9px;background:#fff;border-radius:2px}
 .sig i:nth-child(1){height:12px}.sig i:nth-child(2){height:18px}.sig i:nth-child(3){height:25px}.sig i:nth-child(4){height:32px}
 .sig em{width:62px;height:30px;background:#fff;border-radius:8px;margin-left:16px}
-.label{position:absolute;left:60px;top:184px;z-index:9;font:34px/1 Mono;padding:13px 22px;border-radius:999px;background:#FAF7F2;color:#1B1F3B;border:2px solid #8A8799}
-.hook{position:absolute;left:60px;width:860px;top:250px;z-index:3;font:68px/1.15 DWSerif;color:#FAF7F2}
+.label.inhead{left:auto;right:160px;top:362px}
+.label{position:absolute;left:60px;top:232px;z-index:9;font:34px/1 Mono;padding:13px 22px;border-radius:999px;background:#FAF7F2;color:#1B1F3B;border:2px solid #8A8799}
+.hook{position:absolute;left:60px;width:860px;top:232px;z-index:3;font:68px/1.15 DWSerif;color:#FAF7F2}
 .head{position:absolute;left:60px;top:338px;height:86px;z-index:3;display:flex;align-items:center;gap:20px;color:#fff;font-size:46px}
 .back{font-size:70px;line-height:60px}
 .av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:66px;height:66px;border-radius:50%;color:#fff;font-weight:700;font-size:32px}
@@ -376,6 +388,11 @@ function sound(spec, work) {
   return out;
 }
 
+/** What is pasted under the video, and the settings that go with it. */
+const captionText = (p) => [`${p.number} - ${p.title}`, '', 'Caption:', p.caption, '', 'Pinned comment:', p.pinnedComment, '',
+  `On screen label: ${p.label}`, `AI-generated: ${p.isAiGenerated ? 'yes' : 'no'}`, `Promotes our own brand: ${p.isBrandOrganic ? 'yes' : 'no'}`,
+  `Sound: ${p.sound}`, ''].join('\n');
+
 async function main() {
   const specFile = process.argv[2];
   const out = arg('--out');
@@ -452,7 +469,10 @@ async function main() {
 
     fs.renameSync(tmp, path.join(out, 'video.mp4'));
     run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(work, 'cover.png'), '-q:v', '2', path.join(out, 'cover.jpg')]);
-    fs.writeFileSync(path.join(out, 'post.json'), `${JSON.stringify(spec.post, null, 2)}\n`);
+    const post = { number: spec.id, title: spec.title, ...spec.post };
+    fs.writeFileSync(path.join(out, 'post.json'), `${JSON.stringify(post, null, 2)}\n`);
+    fs.writeFileSync(path.join(out, 'caption.txt'), captionText(post));
+    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(out, 'video.mp4'), '-vf', 'fps=1/2,scale=270:480,tile=6x2:color=white', '-frames:v', '1', '-q:v', '3', path.join(out, 'contact-sheet.jpg')]);
     console.log(JSON.stringify({ video: path.join(out, 'video.mp4'), seconds: spec.seconds, longestStill: Number(still.toFixed(2)), filmSeconds: Math.round((filmed - started) / 1000), renderSeconds: Math.round((Date.now() - filmed) / 1000) }));
   } finally {
     await browser.close();

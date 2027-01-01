@@ -34,6 +34,10 @@ describe('chat video specs', () => {
     expect(broken((s) => { s.seconds = 17.9; }).join()).toContain('outside 18 to 24 s');
   });
 
+  it('refuses a planner scroll that is cut away before the line can be read', () => {
+    expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [11.9, 13.5]; }).join()).toContain('holds 0.90s');
+  });
+
   it('caps the read time of a long message at 3 s', () => {
     expect(readSeconds('one')).toBeCloseTo(1.05);
     expect(readSeconds('a b c d e f g h i j k l m')).toBe(3);
