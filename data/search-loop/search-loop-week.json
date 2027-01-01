@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "weddingplannerfree.com",
   "tier": "own",
-  "generated_at": "2026-12-31T12:21:14.455Z",
+  "generated_at": "2027-01-01T12:21:19.050Z",
   "state": "slow",
   "published": 1,
   "indexed": 15,
   "pace": 1,
   "ai_visitors": 0,
-  "ai_bot_hits": 614,
+  "ai_bot_hits": 581,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -44,10 +44,7 @@
   "notes": [
     "site config lowers the mode to slow",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W51 (status not_read)); could not tell this run",
-    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
-    "FIND top10: not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-27",
-    "IndexNow: 1 new page(s) not live yet; submitted when they answer 200"
+    "CHECK runs weekly in mode=slow; last ran 2026-12-27"
   ],
   "lanes": {
     "ratio": {
@@ -133,7 +130,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 4
+    "could_not_tell": 5
   },
   "comparison": {
     "pulled": "ok: 4 row(s)",
@@ -241,5 +238,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/52963528903"
+  "run_url": "https://github.com/seq23/dream-wedding-builder/actions/runs/53137654001"
 }
