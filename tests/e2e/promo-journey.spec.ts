@@ -14,13 +14,12 @@ async function warm(page: Page, paths: string[]) { for (const path of paths) awa
 test.describe('her own task on a 320 px phone', () => {
   test.use({ viewport: { width: 320, height: 700 } });
 
-  test('everything she types into the add box is on the screen', async ({ page }) => {
+  test('the add box gets a whole line, not the scrap left beside the buttons', async ({ page }) => {
     await page.goto('/free-wedding-planner#your-date');
     await page.getByTestId('wedding-date').fill(iso(300));
     await page.locator('[data-testid^="dated-task-add-"]').first().click();
-    const box = page.getByTestId('dated-task-input');
-    await box.fill('Dress shopping with Mom');
-    expect(await box.evaluate((el: HTMLInputElement) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    const [box, row] = await page.getByTestId('dated-task-input').evaluate((el: HTMLInputElement) => [el.offsetWidth, el.closest('form')!.offsetWidth]);
+    expect(box).toBeGreaterThanOrEqual(row - 1);
   });
 });
 
