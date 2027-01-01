@@ -1,6 +1,7 @@
 # App Store listing: the next version's text
 
-**Status (1 Jan 2027): new name, subtitle, keywords, description and pictures, not yet entered in either store.**
+**Status (1 Jan 2027): approved by her, "yes to dream wedding pics and words" (about 10:15 Central): the pictures as
+committed at 4459a34d, the name, the subtitle and the What's New line. Not yet entered in either store.**
 Apple takes the name, subtitle, keywords, description and pictures only with a new app version; the promotional
 text can change at any time. Nothing here is entered in a console until Sequoia has seen the pictures with the
 words. 1.0.3, live now, carries "Dream Wedding: Checklist". English only: the app ships no other language.
