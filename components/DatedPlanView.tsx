@@ -113,7 +113,7 @@ export function DatedPlanView({ weddingDate, compact = false, readOnly = false }
         {showTasks && !readOnly ? (adding === window.id
           ? <form onSubmit={e => addTask(e, window.id)} className="mt-2 flex flex-wrap gap-2">
               <label className="sr-only" htmlFor={`add-${window.id}`}>Your own task</label>
-              <input id={`add-${window.id}`} data-testid="dated-task-input" autoFocus value={draft} maxLength={140} onChange={e => setDraft(e.target.value)} placeholder="e.g. Book the church" className="min-h-11 min-w-0 flex-1 rounded-2xl border border-charcoal/20 px-3 text-base" />
+              <input id={`add-${window.id}`} data-testid="dated-task-input" autoFocus value={draft} maxLength={140} onChange={e => setDraft(e.target.value)} placeholder="e.g. Book the church" className="min-h-11 min-w-0 flex-1 basis-56 rounded-2xl border border-charcoal/20 px-3 text-base" />
               <button type="submit" data-testid="dated-task-save" className="min-h-11 rounded-full bg-charcoal px-4 text-sm font-bold text-linen">Add</button>
               <button type="button" onClick={() => { setAdding(null); setDraft(''); }} className="min-h-11 px-2 text-sm text-midnight-muted">✕ Cancel</button>
             </form>
