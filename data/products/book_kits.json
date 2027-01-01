@@ -221,7 +221,7 @@
         "r2_key": "products/day-of-handoff-pack/current.zip",
         "zip_sha256": "6a7f369b7125b75d6516339d7427d88abe1676809ada91ae46b6d89e47440c24",
         "zip_bytes": 11780,
-        "uploaded": "2026-12-18"
+        "uploaded": "not yet uploaded"
       }
     },
     {
@@ -277,7 +277,7 @@
         "r2_key": "products/contract-red-flag-pack/current.zip",
         "zip_sha256": "d843f0f9c455a349703e7e2caff641816447e76612c7f619348dc51c14e6a21a",
         "zip_bytes": 14186,
-        "uploaded": "2026-12-18"
+        "uploaded": "not yet uploaded"
       }
     },
     {
@@ -333,7 +333,7 @@
         "r2_key": "products/closeout-kit/current.zip",
         "zip_sha256": "7842e9cb58ee025318c3d52f38a6291f698a3e04317b2709fc7362e6b9b33203",
         "zip_bytes": 10909,
-        "uploaded": "2026-12-24"
+        "uploaded": "not yet uploaded"
       }
     }
   ]

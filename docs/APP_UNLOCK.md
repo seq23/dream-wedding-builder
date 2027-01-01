@@ -107,11 +107,14 @@ bytes exercise delivery in tests; no paid text is committed):
 
 | Private source | Key in `dream-wedding-builder-products` | Entitlement |
 | --- | --- | --- |
-| `~/.boss-os/dream-wedding/printables-v1.zip` | `app/printables-v1.zip` | `printables` |
+| `~/.boss-os/dream-wedding/printables-v2.zip` | `app/printables-v2.zip` | `printables` |
 | `~/.boss-os/dream-wedding/day-of-kit-v4.zip` | `app/day-of-kit-v4.zip` | `day_of_kit` |
 
-`app/day-of-kit-v3.zip` stays in the bucket: the door serves it while v4 is missing, empty or
-unreadable, and logs `APP_PAID_ASSET_FALLBACK`. An empty object is never served.
+`app/printables-v1.zip` and `app/day-of-kit-v3.zip` stay in the bucket: the door serves the older
+one while the newer key is missing, empty or unreadable, and logs `APP_PAID_ASSET_FALLBACK`. It
+does not notice a wrong file, so each upload is checked against `apps/mobile/store/paid-files.json`
+before it is sent and again when it is read back. An empty object is never served.
+`printables-v2.zip` and `day-of-kit-v4.zip` are not uploaded yet.
 
 Reference contract: [RevenueCat Customer Info](https://www.revenuecat.com/docs/api-v1/customer-info-model)
 and [customer lookup](https://www.revenuecat.com/docs/api-v1/customers).

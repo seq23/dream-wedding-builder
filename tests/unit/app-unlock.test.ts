@@ -108,7 +108,7 @@ it('a real confirmed printable purchase alone permits printables; full-plan buye
   expect(paid.downloads).toHaveLength(1);
   expect(paid.downloads[0].id).toBe('printables');
   expect((await call(new Request('https://weddingplannerfree.com' + paid.downloads[0].path))).status).toBe(200);
-  expect(env.PRODUCT_RELEASES!.get).toHaveBeenCalledWith('app/printables-v1.zip');
+  expect(env.PRODUCT_RELEASES!.get).toHaveBeenCalledWith('app/printables-v2.zip');
   expect(confirmedEntitlements(owned(customer('dw_planner_printables')), now)).toEqual(['full_plan', 'printables', 'day_of_kit']);
   expect(confirmedEntitlements(owned(customer('dw_full_plan')), now)).toEqual(['full_plan']);
 });
@@ -262,12 +262,16 @@ it('a redirected RevenueCat reply is never followed and unlocks nothing', async 
   expect(upstream).toHaveBeenCalledTimes(2);
 });
 
-it('the paid-files manifest names the day-of kit the app serves first, and v3 stays behind it', () => {
-  const dayOf = APP_ASSETS.find(a => a.id === 'day-of-kit');
-  expect(dayOf).toMatchObject({ key: 'app/day-of-kit-v4.zip', previousKey: 'app/day-of-kit-v3.zip' });
+const newArchives = [
+  ['day-of-kit', 'dw_day_of_kit', 'app/day-of-kit-v4.zip', 'app/day-of-kit-v3.zip', 'day_of_kit', 6],
+  ['printables', 'dw_printables_topup', 'app/printables-v2.zip', 'app/printables-v1.zip', 'printables', 12],
+] as const;
+it.each(newArchives)('the paid-files manifest names the %s archive the app serves first, and the old one stays behind it', (id, _, key, previousKey, archive, files) => {
+  const asset = APP_ASSETS.find(a => a.id === id);
+  expect(asset).toMatchObject({ key, previousKey });
   const manifest = JSON.parse(readFileSync('apps/mobile/store/paid-files.json', 'utf8'));
-  expect(manifest.archives.day_of_kit.key).toBe(dayOf?.key);
-  expect(manifest.archives.day_of_kit.files).toHaveLength(6);
+  expect(manifest.archives[archive].key).toBe(asset?.key);
+  expect(manifest.archives[archive].files).toHaveLength(files);
 });
 
 // A fictional bucket: each key answers with its own text, so the download shows which object was served.
@@ -282,21 +286,22 @@ async function download(id: string, product: string) {
   return call(new Request('https://weddingplannerfree.com' + list.downloads.find(d => d.id === id)!.path));
 }
 
-it('a day-of kit buyer gets the v4 file when the bucket has it, and v3 is not read', async () => {
-  const get = vi.fn(async (key: string) => object(key));
+it.each(newArchives)('a %s buyer gets the new file when the bucket has it, and the old one is not read', async (id, product, key) => {
+  const get = vi.fn(async (asked: string) => object(asked));
   env.PRODUCT_RELEASES!.get = get;
-  const response = await download('day-of-kit', 'dw_day_of_kit');
-  expect(await response.text()).toBe('app/day-of-kit-v4.zip');
-  expect(get.mock.calls).toEqual([['app/day-of-kit-v4.zip']]);
+  const response = await download(id, product);
+  expect(await response.text()).toBe(key);
+  expect(get.mock.calls).toEqual([[key]]);
 });
 
-it.each(Object.entries(absent))('a day-of kit buyer gets the whole v3 file when v4 is %s', async (_, v4) => {
-  env.PRODUCT_RELEASES!.get = vi.fn(async (key: string) => key === 'app/day-of-kit-v4.zip' ? v4() : object('fictional v3 kit'));
+it.each(newArchives.flatMap((row) => Object.entries(absent).map(([state, answer]) => [row[0], state, row[1], row[2], answer] as const)))(
+  'a %s buyer gets the whole old file when the new one is %s', async (id, _, product, newKey, answer) => {
+  env.PRODUCT_RELEASES!.get = vi.fn(async (key: string) => key === newKey ? answer() : object('fictional old kit'));
   const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-  const response = await download('day-of-kit', 'dw_day_of_kit');
+  const response = await download(id, product);
   expect(response.status).toBe(200);
-  expect(response.headers.get('content-length')).toBe('16');
-  expect(await response.text()).toBe('fictional v3 kit');
+  expect(response.headers.get('content-length')).toBe('17');
+  expect(await response.text()).toBe('fictional old kit');
   expect(log).toHaveBeenCalledWith(expect.stringContaining('APP_PAID_ASSET_FALLBACK'));
 });
 

@@ -15,7 +15,7 @@ const grants: Record<string, Entitlement[]> = {
 export const APP_ASSETS = [
   { id: 'full-plan', entitlement: 'full_plan', key: FULL_PLAN_KEY },
   ...TRADITION_PACKS.map(({ id }) => ({ id: `tradition-${id}`, entitlement: 'full_plan', key: traditionPackKey(id) })),
-  { id: 'printables', entitlement: 'printables', key: 'app/printables-v1.zip' },
+  { id: 'printables', entitlement: 'printables', key: 'app/printables-v2.zip', previousKey: 'app/printables-v1.zip' },
   { id: 'day-of-kit', entitlement: 'day_of_kit', key: 'app/day-of-kit-v4.zip', previousKey: 'app/day-of-kit-v3.zip' },
 ] as const;
 export interface UnlockEnv extends Omit<ReviewEnv, 'DB'>, Omit<WebUnlockEnv, 'DB' | 'REVENUECAT_SECRET' | 'APP_PURCHASES_ENABLED'> {

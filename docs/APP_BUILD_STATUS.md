@@ -55,8 +55,8 @@ the full route map. No new screen patterns are needed in this documentation PR.
   `EXPO_PUBLIC_DW_METRICS=1`. Preview, development and web reach are excluded;
   sandbox transactions do not count. See Boss OS #386's setup notes. Collection
   is off by default; no flags or live records were changed in this reconciliation.
-- Private delivery files to supply: `~/.boss-os/dream-wedding/printables-v1.zip`
-  → `dream-wedding-builder-products/app/printables-v1.zip`, and
+- Private delivery files to supply: `~/.boss-os/dream-wedding/printables-v2.zip`
+  → `dream-wedding-builder-products/app/printables-v2.zip`, and
   `~/.boss-os/dream-wedding/day-of-kit-v2.zip` →
   `dream-wedding-builder-products/app/day-of-kit-v2.zip`. Each ZIP may be up to
   25 MiB and is stored as a separate phone file. Code and tests use fictional
@@ -93,6 +93,6 @@ Still open before the store is switched on:
   event takes over the name and date, ticks and own tasks carry over, and an earlier
   event cannot be reopened.
 - `app/printables-v1.zip` (73,513 bytes) and `app/day-of-kit-v1.zip` (18,451 bytes, now unused) are
-  in the private bucket since 13 Nov 2026; the app's day-of kit is `app/day-of-kit-v4.zip` (6 files, with the app edition of the handoff PDF, from 1 Jan 2027); `app/day-of-kit-v3.zip` stays behind it as the fallback.
+  in the private bucket since 13 Nov 2026; the app's archives signed with the app's name, `app/printables-v2.zip` (12 files) and `app/day-of-kit-v4.zip` (6 files, with the app edition of the handoff PDF), are built and not uploaded yet; `app/printables-v1.zip` and `app/day-of-kit-v3.zip` stay behind them as the fallbacks.
 - The RevenueCat reply shape (`non_subscriptions`, matching purchase dates) is
   taken from its documentation and has not been checked against a real purchase.
