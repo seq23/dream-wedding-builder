@@ -21,7 +21,7 @@ describe('chat video specs', () => {
   });
 
   it('names a beat that is held less than 1 s plus 0.35 s a word', () => {
-    expect(broken((s) => { beat(s, 'obviously.').at = 13.5; })).toContain('beat at 13.5s ("obviously.") is held 0.50s, needs 1.35s');
+    expect(broken((s) => { beat(s, 'obviously.').at = 13.4; })).toContain('beat at 13.4s ("obviously.") is held 0.50s, needs 1.35s');
     // Frame 0 is the hook and the message together: ten words, 4.5 s.
     expect(broken((s) => { beat(s, 'You two can wait.').at = 4.4; }).join()).toContain(`"Mom saw the ring. / Engaged? But it's your sister's year.") is held 4.40s, needs 4.50s`);
     expect(readSeconds('one')).toBeCloseTo(1.35);
@@ -50,8 +50,28 @@ describe('chat video specs', () => {
   });
 
   it('holds every planner view at least 2.5 s, before it scrolls and after', () => {
-    expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [18, 19.5]; }).join()).toContain('("planner view result") is held 2.00s, needs 2.50s');
-    expect(broken((s) => { s.app.find((a: any) => a.pan).pan = [17, 18]; }).join()).toContain('("planner view result") is held 1.50s, needs 2.50s');
+    const panned = (pan: number[]) => { const s = spec53(); s.app.find((a: any) => a.pan).pan = pan; return timelineProblems(s).join(); };
+    expect(panned([13.4, 14.7])).toContain('("planner view added") is held 2.00s, needs 2.50s');
+    expect(panned([12.4, 14.2])).toContain('("planner view added") is held 1.50s, needs 2.50s');
+  });
+
+  it("holds the app's own screens and the share sheet as long as a planner view", () => {
+    const early = (s: any) => s.beats.find((b: any) => b.sheet);
+    expect(broken((s) => { early(s).at -= 0.5; }).join()).toContain('("planner view app-packet.png") is held 2.00s, needs 2.50s');
+    expect(broken((s) => { early(s).at += 0.5; }).join()).toContain('("picture") is held 2.00s, needs 2.50s');
+  });
+
+  it('refuses a file in a chat that was never seen leaving the app', () => {
+    const why = 'lands in the chat without the app screen and the share sheet first';
+    expect(timelineProblems(spec52())).toEqual([]);
+    expect(broken((s) => { s.beats = s.beats.filter((b: any) => !b.sheet); }).join()).toContain(why);
+    expect(broken((s) => { s.app = s.app.filter((a: any) => a.do !== 'phone'); }).join()).toContain(why);
+    expect(broken((s) => { s.beats.find((b: any) => b.sheet).sheet.name = 'Another file'; }).join()).toContain(why);
+    expect(broken((s) => { s.beats.find((b: any) => b.sheet).at = 22; }).join()).toContain(why);
+  });
+
+  it('holds the rolling credits long enough to read every line once', () => {
+    expect(broken((s) => { s.beats.find((b: any) => b.screen === 'end').at -= 0.5; }).join()).toContain('is held 4.70s, needs 5.20s');
   });
 
   it('keeps the largest planner card inside the chat area, so the header never cuts it', () => {

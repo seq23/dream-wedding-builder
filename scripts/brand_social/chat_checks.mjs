@@ -11,7 +11,7 @@ const PLANNER_HOLD = 2.5; // a planner view sits still this long before it moves
 const END_HOLD = 3; // the end card
 const QUICK_GAP = 0.5; // two lines of a burst still land one after the other
 /** App steps that show a finished planner view to be read; the others are the viewer watching typing and taps. */
-const READING_STEPS = ['result', 'added', 'section'];
+const READING_STEPS = ['result', 'added', 'section', 'phone'];
 const secs = (n) => `${n.toFixed(2)}s`;
 
 /**
@@ -21,8 +21,9 @@ const secs = (n) => `${n.toFixed(2)}s`;
 export function holds(spec) {
   const beats = spec.beats || [];
   const moments = new Map();
-  const add = (at, text, min = 0, quick = false) => {
+  const add = (at, text, min = 0, quick = false, rolls = false) => {
     const m = moments.get(at) || { at, words: [], min: 0, quick: false };
+    m.rolls = m.rolls || rolls;
     if (text) m.words.push(text);
     m.min = Math.max(m.min, min);
     m.quick = m.quick || quick;
@@ -33,7 +34,9 @@ export function holds(spec) {
     if (b.say) add(b.at, b.text, b.shot ? PLANNER_HOLD : 0, Boolean(b.quick));
     else if (b.banner) add(b.at, b.text);
     else if (b.type) add(b.at, b.type);
+    else if (b.sheet) add(b.at, '', PLANNER_HOLD);
     else if (b.screen === 'app') add(b.at, (b.head || []).join(' '), PLANNER_HOLD);
+    else if (b.screen === 'credits') add(b.at, (b.lines || []).join(' '), 0, false, true);
   }
   const screens = beats.filter((b) => b.screen).map((b) => b.at);
   const edges = [...new Set([...moments.keys(), ...screens])].sort((a, b) => a - b);
@@ -44,7 +47,7 @@ export function holds(spec) {
     const m = list[i];
     const label = m.words.join(' / ') || 'picture';
     const own = Math.max(m.min, readSeconds(m.words.join(' ')));
-    if (!m.quick) out.push({ from: m.at, to: after(m.at), needs: own, what: label });
+    if (!m.quick) out.push({ from: m.at, to: after(m.at), needs: own, what: label, rolls: m.rolls });
     else {
       // A burst: the lines may land close together, but all of them must be readable before what follows.
       const run = [m];
@@ -61,13 +64,14 @@ export function holds(spec) {
   }
   const app = [...(spec.app || [])].sort((a, b) => a.at - b.at);
   const nextScreen = (t) => screens.find((s) => s > t + 1e-9) ?? spec.seconds;
+  const sheetAfter = (t) => beats.find((b) => b.sheet && b.at > t + 1e-9)?.at ?? spec.seconds;
   for (let i = 0; i < app.length; i += 1) {
     const first = app[i];
     if (!READING_STEPS.includes(first.do)) continue;
     // Steps that show the same picture are one view; its scroll is the only time it moves.
     const view = [first];
     while (app[i + 1] && app[i + 1].shot === first.shot && app[i + 1].at < nextScreen(first.at)) view.push(app[(i += 1)]);
-    const leaves = Math.min(app[i + 1] ? app[i + 1].at : spec.seconds, nextScreen(first.at));
+    const leaves = Math.min(app[i + 1] ? app[i + 1].at : spec.seconds, nextScreen(first.at), sheetAfter(first.at));
     let from = first.at;
     for (const s of view.filter((v) => v.pan)) {
       out.push({ from, to: s.pan[0], needs: PLANNER_HOLD, what: `planner view ${first.shot}` });
@@ -82,7 +86,8 @@ export function holds(spec) {
 
 /** The longest the picture may stand still: as long as the slowest read in this video, and no longer. */
 export function stillLimit(spec) {
-  return Math.max(3, ...holds(spec).map((h) => h.needs)) + 0.5;
+  // Rolling credits move the whole time, so their long read never allows a longer frozen picture.
+  return Math.max(3, ...holds(spec).filter((h) => !h.rolls).map((h) => h.needs)) + 0.5;
 }
 
 /** Every reason this spec must not be rendered; an empty list means go. */
@@ -99,6 +104,12 @@ export function timelineProblems(spec) {
   }
   const landing = beats.filter((b) => b.text && (b.say || b.banner)).map((b) => b.at);
   for (const at of new Set(landing.filter((t, i) => landing.indexOf(t) !== i))) problems.push(`two messages land together at ${at}s`);
+  // A file sent from the app is shown being sent: the app screen, then the share sheet, then the chat (her ask on 52).
+  const onApp = Math.min(...(spec.app || []).filter((a) => a.do === 'phone').map((a) => a.at));
+  for (const b of beats.filter((x) => x.file)) {
+    const sheet = beats.find((x) => x.sheet && x.sheet.name === b.file.name && x.at < b.at);
+    if (!sheet || !(onApp < sheet.at)) problems.push(`"${b.file.name}" lands in the chat without the app screen and the share sheet first`);
+  }
   for (const h of holds(spec)) {
     const held = h.to - h.from;
     if (held + 1e-9 < h.needs) problems.push(`beat at ${h.from}s ("${h.what}") is held ${secs(held)}, needs ${secs(h.needs)}`);

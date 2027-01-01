@@ -2,7 +2,7 @@
 // One chat-story video from one spec:
 //   node scripts/brand_social/render_chat.mjs scripts/brand_social/chats/52.json --out <dir> --assets <dir> [--stills 0,3.5]
 // Writes <out>/video.mp4, cover.jpg and post.json. It films the LIVE planner (reading only),
-// draws the chat around it, synthesises the sound, and refuses to keep a video that breaks a
+// (or shows real screenshots of the app, from --assets), draws the chat around it, synthesises the sound, and refuses to keep a video that breaks a
 // rule in chat_checks.mjs. It posts and queues nothing.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -180,6 +180,10 @@ function stage(spec, shots) {
   const last = (arr, t) => arr.filter((b) => b.at <= t + 1e-6).pop();
   let built = '';
   let bannerKey = '';
+  // The phone's share sheet: a plain one of our own, with no maker's logo or app icons.
+  const sheet = el('sheet', app);
+  sheet.style.display = 'none';
+  const credits = el('credits', root);
 
   function bubble(b) {
     const row = document.createElement('div');
@@ -187,7 +191,9 @@ function stage(spec, shots) {
     let inner = b.text ? `<p>${esc(b.text)}</p>` : '';
     if (b.photo) inner = `<img class="photo" src="${spec.assets[b.photo]}">${inner}`;
     if (b.shot) inner = `<img class="grab" src="${shots[b.shot].file}">${inner}`;
-    row.innerHTML = `${b.say === 'me' ? '' : avatar(b.thread)}<div class="bubble ${b.photo || b.shot ? 'media' : ''}">${inner}</div>`;
+    // The file the app made, as it lands in a chat: its first page, its name, its kind.
+    if (b.file) inner = `<div class="file"><div class="page"><img src="${spec.assets[b.file.preview]}"></div><div class="meta"><b>${esc(b.file.name)}</b><span>PDF Document</span></div></div>${inner}`;
+    row.innerHTML = `${b.say === 'me' ? '' : avatar(b.thread)}<div class="bubble ${b.photo || b.shot || b.file ? 'media' : ''}">${inner}</div>`;
     return row;
   }
 
@@ -239,6 +245,26 @@ function stage(spec, shots) {
     title.innerHTML = `<div>${esc(heads[0])}</div><div class="second">${esc(heads[1])}</div>`;
     const step = last(spec.app, t);
     const img = card.querySelector('img');
+    card.querySelector('.bar').textContent = step.do === 'phone' ? 'Dream Wedding app' : 'weddingplannerfree.com';
+    const send = spec.beats.find((b) => b.sheet && t >= b.at);
+    sheet.style.display = send ? 'block' : 'none';
+    if (send) {
+      if (!sheet.innerHTML) {
+        sheet.innerHTML = `<div class="panel"><div class="doc"><img src="${spec.assets[send.sheet.preview]}"><div><b>${esc(send.sheet.name)}</b><span>PDF Document</span></div></div>
+          <hr><div class="to">${avatar(send.sheet.to, 'av face')}<p>${send.sheet.to}</p></div><div class="act" style="top:466px">Copy</div><div class="act" style="top:542px">Print</div></div>`;
+      }
+      const up = ease((t - send.at) / 0.3);
+      sheet.classList.toggle('moving', t - send.at < 0.3);
+      sheet.style.background = `rgba(27,31,59,${0.4 * up})`;
+      sheet.firstElementChild.style.transform = `translateY(${(1 - up) * 1100}px)`;
+    }
+    if (step.do === 'phone') {
+      // The app's own screen, cropped to [x, y, width] of the screenshot and never redrawn.
+      if (img.getAttribute('src') !== spec.assets[step.shot]) img.src = spec.assets[step.shot];
+      const [x, y, width] = step.crop;
+      Object.assign(img.style, { width: 'auto', transformOrigin: '0 0', transform: `scale(${831 / width}) translate(${-x}px, ${-y}px)` });
+      return;
+    }
     let name = step.shot;
     if (step.frames) name = step.frames[Math.min(step.frames.length - 1, Math.floor(((t - step.at) / (step.until - step.at)) * step.frames.length))];
     if (step.do === 'result' || step.do === 'added') name = step.do;
@@ -246,6 +272,17 @@ function stage(spec, shots) {
     if (img.getAttribute('src') !== shot.file) img.src = shot.file;
     const pan = step.pan ? (shot.pan || 0) * Math.max(0, Math.min(1, (t - step.pan[0]) / (step.pan[1] - step.pan[0]))) : 0;
     img.style.transform = `translateY(${-pan * (831 / spec.cropWidth)}px)`;
+  }
+
+  // Movie credits: each line comes in and they all roll up together, slowly enough to read once.
+  function drawCredits(t, screen) {
+    if (!credits.innerHTML) credits.innerHTML = screen.lines.map((line, i) => `<div class="line ${i ? '' : 'lead'}">${esc(line)}</div>`).join('');
+    const p = t - screen.at;
+    const length = (screens[screens.indexOf(screen) + 1]?.at ?? spec.seconds) - screen.at;
+    [...credits.children].forEach((d, i) => {
+      d.style.top = `${860 + i * 135 - (360 * p) / length}px`;
+      d.style.opacity = ease((p - i * 0.3) / 0.3);
+    });
   }
 
   window.render = async (t) => {
@@ -256,8 +293,17 @@ function stage(spec, shots) {
     chat.style.display = screen.screen === 'chat' ? 'block' : 'none';
     app.style.display = screen.screen === 'app' ? 'block' : 'none';
     $('.end').style.display = screen.screen === 'end' ? 'block' : 'none';
+    credits.style.display = screen.screen === 'credits' ? 'block' : 'none';
     if (screen.screen === 'chat') drawChat(t, screen);
     if (screen.screen === 'app') drawApp(t, screen);
+    if (screen.screen === 'credits') drawCredits(t, screen);
+    if (screen.screen === 'end') {
+      // After the credits the end card rolls up into place instead of cutting in.
+      const rolls = screens[screens.indexOf(screen) - 1]?.screen === 'credits';
+      const up = rolls ? ease((t - screen.at) / 0.35) : 1;
+      Object.assign($('.end').style, { transform: `translateY(${(1 - up) * 160}px)`, opacity: up });
+      $('.end').classList.toggle('moving', up < 1);
+    }
     const tap = spec.beats.find((b) => b.tap && t >= b.at && t < b.at + 0.45);
     ring.style.display = tap ? 'block' : 'none';
     if (tap) {
@@ -274,7 +320,7 @@ function stage(spec, shots) {
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const parent = n.parentElement;
-      if (!n.textContent.trim() || parent.closest('.furn') || !parent.checkVisibility({ opacityProperty: true })) continue;
+      if (!n.textContent.trim() || parent.closest('.furn, .moving') || !parent.checkVisibility({ opacityProperty: true })) continue;
       const range = document.createRange();
       range.selectNodeContents(n);
       const r = range.getBoundingClientRect();
@@ -295,7 +341,7 @@ function stage(spec, shots) {
     if (!onTop || label.textContent.toLowerCase() !== 'dramatized story') out.push('the "Dramatized story" label is not on screen in full');
     // It never covers anything the viewer reads or looks at.
     const thread = clipBox.getBoundingClientRect();
-    for (const other of root.querySelectorAll('.hook, .head, .banner, .bubble, .title, .card, .big')) {
+    for (const other of root.querySelectorAll('.hook, .head, .banner, .bubble, .title, .card, .big, .panel, .line')) {
       if (!other.checkVisibility({ opacityProperty: true })) continue;
       const r = other.getBoundingClientRect();
       const top = other.closest('.thread') ? Math.max(r.top, thread.top) : r.top;
@@ -361,6 +407,21 @@ body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-fa
 .card .bar{position:relative;z-index:1;height:84px;background:#1B1F3B;color:#fff;font-weight:700;font-size:36px;display:flex;align-items:center;justify-content:center}
 .card .body{position:relative;height:756px;overflow:hidden}.card img{display:block;width:831px}
 .end div{position:absolute;left:49px;width:837px;text-align:center}
+.file{width:640px;border-radius:32px;overflow:hidden;background:#fff;color:#1B1F3B}
+.file .page{height:340px;overflow:hidden;background:#fff;border-bottom:3px solid #dedad2}.file .page img{display:block;width:640px}
+.file .meta{padding:18px 26px 20px;line-height:1.25}.file .meta b{display:block;font-size:38px}.file .meta span{font-size:34px;color:#6b6f85;font-weight:500}
+.sheet{position:absolute;inset:0;z-index:5}
+.panel{position:absolute;left:0;top:830px;width:1080px;height:1090px;background:#fff;border-radius:48px 48px 0 0;box-shadow:0 -12px 40px rgba(27,31,59,.25)}
+.doc{position:absolute;left:80px;top:44px;width:840px;display:flex;gap:34px;align-items:center}
+.doc img{width:120px;height:155px;object-fit:cover;object-position:top;border:3px solid #dedad2;border-radius:12px;flex:none}
+.doc b{display:block;font-size:44px;line-height:1.2}.doc span{font-size:36px;color:#6b6f85}
+.panel hr{position:absolute;left:80px;width:840px;top:236px;border:0;border-top:3px solid #dedad2}
+.to{position:absolute;left:80px;top:268px;width:150px;text-align:center;font-size:40px;font-weight:600}
+.av.face{width:140px;height:140px;font-size:66px}
+.panel .act{position:absolute;left:80px;width:840px;height:68px;padding:0 30px;line-height:68px;border-radius:18px;background:#f1efe9;font-size:44px}
+.credits{position:absolute;inset:0;background:#FAF7F2}
+.line{position:absolute;left:49px;width:837px;text-align:center;font:96px/1.1 DWSerif;white-space:nowrap}
+.line.lead{font-style:italic;color:#2747D9}
 .big{top:350px;font:124px/1.1 DWSerif;white-space:nowrap}
 .pill{top:540px;height:150px;line-height:150px;border-radius:40px;background:#2747D9;color:#fff;font-size:66px;font-weight:700}
 .end hr{position:absolute;left:49px;width:837px;top:778px;border:0;border-top:3px solid #c9c5bd}
@@ -425,14 +486,19 @@ async function main() {
   fs.mkdirSync(work, { recursive: true });
   spec.assets = {};
   spec.cropWidth = CROP.width;
-  for (const b of spec.beats.filter((x) => x.photo)) {
-    const file = path.resolve(assets, b.photo);
+  const pictures = [
+    ...spec.beats.flatMap((b) => [b.photo, b.sheet?.preview, b.file?.preview]),
+    ...spec.app.filter((a) => a.do === 'phone').map((a) => a.shot),
+  ];
+  for (const name of pictures.filter(Boolean)) {
+    const file = path.resolve(assets, name);
     if (!fs.existsSync(file)) stop(`asset missing: ${file}`);
-    spec.assets[b.photo] = pathToFileURL(file).href;
+    spec.assets[name] = pathToFileURL(file).href;
   }
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
-    const shots = await film(browser, spec, work);
+    // A spec that only shows the app's screens never opens the web planner.
+    const shots = spec.app.every((a) => a.do === 'phone') ? {} : await film(browser, spec, work);
     const filmed = Date.now();
     for (const s of Object.values(shots)) s.file = pathToFileURL(s.file).href;
     const html = path.join(work, 'stage.html');
