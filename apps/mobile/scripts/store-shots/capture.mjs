@@ -112,7 +112,8 @@ async function shot(page, id, expected) {
     const found = page.getByText(words, { exact: false }).filter({ visible: true }).first();
     await found.waitFor({ timeout: 15000 });
     const box = await found.boundingBox();
-    if (!box || box.y < 0 || box.y + box.height > page.viewportSize().height) throw Error(`"${words}" is not on the screen`);
+    // Whole pixels: a heading scrolled to the very top can measure a third of a pixel above it.
+    if (!box || Math.round(box.y) < 0 || Math.round(box.y + box.height) > page.viewportSize().height) throw Error(`"${words}" is not on the screen (top ${box?.y}, bottom ${box && box.y + box.height}, screen ${page.viewportSize().height})`);
   }
   await page.screenshot({ path: path.join(out, `${id}.png`) });
   fs.writeFileSync(path.join(out, `${id}.txt`), await page.evaluate(() => document.body.innerText));
@@ -215,14 +216,13 @@ const SHOTS = {
     const [sheet] = await Promise.all([page.context().waitForEvent('page'), send.click()]);
     await sheet.waitForLoadState('domcontentloaded');
     // The printed copy is a paper page, not a phone screen: it names no viewport, so a phone context zooms it
-    // differently from one machine to the next and cut its lines off on GitHub. It is drawn here at paper
-    // width, outside phone emulation, at the same pixel width as every other shot.
-    const paper = { width: 612, height: Math.round(612 * VIEW.height / VIEW.width) };
+    // differently from one machine to the next and cut its lines off on GitHub. It is drawn here at the
+    // width the approved picture has (627), outside phone emulation, at every other shot's pixel width.
+    const paper = { width: 627, height: Math.round(627 * VIEW.height / VIEW.width) };
     const desk = await browser.newContext({ viewport: paper, deviceScaleFactor: VIEW.width * SCALE / paper.width, colorScheme: 'light', locale: 'en-US' });
     await desk.route('**', r => r.abort());
     const printed = await desk.newPage();
     await printed.setContent(await sheet.content());
-    await printed.evaluate(() => { document.body.style.padding = '0 28px'; });
     await printed.evaluate(() => { const h = [...document.querySelectorAll('h1,h2,h3')].find(el => el.textContent.includes('9 to 6 months before')); h?.scrollIntoView({ block: 'start' }); });
     if (await printed.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw Error('the printed copy is cut off at the right');
     await shot(printed, 'packet', ['9 to 6 months before']);
