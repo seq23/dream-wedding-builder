@@ -24,6 +24,9 @@ on:
       - 'lib/app-price.ts'
       - 'tests/e2e/promo-journey.spec.ts'
       - 'tests/e2e/print-checklist.spec.ts'
+      - 'tests/e2e/handoff-phone.spec.ts'
+      - 'components/HandoffSheet.tsx'
+      - 'app/day-of-handoff/**'
       - 'public/questions/**'
       - 'data/seo/print_checklists.json'
       - 'scripts/seo/normalize_print_checklists.mjs'
@@ -45,6 +48,6 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/e2e/promo-journey.spec.ts tests/e2e/print-checklist.spec.ts --project=chromium --reporter=line
+      - run: npx playwright test tests/e2e/promo-journey.spec.ts tests/e2e/print-checklist.spec.ts tests/e2e/handoff-phone.spec.ts --project=chromium --reporter=line
         env:
           CI: '1'
