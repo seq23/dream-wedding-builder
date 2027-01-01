@@ -33,12 +33,12 @@ describe('the web names the app Dream Wedding Builder', () => {
     const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
     const view = read('app/day-of-handoff/view/page.tsx');
     expect(view).toContain('The couple wrote this with Dream Wedding;');
-    expect(view).not.toContain('Wedding Planner Free');
+    expect(view).not.toMatch(/wedding planner free/i);
     for (const kit of ['closeout', 'contract', 'handoff']) {
       const source = read(`scripts/products/build_${kit}_pack.py`);
       expect(source, kit).toContain('c.setAuthor("Dream Wedding Builder")');
       expect(source, kit).toContain('· Dream Wedding Builder ·');
-      expect(source, kit).not.toContain('Wedding Planner Free');
+      expect(source, kit).not.toMatch(/wedding planner free/i);
     }
   });
 

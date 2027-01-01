@@ -139,7 +139,7 @@ def build(path):
     c.rect(0, 0, W, H, fill=1, stroke=0)
     c.setFillColor(Color(1, 1, 1))
     c.setFont("Helvetica-Bold", 10)
-    c.drawString(M, H - 90, "WEDDING PLANNER FREE · PRINTABLE KIT")
+    c.drawString(M, H - 90, "DREAM WEDDING BUILDER · PRINTABLE KIT")
     c.setFont("Helvetica-Bold", 40)
     c.drawString(M, H - 160, "The Wedding")
     c.drawString(M, H - 205, "Closeout Kit")
