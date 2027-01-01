@@ -59,15 +59,19 @@ export async function readState(call, plan) {
   return { orgId: org.id, orgLimit: Number(org.limits?.scheduledPosts ?? 10), orgScheduled: scheduled.length, channels: out };
 }
 
-/** The createPost input for one post on one platform. */
+/** True only when the post itself answers "made with AI: yes or no". */
+export const answersAi = (post) => typeof post?.madeWithAI === 'boolean';
+
+/** The createPost input for one post on one platform. No AI answer, no load. */
 export function postInput(post, platform, channelId, mediaUrl, text = post.caption) {
+  if (!answersAi(post)) throw new NamedStop('BRAND_SOCIAL_NO_AI_ANSWER', `${post.id} does not say whether it was made with AI (yes or no); not loaded`);
   const assets = post.type === 'video'
     ? [{ video: { url: mediaUrl(post, 'video.mp4') } }]  // Buffer refuses thumbnailUrl (18 Nov 2026); the first frame is the title card
     : post.slides.map((s, i) => ({ image: { url: mediaUrl(post, `${i + 1}.jpg`), metadata: { altText: [s.eyebrow, s.headline, s.label, s.subline, s.re, s.greeting, ...(s.items ?? []), ...(s.body ?? [])].filter(Boolean).join('. ').slice(0, 1000) } } }));
   // Instagram takes 'post' for a multi-image carousel; Buffer refuses 'carousel' (18 Nov 2026 live run).
   const metadata = platform === 'tiktok'
-    ? { tiktok: { title: post.title.slice(0, 90), isAiGenerated: false } }
-    : { instagram: { type: post.type === 'video' ? 'reel' : 'post', shouldShareToFeed: true, isAiGenerated: false } };
+    ? { tiktok: { title: post.title.slice(0, 90), isAiGenerated: post.madeWithAI } }
+    : { instagram: { type: post.type === 'video' ? 'reel' : 'post', shouldShareToFeed: true, isAiGenerated: post.madeWithAI } };
   return { channelId, text, assets, metadata, mode: 'addToQueue', schedulingType: 'automatic', needsApproval: false, source: 'brand-social' };
 }
 
@@ -108,8 +112,9 @@ export function planWeek({ plan, carousels, video, ledger, week, state, roomInQu
       Math.max(0, plan.posts_per_week - thisWeek)
     );
     const list = [];
-    if (room > 0 && video && !had.has(video.id)) list.push(video);
-    for (const c of carousels) if (list.length < room && !had.has(c.id)) list.push(c);
+    // A post with no AI answer is held on its own; the others still load.
+    if (room > 0 && video && answersAi(video) && !had.has(video.id)) list.push(video);
+    for (const c of carousels) if (list.length < room && answersAi(c) && !had.has(c.id)) list.push(c);
     picks[platform] = list;
   }
   return picks;
