@@ -9,6 +9,20 @@ const iso = (daysAhead: number) => { const d = new Date(); d.setDate(d.getDate()
 // The dev server compiles a route on first request; that is not the visitor's wait, so warm each route once.
 async function warm(page: Page, paths: string[]) { for (const path of paths) await page.goto(path); }
 
+// The add box shares a row with "Add" and "Cancel"; on a phone it must take its own line, or she sees
+// only the last few letters of what she types.
+test.describe('her own task on a 320 px phone', () => {
+  test.use({ viewport: { width: 320, height: 700 } });
+
+  test('the add box gets a whole line, not the scrap left beside the buttons', async ({ page }) => {
+    await page.goto('/free-wedding-planner#your-date');
+    await page.getByTestId('wedding-date').fill(iso(300));
+    await page.locator('[data-testid^="dated-task-add-"]').first().click();
+    const [box, row] = await page.getByTestId('dated-task-input').evaluate((el: HTMLInputElement) => [el.offsetWidth, el.closest('form')!.offsetWidth]);
+    expect(box).toBeGreaterThanOrEqual(row - 1);
+  });
+});
+
 // A date typed by hand passes through half-typed years on its way to the real one.
 test.describe('a date typed by hand on the free planner', () => {
   test.use({ locale: 'en-US' });
