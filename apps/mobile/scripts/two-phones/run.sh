@@ -1,22 +1,27 @@
 #!/bin/bash
 # Two phones, one plan: the walk, made again when the Mac was too slow to make it (device-gate.yml, job two-phones).
 #
-#   scripts/two-phones/run.sh <udid A> <udid B> <path to the .app> <folder for pictures>
+#   scripts/two-phones/run.sh <path to the .app> <folder for pictures>
 #
-# Only exit 2 (the walk could not be made: an install or a screen read ran out of time) is tried again, up to three
-# times, each on restarted Simulators and a new, empty server. A wrong answer from the app (exit 1) is final on the
-# first try, so a retry can never hide a lost tick. Three walks that could not be made stay red.
-A=$1 B=$2 APP=$3 OUT=$4
+# Each try gets two new Simulators that have answered (phones.ts) and a new, empty server. Only exit 2 (the walk
+# could not be made: a phone never answered, or an install or a screen read ran out of time) is tried again, up to
+# three times, after CoreSimulatorService is restarted. A wrong answer from the app (exit 1) is final on the first
+# try, so a retry can never hide a lost tick. Three walks that could not be made stay red.
+APP=$1 OUT=$2
 TSX=${TSX:-node_modules/.bin/tsx}
+PHONES=$OUT/phones.txt
+mkdir -p "$OUT"
 server=
 trap '[ -z "$server" ] || kill "$server" 2>/dev/null' EXIT
 
 for try in 1 2 3; do
   if [ "$try" -gt 1 ]; then
-    echo "The Mac was too slow for try $((try - 1)). Restarting both Simulators for try $try of 3."
-    for udid in "$A" "$B"; do xcrun simctl shutdown "$udid"; done
-    for udid in "$A" "$B"; do xcrun simctl bootstatus "$udid" -b > /dev/null; done
+    echo "The Mac was too slow for try $((try - 1)). New Simulators for try $try of 3."
+    "$TSX" scripts/two-phones/phones.ts down "$PHONES"
   fi
+  : > "$PHONES"
+  "$TSX" scripts/two-phones/phones.ts up "$PHONES" || continue
+  { read -r A; read -r B; } < "$PHONES"
   "$TSX" --experimental-sqlite scripts/two-phones/server.ts >> server.log 2>&1 &
   server=$!
   for _ in $(seq 1 30); do curl -fs -m 2 http://127.0.0.1:8787/__test/rows > /dev/null && break; sleep 1; done

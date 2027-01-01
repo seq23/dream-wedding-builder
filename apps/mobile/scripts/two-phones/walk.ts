@@ -16,6 +16,7 @@ import { shareClient } from '../../src/sharing/client';
 import { SHARE_ORIGIN, inviteLink } from '../../src/sharing/crypto';
 import { sharingSession, type SharedPlan } from '../../src/sharing/session';
 import { anon } from '../../test/shareServer';
+import { cleanInstall } from './install';
 
 const SERVER = 'http://127.0.0.1:8787';
 const EVENT = 'TEST Two Phones Wedding';
@@ -40,7 +41,7 @@ type Phone = ReturnType<typeof phone>;
 
 /** A clean install whose saved data is written before the first launch (the device gate's own way). */
 function seed(p: Phone, entries: Record<string, string>) {
-  p.sim.freshInstall(app);
+  cleanInstall(p.sim, app, p.name);
   const dir = join(p.sim.container(), 'Library', 'Application Support', p.sim.ids.bundleId, 'RCTAsyncLocalStorage_V1');
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });

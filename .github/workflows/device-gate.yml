@@ -51,7 +51,7 @@ jobs:
   # (test-build.patch); the app that ships keeps sharing off.
   two-phones:
     runs-on: macos-26
-    timeout-minutes: 120   # one walk takes about 40; room for the walk to be made again on a slow Mac
+    timeout-minutes: 150   # building and one walk take about an hour; room for two more walks on a slow Mac
     env:
       EXPO_NO_TELEMETRY: '1'
       CI: '1'
@@ -110,24 +110,11 @@ jobs:
           codesign --force --sign - --timestamp=none "$dir/Frameworks/FBControlCore.framework" "$dir/Frameworks/FBSimulatorControl.framework" "$dir/axe"
           echo "$dir" >> "$GITHUB_PATH"
           "$dir/axe" --version | grep -F "$v"
-      - name: Boot two iPhone Simulators
-        id: sims
-        run: |
-          udids=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | test("iOS")) | .value[] | select(.name | test("^iPhone [0-9]+( Pro)?$")) | .udid] | .[-2:][]')
-          a=$(echo "$udids" | sed -n 1p); b=$(echo "$udids" | sed -n 2p)
-          [ -n "$a" ] && [ -n "$b" ] || { echo "NAMED STOP [TWO_PHONES_NO_SIMULATORS] two iPhone Simulators are needed"; exit 2; }
-          for udid in "$a" "$b"; do
-            xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
-            xcrun simctl spawn "$udid" defaults write -g AppleLanguages -array en; xcrun simctl spawn "$udid" defaults write -g AppleLocale en_US
-          done
-          echo "a=$a" >> "$GITHUB_OUTPUT"; echo "b=$b" >> "$GITHUB_OUTPUT"
+      # run.sh makes the two Simulators itself and hands them to the walk only once they answer (phones.ts).
       - name: Two phones, one plan
-        env:
-          UDID_A: ${{ steps.sims.outputs.a }}
-          UDID_B: ${{ steps.sims.outputs.b }}
         run: |
           set +e
-          bash scripts/two-phones/run.sh "$UDID_A" "$UDID_B" "$PWD/build/Build/Products/Release-iphonesimulator/DreamWedding.app" "$PWD/two-phones-out" 2>&1 | tee two-phones.log
+          bash scripts/two-phones/run.sh "$PWD/build/Build/Products/Release-iphonesimulator/DreamWedding.app" "$PWD/two-phones-out" 2>&1 | tee two-phones.log
           code=${PIPESTATUS[0]}
           if [ "$BREAK" = true ]; then
             if [ "$code" = 1 ] && grep -q '^TWO PHONES FAIL: LOST:' two-phones.log; then echo "The broken merge was caught."; exit 0; fi
