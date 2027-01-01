@@ -28,6 +28,20 @@ describe('the web names the app Dream Wedding Builder', () => {
     expect(html).toContain('TEST-CODE');
   });
 
+  // What a buyer keeps or forwards. The PDFs are built by hand with reportlab, so CI reads their generators.
+  it('the shared day-of page and the PDF generators no longer sign with the site name', () => {
+    const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
+    const view = read('app/day-of-handoff/view/page.tsx');
+    expect(view).toContain('The couple wrote this with Dream Wedding;');
+    expect(view).not.toContain('Wedding Planner Free');
+    for (const kit of ['closeout', 'contract', 'handoff']) {
+      const source = read(`scripts/products/build_${kit}_pack.py`);
+      expect(source, kit).toContain('c.setAuthor("Dream Wedding Builder")');
+      expect(source, kit).toContain('· Dream Wedding Builder ·');
+      expect(source, kit).not.toContain('Wedding Planner Free');
+    }
+  });
+
   it('the home page names the three kits and links to each', () => {
     const line = renderToStaticMarkup(<Home />).split('data-testid="home-kits"')[1]?.split('</div>')[0] ?? '';
     for (const [route, name] of [['courthouse-wedding-kit', 'Courthouse Wedding Kit'], ['maid-of-honor-kit', 'Maid of Honor Kit'], ['closeout-kit', 'Wedding Closeout Kit']]) {

@@ -28,7 +28,7 @@ RULE = Color(0.78, 0.78, 0.82)
 SOFT = Color(0.42, 0.43, 0.5)
 RED = Color(176 / 255, 42 / 255, 55 / 255)
 TOTAL = 12
-FOOTER = "Vendor Contract Red-Flag Pack · Wedding Planner Free · A checklist of questions, not legal advice"
+FOOTER = "Vendor Contract Red-Flag Pack · Dream Wedding Builder · A checklist of questions, not legal advice"
 
 
 def fits(c, text, font, size, width):
@@ -139,7 +139,7 @@ def vendor_page(c, n, title, intro, ask, flags, notes_label="Notes and the vendo
 def build(path):
     c = canvas.Canvas(str(path), pagesize=letter, invariant=1)  # same bytes on every build
     c.setTitle("The Vendor Contract Red-Flag Pack")
-    c.setAuthor("Wedding Planner Free")
+    c.setAuthor("Dream Wedding Builder")
 
     # 1 Cover
     c.setFillColor(MID)

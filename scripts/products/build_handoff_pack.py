@@ -51,7 +51,7 @@ def header(c, n, kicker, title, intro=None):
         y -= 6
     c.setFont("Helvetica", 8)
     c.setFillColor(SOFT)
-    c.drawString(M, 30, "Day-of Handoff and Cue Pack · Wedding Planner Free · weddingplannerfree.com")
+    c.drawString(M, 30, "Day-of Handoff and Cue Pack · Dream Wedding Builder · weddingplannerfree.com")
     c.drawRightString(W - M, 30, f"Page {n} of {TOTAL}")
     c.setFillColor(MID)
     return y
@@ -121,7 +121,7 @@ def checks(c, y, items, x=M, size=10, gap=19):
 def build(path, app=False):
     c = canvas.Canvas(str(path), pagesize=letter, invariant=1)  # same bytes on every build
     c.setTitle("The Day-of Handoff and Cue Pack")
-    c.setAuthor("Wedding Planner Free")
+    c.setAuthor("Dream Wedding Builder")
 
     # 1 Cover
     c.setFillColor(MID)

@@ -28,7 +28,7 @@ RULE = Color(0.78, 0.78, 0.82)
 SOFT = Color(0.42, 0.43, 0.5)
 RED = Color(176 / 255, 42 / 255, 55 / 255)
 TOTAL = 10
-FOOTER = "Wedding Closeout Kit · Wedding Planner Free · A checklist, not legal or tax advice"
+FOOTER = "Wedding Closeout Kit · Dream Wedding Builder · A checklist, not legal or tax advice"
 
 
 def fits(c, text, font, size, width):
@@ -132,7 +132,7 @@ def lines_to_bottom(c, y, gap=22):
 def build(path):
     c = canvas.Canvas(str(path), pagesize=letter, invariant=1)  # same bytes on every build
     c.setTitle("The Wedding Closeout Kit")
-    c.setAuthor("Wedding Planner Free")
+    c.setAuthor("Dream Wedding Builder")
 
     # 1 Cover
     c.setFillColor(MID)
