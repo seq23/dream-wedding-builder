@@ -9,7 +9,7 @@
     { "n": 3, "screen": "payments", "bg": "coral", "head": "Every payment.\nEvery due date.", "label": "paid" },
     { "n": 4, "screen": "traditions", "bg": "ivory", "head": "Your traditions,\nat the right time.", "label": "paid" },
     { "n": 5, "screen": "week", "bg": "blue", "head": "Wedding week: who\nto call, and when.", "label": "paid" },
-    { "n": 6, "screen": "kits", "layout": "kits", "bg": "ivory", "head": "Seating, budget, run\nsheet. Ready to print.", "label": "kitsLabel" },
+    { "n": 6, "screen": "kits", "layout": "kits", "cut": 640, "bg": "ivory", "head": "Seating, budget, run\nsheet. Ready to print.", "label": "kitsLabel" },
     { "n": 7, "screen": "love", "bg": "coral", "head": "Not sure yet? Start\nwith what you love." },
     { "n": 8, "screen": "keep", "bg": "ivory", "head": "Keep what you love.\nIt joins your plan." },
     { "n": 9, "screen": "date-plan", "layout": "date", "bg": "blue", "head": "Date moved? So does\nyour whole plan." },
@@ -21,5 +21,5 @@
     { "file": "DWB-TIMELINE-001", "page": 3 }
   ],
   "play": [1, 2, 3, 4, 5, 6, 7, 10],
-  "banner": { "screen": "described", "head": "See your whole\nwedding.\nThen plan it.", "name": "Planner & Kits" }
+  "banner": { "screen": "described", "head": "See your whole\nwedding.\nThen plan it.", "name": "Planner & Builder Kits" }
 }
