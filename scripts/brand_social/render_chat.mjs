@@ -320,7 +320,7 @@ body,#stage{width:1080px;height:1920px;overflow:hidden;position:relative;font-fa
 .sig{display:flex;align-items:flex-end;gap:5px}.sig i{width:9px;background:#fff;border-radius:2px}
 .sig i:nth-child(1){height:12px}.sig i:nth-child(2){height:18px}.sig i:nth-child(3){height:25px}.sig i:nth-child(4){height:32px}
 .sig em{width:62px;height:30px;background:#fff;border-radius:8px;margin-left:16px}
-.label{position:absolute;left:60px;top:222px;z-index:9;display:flex;align-items:baseline;white-space:nowrap;transform-origin:left top;line-height:1;padding:6px 30px 8px;border-radius:30px;background:#FAF7F2;color:#1B1F3B;border:3px solid #2747D9}
+.label{position:absolute;left:60px;top:224px;z-index:9;display:flex;align-items:baseline;white-space:nowrap;transform-origin:left top;line-height:1;padding:6px 30px 8px;border-radius:30px;background:#FAF7F2;color:#1B1F3B;border:3px solid #2747D9}
 .label b{font:700 102px/1 Sans;color:#2747D9;-webkit-text-stroke:2px #2747D9}
 .label span{font:600 50px/1 Sans}
 .label.small{padding:8px 20px 10px;border-radius:22px}
