@@ -1,106 +1,230 @@
-// THE STORE SCREENS 6-10 (App Store) and 6-8 (Google Play), from the app's web preview of main
-// (https://dream-wedding-app-preview.pages.dev, the same React Native screens as the store build). Screens 1-5 of both
-// sets are the 27 Nov 2026 ones (../../store/app-store/README.md) and are not retaken here.
-// App Store screens: 392 x 720 CSS at 3x = 1176 x 2160, the screen area of the store frame (compose.mjs).
-// Google Play screens: 360 x 640 CSS at 3x = 1080 x 1920, used as they are, like phone-1..5.png.
-// The preview's own "sample"/"switched off" notes are hidden (a store build never shows them), and on paid screens the
-// offer button too, as for shot 5: the shot shows what a couple with the Full plan sees. Example vendors, dates and
-// contacts are typed into the preview's own storage: role names only, no invented couple, no real business.
-//
-// NO PRICE IN SHOTS 8, 9 AND 10 (24 Dec 2026, Apple guideline 2.3.7). Nothing is edited out of a picture:
-// - 8 and 9 come from a web build WITHOUT the preview flag (`npx expo export --platform web`, served with every path
-//   falling back to index.html). No store answers there, so the app itself prints "paid once" with no figure.
-// - 10 comes from the preview on a 360-wide screen (a common Android width, where the tab names still fit), at a scale that makes the
-//   same 1176 x 2160, and where the price on the offer card sits below the fold.
-// A shot marked noPrice is refused (PRICE_IN_VIEW) when any amount is on screen.
-//   node scripts/store-shots/capture.mjs <out dir> <release web url> [preview url]
-import { chromium } from 'playwright';
+// THE STORE SCREENS, taken from the app itself: a web export of this commit (the same React Native
+// screens as the store build, without the preview flag, so no store answers and no price is drawn).
+// One story in every picture: a backyard garden supper in Nashville, 80 guests, 16 October 2027.
+// Vendors and contacts are role names only: no invented couple, no real business.
+// The owner's screens are seeded with the real paid content, fetched by fetch-content.mjs into a
+// folder outside this public repo.
+//   DW_STORE_CAPTURE=1 npx expo export --platform web --output-dir <dist>
+//   node scripts/store-shots/capture.mjs <dist> <content dir> <screens out dir>
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { TRADITION_IDS } from './fetch-content.mjs';
+import { EXAMPLE_PAYMENTS } from './examples.mjs';
 
-const out = process.argv[2], RELEASE = process.argv[3], U = process.argv[4] || 'https://dream-wedding-app-preview.pages.dev';
-if (!out || !RELEASE) { console.error('usage: capture.mjs <out dir> <release web url> [preview url]'); process.exit(2); }
+const [dist, content, out] = process.argv.slice(2);
+if (!dist || !content || !out) { console.error('usage: capture.mjs <web export> <content dir> <out dir>'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
-const got = [], missed = [];
-const b = await chromium.launch({ channel: 'chrome' });
 
-const SEED = () => {
-  localStorage.setItem('dw.wedding-date.v1', '2027-06-12');
-  const own = [
-    { id: 'own:1', payee: 'Venue', detail: 'Final balance', cents: 800000, date: '2027-06-05', method: 'Bank transfer', ownDate: true },
-    { id: 'own:2', payee: 'Caterer', detail: 'Final headcount and balance', cents: 350000, date: '2027-06-07', method: 'Bank transfer', ownDate: true },
-    { id: 'own:3', payee: 'Florist', detail: 'Balance', cents: 90000, date: '2027-06-09', method: 'Card', ownDate: true },
-    { id: 'own:4', payee: 'Band', detail: 'Balance, cash on the day', cents: 120000, date: '2027-06-12', method: 'Cash', ownDate: true },
-  ];
-  localStorage.setItem('dw.payments.preview.v1', JSON.stringify({ own, edits: {} }));
-  localStorage.setItem('dw.week.preview.v1', JSON.stringify({ who: {}, contacts: [
-    { id: 'c1', name: 'Venue coordinator', phone: '(555) 010-2231', arrival: '2:00 pm', caller: 'Maid of honor' },
-    { id: 'c2', name: 'Photographer', phone: '(555) 010-4410', arrival: '3:30 pm', caller: 'Best man' },
-    { id: 'c3', name: 'Band leader', phone: '(555) 010-7782', arrival: '5:00 pm', caller: 'Venue coordinator' },
-  ] }));
+// 320 CSS wide and shown large, so the words are readable at thumbnail size. The phone frame in
+// compose.mjs draws the status bar above these 660 points.
+const VIEW = { width: 320, height: 660 }, SCALE = 3.25;
+const TODAY = '2027-01-04';
+const NOW = new Date(`${TODAY}T23:00:00-06:00`);
+const WEDDING = '2027-10-16';
+
+const read = name => JSON.parse(fs.readFileSync(path.join(content, name), 'utf8'));
+const archive = (id, name) => {
+  const bytes = fs.readFileSync(path.join(content, name));
+  return { id, byteLength: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
 };
-/** Hides the preview's own notes, and on a paid screen the offer button, the way shot 5 was made. */
-const HIDE = (paid) => {
-  const notes = [/^Sample of a paid screen/, /^Sample: this preview/, /^This is a preview of the app/, /^Preview only:/, /^Your browser opens printing/];
-  if (paid) notes.push(/^See the full plan ›$/);
-  const all = [...document.querySelectorAll('body *')];
-  for (const re of notes) {
-    const hits = all.filter((el) => re.test((el.innerText || '').trim())).filter((el) => ![...el.querySelectorAll('*')].some((c) => re.test((c.innerText || '').trim())));
-    for (const el of hits) (el.closest('[role=link],[role=button],a') || el).style.display = 'none';
-  }
-};
-async function capture(set, w, h, base = U, scale = 3) {
-  if (!set.length) return;
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale });
-  const p = await ctx.newPage();
-  await p.goto(base + '/feel', { waitUntil: 'networkidle' }); await p.evaluate(SEED);
-  for (const s of set) {
-    try {
-      await p.goto(base + s.route, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
-      if (s.then) await s.then(p);
-      await p.evaluate(HIDE, !!s.paid); await p.waitForTimeout(400);
-      const left = await p.evaluate(() => [/^Sample of a paid screen/, /buying is switched off/, /^Preview only/].filter((re) => [...document.querySelectorAll('body *')].some((e) => e.offsetParent && !e.children.length && re.test((e.innerText || '').trim()))).map(String));
-      if (left.length) throw Error(`PREVIEW_NOTE_SHOWS ${left.join(' ')}`);
-      if (s.noPrice) {
-        const seen = await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => !e.children.length && /[$€£]\s?\d/.test(e.textContent || ''))
-          .filter((e) => { const r = e.getBoundingClientRect(); return e.offsetParent && r.top < innerHeight && r.bottom > 0; }).map((e) => e.textContent.trim().slice(0, 60)));
-        if (seen.length) throw Error(`PRICE_IN_VIEW ${seen.join(' | ')}`);
-        if (!(await p.locator('body').innerText()).includes(s.noPrice)) throw Error(`WRONG_SCREEN no "${s.noPrice}"`);
-      }
-      await p.screenshot({ path: `${out}/${s.name}.png` });
-      fs.writeFileSync(`${out}/${s.name}.txt`, await p.locator('body').innerText());
-      got.push(s.name); console.log('SHOT', s.name);
-    } catch (e) { missed.push(s.name); console.log('MISSED', s.name, e.message.split('\n')[0].slice(0, 200)); }
-  }
-  await ctx.close();
+const WEEK = { who: {}, contacts: [
+  { id: 'c1', name: 'Venue manager', phone: '(615) 555-0142', arrival: '2:00 pm', caller: 'Maid of honor' },
+  { id: 'c2', name: 'Caterer lead', phone: '(615) 555-0178', arrival: '3:30 pm', caller: 'Best man' },
+] };
+// She is on schedule: every task that was due before today is ticked, so no picture shows anything overdue.
+function onSchedule() {
+  const daysLeft = (Date.parse(WEDDING) - Date.parse(TODAY)) / 86400000;
+  const due = read('full-plan.json').tasks.filter(t => t.daysBefore > daysLeft);
+  return { done: Object.fromEntries(due.map(t => [`${t.window}::${t.text}`, `${TODAY}T18:00:00.000Z`])), custom: [], identityVersion: 1 };
 }
-const SCREENS = [
-  // The preview's one made-up week task sits on top; the sheet from "Who to call" down is the couple's own.
-  { name: 'wedding-week', route: '/plan/wedding-week', paid: true, then: (p) => p.evaluate(() => {
-    const el = [...document.querySelectorAll('body *')].find((e) => !e.children.length && (e.innerText || '').trim() === 'Who to call');
-    el.scrollIntoView({ block: 'start' }); for (const s of document.querySelectorAll('*')) if (s.scrollTop > 0) s.scrollTop -= 14;
-  }) },
-  // The web preview draws the date as a browser date box; the iOS app draws the chosen date as a blue button
-  // (src/WeddingDatePicker.tsx, plainDate: "Sat, Jun 12, 2027"). Show the iOS control, in the app's own button type.
-  { name: 'date-moves', route: '/welcome', then: (p) => p.evaluate(() => {
-    const input = document.querySelector('input[type=date]');
-    const ref = [...document.querySelectorAll('body *')].find((e) => !e.children.length && /^I don’t have a date yet/.test((e.innerText || '').trim()));
-    const cs = getComputedStyle(ref), d = document.createElement('div');
-    d.textContent = 'Sat, Jun 12, 2027';
-    Object.assign(d.style, { minHeight: '48px', display: 'flex', alignItems: 'center', fontFamily: cs.fontFamily, fontWeight: cs.fontWeight, fontSize: '16px', lineHeight: '20px', color: 'rgb(39, 71, 217)' });
-    input.replaceWith(d);
-  }) },
-  { name: 'traditions', route: '/traditions', release: true, noPrice: 'Muslim nikah' },
-  { name: 'print-copy', route: '/more/packet', release: true, noPrice: 'Print or send' },
-  { name: 'full-plan', route: '/more/full-plan', small: true, noPrice: 'The planner’s whole system, without the planner’s fee' },
-];
-// ONLY=traditions,print-copy retakes just those.
-const only = (process.env.ONLY || '').split(',').filter(Boolean);
-const want = SCREENS.filter((s) => !only.length || only.includes(s.name));
-await capture(want.filter((s) => !s.release && !s.small), 392, 720);
-await capture(want.filter((s) => s.release), 392, 720, RELEASE);
-// 360 x 661 at 3.268 is exactly 1176 x 2160, the size compose.mjs asks for.
-await capture(want.filter((s) => s.small), 360, 661, U, 3.268);
-await capture(want.filter((s) => ['wedding-week', 'date-moves', 'full-plan'].includes(s.name)).map((s) => ({ ...s, name: `play-${s.name}` })), 360, 640);
-await b.close();
-console.log(`captured ${got.length}${missed.length ? `; MISSED: ${missed.join(', ')}` : ''}`);
-process.exit(got.length && !missed.length ? 0 : 1);
+function ownerStorage() {
+  const json = JSON.stringify;
+  return {
+    'dw-plan-progress': json(onSchedule()),
+    'dw.wedding-date.v1': WEDDING,
+    // She has already answered the reminder offer, so the plan opens on the plan.
+    'dw.reminders.choice.v1': 'off',
+    'dw.billing.events.v1': json({ firstEventId: 'e1', events: [{ id: 'e1', name: 'Our wedding', date: WEDDING, dateChanges: 0, fullPlan: true }], extras: ['printables', 'day_of_kit'] }),
+    'dw.billing.active-event.v1': 'e1',
+    'dw.billing.downloads.v1': json({ version: 1, userId: `$RCAnonymousID:${'0123456789abcdef'.repeat(2)}`, list: read('full-plan.json'), packs: TRADITION_IDS.map(id => read(`pack-${id}.json`)),
+      archives: { printables: archive('printables', 'printables.zip'), 'day-of-kit': archive('day-of-kit', 'day-of-kit.zip') }, purchasedExtras: ['printables', 'day_of_kit'] }),
+    'dw.payments.v1': json({ own: EXAMPLE_PAYMENTS, edits: {} }),
+    'dw.sharing.payments.v1': json({ e1: { own: EXAMPLE_PAYMENTS, edits: {} } }),
+    'dw.week.v1': json(WEEK),
+    'dw.sharing.week.v1': json({ e1: WEEK }),
+  };
+}
+
+// What a bride who has bought nothing sees: the checklist, the date and the reminder question answered.
+const freeStorage = () => ({ 'dw.wedding-date.v1': WEDDING, 'dw.reminders.choice.v1': 'off', 'dw-plan-progress': JSON.stringify(onSchedule()) });
+/** Opens the months she is in now, so no date above today's is on the screen. */
+async function thisWindow(page) {
+  await page.getByText(/Do these next/).first().waitFor({ timeout: 20000 });
+  await page.getByRole('tab', { name: /^9 (to 6 )?months before/ }).filter({ visible: true }).first().click();
+  await page.waitForTimeout(500);
+}
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const root = path.resolve(dist);
+const server = http.createServer((req, res) => {
+  const asked = path.join(root, path.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)));
+  const file = asked.startsWith(root) && fs.existsSync(asked) && fs.statSync(asked).isFile() ? asked : path.join(root, 'index.html');
+  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise(done => server.listen(0, '127.0.0.1', done));
+const base = `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch(process.env.DW_BROWSER_CHANNEL ? { channel: process.env.DW_BROWSER_CHANNEL } : {});
+
+async function open(route, storage = {}) {
+  const context = await browser.newContext({ viewport: VIEW, deviceScaleFactor: SCALE, colorScheme: 'light', locale: 'en-US', timezoneId: 'America/Chicago', isMobile: true, hasTouch: true });
+  await context.clock.setFixedTime(NOW);
+  await context.addInitScript(values => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
+  }, storage);
+  // Nothing leaves this machine: no server answers a capture.
+  await context.route(url => url.origin !== base, r => r.abort());
+  const page = await context.newPage();
+  await page.goto(base + route, { waitUntil: 'networkidle' });
+  return page;
+}
+const settle = async page => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(900); };
+const button = (page, name) => page.getByRole('button', { name, exact: typeof name === 'string' }).first();
+/** Puts the element's top near the top of the screen, inside whatever scrolls. */
+const toTop = (locator, gap = 14) => locator.evaluate((el, by) => {
+  el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  for (let box = el.parentElement; box; box = box.parentElement) if (box.scrollHeight > box.clientHeight + 1 && box.scrollTop > 0) { box.scrollTop -= by; break; }
+}, gap);
+/** Saves the screen only if the words that make the picture's point are on it. */
+async function shot(page, id, expected) {
+  await settle(page);
+  for (const words of expected) {
+    const found = page.getByText(words, { exact: false }).filter({ visible: true }).first();
+    await found.waitFor({ timeout: 15000 });
+    const box = await found.boundingBox();
+    if (!box || box.y < 0 || box.y + box.height > page.viewportSize().height) throw Error(`"${words}" is not on the screen`);
+  }
+  await page.screenshot({ path: path.join(out, `${id}.png`) });
+  fs.writeFileSync(path.join(out, `${id}.txt`), await page.evaluate(() => document.body.innerText));
+  console.log(`captured ${id}`);
+}
+async function idea(page) {
+  await page.getByRole('radio', { name: 'I have an idea' }).click();
+  await page.getByLabel('Your wedding in your own words').fill('A backyard garden supper: string lights, long tables, food from people we love');
+  await page.getByLabel('Wedding date').fill(WEDDING);
+  await button(page, /If you already know some things/).click();
+  await page.getByLabel('Town or city').fill('Nashville');
+  await page.getByLabel('About how many guests').fill('80');
+  await button(page, 'Continue · step 1 of 4 ›').click();
+  await button(page, 'Continue · step 2 of 4 ›').waitFor();
+}
+
+const SHOTS = {
+  async described() {
+    const page = await open('/feel');
+    await idea(page);
+    await shot(page, 'described', []);
+  },
+  async keep() {
+    const page = await open('/feel');
+    await idea(page);
+    await button(page, 'Continue · step 2 of 4 ›').click();
+    await button(page, 'Continue · step 3 of 4 ›').waitFor();
+    await page.getByRole('radio').first().click();
+    await shot(page, 'keep', []);
+  },
+  async love() {
+    const page = await open('/feel');
+    await page.getByRole('radio', { name: 'I don’t know yet' }).click();
+    for (const name of ['Relaxed', 'Garden']) {
+      const chip = page.getByRole('checkbox', { name }).or(page.getByRole('radio', { name })).first();
+      if (await chip.count()) await chip.click();
+    }
+    await toTop(page.getByRole('radiogroup').first());
+    await shot(page, 'love', ['I don’t know yet']);
+  },
+  async plan() {
+    const page = await open('/plan', freeStorage());
+    await thisWindow(page);
+    await page.getByText('Book the photographer and the caterer').filter({ visible: true }).last().click();
+    await page.getByText(/✓ Book the photographer/).first().waitFor();
+    await toTop(page.getByText(/Do these next/).first());
+    await shot(page, 'plan', ['Do these next', '✓ Book the photographer']);
+  },
+  async payments() {
+    const page = await open('/payments', ownerStorage());
+    await page.getByText('Caterer').first().waitFor({ timeout: 20000 });
+    await shot(page, 'payments', ['Caterer']);
+  },
+  async traditions() {
+    const page = await open('/traditions', ownerStorage());
+    await button(page, /^Hindu/).click();
+    await page.getByText('Tasks in this pack').waitFor();
+    await shot(page, 'traditions', ['Tasks in this pack']);
+  },
+  async week() {
+    const page = await open('/plan/wedding-week', ownerStorage());
+    await page.getByText(/Venue manager/).first().waitFor({ timeout: 20000 });
+    await toTop(page.getByText('Who to call', { exact: true }).first(), 14);
+    await shot(page, 'week', ['Venue manager', 'Caterer lead']);
+  },
+  async kits() {
+    const page = await open('/more', ownerStorage());
+    const row = button(page, 'Open my printables ›');
+    await row.waitFor({ timeout: 20000 });
+    await toTop(row, 12);
+    await shot(page, 'kits', ['Open my printables']);
+  },
+  // Two real screens for "Date moved? So does your whole plan": the date she changes, then her
+  // re-dated plan. The date screen is cut to its date box and save button.
+  async date() {
+    const page = await open('/welcome', freeStorage());
+    const field = page.getByLabel('Wedding date');
+    await field.waitFor({ timeout: 20000 });
+    await field.fill('2027-11-13');
+    await settle(page);
+    const save = button(page, 'Save this date ›');
+    const a = await field.boundingBox(), b = await save.boundingBox();
+    await page.screenshot({ path: path.join(out, 'date-field.png'), clip: { x: 0, y: a.y - 14, width: VIEW.width, height: b.y + b.height - a.y + 28 } });
+    await save.click();
+    await thisWindow(page);
+    await toTop(page.getByText(/Do these next/).first());
+    await shot(page, 'date-plan', ['Do these next']);
+  },
+  // The finished hand-over copy, as the app prints it.
+  async packet() {
+    const page = await open('/more/packet', ownerStorage());
+    const send = button(page, /^Print or send/);
+    await send.waitFor({ timeout: 20000 });
+    const [sheet] = await Promise.all([page.context().waitForEvent('page'), send.click()]);
+    await sheet.setViewportSize(VIEW);
+    await sheet.waitForLoadState('domcontentloaded');
+    await toTop(sheet.getByText('9 to 6 months before').first(), 10);
+    await sheet.evaluate(() => { const h = [...document.querySelectorAll('h1,h2,h3')].find(el => el.textContent.includes('9 to 6 months before')); h?.scrollIntoView({ block: 'start' }); });
+    await shot(sheet, 'packet', ['9 to 6 months before']);
+  },
+};
+
+const only = process.env.DW_SHOTS?.split(',');
+const failed = [];
+for (const [id, run] of Object.entries(SHOTS)) {
+  if (only && !only.includes(id)) continue;
+  try { await run(); } catch (error) {
+    failed.push(id);
+    console.error(`SHOT_FAILED ${id}: ${String(error.message ?? error).split('\n')[0]}`);
+    const last = browser.contexts().at(-1)?.pages().at(-1);
+    if (last) {
+      await last.screenshot({ path: path.join(out, `failed-${id}.png`) }).catch(() => {});
+      console.error((await last.evaluate(() => document.body.innerText).catch(() => '')).replace(/\n+/g, ' | ').slice(0, 400));
+    }
+  }
+  for (const context of browser.contexts()) await context.close();
+}
+await browser.close();
+server.close();
+if (failed.length) { console.error(`CAPTURE_INCOMPLETE: ${failed.join(', ')}`); process.exit(1); }
