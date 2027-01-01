@@ -1,0 +1,143 @@
+{
+  "id": "83",
+  "title": "Who is the officiant",
+  "slug": "83-who-is-the-officiant",
+  "seconds": 23.1,
+  "seed": 83,
+  "clock": "10:03",
+  "hook": "We have no officiant.",
+  "hookUntil": 8.4,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    {
+      "at": 0,
+      "screen": "chat",
+      "who": "Him"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Him",
+      "photo": "ring-cc0.jpg"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Him",
+      "text": "who's our officiant?"
+    },
+    {
+      "at": 0.9,
+      "typing": "Him",
+      "until": 1.4
+    },
+    {
+      "at": 1.4,
+      "say": "them",
+      "thread": "Him",
+      "text": "the what."
+    },
+    {
+      "at": 2.3,
+      "say": "me",
+      "thread": "Him",
+      "text": "the person who marries us."
+    },
+    {
+      "at": 3.7,
+      "say": "them",
+      "thread": "Him",
+      "text": "I thought that was you."
+    },
+    {
+      "at": 5.2,
+      "banner": "Dre",
+      "text": "I can do it. I already wrote a rap.",
+      "for": 3.1
+    },
+    {
+      "at": 8.4,
+      "screen": "app",
+      "head": [
+        "It is on",
+        "the list."
+      ]
+    },
+    {
+      "at": 12.7,
+      "screen": "chat",
+      "who": "Dre"
+    },
+    {
+      "at": 12.7,
+      "say": "me",
+      "thread": "Dre",
+      "shot": "o1"
+    },
+    {
+      "at": 13.4,
+      "say": "me",
+      "thread": "Dre",
+      "text": "We found someone."
+    },
+    {
+      "at": 14.5,
+      "typing": "Dre",
+      "until": 15.1
+    },
+    {
+      "at": 15.1,
+      "say": "them",
+      "thread": "Dre",
+      "text": "does she rap?"
+    },
+    {
+      "at": 16.1,
+      "say": "me",
+      "thread": "Dre",
+      "text": "she's seventy."
+    },
+    {
+      "at": 17.1,
+      "say": "them",
+      "thread": "Dre",
+      "text": "so yes?"
+    },
+    {
+      "at": 18.3,
+      "say": "me",
+      "thread": "Dre",
+      "text": "you're doing the parking. In verse."
+    },
+    {
+      "at": 20.8,
+      "screen": "end"
+    }
+  ],
+  "app": [
+    {
+      "at": 8.4,
+      "do": "section",
+      "window": "6-months",
+      "shot": "o0"
+    },
+    {
+      "at": 10.4,
+      "do": "section",
+      "window": "6-months",
+      "shot": "o1",
+      "tick": [
+        3
+      ]
+    }
+  ],
+  "post": {
+    "caption": "Someone has to do the talking. Free planner at weddingplannerfree.com. #officiant #weddinghumor",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "Who is marrying you?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

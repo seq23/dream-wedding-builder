@@ -1,0 +1,113 @@
+{
+  "id": "80",
+  "title": "Mom invited my ex",
+  "slug": "80-mom-invited-my-ex",
+  "seconds": 19.1,
+  "seed": 80,
+  "clock": "5:37",
+  "hook": "Mom invited my ex.",
+  "hookUntil": 5.6,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    {
+      "at": 0,
+      "screen": "chat",
+      "who": "Mom"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Mom",
+      "photo": "ring-cc0.jpg"
+    },
+    {
+      "at": 0,
+      "say": "them",
+      "thread": "Mom",
+      "text": "Rick is coming! With a guest."
+    },
+    {
+      "at": 1.7,
+      "typing": "Mom",
+      "until": 2.2
+    },
+    {
+      "at": 2.2,
+      "say": "me",
+      "thread": "Mom",
+      "text": "my EX Rick??"
+    },
+    {
+      "at": 3.2,
+      "say": "them",
+      "thread": "Mom",
+      "text": "He is still family to me."
+    },
+    {
+      "at": 5.6,
+      "screen": "app",
+      "head": [
+        "The guest",
+        "list."
+      ]
+    },
+    {
+      "at": 9.7,
+      "screen": "chat",
+      "who": "Mom"
+    },
+    {
+      "at": 9.7,
+      "say": "me",
+      "thread": "Mom",
+      "shot": "g1"
+    },
+    {
+      "at": 10.4,
+      "say": "me",
+      "thread": "Mom",
+      "text": "We're at eighty. To add him, hand me yours."
+    },
+    {
+      "at": 13.3,
+      "typing": "Mom",
+      "until": 14.4
+    },
+    {
+      "at": 14.4,
+      "say": "them",
+      "thread": "Mom",
+      "text": "...he can have chicken at home."
+    },
+    {
+      "at": 16.8,
+      "screen": "end"
+    }
+  ],
+  "app": [
+    {
+      "at": 5.6,
+      "do": "section",
+      "window": "12-plus",
+      "shot": "g0"
+    },
+    {
+      "at": 7.3,
+      "do": "section",
+      "window": "12-plus",
+      "shot": "g1",
+      "tick": [
+        1
+      ]
+    }
+  ],
+  "post": {
+    "caption": "The list has a limit. So does she. Free planner at weddingplannerfree.com. #weddingdrama #guestlist",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "Who did your mom try to add?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

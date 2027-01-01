@@ -1,0 +1,137 @@
+{
+  "id": "57",
+  "title": "Ninety days is plenty",
+  "slug": "57-ninety-days",
+  "seconds": 19.6,
+  "seed": 57,
+  "clock": "6:15",
+  "hook": "\"Ninety days is plenty.\"",
+  "hookUntil": 4.9,
+  "weddingDate": "2027-04-03",
+  "beats": [
+    {
+      "at": 0,
+      "screen": "chat",
+      "who": "Him"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Him",
+      "photo": "ring-cc0.jpg"
+    },
+    {
+      "at": 0,
+      "say": "them",
+      "thread": "Him",
+      "text": "relax. ninety days is plenty."
+    },
+    {
+      "at": 1.6,
+      "typing": "Him",
+      "until": 2.2
+    },
+    {
+      "at": 2.2,
+      "say": "me",
+      "thread": "Him",
+      "text": "open the plan then."
+    },
+    {
+      "at": 3.3,
+      "say": "them",
+      "thread": "Him",
+      "text": "fine. opening it."
+    },
+    {
+      "at": 4.9,
+      "screen": "app",
+      "head": [
+        "One month",
+        "before."
+      ]
+    },
+    {
+      "at": 10.2,
+      "screen": "chat",
+      "who": "Him"
+    },
+    {
+      "at": 10.2,
+      "say": "them",
+      "thread": "Him",
+      "text": "we need a LICENSE?"
+    },
+    {
+      "at": 11.5,
+      "say": "me",
+      "thread": "Him",
+      "shot": "m3"
+    },
+    {
+      "at": 12.2,
+      "say": "me",
+      "thread": "Him",
+      "text": "three down before dinner. proud of you."
+    },
+    {
+      "at": 14.1,
+      "typing": "Him",
+      "until": 15.1
+    },
+    {
+      "at": 15.1,
+      "say": "them",
+      "thread": "Him",
+      "text": "babe. eighty-nine days is NOTHING."
+    },
+    {
+      "at": 17.3,
+      "screen": "end"
+    }
+  ],
+  "app": [
+    {
+      "at": 4.9,
+      "do": "section",
+      "window": "1-month",
+      "shot": "m0"
+    },
+    {
+      "at": 7.1,
+      "do": "section",
+      "window": "1-month",
+      "shot": "m1",
+      "tick": [
+        0
+      ]
+    },
+    {
+      "at": 7.9,
+      "do": "section",
+      "window": "1-month",
+      "shot": "m2",
+      "tick": [
+        1
+      ]
+    },
+    {
+      "at": 8.7,
+      "do": "section",
+      "window": "1-month",
+      "shot": "m3",
+      "tick": [
+        2
+      ]
+    }
+  ],
+  "post": {
+    "caption": "Show him the list. Watch him sit down. Free planner at weddingplannerfree.com. #groom #weddingplanning",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "What did your partner not know you needed?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

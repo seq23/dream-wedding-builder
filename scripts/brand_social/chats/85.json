@@ -1,0 +1,120 @@
+{
+  "id": "85",
+  "title": "Forty missed calls",
+  "slug": "85-forty-missed-calls",
+  "seconds": 22.4,
+  "seed": 85,
+  "clock": "6:04",
+  "hook": "40 missed calls by 6 a.m.",
+  "hookUntil": 5.8,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    {
+      "at": 0,
+      "screen": "chat",
+      "who": "Ava"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Ava",
+      "photo": "ring-cc0.jpg"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Ava",
+      "text": "I'm getting married in 8 hours. 40 missed calls."
+    },
+    {
+      "at": 2.2,
+      "banner": "Dad",
+      "text": "where do I park?",
+      "for": 1.9
+    },
+    {
+      "at": 3.6,
+      "banner": "Uncle Ray",
+      "text": "I can't find my pants.",
+      "for": 2.2
+    },
+    {
+      "at": 5.8,
+      "screen": "app",
+      "head": [
+        "Hand over",
+        "the day."
+      ]
+    },
+    {
+      "at": 10.3,
+      "screen": "chat",
+      "who": "Ava"
+    },
+    {
+      "at": 10.3,
+      "say": "me",
+      "thread": "Ava",
+      "shot": "h1"
+    },
+    {
+      "at": 11,
+      "say": "me",
+      "thread": "Ava",
+      "text": "your job now. here is my phone."
+    },
+    {
+      "at": 12.9,
+      "typing": "Ava",
+      "until": 13.6
+    },
+    {
+      "at": 13.6,
+      "say": "them",
+      "thread": "Ava",
+      "text": "Wedding. Who's this?"
+    },
+    {
+      "at": 15,
+      "say": "them",
+      "thread": "Ava",
+      "text": "...then look under the bed, Uncle."
+    },
+    {
+      "at": 17.2,
+      "say": "them",
+      "thread": "Ava",
+      "text": "update: he was wearing them. the whole time."
+    },
+    {
+      "at": 20.1,
+      "screen": "end"
+    }
+  ],
+  "app": [
+    {
+      "at": 5.8,
+      "do": "section",
+      "window": "wedding-week",
+      "shot": "h0"
+    },
+    {
+      "at": 7.8,
+      "do": "section",
+      "window": "wedding-week",
+      "shot": "h1",
+      "tick": [
+        3
+      ]
+    }
+  ],
+  "post": {
+    "caption": "Give someone else your phone. Free planner at weddingplannerfree.com. #weddingday #bride",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "Who held your phone?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

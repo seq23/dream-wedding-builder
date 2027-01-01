@@ -1,0 +1,128 @@
+{
+  "id": "82",
+  "title": "His ex is our singer",
+  "slug": "82-his-ex-is-singing",
+  "seconds": 23.1,
+  "seed": 82,
+  "clock": "8:26",
+  "hook": "Our wedding singer: his ex.",
+  "hookUntil": 7.2,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    {
+      "at": 0,
+      "screen": "chat",
+      "who": "Him"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Him",
+      "photo": "ring-cc0.jpg"
+    },
+    {
+      "at": 0,
+      "say": "them",
+      "thread": "Him",
+      "text": "booked the singer. told you I'm on it."
+    },
+    {
+      "at": 1.9,
+      "typing": "Him",
+      "until": 2.5
+    },
+    {
+      "at": 2.5,
+      "say": "me",
+      "thread": "Him",
+      "text": "Track four is called 'Still Yours,' Marcus."
+    },
+    {
+      "at": 5,
+      "say": "them",
+      "thread": "Him",
+      "text": "she gave us a discount"
+    },
+    {
+      "at": 7.2,
+      "screen": "app",
+      "head": [
+        "Band or DJ:",
+        "unbooked."
+      ]
+    },
+    {
+      "at": 11.5,
+      "screen": "chat",
+      "who": "Him"
+    },
+    {
+      "at": 11.5,
+      "say": "me",
+      "thread": "Him",
+      "shot": "b1"
+    },
+    {
+      "at": 12.2,
+      "say": "me",
+      "thread": "Him",
+      "text": "unticked. call her. on speaker."
+    },
+    {
+      "at": 14,
+      "say": "them",
+      "thread": "Him",
+      "text": "calling. I am whispering it."
+    },
+    {
+      "at": 16.1,
+      "say": "me",
+      "thread": "Him",
+      "text": "Louder. She has a microphone."
+    },
+    {
+      "at": 17.8,
+      "typing": "Him",
+      "until": 18.6
+    },
+    {
+      "at": 18.6,
+      "say": "them",
+      "thread": "Him",
+      "text": "ok. NOW I'm on it."
+    },
+    {
+      "at": 20.8,
+      "screen": "end"
+    }
+  ],
+  "app": [
+    {
+      "at": 7.2,
+      "do": "section",
+      "window": "9-months",
+      "shot": "b0",
+      "tick": [
+        1
+      ]
+    },
+    {
+      "at": 9.1,
+      "do": "section",
+      "window": "9-months",
+      "shot": "b1",
+      "tick": [
+        1
+      ]
+    }
+  ],
+  "post": {
+    "caption": "He said he was on it. Free planner at weddingplannerfree.com. #weddingdrama #fiance",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "What did your partner book without asking?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

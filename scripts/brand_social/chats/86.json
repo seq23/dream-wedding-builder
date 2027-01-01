@@ -1,0 +1,143 @@
+{
+  "id": "86",
+  "title": "The grocery bag",
+  "slug": "86-grocery-bag",
+  "seconds": 22.2,
+  "seed": 86,
+  "clock": "9:48",
+  "hook": "He packed. That's the bag.",
+  "hookUntil": 9.3,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    {
+      "at": 0,
+      "screen": "chat",
+      "who": "Him"
+    },
+    {
+      "at": 0,
+      "say": "me",
+      "thread": "Him",
+      "photo": "ring-cc0.jpg"
+    },
+    {
+      "at": 0,
+      "say": "them",
+      "thread": "Him",
+      "text": "all packed. one grocery bag."
+    },
+    {
+      "at": 1.5,
+      "say": "me",
+      "thread": "Him",
+      "text": "for TWO WEEKS??"
+    },
+    {
+      "at": 2.5,
+      "typing": "Him",
+      "until": 3
+    },
+    {
+      "at": 3,
+      "say": "them",
+      "thread": "Him",
+      "text": "shorts. three chargers. a lemon."
+    },
+    {
+      "at": 4.6,
+      "say": "me",
+      "thread": "Him",
+      "text": "a LEMON?"
+    },
+    {
+      "at": 5.5,
+      "say": "them",
+      "thread": "Him",
+      "text": "for the fish."
+    },
+    {
+      "at": 6.5,
+      "say": "me",
+      "thread": "Him",
+      "text": "what fish?"
+    },
+    {
+      "at": 7.4,
+      "say": "them",
+      "thread": "Him",
+      "text": "the fish we'll have."
+    },
+    {
+      "at": 9.3,
+      "screen": "app",
+      "head": [
+        "Pack for",
+        "the trip."
+      ]
+    },
+    {
+      "at": 13.2,
+      "screen": "chat",
+      "who": "Him"
+    },
+    {
+      "at": 13.2,
+      "say": "me",
+      "thread": "Him",
+      "shot": "p1"
+    },
+    {
+      "at": 13.9,
+      "say": "me",
+      "thread": "Him",
+      "text": "I packed eleven pairs of shoes."
+    },
+    {
+      "at": 15.6,
+      "typing": "Him",
+      "until": 16.3
+    },
+    {
+      "at": 16.3,
+      "say": "them",
+      "thread": "Him",
+      "text": "toothbrush?"
+    },
+    {
+      "at": 17.7,
+      "say": "me",
+      "thread": "Him",
+      "text": "...we are taking the lemon."
+    },
+    {
+      "at": 19.9,
+      "screen": "end"
+    }
+  ],
+  "app": [
+    {
+      "at": 9.3,
+      "do": "section",
+      "window": "wedding-week",
+      "shot": "p0"
+    },
+    {
+      "at": 11.1,
+      "do": "section",
+      "window": "wedding-week",
+      "shot": "p1",
+      "tick": [
+        2
+      ]
+    }
+  ],
+  "post": {
+    "caption": "Two packers. One honeymoon. Free planner at weddingplannerfree.com. #honeymoon #weddinghumor",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "What did your partner pack?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}
