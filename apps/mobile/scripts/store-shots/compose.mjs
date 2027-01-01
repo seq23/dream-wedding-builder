@@ -81,7 +81,11 @@ async function draw(picture, size) {
     body += pages.map((src, i) => `<img class="card" src="${src}" style="left:${spot[i][0] * k}px;top:${spot[i][1] * size.h}px;width:${860 * k * (size.h < 2000 ? 0.82 : 1)}px;transform:rotate(${spot[i][2]}deg)">`).join('');
   }
   if (picture.layout === 'date') {
-    body += `<img class="card" src="${data(path.join(screens, 'date-field.png'))}" style="left:${(size.w - 1180 * k) / 2}px;bottom:${130 * k}px;width:${1180 * k}px">`;
+    // The phone ends behind the date card, so no half line of the screen shows under it.
+    const field = path.join(screens, 'date-field.png'), meta = await sharp(field).metadata();
+    const tall = meta.height * 1180 * k / meta.width, bottom = 160 * k;
+    body = `<div style="position:absolute;left:0;top:0;width:${size.w}px;height:${size.h - bottom - tall / 2}px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - ${tall / 2}px),transparent)">${body}</div>` +
+      `<img class="card" src="${data(field)}" style="left:${(size.w - 1180 * k) / 2}px;bottom:${bottom}px;width:${1180 * k}px">`;
   }
   if (picture.layout === 'paper') {
     body = `<div class="paper" style="left:${90 * k}px;top:${size.top}px;width:${1140 * k}px;height:${size.h}px;border-radius:${40 * k}px;padding:${40 * k}px ${50 * k}px"><img src="${data(path.join(screens, `${picture.screen}.png`))}" style="width:100%;display:block"></div>`;
@@ -94,15 +98,16 @@ async function draw(picture, size) {
   h1{position:absolute;left:0;width:100%;text-align:center;top:${headTop}px;margin:0;font:400 ${HEAD * k}px/1.04 IS;letter-spacing:${-k}px;color:${ink}}
   h1 span{white-space:nowrap}
   .eyebrow{position:absolute;left:0;width:100%;text-align:center;top:${104 * k}px;font:600 ${52 * k}px/1.2 IN;color:${ink}}
+  .eyebrow span{white-space:nowrap}
   .label{position:absolute;left:0;width:100%;display:flex;justify-content:center;top:${headTop + HEAD * k * 2.08 + 34 * k}px}
   .label b{background:${pill};color:${pillInk};border-radius:${60 * k}px;padding:${18 * k}px ${40 * k}px;font:500 ${44 * k}px/1.2 MO;white-space:nowrap}
   .phone{background:#14151F;box-shadow:0 ${30 * k}px ${90 * k}px rgba(20,21,31,.34)}
   .screen{overflow:hidden}
   .card{position:absolute;display:block;background:#fff;border-radius:${28 * k}px;box-shadow:0 ${24 * k}px ${80 * k}px rgba(20,21,31,.38)}
   .paper{position:absolute;box-sizing:border-box;background:#fff;box-shadow:0 ${24 * k}px ${90 * k}px rgba(20,21,31,.22)}
-  </style>${picture.eyebrow ? `<div class="eyebrow">${board.eyebrow}</div>` : ''}<h1>${lines(picture.head)}</h1>${body}${label ? `<div class="label"><b>${label}</b></div>` : ''}`);
+  </style>${picture.eyebrow ? `<div class="eyebrow"><span>${board.eyebrow}</span></div>` : ''}<h1>${lines(picture.head)}</h1>${body}${label ? `<div class="label"><b>${label}</b></div>` : ''}`);
   await tab.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]));
-  const wide = await tab.evaluate(w => [...document.querySelectorAll('h1 span, .label b, .eyebrow')].filter(e => e.scrollWidth > w - 40 || e.getBoundingClientRect().width > w).map(e => e.textContent), size.w);
+  const wide = await tab.evaluate(w => [...document.querySelectorAll('h1 span, .label b, .eyebrow span')].filter(e => e.scrollWidth > w - 40 || e.getBoundingClientRect().width > w).map(e => e.textContent), size.w);
   if (wide.length) throw Error(`TEXT_TOO_WIDE picture ${picture.n}: ${wide.join(' | ')}`);
   const over = await tab.evaluate(() => { const l = document.querySelector('.label b'), s = document.querySelector('.phone, .paper'); return l ? l.getBoundingClientRect().bottom > s.getBoundingClientRect().top - 8 : false; });
   if (over) throw Error(`LABEL_UNDER_PHONE picture ${picture.n}`);

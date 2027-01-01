@@ -56,11 +56,13 @@ for (const { file, caption } of pictures) {
   const name = path.relative(process.cwd(), file);
   let found;
   try {
-    const flat = await sharp(file).flatten({ background: '#fff' }).grayscale().png().toBuffer();
-    const plain = path.join(work, 'plain.png'), inverted = path.join(work, 'inverted.png');
+    // Three reads: grey alone loses a headline on the coral background, colour alone loses pale text.
+    const colour = path.join(work, 'colour.png'), plain = path.join(work, 'plain.png'), inverted = path.join(work, 'inverted.png');
+    await sharp(file).flatten({ background: '#fff' }).toFile(colour);
+    const flat = await sharp(colour).grayscale().png().toBuffer();
     fs.writeFileSync(plain, flat);
     await sharp(flat).negate({ alpha: false }).toFile(inverted);
-    found = problems(`${ocr(plain)}\n${ocr(inverted)}`, caption);
+    found = problems([colour, plain, inverted].map(ocr).join('\n'), caption);
   } catch (error) {
     found = [`could not be read: ${error.code === 'ENOENT' ? `missing ${error.path}` : error.message.split('\n')[0]}`];
   }

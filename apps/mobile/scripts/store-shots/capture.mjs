@@ -60,11 +60,14 @@ function ownerStorage() {
 
 // What a bride who has bought nothing sees: the checklist, the date and the reminder question answered.
 const freeStorage = () => ({ 'dw.wedding-date.v1': WEDDING, 'dw.reminders.choice.v1': 'off', 'dw-plan-progress': JSON.stringify(onSchedule()) });
-/** Opens the months she is in now, so no date above today's is on the screen. */
+/** Opens the months she is in now, so no date above today's is on the screen, with that tab whole
+ * at the left of the strip. */
 async function thisWindow(page) {
   await page.getByText(/Do these next/).first().waitFor({ timeout: 20000 });
-  await page.getByRole('tab', { name: /^9 (to 6 )?months before/ }).filter({ visible: true }).first().click();
+  const tab = page.getByRole('tab', { name: /^9 (to 6 )?months before/ }).filter({ visible: true }).first();
+  await tab.click();
   await page.waitForTimeout(500);
+  await tab.evaluate(el => el.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'instant' }));
 }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
@@ -141,7 +144,10 @@ const SHOTS = {
   async love() {
     const page = await open('/feel');
     await page.getByRole('radio', { name: 'I don’t know yet' }).click();
-    for (const name of ['Relaxed', 'Garden']) {
+    const day = page.getByLabel('Wedding date');
+    await day.fill(WEDDING);
+    await day.blur();
+    for (const name of ['Fall', 'Outdoors', 'Relaxed', 'Garden']) {
       const chip = page.getByRole('checkbox', { name }).or(page.getByRole('radio', { name })).first();
       if (await chip.count()) await chip.click();
     }
@@ -151,10 +157,12 @@ const SHOTS = {
   async plan() {
     const page = await open('/plan', freeStorage());
     await thisWindow(page);
-    await page.getByText('Book the photographer and the caterer').filter({ visible: true }).last().click();
-    await page.getByText(/✓ Book the photographer/).first().waitFor();
+    for (const task of ['Book the photographer and the caterer', 'Book the band or DJ']) {
+      await page.getByText(task).filter({ visible: true }).last().click();
+      await page.getByText(`✓ ${task}`).first().waitFor();
+    }
     await toTop(page.getByText(/Do these next/).first());
-    await shot(page, 'plan', ['Do these next', '✓ Book the photographer']);
+    await shot(page, 'plan', ['Do these next', '✓ Book the photographer', '✓ Book the band']);
   },
   async payments() {
     const page = await open('/payments', ownerStorage());
@@ -187,6 +195,7 @@ const SHOTS = {
     const field = page.getByLabel('Wedding date');
     await field.waitFor({ timeout: 20000 });
     await field.fill('2027-11-13');
+    await field.blur();
     await settle(page);
     const save = button(page, 'Save this date ›');
     const a = await field.boundingBox(), b = await save.boundingBox();
@@ -220,7 +229,7 @@ for (const [id, run] of Object.entries(SHOTS)) {
     const last = browser.contexts().at(-1)?.pages().at(-1);
     if (last) {
       await last.screenshot({ path: path.join(out, `failed-${id}.png`) }).catch(() => {});
-      console.error((await last.evaluate(() => document.body.innerText).catch(() => '')).replace(/\n+/g, ' | ').slice(0, 400));
+      if (!process.env.CI) console.error((await last.evaluate(() => document.body.innerText).catch(() => '')).replace(/\n+/g, ' | ').slice(0, 400));
     }
   }
   for (const context of browser.contexts()) await context.close();

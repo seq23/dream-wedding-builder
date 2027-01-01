@@ -80,8 +80,16 @@ catalog in `test/playProducts.unit.ts`, the tool in seq-bin `tests/store/`.
 
 ## Graphics (in `store/google-play/`)
 
-- `icon-512.png` — 512 × 512 app icon (same mark as the app icon).
-- `feature-graphic.png` — 1024 × 500.
-- `phone-1.png` to `phone-5.png` — 1080 × 1920 phone screenshots retaken 27 Nov 2026 from the app's web preview of main (the same React Native screens as the store build): start, your wedding on one page (a live AI answer), keep what you love, the dated plan, traditions.
-- `phone-6.png` to `phone-8.png` — added 29 Nov 2026 to fill all eight slots (`scripts/store-shots/capture.mjs`): the wedding week with who to call, the date that moves every task, what the full plan adds (one payment, no subscription).
-- `feature-graphic.html` — the source of the feature graphic (rendered at 1024 × 500).
+Drawn by code; how to redraw them is in [`app-store/README.md`](app-store/README.md).
+
+- `icon-512.png`: 512 x 512 app icon (same mark as the app icon).
+- `feature-graphic.png`: 1024 x 500, "See your whole wedding. Then plan it." beside picture 1's screen.
+- `phone-1.png` to `phone-8.png`: 1080 x 1920, in this order, each with its alt text:
+  - `phone-1.png`: See your whole wedding on one page. In the Dream Wedding app.
+  - `phone-2.png`: Know what to do next, and when. In the Dream Wedding app.
+  - `phone-3.png`: Every payment. Every due date. In the Dream Wedding app.
+  - `phone-4.png`: Your traditions, at the right time. In the Dream Wedding app.
+  - `phone-5.png`: Wedding week: who to call, and when. In the Dream Wedding app.
+  - `phone-6.png`: Seating, budget, run sheet. Ready to print. In the Dream Wedding app.
+  - `phone-7.png`: Not sure yet? Start with what you love. In the Dream Wedding app.
+  - `phone-8.png`: Hand your plan to someone you trust. In the Dream Wedding app.
