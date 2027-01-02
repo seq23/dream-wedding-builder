@@ -36,7 +36,7 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
 ---
 
 1. SCREEN RECORDING
-Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan), the Full plan screen and its buy button. It ends at Apple's "Sign in to Apple Account" box: the simulator has no account signed in. All options are In-App Purchases. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
+Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan), the Full plan screen and its buy button. It ends at Apple's sign-in box, because the simulator has no account signed in. All options are In-App Purchases. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
 
 2. AI CONTENT AND REPORTING (Guideline 1.2)
 AI writes two things: the wedding description ("Your wedding, described", after step 1) and the optional draft (Plan > "Add my guests, place and budget ›" > "Fill it in from a sentence (free AI)"). Both are marked as AI. "Report this answer" under each opens a pre-filled email to info@weddingplannerfree.com quoting the AI text; the app stores nothing. No email app: the address is shown. Both ask first: nothing goes to AI without a tick (step 1: "Yes, send my answers to the free AI model", under a note naming the providers). Unticked, fixed lists are used.
