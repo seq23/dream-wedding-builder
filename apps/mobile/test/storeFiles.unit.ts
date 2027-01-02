@@ -288,6 +288,7 @@ test('the recording is filmed from inside the walk, even after a missed still, a
   assert.doesNotMatch(film, /recordVideo/);
   assert.match(film, /find run .*-name 'review-recording\.mp4' -newer run\/\.film -exec cp \{\} shots\/review-recording\.mp4/);
   assert.match(film, /IAP_RECORDING_EMPTY/);
+  assert.match(workflow, /defaults write com\.apple\.keyboard\.preferences DidShowContinuousPathIntroduction -bool true/, 'no keyboard tip on the film');
   for (const f of ['first-purchase.yaml', 'owner-extras.yaml', 'new-event.yaml', 'review-recording.yaml'])
     assert.match(flow(f), /visible: ".+"\n    timeout: 30000\n- runFlow: store-retry\.yaml\n- extendedWaitUntil:\n    visible: ".*\\\$/, `${f}: retries before waiting for the price`);
   assert.match(flow('store-retry.yaml'), /visible: "Try again"\n    commands:\n      - tapOn: "Try again"/);

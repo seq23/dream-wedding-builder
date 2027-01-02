@@ -107,17 +107,10 @@ appId: com.weddingchecklistpdf.dreamwedding
     timeout: 60000
 - tapOn: "Get Full wedding plan · \\$9\\.99 ›"
 # What the App Store puts up (its purchase sheet, or its sign-in box) stays on film for about fifteen seconds.
-# A new simulator lays the iPhone's keyboard tip under the sign-in box: only the tip is closed. Nothing in the
-# box is touched and nothing is typed.
+# Nothing in the box is touched and nothing is typed. The iPhone's keyboard tip, which would lie under the box,
+# is switched off by the workflow when the simulator boots: Maestro cannot see it to close it.
 - extendedWaitUntil:
     visible: "nothing-is-called-this"
-    timeout: 5000
-    optional: true
-- tapOn:
-    text: "Continue"
-    optional: true
-- extendedWaitUntil:
-    visible: "nothing-is-called-this"
-    timeout: 8000
+    timeout: 15000
     optional: true
 - stopRecording
