@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "e25809341e645ac16312bb3cd3c878769c11d5bd",
+  "generated_from_commit": "fb46e7d75bc6db039754692c07525e5fbcc9061c",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
-      "lastmod": "2026-12-24",
+      "lastmod": "2027-01-01",
       "source": "app/page.tsx"
     },
     "/about": {
