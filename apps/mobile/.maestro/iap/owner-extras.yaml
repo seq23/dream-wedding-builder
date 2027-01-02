@@ -21,9 +21,9 @@ appId: com.weddingchecklistpdf.dreamwedding
 - tapOn: "Add printables to my plan ›"
 # Each offer card is one radio, so iOS reads it as one text: its name, what it holds, then the store price.
 - extendedWaitUntil:
-    visible: ".*Printables, Files to print.*, \\$19\\.99"
+    visible: ".*Printables kit, Files to print.*, \\$19\\.99"
     timeout: 90000
-- assertVisible: ".*Day-of kit, For the day itself.*, \\$9\\.99"
+- assertVisible: ".*Wedding day-of kit, For the day itself.*, \\$9\\.99"
 - takeScreenshot: iap-b-top
 - scrollUntilVisible:
     element: "Choose one above"

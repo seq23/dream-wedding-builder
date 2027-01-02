@@ -26,10 +26,10 @@ Every check starts from a clean install and imports its expected labels, tabs, p
 | A | `first-open` | `tap-through.json` `first-open`; review notes 3–4 | Fresh launch lands on Feel step 1 with `NO_ACCOUNT_LINE`, no preview text and no account/sign-in; "I already know what I want. Just give me my plan ›" reaches Plan (`Free plan · 0 of N tasks done`). |
 | A | `main-task` | `tap-through.json` `main-task`; review notes 2 & 4 | AI consent checkbox ("Yes, send my answers to the free AI model") starts off; leaving it off uses fixed lists (`readLabel('fixed', 'no_consent')`) on "Your wedding, described" and completes to Plan. |
 | B | `paid-screens-locked` | `tap-through.json` `paid-screens` | Payments, Wedding week, Traditions, Printable copy, and Reminders all show their full-plan lock notice and never open paid controls unpaid. |
-| B | `paywall` | `tap-through.json` `paywall` (`/more/full-plan`) | "What the full plan adds", `PRICE_PROMISE`, all `fullPlanLines()`, unpaid offers (`Full plan`, `Planner + printables`), store-unavailable notice (never preview text), Terms and Privacy links. |
+| B | `paywall` | `tap-through.json` `paywall` (`/more/full-plan`) | "What the full plan adds", `PRICE_PROMISE`, all `fullPlanLines()`, unpaid offers (`Full wedding plan`, `Full plan + printables`), store-unavailable notice (never preview text), Terms and Privacy links. |
 | C | `ai-draft-report` | review notes 2 (Guideline 1.2) | "Fill it in from a sentence (free AI)" consent starts off; consented draft returns marked as AI/rules; "Report this answer" opens Mail or displays the fallback `REPORT_ADDRESS`. |
 | C | `settings-and-delete` | `tap-through.json` `settings-and-delete` | More → "Delete my plan from this phone" → "Yes, delete from this phone" really deletes the saved date; cold relaunch returns to Feel step 1 and More shows "You have not chosen a wedding date yet." |
-| C | `owner-extras` | `.maestro/iap/owner-extras.yaml` & `new-event.yaml` | Seeded Full plan owner storage (`RCTAsyncLocalStorage_V1/manifest.json`) shows `Printables`, `Day-of kit`, and `Full plan for a new event`, and never re-offers `Planner + printables`. |
+| C | `owner-extras` | `.maestro/iap/owner-extras.yaml` & `new-event.yaml` | Seeded Full plan owner storage (`RCTAsyncLocalStorage_V1/manifest.json`) shows `Printables kit`, `Wedding day-of kit`, and `Full plan for a new event`, and never re-offers `Full plan + printables`. |
 
 ## Mutation proof
 

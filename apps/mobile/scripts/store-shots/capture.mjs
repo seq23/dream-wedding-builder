@@ -11,7 +11,6 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { TRADITION_IDS } from './fetch-content.mjs';
 import { EXAMPLE_PAYMENTS } from './examples.mjs';
 
 const [dist, content, out] = process.argv.slice(2);
@@ -26,6 +25,9 @@ const NOW = new Date(`${TODAY}T23:00:00-06:00`);
 const WEDDING = '2027-10-16';
 
 const read = name => JSON.parse(fs.readFileSync(path.join(content, name), 'utf8'));
+// Every tradition pack fetch-content.mjs wrote: an owner has them all.
+const PACKS = fs.readdirSync(content).filter(f => /^pack-.+\.json$/.test(f)).sort();
+if (!PACKS.length) { console.error('CONTENT_NOT_READ: no tradition pack in the content folder'); process.exit(1); }
 const archive = (id, name) => {
   const bytes = fs.readFileSync(path.join(content, name));
   return { id, byteLength: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
@@ -49,7 +51,7 @@ function ownerStorage() {
     'dw.reminders.choice.v1': 'off',
     'dw.billing.events.v1': json({ firstEventId: 'e1', events: [{ id: 'e1', name: 'Our wedding', date: WEDDING, dateChanges: 0, fullPlan: true }], extras: ['printables', 'day_of_kit'] }),
     'dw.billing.active-event.v1': 'e1',
-    'dw.billing.downloads.v1': json({ version: 1, userId: `$RCAnonymousID:${'0123456789abcdef'.repeat(2)}`, list: read('full-plan.json'), packs: TRADITION_IDS.map(id => read(`pack-${id}.json`)),
+    'dw.billing.downloads.v1': json({ version: 1, userId: `$RCAnonymousID:${'0123456789abcdef'.repeat(2)}`, list: read('full-plan.json'), packs: PACKS.map(read),
       archives: { printables: archive('printables', 'printables.zip'), 'day-of-kit': archive('day-of-kit', 'day-of-kit.zip') }, purchasedExtras: ['printables', 'day_of_kit'] }),
     'dw.payments.v1': json({ own: EXAMPLE_PAYMENTS, edits: {} }),
     'dw.sharing.payments.v1': json({ e1: { own: EXAMPLE_PAYMENTS, edits: {} } }),

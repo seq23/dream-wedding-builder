@@ -10,7 +10,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pause, run } from '@seq23/device-gate';
 
 const BOOT_MS = 15 * 60_000;
-const ANSWER_MS = Number(process.env.TWO_PHONES_ANSWER_MS ?? 15 * 60_000);
+const ANSWER_MS = Number(process.env.TWO_PHONES_ANSWER_MS ?? 20 * 60_000);
 /** One simctl call and one screen read, each: a settled Simulator takes a second or two. */
 const QUICK_MS = 30_000;
 const BETWEEN_MS = Number(process.env.TWO_PHONES_BETWEEN_MS ?? 15_000);

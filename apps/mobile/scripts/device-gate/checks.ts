@@ -424,7 +424,7 @@ export const CHECKS: Record<string, Check> = {
   },
 
   /** Seeded Full plan owner (same ledger shape as .maestro/iap/owner-extras.yaml & new-event.yaml):
-   *  verifies Printables, Day-of kit, and Full plan for a new event (the remaining 3 of 5 offers in offers.ts). */
+   *  verifies Printables kit, Wedding day-of kit, and Full plan for a new event (the remaining 3 of 5 offers in offers.ts). */
   'owner-extras': {
     min: 10,
     run(c) {
