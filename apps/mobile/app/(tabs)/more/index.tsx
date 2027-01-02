@@ -70,9 +70,9 @@ export default function More() {
   useFocusEffect(useCallback(() => { if (close === '1') setConfirm(true); }, [close]));
   useFocusEffect(useCallback(() => {
     let active = true;
-    // The date and the partner role are kept as soon as each is read, so one failed setting does not lose them.
-    boundedRead(() => Promise.all([savedDate.read().then(d => { if (active) setDate(d); return d; }), reminderChoice(), eventStore(AsyncStorage).active(), activePlan(), phoneSharing().then(api => api.read()).then(s => { if (active) setJoined(s?.role === 'joined'); return s; }), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]), undefined, retryStart).then(([, choice, current, shared, , ledger, content]) => {
-      if (active) { setFiles(purchasedFiles(ledger, content)); setSharing(!!shared); setSharedName(shared?.event.name ?? ''); setEvent(current); setReminders(choice === 'enabled' ? 'On' : 'Off'); setReady(true); }
+    // The date, the partner role and the plan are kept as soon as each is read, so one failed setting loses none of them.
+    boundedRead(() => Promise.all([savedDate.read().then(d => { if (active) setDate(d); return d; }), reminderChoice(), eventStore(AsyncStorage).active().then(e => { if (active) setEvent(e); return e; }), activePlan(), phoneSharing().then(api => api.read()).then(s => { if (active) setJoined(s?.role === 'joined'); return s; }), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]), undefined, retryStart).then(([, choice, , shared, , ledger, content]) => {
+      if (active) { setFiles(purchasedFiles(ledger, content)); setSharing(!!shared); setSharedName(shared?.event.name ?? ''); setReminders(choice === 'enabled' ? 'On' : 'Off'); setReady(true); }
     }).catch(() => { if (active) setError('Could not read your settings. Reopen this screen to try again.'); });
     return () => { active = false; };
   }, [sharingRevision]));

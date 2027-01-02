@@ -172,4 +172,6 @@ test('More offers "Choose" only when the date was read and there is none', () =>
   // Unread is not "none": the screen starts unknown, and keeps the date even when another setting fails.
   assert.match(more, /\[date, setDate\] = useState<string \| null \| undefined>\(undefined\)/);
   assert.match(more, /savedDate\.read\(\)\.then\(d => \{ if \(active\) setDate\(d\); return d; \}\)/);
+  // A paid plan is not offered for sale again because a reminder setting could not be read.
+  assert.match(more, /\.active\(\)\.then\(e => \{ if \(active\) setEvent\(e\); return e; \}\)/);
 });
