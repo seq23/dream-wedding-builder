@@ -472,11 +472,30 @@ const captionText = (p) => [`${p.number} - ${p.title}`, '', 'Caption:', p.captio
   `On screen label: ${p.label}`, `AI-generated: ${p.isAiGenerated ? 'yes' : 'no'}`, `Promotes our own brand: ${p.isBrandOrganic ? 'yes' : 'no'}`,
   `Sound: ${p.sound}`, ''].join('\n');
 
+/** What a finished render leaves in <out>. video.mp4 comes last, so it is never there without the rest. */
+export const OUTPUTS = ['cover.jpg', 'caption.txt', 'post.json', 'contact-sheet.jpg', 'video.mp4'];
+
+/** A render that stops must not leave an earlier run's files looking like its own. */
+export function clearOutputs(out) {
+  for (const dir of [out, path.join(out, 'work')]) for (const name of OUTPUTS) fs.rmSync(path.join(dir, name), { force: true });
+}
+
+/** Makes every output in work/ (video.mp4 and cover.png are already there) and moves them into <out> only when all of them exist. */
+export function finish(spec, work, out, exec = run) {
+  exec('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(work, 'cover.png'), '-q:v', '2', path.join(work, 'cover.jpg')]);
+  const post = { number: spec.id, title: spec.title, ...spec.post };
+  fs.writeFileSync(path.join(work, 'post.json'), `${JSON.stringify(post, null, 2)}\n`);
+  fs.writeFileSync(path.join(work, 'caption.txt'), captionText(post));
+  exec('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(work, 'video.mp4'), '-vf', `fps=1/2,scale=270:480,tile=6x${Math.ceil(spec.seconds / 12)}:color=white`, '-frames:v', '1', '-q:v', '3', path.join(work, 'contact-sheet.jpg')]);
+  for (const name of OUTPUTS) fs.renameSync(path.join(work, name), path.join(out, name));
+}
+
 async function main() {
   const specFile = process.argv[2];
   const out = arg('--out');
   const assets = arg('--assets');
   if (!specFile || !out || !assets) stop('usage: render_chat.mjs <spec.json> --out <dir> --assets <dir> [--stills 0,3.5]');
+  if (!arg('--stills')) clearOutputs(out);
   const spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
   const problems = timelineProblems(spec);
   if (problems.length) stop(problems.join('; '));
@@ -552,12 +571,7 @@ async function main() {
     const still = longestStill(changed, FPS);
     if (still > stillLimit(spec)) stop(`the picture stands still for ${still.toFixed(2)}s, more than the ${stillLimit(spec).toFixed(2)}s the slowest read needs`);
 
-    fs.renameSync(tmp, path.join(out, 'video.mp4'));
-    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(work, 'cover.png'), '-q:v', '2', path.join(out, 'cover.jpg')]);
-    const post = { number: spec.id, title: spec.title, ...spec.post };
-    fs.writeFileSync(path.join(out, 'post.json'), `${JSON.stringify(post, null, 2)}\n`);
-    fs.writeFileSync(path.join(out, 'caption.txt'), captionText(post));
-    run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(out, 'video.mp4'), '-vf', `fps=1/2,scale=270:480,tile=6x${Math.ceil(spec.seconds / 12)}:color=white`, '-frames:v', '1', '-q:v', '3', path.join(out, 'contact-sheet.jpg')]);
+    finish(spec, work, out);
     console.log(JSON.stringify({ video: path.join(out, 'video.mp4'), seconds: spec.seconds, longestStill: Number(still.toFixed(2)), filmSeconds: Math.round((filmed - started) / 1000), renderSeconds: Math.round((Date.now() - filmed) / 1000) }));
   } finally {
     await browser.close();
