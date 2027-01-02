@@ -10,6 +10,9 @@ export interface PlanProgress { done: Record<string, string>; custom: CustomTask
 export const emptyProgress = (): PlanProgress => ({ done: {}, custom: [] });
 
 export const taskKey = (windowId: string, text: string) => `${windowId}::${text}`;
+/** The key a task's tick is read and written under. A late task keeps the tick it got in its own window: ticking "Book the venue" at 10 months still counts at 8. */
+export const tickKey = (progress: PlanProgress, windowId: string, text: string) =>
+  (windowId === 'catch-up' ? Object.keys(progress.done).find(k => k.endsWith(`::${text}`)) : undefined) ?? taskKey(windowId, text);
 
 export function parseProgress(text: string | null): PlanProgress {
   if (!text) return emptyProgress();

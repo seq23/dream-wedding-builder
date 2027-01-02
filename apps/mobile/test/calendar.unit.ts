@@ -18,5 +18,10 @@ test('free calendar exports dated open tasks including own tasks, without comple
   assert.ok(text.includes('Arrange flowers\\; ask family'));
   assert.ok(!text.includes(window.tasks[0]));
   assert.ok(!text.includes('Finished personal task'));
+  assert.ok(!text.includes('VALARM'), 'the free file is silent: reminders are in the full plan');
+  const late = PLAN_WINDOWS[0].tasks;
+  assert.ok(late.every(task => text.replace(/\\/g, '').includes(task)), 'tasks whose time has passed are in the first reminder');
+  const one = calendarFile('2027-06-12', toggleDone(progress, taskKey(PLAN_WINDOWS[0].id, late[0]), now.toISOString()), now);
+  assert.ok(!one.replace(/\\/g, '').includes(late[0]), 'a ticked one is left out');
   for (const date of [null, '', '2020-01-01', 'invalid']) assert.throws(() => calendarFile(date, progress, now));
 });

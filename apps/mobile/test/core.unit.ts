@@ -29,7 +29,7 @@ test('ticks and own tasks use the site’s progress shape', () => {
 
 test('reminder dates are the window starts still ahead (the site’s calendar file)', () => {
   const plan = buildDatedPlan('2027-06-12', '2026-11-06');
-  const ics = buildIcs(plan, '2027-06-12', (_id, tasks) => tasks, '20261106T000000Z');
+  const ics = buildIcs(plan, '2027-06-12', (_id, tasks) => tasks, '20261106T000000Z', false);
   assert.ok(ics);
   const starts = [...ics!.matchAll(/DTSTART;VALUE=DATE:(\d{8})/g)].map(m => m[1]);
   assert.deepEqual(starts, ['20261106', '20261212', '20270312', '20270512', '20270605', '20270612']);

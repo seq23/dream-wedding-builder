@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { buildDatedPlan, localToday, plainDate } from '@/lib/dated-plan';
-import { addCustomTask, emptyProgress, loadProgress, removeCustomTask, saveProgress, taskKey, toggleDone, type PlanProgress } from '@/lib/plan-progress';
+import { addCustomTask, emptyProgress, loadProgress, removeCustomTask, saveProgress, tickKey, toggleDone, type PlanProgress } from '@/lib/plan-progress';
 import { buildIcs } from '@/lib/plan-ics';
 import { thisWeek } from '@/lib/this-week';
 import { taskDate } from '@/lib/full-plan';
@@ -41,12 +41,12 @@ export function DatedPlanView({ weddingDate, compact = false, readOnly = false }
 
   const update = (next: PlanProgress) => { setProgress(next); saveProgress(localStorage, next); };
   const tasksFor = (windowId: string, base: string[]) => [...base, ...progress.custom.filter(c => c.windowId === windowId).map(c => c.text)];
-  const allKeys = [...plan.catchUp.map(t => taskKey('catch-up', t)), ...plan.windows.flatMap(w => tasksFor(w.id, w.tasks).map(t => taskKey(w.id, t)))];
+  const allKeys = [...plan.catchUp.map(t => tickKey(progress, 'catch-up', t)), ...plan.windows.flatMap(w => tasksFor(w.id, w.tasks).map(t => tickKey(progress, w.id, t)))];
   const doneCount = allKeys.filter(k => progress.done[k]).length;
 
   const downloadIcs = () => {
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-    const ics = buildIcs(plan, weddingDate, (id, base) => tasksFor(id, base).filter(t => !progress.done[taskKey(id, t)]), stamp);
+    const ics = buildIcs(plan, weddingDate, (id, base) => tasksFor(id, base).filter(t => !progress.done[tickKey(progress, id, t)]), stamp);
     if (!ics) return;
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
     const a = document.createElement('a');
@@ -54,10 +54,10 @@ export function DatedPlanView({ weddingDate, compact = false, readOnly = false }
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  const week = thisWeek(plan, tasksFor, (windowId, text) => Boolean(progress.done[taskKey(windowId, text)]));
+  const week = thisWeek(plan, tasksFor, (windowId, text) => Boolean(progress.done[tickKey(progress, windowId, text)]));
 
   const Task = ({ windowId, text, customId }: { windowId: string; text: string; customId?: string }) => {
-    const key = taskKey(windowId, text);
+    const key = tickKey(progress, windowId, text);
     const done = Boolean(progress.done[key]);
     return <li className="flex items-start gap-3 py-1">
       {readOnly ? <span aria-hidden="true" className="mt-0.5 inline-block h-5 w-5 shrink-0 rounded-full border border-charcoal/40 text-center text-xs leading-5">{done ? '✓' : ''}</span>
@@ -85,7 +85,7 @@ export function DatedPlanView({ weddingDate, compact = false, readOnly = false }
       {week.tasks.length ? <ul className="mt-2 grid gap-2">{week.tasks.map(task => <li key={`${task.windowId}:${task.text}`} data-testid="this-week-task" className="text-sm leading-6"><span className="font-semibold">{task.text}</span><span className="block text-charcoal/65">{task.by ? `by ${plainDate(task.by)}` : 'usually done by now'}</span></li>)}</ul> : null}
       {week.nextWindow ? <p data-testid="this-week-next" className="mt-3 text-sm text-charcoal/70">Your next set of tasks ({week.nextWindow.label.toLowerCase()}) starts {plainDate(week.nextWindow.opensOn)}.</p> : null}
       <button type="button" data-testid="dated-plan-ics" onClick={downloadIcs} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-blue px-5 py-3 text-center text-base font-bold text-white">Put these dates in my calendar ↓</button>
-      <p className="mt-2 text-xs leading-5 text-midnight-muted">Downloads a calendar file for your phone or computer with every task you have not ticked. We do not send reminders ourselves.</p>
+      <p className="mt-2 text-xs leading-5 text-midnight-muted">Downloads a calendar file for your phone or computer with every task you have not ticked. Changed your date? Delete the old entries first. We do not send reminders ourselves.</p>
     </section> : null}
     {plan.catchUp.length > 0 ? <section className="rounded-2xl border border-charcoal/10 bg-white p-4" data-testid="dated-plan-catch-up">
       <h3 className="text-base font-semibold">Check these are done (they usually happen earlier)</h3>
