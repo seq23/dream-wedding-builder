@@ -85,7 +85,7 @@ export function DatedPlanView({ weddingDate, compact = false, readOnly = false }
       {week.tasks.length ? <ul className="mt-2 grid gap-2">{week.tasks.map(task => <li key={`${task.windowId}:${task.text}`} data-testid="this-week-task" className="text-sm leading-6"><span className="font-semibold">{task.text}</span><span className="block text-charcoal/65">{task.by ? `by ${plainDate(task.by)}` : 'usually done by now'}</span></li>)}</ul> : null}
       {week.nextWindow ? <p data-testid="this-week-next" className="mt-3 text-sm text-charcoal/70">Your next set of tasks ({week.nextWindow.label.toLowerCase()}) starts {plainDate(week.nextWindow.opensOn)}.</p> : null}
       <button type="button" data-testid="dated-plan-ics" onClick={downloadIcs} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-blue px-5 py-3 text-center text-base font-bold text-white">Put these dates in my calendar ↓</button>
-      <p className="mt-2 text-xs leading-5 text-midnight-muted">Downloads a calendar file for your phone or computer with every task you have not ticked. We do not send reminders ourselves.</p>
+      <p className="mt-2 text-xs leading-5 text-midnight-muted">Downloads a calendar file for your phone or computer with every task you have not ticked. Changed your date? Delete the old entries first. We do not send reminders ourselves.</p>
     </section> : null}
     {plan.catchUp.length > 0 ? <section className="rounded-2xl border border-charcoal/10 bg-white p-4" data-testid="dated-plan-catch-up">
       <h3 className="text-base font-semibold">Check these are done (they usually happen earlier)</h3>

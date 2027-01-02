@@ -41,6 +41,24 @@ describe('calendar reminders', () => {
     expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
   });
 
+  it('the list she is in rings tomorrow, never this morning, and holds the tasks whose time has passed', () => {
+    const plan = buildDatedPlan('2027-09-04', '2027-01-01');
+    expect(plan.catchUp.join()).toContain('Book the venue');
+    const first = (today: string, wedding = '2027-09-04', alerts = true) => buildIcs(buildDatedPlan(wedding, today), wedding, (id, t) => id === 'catch-up' ? t.slice(1) : t, 's', alerts)!.split('BEGIN:VEVENT')[1];
+    const ics = buildIcs(plan, '2027-09-04', (_i, t) => t, 's')!;
+    const events = ics.split('BEGIN:VEVENT').slice(1);
+    expect(events[0]).toContain('DTSTART;VALUE=DATE:20270102\r\nDTEND;VALUE=DATE:20270103');
+    expect(events[1]).toContain(`DTSTART;VALUE=DATE:${plan.windows[1].startsOn.replace(/-/g, '')}`);
+    for (const task of plan.catchUp) { expect(events[0]).toContain(icsText(task)); expect(events.slice(1).join('')).not.toContain(icsText(task)); }
+    // A ticked one is left out; the evening before the wedding stays on that day, never on the wedding day.
+    expect(first('2027-01-01')).not.toContain(icsText(plan.catchUp[0]));
+    expect(first('2027-01-01')).toContain(icsText(plan.catchUp[1]));
+    expect(first('2027-09-03')).toContain('DTSTART;VALUE=DATE:20270903');
+    // The app's free file is silent: reminders are what its full plan adds.
+    expect(first('2027-01-01', '2027-09-04', false)).toContain('DTSTART;VALUE=DATE:20270101');
+    expect(first('2027-01-01', '2027-09-04', false)).not.toContain('VALARM');
+  });
+
   it('no reminders for a past or missing date', () => {
     expect(buildIcs(buildDatedPlan('2020-01-01', '2026-11-06'), '2020-01-01', (_i, t) => t, 's')).toBeNull();
     expect(buildIcs(buildDatedPlan('', '2026-11-06'), '', (_i, t) => t, 's')).toBeNull();
