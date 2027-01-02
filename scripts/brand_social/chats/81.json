@@ -15,7 +15,7 @@
     { "at": 3.2, "typing": "Aunt Bev", "until": 4.2 },
     { "at": 4.2, "say": "them", "thread": "Aunt Bev", "text": "we'll see how I feel." },
     { "at": 7, "banner": "Cousin Jay", "text": "what are you serving?", "for": 2.4 },
-    { "at": 9.4, "screen": "app", "head": ["Chase the","RSVPs."] },
+    { "at": 9.4, "screen": "app", "head": ["Chase the","replies."] },
     { "at": 14.4, "screen": "chat", "who": "Caterer" },
     { "at": 14.4, "say": "me", "thread": "Caterer", "shot": "r1" },
     { "at": 16.9, "say": "me", "thread": "Caterer", "text": "112. and one \"we'll see how I feel.\"" },
