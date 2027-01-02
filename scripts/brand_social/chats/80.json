@@ -15,7 +15,7 @@
     { "at": 4, "typing": "Mom", "until": 4.5 },
     { "at": 4.5, "say": "me", "thread": "Mom", "text": "my EX Rick??" },
     { "at": 6.6, "say": "them", "thread": "Mom", "text": "He is still family to me." },
-    { "at": 9.7, "screen": "app", "head": ["The guest","list."] },
+    { "at": 9.7, "screen": "app", "head": ["Set the","headcount."] },
     { "at": 14.7, "screen": "chat", "who": "Mom" },
     { "at": 14.7, "say": "me", "thread": "Mom", "shot": "g1" },
     { "at": 17.2, "say": "me", "thread": "Mom", "text": "We're at eighty. To add him, hand me yours." },
