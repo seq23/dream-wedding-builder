@@ -221,6 +221,10 @@ test('the picture job reads the same kit files the app downloads, and stops on o
   const files = readdirSync(join(tmp, 'content'));
   assert.deepEqual(files.filter(f => !/^pack-.+\.json$/.test(f)).sort(), ['day-of-kit.zip', 'full-plan.json', 'printables.zip']);
   assert.equal(files.filter(f => /^pack-.+\.json$/.test(f)).length, 7);
+  // The next step takes its packs from that folder, so a folder without one is named and no picture is made.
+  const bare = spawnSync(process.execPath, [join(root, 'scripts', 'store-shots', 'capture.mjs'), tmp, tmp, join(tmp, 'screens')], { cwd: repo, encoding: 'utf8' });
+  assert.equal(bare.status, 1, bare.stderr);
+  assert.match(bare.stderr, /CONTENT_NOT_READ/);
 
   const down = run(join(tmp, 'down'), { FAKE_BUCKET_DOWN: '1' });
   assert.equal(down.status, 1);
