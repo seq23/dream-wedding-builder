@@ -144,7 +144,7 @@ test('the review-picture flows wait for each offer card as the buy screen writes
 // dropped that ending, as "Payments" alone. A tap that names one form only misses the other.
 test('every tab the review-picture flows tap is found with or without its position ending', () => {
   const dir = join(root, '.maestro', 'iap');
-  const taps = readdirSync(dir).flatMap(f => [...readFileSync(join(dir, f), 'utf8').matchAll(/^- tapOn: (".*(?:Plan|Traditions|Payments|☰ More)(?:\(|,|\.\*).*")$/gm)]
+  const taps = readdirSync(dir).flatMap(f => [...readFileSync(join(dir, f), 'utf8').matchAll(/^- tapOn: ("(?:\.\*)?(?:Plan|Traditions|Payments|☰ More)(?:\(|,|\.\*).*")$/gm)]
     .map(m => ({ f, tap: new RegExp(`^(?:${JSON.parse(m[1]) as string})$`) })));
   assert.equal(taps.length, 5, 'More in all four flows, and Payments in the recording');
   for (const { f, tap } of taps) {
