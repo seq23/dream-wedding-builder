@@ -107,7 +107,7 @@ export default function More() {
     catch { setError('Could not open the page. Please try again.'); }
   }
   return <PlannedScreen route="/more">
-    {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
+    {error ? <Text accessibilityRole="alert" style={[type.body, { color: color.redPen }]}>{error}</Text> : null}
     {busy ? <Text style={type.body}>Deleting your plan…</Text> : <>
       {!ready ? (error ? null : <Text style={type.body}>Opening your settings…</Text>) : <Text style={type.body}>{date ? `Wedding date: ${plainDate(date)}` : 'You have not chosen a wedding date yet.'}</Text>}
       {sharedName || event?.fullPlan ? <Text style={type.body}>{sharedName || event?.name}</Text> : null}

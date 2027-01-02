@@ -64,7 +64,7 @@ export default function Packet() {
         <Text style={type.button}>{p}</Text></Pressable>)}
     </View>
     {Platform.OS === 'web' ? <Text style={type.sub}>Your browser opens printing. Choose Save as PDF to keep a file, and match the paper size above.</Text> : null}
-    {error ? <Text accessibilityRole="alert" style={{color:color.redPen}}>{error}</Text> : null}
+    {error ? <Text accessibilityRole="alert" style={[type.body,{color:color.redPen}]}>{error}</Text> : null}
     <Pressable accessibilityRole="button" accessibilityLabel={busy ? 'Preparing your copy…' : 'Print or send ›'} accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => { void send(); }} style={{ minHeight:48, alignItems:'center', justifyContent:'center', paddingHorizontal: space[4], paddingVertical: space[2], backgroundColor:color.blue, opacity:busy ? 0.5 : 1 }}><Text style={[type.button,{color:color.onBlue, textAlign:'center'}]}>{keepArrow(busy ? 'Preparing your copy…' : 'Print or send ›')}</Text></Pressable>
   </PlannedScreen>;
 }

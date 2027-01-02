@@ -109,3 +109,25 @@ test('every row of two buttons stacks at large text', () => {
   }
   assert.ok(rows >= 3, `only ${rows} rows of buttons read`);
 });
+
+// A <Text> given nothing, or only a colour or a margin, draws in the phone's own font, not the app's.
+// Text inside a <Text> takes the outer one's font; a spread ({...headline}) carries its own style.
+test('no line of words is left in the phone\'s own font', () => {
+  const ownFontless = (style: string) => {
+    const body = style.replace(/^\{|\}$/g, '').trim();
+    return (body === '' || body.startsWith('{') || /^\[\s*\{/.test(body)) && !/font|\.\.\.type\./i.test(body);
+  };
+  let read = 0;
+  for (const file of screens) {
+    for (const t of tags(file)) {
+      if (t.name !== 'Text') continue;
+      let outer: ts.Node | undefined = t.node.parent;
+      while (outer && !(ts.isJsxElement(outer) && outer.openingElement.tagName.getText() === 'Text')) outer = outer.parent;
+      const open = ts.isJsxElement(t.node) ? t.node.openingElement : t.node;
+      if (outer || open.attributes.properties.some(ts.isJsxSpreadAttribute)) continue;
+      read++;
+      assert.ok(!ownFontless(t.attrs.style ?? ''), `${file}: ${t.node.getText().slice(0, 120)}`);
+    }
+  }
+  assert.ok(read >= 100, `only ${read} lines of words read`);
+});

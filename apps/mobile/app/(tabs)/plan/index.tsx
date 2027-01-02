@@ -121,10 +121,10 @@ export default function Plan() {
       <TickedBy share={share} id={r.key} done={!!r.doneAt} />
     </Pressable>
     {r.ownId && (progress.custom.find(t => t.id === r.ownId) as TraditionCustomTask | undefined)?.tradition ? <Text style={type.sub}>{(n => n && n === journey?.answers.tradition ? `${n} · from your answers` : n)(TRADITION_PREVIEWS.find(p => p.id === (progress.custom.find(t => t.id === r.ownId) as TraditionCustomTask).tradition?.packId)?.name)}</Text> : null}
-    {r.ownId ? <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/plan/add-task', params: { id: r.ownId } })} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={{ color: color.blue }}>Edit your task ›</Text></Pressable> : null}
+    {r.ownId ? <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/plan/add-task', params: { id: r.ownId } })} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.body, { color: color.blue }]}>Edit your task ›</Text></Pressable> : null}
   </View>;
   return <PlannedScreen route="/plan">
-    {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
+    {error ? <Text accessibilityRole="alert" style={[type.body, { color: color.redPen }]}>{error}</Text> : null}
     {!ready ? (error ? null : <Text style={type.body}>Opening your plan…</Text>) : <>
       {/* Her wedding page stays one tap from home (the Plan tab stays the home tab). */}
       {!shared ? <Pressable accessibilityRole="button" accessibilityLabel={journey?.read ? `Your wedding: ${journey.read.headline}` : 'Describe your wedding'} onPress={() => router.push('/feel')}
