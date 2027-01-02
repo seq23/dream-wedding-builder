@@ -165,3 +165,11 @@ test('every other screen with a loading line gives up too, and begins a stuck st
   assert.match(more, /\{!ready && !error \? null : joined \?/);
   assert.equal(more.match(/\{paid \|\| \(!ready && !error\) \? null : /g)?.length, 2);
 });
+
+test('More offers "Choose" only when the date was read and there is none', () => {
+  const more = source('app/(tabs)/more/index.tsx');
+  assert.match(more, /label=\{date === null \? 'Choose my wedding date ›' : 'Change the wedding date ›'\}/);
+  // Unread is not "none": the screen starts unknown, and keeps the date even when another setting fails.
+  assert.match(more, /\[date, setDate\] = useState<string \| null \| undefined>\(undefined\)/);
+  assert.match(more, /savedDate\.read\(\)\.then\(d => \{ if \(active\) setDate\(d\); return d; \}\)/);
+});
