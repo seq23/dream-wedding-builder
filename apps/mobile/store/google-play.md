@@ -39,9 +39,9 @@ reprices. A different US price on Play prints `MISMATCH`; a product switched off
 both are left as they are.
 
 **Names and descriptions on Play today (read 27 Nov 2026) differ from the app.** The products were made
-before the titles came from the code, and the tool never rewrites a product that exists. Play shows "Full
-Plan", "Planner + Printables", "Printables Add-on", "Day-of Kit" and "New Event"; the buy screen says "Full
-plan", "Planner + printables", "Printables", "Day-of kit" and "Full plan for a new event". Two descriptions
+before the titles came from the code, and the tool never rewrites a product that exists. Play showed "Full
+Plan", "Planner + Printables", "Printables Add-on", "Day-of Kit" and "New Event"; the buy screen now says "Full
+wedding plan", "Full plan + printables", "Printables kit", "Wedding day-of kit" and "Full plan for a new event". Two descriptions
 also promise more than the product holds ("every checklist, budget line and timeline step"; "with its own
 checklist, budget and timeline"). The owner or coordinator copies each product's `name` and `play` line from
 `store/in-app-products.json` into Play Console (Monetize › One-time products › the product › Listing).

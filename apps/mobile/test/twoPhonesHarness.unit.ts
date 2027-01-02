@@ -87,3 +87,13 @@ test('phones that never answer: three tries, each after a restart, no walk, red'
   const made = readFileSync(calls, 'utf8').trim().split('\n').map(line => line.split(' ')[1]);
   assert.deepEqual(made, ['up', 'down', 'up', 'down', 'up']);
 });
+
+// The limits fit each other: run.sh's three tries, each with two phones taking the whole wait, plus about an
+// hour to build and walk, end inside the job, so a slow Mac is named by the harness and never cut off by GitHub.
+test('three tries with two slow phones each still end inside the two-phones job', () => {
+  const wait = /TWO_PHONES_ANSWER_MS \?\? (\d+) \* 60_000/.exec(readFileSync(join(mobile, 'scripts/two-phones/phones.ts'), 'utf8'));
+  const job = /\n  two-phones:\n[\s\S]*?timeout-minutes: (\d+)/.exec(readFileSync(join(mobile, '../../.github/workflows/device-gate.yml'), 'utf8'));
+  assert.ok(wait && job, 'both limits were read');
+  assert.equal(Number(wait[1]), 20, 'a phone gets 20 minutes to answer');
+  assert.ok(3 * 2 * Number(wait[1]) + 60 <= Number(job[1]), `the job ends at ${job[1]} minutes`);
+});

@@ -17,9 +17,9 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
   `store/in-app-products.json`: `iap-a-first-purchase.png` on `dw_full_plan` and `dw_planner_printables`,
   `iap-b-owner-extras.png` on `dw_printables_topup` and `dw_day_of_kit`, `iap-c-new-event.png` on
   `dw_new_event`. All three are 1320 × 2868, from the store build on the iOS simulator with App Store prices.
-  **Retake them before this:** the three files were taken on 27 Nov and show the old buy-screen names and
-  prices. After this change is merged, run "iOS store build" on main with simulator ticked, update the names in
-  `apps/mobile/.maestro/iap/`, then run "iOS IAP review shots" and commit the three new files.
+  Taken on 1 Jan 2027 by the "iOS IAP review shots" workflow. Retake them when the buy screen's names or
+  prices change: run "iOS store build" on main with simulator ticked, run "iOS IAP review shots", commit the
+  three new `-offers` pictures under these names.
 - **IAP names and descriptions:** with this version, set each IAP's en-US display name to `name` and its
   description to `appStore` in `store/in-app-products.json`. The names are the buy screen's own words, which
   changed on 1 Jan 2027, so Apple's purchase sheet shows the older names until they are set.
@@ -28,13 +28,15 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
   `docs/app-privacy.md`, the same choice Play declares as Religious beliefs and Race and ethnicity).
 - **Keywords:** replace them with the line under "Keywords" in `store/app-store-next-version.md`.
 - **Build:** select the new build uploaded from main (its number is on line 1 of the task sheet), not build 12.
-- **Screen recording:** the one attached shows builds 8 to 11, with the older purchase names; re-record it
-  from the new build before submitting.
+- **Screen recording:** before submitting, attach `review-recording.mp4` from the `iap-review-shots` artifact
+  of an "iOS IAP review shots" run on a simulator build of the code being submitted (the one in App Store
+  Connect shows builds 8 to 11, with the older purchase names). It is not stored in this repo. It ends at
+  Apple's "Sign in to Apple Account" box, because nobody is signed in on the recording simulator.
 
 ---
 
 1. SCREEN RECORDING
-Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan) and the Full plan screen with Apple's purchase sheet, where it ends. All options are In-App Purchases. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
+Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan), the Full plan screen and its buy button. It ends at Apple's sign-in box, because the simulator has no account signed in. All options are In-App Purchases. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
 
 2. AI CONTENT AND REPORTING (Guideline 1.2)
 AI writes two things: the wedding description ("Your wedding, described", after step 1) and the optional draft (Plan > "Add my guests, place and budget ›" > "Fill it in from a sentence (free AI)"). Both are marked as AI. "Report this answer" under each opens a pre-filled email to info@weddingplannerfree.com quoting the AI text; the app stores nothing. No email app: the address is shown. Both ask first: nothing goes to AI without a tick (step 1: "Yes, send my answers to the free AI model", under a note naming the providers). Unticked, fixed lists are used.

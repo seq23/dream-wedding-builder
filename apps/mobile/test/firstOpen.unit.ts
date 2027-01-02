@@ -156,5 +156,12 @@ test('every other screen with a loading line gives up too, and begins a stuck st
   const sharing = source('app/(tabs)/more/sharing.tsx');
   assert.match(sharing, /boundedRead\(async \(\) => \{[\s\S]+?\}, undefined, retryStart\)/);
   assert.match(sharing, /message === 'READ_TIMEOUT' \? 'Could not open sharing\./);
-  assert.match(source('app/(tabs)/more/index.tsx'), /boundedRead\(\(\) => Promise\.all\(\[savedDate\.read\(\)[^\n]+?\]\), undefined, retryStart\)/);
+  const more = source('app/(tabs)/more/index.tsx');
+  assert.match(more, /boundedRead\(\(\) => Promise\.all\(\[savedDate\.read\(\)[^\n]+?\]\), undefined, retryStart\)/);
+  // Filmed 1 Jan 2027: More said "You have not chosen a wedding date yet." for seconds after one was chosen.
+  assert.match(more, /setReady\(true\); \}/);
+  assert.match(more, /!ready \? \(error \? null : <Text[^>]*>Opening your settings…<\/Text>\) : <Text[^>]*>\{date \?/);
+  assert.equal(more.match(/You have not chosen a wedding date yet/g)?.length, 1);
+  assert.match(more, /\{!ready && !error \? null : joined \?/);
+  assert.equal(more.match(/\{paid \|\| \(!ready && !error\) \? null : /g)?.length, 2);
 });

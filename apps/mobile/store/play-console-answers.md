@@ -60,7 +60,7 @@ Category: **Utility, Productivity, Communication or other** (a wedding planner).
 | Gambling, simulated gambling | No | |
 | Users can interact or exchange content with each other | No | Partner sharing is off in store builds (`src/sharingSwitch.ts:5`) |
 | Shares the user's current physical location | No | No location permission (`app.config.ts:18`) |
-| Allows purchases of digital goods | Yes | Full plan, Planner + Printables, Day-of kit, printables top-up, a new event (`src/billing/offers.ts`) |
+| Allows purchases of digital goods | Yes | Full wedding plan, Full plan + printables, Printables kit, Wedding day-of kit, Full plan for a new event (`src/billing/offers.ts`) |
 | Unrestricted internet access | No | Fixed links (terms, privacy, disclaimer, tradition sources) open the phone's browser |
 | Generative AI content | Yes, the wedding description and the AI draft (see "AI-generated content" below) | |
 

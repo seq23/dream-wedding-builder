@@ -6,8 +6,8 @@ real business. Captions, colours, paid labels and order are in `../../scripts/st
 (the 1 Jan 2027 store panel). Google Play's `../google-play/phone-1.png` to `phone-8.png` are pictures
 1, 2, 3, 4, 5, 6, 7 and 10 at 1080 x 1920, and `feature-graphic.png` is the banner (1024 x 500).
 
-Upload them to App Store Connect and Play Console only after Sequoia has seen them (the owner or
-coordinator, never an agent).
+She approved them as committed at 4459a34d (1 Jan 2027). The owner or coordinator uploads them to App Store
+Connect and Play Console when she says to submit, never an agent.
 
 ## Redraw them
 

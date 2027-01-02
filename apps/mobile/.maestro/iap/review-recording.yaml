@@ -1,0 +1,116 @@
+# The App Review screen recording (store/review-notes.md, point 1): from a first launch, the free wedding
+# description and dated plan, printing it, Payments, then the Full plan screen and what the App Store puts up
+# when she buys. Filmed by .github/workflows/ios-iap-shots.yml on a fresh install; no free AI tick, no paid
+# content on screen, nothing typed and nobody signed in.
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- launchApp
+# Filmed from inside the walk, so the film starts at the app and not at a minute of home screen.
+- startRecording: review-recording
+- tapOn:
+    text: "Don’t Allow"
+    optional: true
+- extendedWaitUntil:
+    visible: "What should your wedding feel like\\?"
+    timeout: 60000
+- tapOn: "I don.t know yet"
+- scrollUntilVisible:
+    element: "Spring"
+- tapOn: "Spring"
+- scrollUntilVisible:
+    element: "Outdoors"
+- tapOn: "Outdoors"
+- scrollUntilVisible:
+    element: "Relaxed"
+- tapOn: "Relaxed"
+- scrollUntilVisible:
+    element: "Continue · step 1 of 4 ›"
+- tapOn: "Continue · step 1 of 4 ›"
+- extendedWaitUntil:
+    visible: "Your wedding, described"
+    timeout: 45000
+- scrollUntilVisible:
+    element: "Continue · step 2 of 4 ›"
+- tapOn: "Continue · step 2 of 4 ›"
+- extendedWaitUntil:
+    visible: "Keep what you love"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Continue · step 3 of 4 ›"
+- tapOn: "Continue · step 3 of 4 ›"
+- extendedWaitUntil:
+    visible: "When is it\\?"
+    timeout: 30000
+# An iPhone's calendar opens on this day next year; the 15th of that month is picked.
+- tapOn: "Choose wedding date"
+- tapOn: "(.*\\s)?15"
+- scrollUntilVisible:
+    element: "Continue · step 4 of 4 ›"
+- tapOn: "Continue · step 4 of 4 ›"
+- extendedWaitUntil:
+    visible: "Your plan"
+    timeout: 30000
+- scroll
+# Printing it: More > the plan packet > the iPhone's share sheet, then closed.
+# A tap on a screen still settling is lost and the walk then scrolls the wrong screen,
+# so the tab is tapped again until the screen it opens is up.
+- repeat:
+    times: 3
+    while:
+      notVisible: "More"
+    commands:
+      - tapOn: "☰ More(, tab, 4 of 4)?"
+- scrollUntilVisible:
+    element: "Print or send my plan ›"
+- tapOn: "Print or send my plan ›"
+- scrollUntilVisible:
+    element: "Print or send ›"
+- tapOn: "Print or send ›"
+# The iPhone's share sheet has no Close button and its buttons are not the app's to wait for, so it stays on
+# film for eight seconds and is dragged down (the device gate's gesture), twice in case the first is lost.
+# The Payments taps below fail the run if it is still up.
+- extendedWaitUntil:
+    visible: "nothing-is-called-this"
+    timeout: 8000
+    optional: true
+- swipe:
+    start: 50%, 45%
+    end: 50%, 97%
+    duration: 400
+- waitForAnimationToEnd
+- swipe:
+    start: 50%, 62%
+    end: 50%, 98%
+    duration: 400
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      notVisible: "See the full plan ›"
+    commands:
+      - tapOn: "Payments(, tab, 3 of 4)?"
+- extendedWaitUntil:
+    visible: "See the full plan ›"
+    timeout: 30000
+- tapOn: "See the full plan ›"
+- extendedWaitUntil:
+    visible: "Full wedding plan, Payments.*"
+    timeout: 30000
+- runFlow: store-retry.yaml
+- extendedWaitUntil:
+    visible: "Full wedding plan, Payments.*, \\$9\\.99.*"
+    timeout: 90000
+- tapOn: "Full wedding plan, Payments.*"
+- scrollUntilVisible:
+    element: "Get Full wedding plan · \\$9\\.99 ›"
+    centerElement: true
+    timeout: 60000
+- tapOn: "Get Full wedding plan · \\$9\\.99 ›"
+# What the App Store puts up (its purchase sheet, or its sign-in box) stays on film for about fifteen seconds.
+# Nothing in the box is touched and nothing is typed. The iPhone's keyboard tip, which would lie under the box,
+# is switched off by the workflow when the simulator boots: Maestro cannot see it to close it.
+- extendedWaitUntil:
+    visible: "nothing-is-called-this"
+    timeout: 15000
+    optional: true
+- stopRecording

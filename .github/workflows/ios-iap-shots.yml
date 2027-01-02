@@ -70,6 +70,9 @@ jobs:
           [ -n "$udid" ] || { echo "NAMED STOP [IAP_NO_SIMULATOR] no iPhone Pro Max simulator on this runner"; xcrun simctl list devices available | head -60; exit 1; }
           xcrun simctl list devices available | grep "$udid"
           xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+          # A new simulator covers the foot of the screen with a swipe-typing tip the first time a keyboard shows.
+          xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+          xcrun simctl spawn "$udid" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl ui "$udid" appearance light
           xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           xcrun simctl install "$udid" "$APP"
@@ -118,11 +121,30 @@ jobs:
             n=$((n+1))
           done
           [ "$n" -eq 6 ] || { echo "NAMED STOP [IAP_SHOTS_MISSING] $n of 6 shots"; exit 1; }
+      # The App Review screen recording (store/review-notes.md, point 1), from a first launch of a fresh install.
+      - name: Film the screen recording
+        # A missing still must not cost the film: one run then shows every fault.
+        if: ${{ !cancelled() }}
+        run: |
+          xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+          xcrun simctl uninstall "$UDID" "$BUNDLE"
+          xcrun simctl install "$UDID" "$APP"
+          touch run/.film
+          walked=0
+          ( cd run && maestro --device "$UDID" test ../apps/mobile/.maestro/iap/review-recording.yaml ) > maestro-review-recording.log 2>&1 || walked=1
+          # The last screen is photographed too, so a person can see where the film ends without playing it.
+          xcrun simctl io "$UDID" screenshot shots/review-recording-end.png
+          # Maestro writes the flow's own recording into its run folder or the working one.
+          find run "$HOME/.maestro" -name 'review-recording.mp4' -newer run/.film -exec cp {} shots/review-recording.mp4 \; 2>/dev/null || true
+          [ "$walked" = 0 ] || { tail -30 maestro-review-recording.log; echo "NAMED STOP [IAP_RECORDING_NOT_MADE] the walk stopped before the end (shots/review-recording-end.png)"; exit 1; }
+          [ -s shots/review-recording.mp4 ] || { echo "NAMED STOP [IAP_RECORDING_EMPTY] no film was written"; exit 1; }
+          ls -l shots/review-recording.mp4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: iap-review-shots
           path: |
             shots/*.png
+            shots/*.mp4
             maestro-*.log
           retention-days: 14

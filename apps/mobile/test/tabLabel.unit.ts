@@ -46,3 +46,23 @@ test('the names still grow with her text size where there is room, and the bar u
   assert.equal(draw('Plan', 390, 2, 'ios').allowFontScaling, false);
   assert.match(readFileSync('app/(tabs)/_layout.tsx', 'utf8'), /tabBarLabel: \([^)]*\) => <TabLabel /);
 });
+
+// What each tab is given for VoiceOver, from the real layout file.
+function spoken(os: 'ios' | 'android') {
+  const element = (type: unknown, props: Record<string, any>) => ({ type, props });
+  const Tabs = Object.assign(() => null, { Screen: () => null });
+  const fakes: Record<string, unknown> = {
+    'react/jsx-runtime': { jsx: element, jsxs: element },
+    'expo-router': { Tabs }, 'react-native': { Platform: { OS: os } },
+    '../../src/theme': { color: {} }, '../../src/screens': { TABS }, '../../src/TabLabel': {},
+  };
+  const module = { exports: {} as any };
+  const js = ts.transpileModule(readFileSync('app/(tabs)/_layout.tsx', 'utf8'), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS } }).outputText;
+  new Function('require', 'module', 'exports', js)((name: string) => { if (!(name in fakes)) throw new Error(`no stand-in for ${name}`); return fakes[name]; }, module, module.exports);
+  return (module.exports.default().props.children as { props: { options: { tabBarAccessibilityLabel?: string } } }[]).map(s => s.props.options.tabBarAccessibilityLabel);
+}
+
+test('VoiceOver on an iPhone hears which tab of how many', () => {
+  assert.deepEqual(spoken('ios'), ['Plan, tab, 1 of 4', 'Traditions, tab, 2 of 4', 'Payments, tab, 3 of 4', '☰ More, tab, 4 of 4']);
+  assert.deepEqual(spoken('android'), [undefined, undefined, undefined, undefined], 'Android says it itself');
+});

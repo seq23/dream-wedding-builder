@@ -12,17 +12,29 @@ appId: com.weddingchecklistpdf.dreamwedding
     visible: "Your plan"
     timeout: 30000
 # The tab's whole accessibility text (Maestro matches the full text; iOS adds the tab role).
-- tapOn: "☰ More, tab, 4 of 4"
+# A tap on a screen still settling is lost and the walk then scrolls the wrong screen,
+# so the tab is tapped again until the screen it opens is up.
+- repeat:
+    times: 3
+    while:
+      notVisible: "More"
+    commands:
+      - tapOn: "☰ More(, tab, 4 of 4)?"
 - tapOn: "See the full plan ›"
 # Each offer card is one radio, so iOS reads it as one text: its name, what it holds, then the store price.
 # The price comes from StoreKit through RevenueCat: no price, no shot (the job stops IAP_PRICES_NOT_LOADED).
 - extendedWaitUntil:
-    visible: "Full plan, Payments.*, \\$14\\.99"
+    visible: "Full wedding plan, Payments.*"
+    timeout: 30000
+- runFlow: store-retry.yaml
+- extendedWaitUntil:
+    visible: "Full wedding plan, Payments.*, \\$9\\.99.*"
     timeout: 90000
-- assertVisible: ".*Planner \\+ printables, The full plan.*, \\$34\\.99"
+- assertVisible: ".*Full plan \\+ printables, The full plan.*, \\$29\\.99"
 - takeScreenshot: iap-a-top
 - scrollUntilVisible:
     element: "Choose one above"
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - takeScreenshot: iap-a-offers

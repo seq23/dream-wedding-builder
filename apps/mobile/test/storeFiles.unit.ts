@@ -3,12 +3,15 @@
 // App Review notes quote is in the app's code, and every price the notes name is the app's own price.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { OFFER_NAME, PRODUCTS, type ProductId } from '../src/billing/offers';
+import { buyLabel, compareLine, OFFER_DETAIL, OFFER_NAME, OFFER_TAG, PRODUCTS, type ProductId } from '../src/billing/offers';
 // @ts-ignore plain JavaScript module
 import { catalog as playCatalog } from '../scripts/store/play-products.mjs';
 import { softMin } from '../../../tests/soft-limit';
+import { TABS } from '../src/screens';
 
 const root = join(import.meta.dirname, '..');
 const store = (f: string) => readFileSync(join(root, 'store', f), 'utf8');
@@ -113,6 +116,75 @@ test('every in-app purchase has the buy screen\'s name, store-sized texts and a 
   assert.deepEqual(told, Object.fromEntries(Object.entries(doc.products).map(([id, p]) => [id, p.reviewShot.split('/').pop()])), 'the notes put each shot on the same products');
 });
 
+// The flows that take the review pictures wait for each offer card by its whole text. A new name or price
+// left the old text in them, and the next picture run would have waited for a card that no longer exists.
+test('the review-picture flows wait for each offer card as the buy screen writes it today', () => {
+  const dir = join(root, '.maestro', 'iap');
+  const filmed = 'review-recording.yaml';
+  const priced = (f: string, key: string) => [...readFileSync(join(dir, f), 'utf8').matchAll(new RegExp(`(?:${key}): (".*\\\\\\$.*")$`, 'gm'))]
+    .map(m => new RegExp(`^(?:${JSON.parse(m[1]) as string})$`));
+  const waits = readdirSync(dir).filter(f => f !== filmed).flatMap(f => priced(f, 'visible|assertVisible'));
+  const ids = Object.keys(PRODUCTS) as ProductId[];
+  const card = (id: ProductId) => {
+    const price = `$${PRODUCTS[id].priceUsd.toFixed(2)}`;
+    return [OFFER_TAG[id], OFFER_NAME[id], OFFER_DETAIL[id], price, compareLine(id, { price, paid: false, preview: false })].filter(Boolean).join(', ');
+  };
+  assert.equal(waits.length, ids.length, 'one wait per product');
+  for (const id of ids) assert.equal(waits.filter(w => w.test(card(id))).length, 1, `${id}: no flow waits for "${card(id)}"`);
+  // The screen recording waits for the same Full plan card, then presses the button that opens the purchase.
+  const plan: ProductId = 'dw_full_plan';
+  assert.ok(priced(filmed, 'visible')[0]?.test(card(plan)), 'the recording waits for the Full plan card');
+  const button = buyLabel(OFFER_NAME[plan], `$${PRODUCTS[plan].priceUsd.toFixed(2)}`);
+  const pressed = priced(filmed, 'tapOn|element');
+  assert.equal(pressed.length, 2, 'the buy button is scrolled to and tapped');
+  assert.ok(pressed.every(p => p.test(button)), `the recording presses "${button}"`);
+});
+
+// An iPhone build says a tab as "Payments, tab, 3 of 4", or, in builds made while our own tab label
+// dropped that ending, as "Payments" alone. A tap that names one form only misses the other.
+test('every tab the review-picture flows tap is found with or without its position ending', () => {
+  const dir = join(root, '.maestro', 'iap');
+  const taps = readdirSync(dir).flatMap(f => [...readFileSync(join(dir, f), 'utf8').matchAll(/^\s*- tapOn: ("(?:\.\*)?(?:Plan|Traditions|Payments|☰ More)(?:\(|,|\.\*).*")$/gm)]
+    .map(m => ({ f, tap: new RegExp(`^(?:${JSON.parse(m[1]) as string})$`) })));
+  assert.equal(taps.length, 5, 'More in all four flows, and Payments in the recording');
+  for (const { f, tap } of taps) {
+    const i = TABS.findIndex(t => tap.test(t.label));
+    assert.ok(i >= 0, `${f}: ${tap} misses the bare tab name`);
+    assert.ok(tap.test(`${TABS[i].label}, tab, ${i + 1} of ${TABS.length}`), `${f}: ${tap} misses the name with its position`);
+  }
+});
+
+// Run 53236640613: one tap on More was lost while the plan was still settling, and a button at the end of a
+// page could not be centred before the scroll gave up at the tool's default 20 s.
+test('the review-picture flows tap a tab again until its screen is up, and give a centred scroll a minute', () => {
+  const dir = join(root, '.maestro', 'iap');
+  let taps = 0, centred = 0;
+  for (const f of readdirSync(dir)) {
+    const text = readFileSync(join(dir, f), 'utf8');
+    const all = [...text.matchAll(/tapOn: "(?:Plan|Traditions|Payments|☰ More)\(/g)].length;
+    const retried = [...text.matchAll(/^- repeat:\n    times: 3\n    while:\n      notVisible: ".+"\n    commands:\n      - tapOn: "(?:Plan|Traditions|Payments|☰ More)\(/gm)].length;
+    assert.equal(retried, all, `${f}: a tab tapped once only`);
+    taps += all;
+    for (const m of text.matchAll(/centerElement: true\n(?:\s+timeout: (\d+))?/g)) {
+      centred++;
+      assert.ok(Number(m[1] ?? 0) >= 60000, `${f}: a centred scroll with the default wait`);
+    }
+  }
+  assert.ok(taps >= 5 && centred >= 5, `${taps} tab taps, ${centred} centred scrolls read`);
+});
+
+test('the store notes and the device gate call each purchase what the buy screen calls it', () => {
+  const flat = (text: string) => text.replace(/\s+/g, ' ');
+  const guide = between(flat(store('google-play.md')), 'the buy screen now says', 'Two descriptions');
+  const declared = store('play-console-answers.md').split('\n').find(l => l.startsWith('| Allows purchases of digital goods')) ?? '';
+  const gate = readFileSync(join(root, '..', '..', 'docs', 'device-gate.md'), 'utf8').split('\n').filter(l => /`paywall`|`owner-extras`/.test(l)).join(' ');
+  for (const name of Object.values(OFFER_NAME)) {
+    assert.ok(guide.includes(`"${name}"`), `google-play.md: ${name}`);
+    assert.ok(declared.includes(name), `play-console-answers.md: ${name}`);
+    assert.ok(gate.includes(`\`${name}\``), `device-gate.md: ${name}`);
+  }
+});
+
 test('the App Store keywords fit, and none sells a human service the app is not', () => {
   const keywords = between(apple, '## Keywords (≤ 100)', '## Promotional text').split('\n').map(l => l.trim()).filter(l => /^[a-z ,-]+$/.test(l) && l.includes(','));
   assert.equal(keywords.length, 1, 'one keyword line');
@@ -164,4 +236,60 @@ test('the App Store name, subtitle and keywords fit, carry no price word and nev
   assert.doesNotMatch(`${name} ${subtitle}`, /\bfree\b|\$\d/i);
   const titleWords = new Set(`${name} ${subtitle}`.toLowerCase().match(/[a-z]+/g));
   assert.deepEqual(keywords.split(',').flatMap(k => k.split(' ')).filter(w => titleWords.has(w)), []);
+});
+
+test('the picture job reads the same kit files the app downloads, and stops on one it cannot read', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'dw-content-'));
+  const asked = join(tmp, 'asked');
+  // A stand-in for the private bucket: it writes one byte and notes the object asked for.
+  writeFileSync(join(tmp, 'npx'), '#!/bin/sh\n[ -z "$FAKE_BUCKET_DOWN" ] || exit 1\nfor a in "$@"; do case "$a" in --file=*) printf x > "${a#--file=}";; dream-wedding-builder-products/*) echo "${a#*/}" >> "$FAKE_ASKED";; esac; done\n', { mode: 0o755 });
+  const repo = join(root, '..', '..');
+  const run = (out: string, env: Record<string, string>) => spawnSync(join(root, 'node_modules', '.bin', 'tsx'), [join(root, 'scripts', 'store-shots', 'fetch-content.mjs'), out],
+    { cwd: repo, encoding: 'utf8', env: { ...process.env, PATH: `${tmp}:${process.env.PATH}`, FAKE_ASKED: asked, ...env } });
+
+  const got = run(join(tmp, 'content'), {});
+  assert.equal(got.status, 0, got.stderr);
+  const keys = readFileSync(asked, 'utf8').trim().split('\n');
+  const { archives } = JSON.parse(store('paid-files.json')) as { archives: Record<string, { key: string }> };
+  for (const a of Object.values(archives)) assert.ok(keys.includes(a.key), `not read: ${a.key}`);
+  const files = readdirSync(join(tmp, 'content'));
+  assert.deepEqual(files.filter(f => !/^pack-.+\.json$/.test(f)).sort(), ['day-of-kit.zip', 'full-plan.json', 'printables.zip']);
+  assert.equal(files.filter(f => /^pack-.+\.json$/.test(f)).length, 7);
+  // The next step takes its packs from that folder, so a folder without one is named and no picture is made.
+  const bare = spawnSync(process.execPath, [join(root, 'scripts', 'store-shots', 'capture.mjs'), tmp, tmp, join(tmp, 'screens')], { cwd: repo, encoding: 'utf8' });
+  assert.equal(bare.status, 1, bare.stderr);
+  assert.match(bare.stderr, /CONTENT_NOT_READ/);
+
+  const down = run(join(tmp, 'down'), { FAKE_BUCKET_DOWN: '1' });
+  assert.equal(down.status, 1);
+  assert.match(down.stderr, /CONTENT_NOT_READ/);
+});
+
+// Run 53245035234: the recording waited for a "Close" button that iOS's share sheet does not have.
+test('the screen recording drags the share sheet down and waits for no Close button', () => {
+  const text = readFileSync(join(root, '.maestro', 'iap', 'review-recording.yaml'), 'utf8');
+  const after = text.split('- tapOn: "Print or send ›"\n')[1] ?? '';
+  const beforePayments = after.split('tapOn: "Payments(')[0] ?? '';
+  assert.match(beforePayments, /^- swipe:\n    start: 50%, \d+%\n    end: 50%, 9\d%$/m, 'dragged down before Payments is tapped');
+  assert.doesNotMatch(text, /"Close"/);
+});
+
+// Filmed 1 Jan 2027: a minute of iPhone home screen before the app, and one flow that met "The store is not
+// answering right now" with nothing to press it again.
+test('the recording is filmed from inside the walk, even after a missed still, and every flow retries the store', () => {
+  const dir = join(root, '.maestro', 'iap');
+  const flow = (f: string) => readFileSync(join(dir, f), 'utf8');
+  const recording = flow('review-recording.yaml');
+  assert.match(recording, /^- launchApp\n(#.*\n)*- startRecording: review-recording$/m, 'starts with the app');
+  assert.match(recording, /- stopRecording\s*$/, 'stops at the end of the walk');
+  const workflow = readFileSync(join(root, '..', '..', '.github', 'workflows', 'ios-iap-shots.yml'), 'utf8');
+  const film = workflow.split('- name: Film the screen recording')[1]?.split('- uses:')[0] ?? '';
+  assert.match(film, /if: \$\{\{ !cancelled\(\) \}\}/, 'a missed still does not cost the film');
+  assert.doesNotMatch(film, /recordVideo/);
+  assert.match(film, /find run .*-name 'review-recording\.mp4' -newer run\/\.film -exec cp \{\} shots\/review-recording\.mp4/);
+  assert.match(film, /IAP_RECORDING_EMPTY/);
+  assert.match(workflow, /defaults write com\.apple\.keyboard\.preferences DidShowContinuousPathIntroduction -bool true/, 'no keyboard tip on the film');
+  for (const f of ['first-purchase.yaml', 'owner-extras.yaml', 'new-event.yaml', 'review-recording.yaml'])
+    assert.match(flow(f), /visible: ".+"\n    timeout: 30000\n- runFlow: store-retry\.yaml\n- extendedWaitUntil:\n    visible: ".*\\\$/, `${f}: retries before waiting for the price`);
+  assert.match(flow('store-retry.yaml'), /visible: "Try again"\n    commands:\n      - tapOn: "Try again"/);
 });
