@@ -144,7 +144,7 @@ test('the review-picture flows wait for each offer card as the buy screen writes
 // dropped that ending, as "Payments" alone. A tap that names one form only misses the other.
 test('every tab the review-picture flows tap is found with or without its position ending', () => {
   const dir = join(root, '.maestro', 'iap');
-  const taps = readdirSync(dir).flatMap(f => [...readFileSync(join(dir, f), 'utf8').matchAll(/^- tapOn: ("(?:\.\*)?(?:Plan|Traditions|Payments|☰ More)(?:\(|,|\.\*).*")$/gm)]
+  const taps = readdirSync(dir).flatMap(f => [...readFileSync(join(dir, f), 'utf8').matchAll(/^\s*- tapOn: ("(?:\.\*)?(?:Plan|Traditions|Payments|☰ More)(?:\(|,|\.\*).*")$/gm)]
     .map(m => ({ f, tap: new RegExp(`^(?:${JSON.parse(m[1]) as string})$`) })));
   assert.equal(taps.length, 5, 'More in all four flows, and Payments in the recording');
   for (const { f, tap } of taps) {
@@ -152,6 +152,25 @@ test('every tab the review-picture flows tap is found with or without its positi
     assert.ok(i >= 0, `${f}: ${tap} misses the bare tab name`);
     assert.ok(tap.test(`${TABS[i].label}, tab, ${i + 1} of ${TABS.length}`), `${f}: ${tap} misses the name with its position`);
   }
+});
+
+// Run 53236640613: one tap on More was lost while the plan was still settling, and a button at the end of a
+// page could not be centred before the scroll gave up at the tool's default 20 s.
+test('the review-picture flows tap a tab again until its screen is up, and give a centred scroll a minute', () => {
+  const dir = join(root, '.maestro', 'iap');
+  let taps = 0, centred = 0;
+  for (const f of readdirSync(dir)) {
+    const text = readFileSync(join(dir, f), 'utf8');
+    const all = [...text.matchAll(/tapOn: "(?:Plan|Traditions|Payments|☰ More)\(/g)].length;
+    const retried = [...text.matchAll(/^- repeat:\n    times: 3\n    while:\n      notVisible: ".+"\n    commands:\n      - tapOn: "(?:Plan|Traditions|Payments|☰ More)\(/gm)].length;
+    assert.equal(retried, all, `${f}: a tab tapped once only`);
+    taps += all;
+    for (const m of text.matchAll(/centerElement: true\n(?:\s+timeout: (\d+))?/g)) {
+      centred++;
+      assert.ok(Number(m[1] ?? 0) >= 60000, `${f}: a centred scroll with the default wait`);
+    }
+  }
+  assert.ok(taps >= 5 && centred >= 5, `${taps} tab taps, ${centred} centred scrolls read`);
 });
 
 test('the store notes and the device gate call each purchase what the buy screen calls it', () => {

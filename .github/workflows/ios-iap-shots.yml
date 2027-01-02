@@ -120,6 +120,8 @@ jobs:
           [ "$n" -eq 6 ] || { echo "NAMED STOP [IAP_SHOTS_MISSING] $n of 6 shots"; exit 1; }
       # The App Review screen recording (store/review-notes.md, point 1), from a first launch of a fresh install.
       - name: Film the screen recording
+        # A missing still must not cost the film: one run then shows every fault.
+        if: ${{ !cancelled() }}
         run: |
           xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
           xcrun simctl uninstall "$UDID" "$BUNDLE"

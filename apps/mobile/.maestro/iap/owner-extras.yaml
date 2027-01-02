@@ -12,12 +12,20 @@ appId: com.weddingchecklistpdf.dreamwedding
     visible: "Your plan"
     timeout: 30000
 # The tab's whole accessibility text (Maestro matches the full text; iOS adds the tab role).
-- tapOn: "☰ More(, tab, 4 of 4)?"
+# A tap on a screen still settling is lost and the walk then scrolls the wrong screen,
+# so the tab is tapped again until the screen it opens is up.
+- repeat:
+    times: 3
+    while:
+      notVisible: "More"
+    commands:
+      - tapOn: "☰ More(, tab, 4 of 4)?"
 # Centred first: scrolled only until visible, the button sits on the tab bar and the tap lands on a tab.
 - scrollUntilVisible:
     element: "Add printables to my plan ›"
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - tapOn: "Add printables to my plan ›"
 # Each offer card is one radio, so iOS reads it as one text: its name, what it holds, then the store price.
 - extendedWaitUntil:
@@ -29,4 +37,5 @@ appId: com.weddingchecklistpdf.dreamwedding
     element: "Choose one above"
     direction: DOWN
     centerElement: true
+    timeout: 60000
 - takeScreenshot: iap-b-offers
