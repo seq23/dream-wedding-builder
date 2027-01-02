@@ -175,7 +175,7 @@ test('More says nothing about a date or a plan it has not read', () => {
   // A paid plan is not offered for sale again because a reminder setting could not be read.
   assert.match(more, /\.active\(\)\.then\(e => \{ if \(active\) setEvent\(e\); return e; \}\)/);
   // A plan that could not be read may be paid for: no price is offered. No empty "Reminders:" either.
-  assert.match(more, /\|\| event === undefined \? null : <Text style=\{type\.sub\}>Add /);
+  assert.match(more, /\? null : event === undefined \? null : <Text style=\{type\.sub\}>Add /);
   assert.match(more, /label=\{paid && reminders \? `Reminders: /);
   assert.match(more, /\[event, setEvent\] = useState<PaidEvent \| null \| undefined>\(undefined\)/);
 });
