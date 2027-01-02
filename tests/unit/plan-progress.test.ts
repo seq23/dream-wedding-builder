@@ -33,6 +33,11 @@ describe('calendar reminders', () => {
     expect(ics).toContain('DTEND;VALUE=DATE:20270919');
     expect(ics).toContain(`DTSTART;VALUE=DATE:${plan.windows.find(w => w.id === 'wedding-week')!.startsOn.replace(/-/g, '')}`);
     expect(ics).not.toContain('Pack for the night');
+    // Every planning reminder alerts at 9 in the morning; the wedding day itself never buzzes.
+    const events = ics.split('BEGIN:VEVENT').slice(1);
+    for (const e of events.slice(0, -1)) expect(e).toContain('BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Wedding plan: ');
+    expect(ics.match(/TRIGGER:PT9H\r\nEND:VALARM\r\nEND:VEVENT/g)).toHaveLength(plan.windows.length);
+    expect(events.at(-1)).not.toContain('VALARM');
     expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
   });
 
