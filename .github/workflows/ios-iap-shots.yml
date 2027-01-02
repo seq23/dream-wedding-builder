@@ -126,13 +126,13 @@ jobs:
           xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
           xcrun simctl uninstall "$UDID" "$BUNDLE"
           xcrun simctl install "$UDID" "$APP"
-          xcrun simctl io "$UDID" recordVideo --codec=h264 --force shots/review-recording.mp4 &
-          film=$!
+          touch run/.film
           walked=0
-          maestro --device "$UDID" test apps/mobile/.maestro/iap/review-recording.yaml > maestro-review-recording.log 2>&1 || walked=1
+          ( cd run && maestro --device "$UDID" test ../apps/mobile/.maestro/iap/review-recording.yaml ) > maestro-review-recording.log 2>&1 || walked=1
           # The last screen is photographed too, so a person can see where the film ends without playing it.
           xcrun simctl io "$UDID" screenshot shots/review-recording-end.png
-          kill -INT "$film"; wait "$film" || true
+          # Maestro writes the flow's own recording into its run folder or the working one.
+          find run "$HOME/.maestro" -name 'review-recording.mp4' -newer run/.film -exec cp {} shots/review-recording.mp4 \; 2>/dev/null || true
           [ "$walked" = 0 ] || { tail -30 maestro-review-recording.log; echo "NAMED STOP [IAP_RECORDING_NOT_MADE] the walk stopped before the end (shots/review-recording-end.png)"; exit 1; }
           [ -s shots/review-recording.mp4 ] || { echo "NAMED STOP [IAP_RECORDING_EMPTY] no film was written"; exit 1; }
           ls -l shots/review-recording.mp4

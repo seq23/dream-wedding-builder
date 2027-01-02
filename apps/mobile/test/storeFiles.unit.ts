@@ -273,3 +273,22 @@ test('the screen recording drags the share sheet down and waits for no Close but
   assert.match(beforePayments, /^- swipe:\n    start: 50%, \d+%\n    end: 50%, 9\d%$/m, 'dragged down before Payments is tapped');
   assert.doesNotMatch(text, /"Close"/);
 });
+
+// Filmed 1 Jan 2027: a minute of iPhone home screen before the app, and one flow that met "The store is not
+// answering right now" with nothing to press it again.
+test('the recording is filmed from inside the walk, even after a missed still, and every flow retries the store', () => {
+  const dir = join(root, '.maestro', 'iap');
+  const flow = (f: string) => readFileSync(join(dir, f), 'utf8');
+  const recording = flow('review-recording.yaml');
+  assert.match(recording, /^- launchApp\n(#.*\n)*- startRecording: review-recording$/m, 'starts with the app');
+  assert.match(recording, /- stopRecording\s*$/, 'stops at the end of the walk');
+  const workflow = readFileSync(join(root, '..', '..', '.github', 'workflows', 'ios-iap-shots.yml'), 'utf8');
+  const film = workflow.split('- name: Film the screen recording')[1]?.split('- uses:')[0] ?? '';
+  assert.match(film, /if: \$\{\{ !cancelled\(\) \}\}/, 'a missed still does not cost the film');
+  assert.doesNotMatch(film, /recordVideo/);
+  assert.match(film, /find run .*-name 'review-recording\.mp4' -newer run\/\.film -exec cp \{\} shots\/review-recording\.mp4/);
+  assert.match(film, /IAP_RECORDING_EMPTY/);
+  for (const f of ['first-purchase.yaml', 'owner-extras.yaml', 'new-event.yaml', 'review-recording.yaml'])
+    assert.match(flow(f), /visible: ".+"\n    timeout: 30000\n- runFlow: store-retry\.yaml\n- extendedWaitUntil:\n    visible: ".*\\\$/, `${f}: retries before waiting for the price`);
+  assert.match(flow('store-retry.yaml'), /visible: "Try again"\n    commands:\n      - tapOn: "Try again"/);
+});

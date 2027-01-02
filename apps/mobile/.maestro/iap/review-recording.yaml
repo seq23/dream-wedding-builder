@@ -5,6 +5,8 @@
 appId: com.weddingchecklistpdf.dreamwedding
 ---
 - launchApp
+# Filmed from inside the walk, so the film starts at the app and not at a minute of home screen.
+- startRecording: review-recording
 - tapOn:
     text: "Don’t Allow"
     optional: true
@@ -92,6 +94,10 @@ appId: com.weddingchecklistpdf.dreamwedding
     timeout: 30000
 - tapOn: "See the full plan ›"
 - extendedWaitUntil:
+    visible: "Full wedding plan, Payments.*"
+    timeout: 30000
+- runFlow: store-retry.yaml
+- extendedWaitUntil:
     visible: "Full wedding plan, Payments.*, \\$9\\.99.*"
     timeout: 90000
 - tapOn: "Full wedding plan, Payments.*"
@@ -100,8 +106,18 @@ appId: com.weddingchecklistpdf.dreamwedding
     centerElement: true
     timeout: 60000
 - tapOn: "Get Full wedding plan · \\$9\\.99 ›"
-# What the App Store puts up (its purchase sheet, or its sign-in box) stays on film for fifteen seconds.
+# What the App Store puts up (its purchase sheet, or its sign-in box) stays on film for about fifteen seconds.
+# A new simulator lays the iPhone's keyboard tip under the sign-in box: only the tip is closed. Nothing in the
+# box is touched and nothing is typed.
 - extendedWaitUntil:
     visible: "nothing-is-called-this"
-    timeout: 15000
+    timeout: 5000
     optional: true
+- tapOn:
+    text: "Continue"
+    optional: true
+- extendedWaitUntil:
+    visible: "nothing-is-called-this"
+    timeout: 8000
+    optional: true
+- stopRecording

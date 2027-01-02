@@ -24,6 +24,10 @@ appId: com.weddingchecklistpdf.dreamwedding
 # Each offer card is one radio, so iOS reads it as one text: its name, what it holds, then the store price.
 # The price comes from StoreKit through RevenueCat: no price, no shot (the job stops IAP_PRICES_NOT_LOADED).
 - extendedWaitUntil:
+    visible: "Full wedding plan, Payments.*"
+    timeout: 30000
+- runFlow: store-retry.yaml
+- extendedWaitUntil:
     visible: "Full wedding plan, Payments.*, \\$9\\.99.*"
     timeout: 90000
 - assertVisible: ".*Full plan \\+ printables, The full plan.*, \\$29\\.99"

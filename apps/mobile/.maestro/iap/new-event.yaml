@@ -28,6 +28,10 @@ appId: com.weddingchecklistpdf.dreamwedding
 - tapOn: "Start a new event ›"
 # Each offer card is one radio, so iOS reads it as one text: its name, what it holds, then the store price.
 - extendedWaitUntil:
+    visible: ".*Full plan for a new event, One new event.*"
+    timeout: 30000
+- runFlow: store-retry.yaml
+- extendedWaitUntil:
     visible: ".*Full plan for a new event, One new event, paid once\\., \\$9\\.99"
     timeout: 90000
 - takeScreenshot: iap-c-top

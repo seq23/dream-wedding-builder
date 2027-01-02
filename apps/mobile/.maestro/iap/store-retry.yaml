@@ -1,0 +1,17 @@
+# Used by the four flows once the Full plan screen is opened. The app gives the store eight seconds, then says
+# it is not answering and offers "Try again" (seen once on a cold simulator, 1 Jan 2027). Press it, three times at
+# most; the caller then waits for the priced card, so a store that stays away still fails the run.
+appId: com.weddingchecklistpdf.dreamwedding
+---
+- extendedWaitUntil:
+    notVisible: ".*Loading the price.*"
+    timeout: 30000
+- repeat:
+    times: 3
+    while:
+      visible: "Try again"
+    commands:
+      - tapOn: "Try again"
+      - extendedWaitUntil:
+          notVisible: ".*Loading the price.*"
+          timeout: 30000
