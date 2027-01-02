@@ -128,7 +128,7 @@ export function PlannerLandingPage({ landing, children }: { landing: PlannerLand
 
     {landing.slug === 'zola-vs-the-knot' && <PromoCodeLinks />}
 
-    <section id={shape ? "budget-faq" : "landing-faq"}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">Which questions do couples ask most?</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details open key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl">{item.question}</summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
+    <section id={shape ? "budget-faq" : "landing-faq"}><p className="text-xs font-bold uppercase tracking-[.22em] text-midnight-muted">Questions couples ask</p><h2 className="mt-3 font-serif text-5xl">FAQ: which questions do couples ask most?</h2><div className="mt-6 grid gap-4">{landing.faqs.map((item) => <details open key={item.question} className="rounded-[12px] border border-charcoal/10 bg-white p-6"><summary className="cursor-pointer font-serif text-2xl"><h3 className="inline">{item.question}</h3></summary><p className="mt-3 leading-7 text-charcoal/70">{item.answer}</p></details>)}</div></section>
 
     <TraditionLinks host={landing.host} slug={landing.slug} />
 

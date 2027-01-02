@@ -170,10 +170,10 @@ const traditionLandings: PlannerLanding[] = [
     },
     faqs: [
       { question: 'How far ahead should we contact the parish?', answer: 'The US bishops’ conference advises six to nine months before the wedding. A Catholic planning guide says US dioceses ask for a preparation period of six months to a year, so earlier is safer. Your diocese sets its own rule.' },
-      { question: 'Do we have to marry inside a Mass?', answer: 'Two Catholics normally do. A Catholic marrying a baptized non-Catholic Christian or a non-Christian uses a form of the rite without Mass. Ask your priest which applies to you.' },
+      { question: 'Do we have to marry inside a Mass?', answer: 'Two Catholics normally marry within a Mass, where the exchange of consent is the center of the rite. A Catholic marrying a baptized non-Catholic Christian or a non-Christian uses a form of the rite without Mass, and a deacon may preside there. Ask your priest which applies to you.' },
       { question: 'What documents does the parish ask for?', answer: 'It depends on the diocese. One diocese lists a recent baptism certificate with the church seal, confirmation and First Communion certificates, a freedom-to-marry affidavit from each partner, an information form, preparation classes and the county’s civil license. Ask your parish for its list.' },
-      { question: 'Can we marry on any date?', answer: 'No. Weddings are prohibited on Good Friday and Holy Saturday, and pastors counsel couples about Lent and other penitential days. Your parish’s calendar decides the rest.' },
-      { question: 'Do customs differ between parishes?', answer: 'Yes. Preparation, deadlines, music and the readings you may choose vary by diocese and parish. Confirm everything with your priest or deacon.' }
+      { question: 'Can we marry on any date?', answer: 'No. Weddings are prohibited on Good Friday and Holy Saturday, and pastors counsel couples about Lent and other penitential days. Your parish’s calendar decides the rest, so ask which dates are open before you book a reception venue, and keep two backup dates when you call.' },
+      { question: 'Do customs differ between parishes?', answer: 'Yes. Preparation, documents, deadlines, music and the readings you may choose vary by diocese and parish, and the examples on this page come from named dioceses and national sites rather than from yours. Confirm everything with your priest or deacon, and ask for the parish’s own list.' }
     ],
     plannerAdds: [
       'Adds the Catholic tradition steps to your plan, each with its source, dated from your wedding day.',
@@ -224,7 +224,7 @@ const traditionLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the sources describe',
+        heading: 'What do the sources say about the day?',
         paragraphs: ['Each line names its source; the full list with links is under Sources.'],
         bullets: [
           'Door games: the groom and his groomsmen complete tasks set by the bridesmaids before they may see the bride (Roots.gov.sg).',
@@ -251,11 +251,11 @@ const traditionLandings: PlannerLanding[] = [
       ]
     },
     faqs: [
-      { question: 'When are the betrothal gifts given?', answer: 'Roots.gov.sg describes guo da li two to four weeks before the wedding, on an auspicious day, with the bride’s family returning some of the gifts. Families differ, so ask yours.' },
-      { question: 'Who do we serve tea to, and in what order?', answer: 'In the Chinese Historical and Cultural Project’s account, the groom’s parents come first, then grandparents, then older uncles and aunts, and the bride serves her own parents at home. Your family may order it differently; ask a parent.' },
-      { question: 'What are the door games?', answer: 'Before the groom may see the bride, he and his groomsmen complete tasks set by the bridesmaids (Roots.gov.sg). Whether and how they are played is up to the families.' },
-      { question: 'How do families pick the date?', answer: 'One account has the groom’s family propose dates and the bride’s family choose, often using an almanac or a fortune teller. Many couples simply agree a date that suits both families and the venue.' },
-      { question: 'Are these customs the same for every Chinese family?', answer: 'No. They differ by dialect group, region and family, and some have changed over time. Treat this page as a starting list to check with your families.' }
+      { question: 'When are the betrothal gifts given?', answer: 'Roots.gov.sg describes guo da li, the betrothal gifts, as brought by the groom’s side two to four weeks before the wedding, on an auspicious day, with the bride’s family returning some of the gifts. Families differ, so ask both which gifts they expect and who presents them.' },
+      { question: 'Who do we serve tea to, and in what order?', answer: 'In the Chinese Historical and Cultural Project’s account, the groom’s parents come first, then grandparents, then older uncles and aunts, and the bride serves her own parents at home. The couple kneels while the elders sit. Your family may order it differently, so ask a parent.' },
+      { question: 'What are the door games?', answer: 'Before the groom may see the bride on the wedding day, he and his groomsmen complete tasks set by the bridesmaids (Roots.gov.sg). Whether and how they are played is up to the families. Teochew brides leave home before sunrise, so where that custom is kept the games come very early.' },
+      { question: 'How do families pick the date?', answer: 'One account has the groom’s family propose dates and the bride’s family choose, often using an almanac or a fortune teller. The same project notes that the 15th to 30th days of the seventh lunar month are regarded as inauspicious. Many couples simply agree a date that suits everyone.' },
+      { question: 'Are these customs the same for every Chinese family?', answer: 'No. They differ by dialect group, region and family, and some have changed over time. For example, some accounts describe each family hosting its own feast, which many families no longer do. Treat this page as a starting list and check each step with both families and your elders.' }
     ],
     plannerAdds: [
       'Adds the Chinese tea ceremony steps to your plan, each with its source, dated from your wedding day.',
@@ -423,11 +423,11 @@ const traditionLandings: PlannerLanding[] = [
       ]
     },
     faqs: [
-      { question: 'How many days does a Hindu wedding last?', answer: 'It depends on the families. Some hold the ceremony alone; others add pre-wedding events such as mehndi, haldi and a sangeet over several days. Ask both families which they hold.' },
-      { question: 'When is the mehndi held?', answer: 'The Hindu American Foundation’s primer places mehndi, henna on the bride’s hands and feet, a day or two before the wedding. Families differ, so confirm yours.' },
-      { question: 'How early should we book the priest?', answer: 'Temples that publish their services say to book well ahead and to arrange the puja items with the priest before the day. Ask yours how far ahead it takes bookings.' },
-      { question: 'What is the baraat?', answer: 'The groom’s wedding procession, kept in various communities of the subcontinent. In Punjabi custom the milni, a meeting of the two families, takes place when it arrives. Not every family has one.' },
-      { question: 'Do we need a separate civil marriage?', answer: 'The sources we read name no US license steps. Ask your county clerk what a license needs and whether your priest can sign it.' }
+      { question: 'How many days does a Hindu wedding last?', answer: 'It depends on the families. Some hold the ceremony alone; others add pre-wedding events such as mehndi, haldi and a sangeet over several days. The customs vary by region, language and community, so ask both families which events they hold and on which days before you book anything.' },
+      { question: 'When is the mehndi held?', answer: 'The Hindu American Foundation’s primer places mehndi, henna on the bride’s hands and feet, a day or two before the wedding. Haldi, a turmeric mixture applied to the couple, also comes before the ceremony. Families differ, so confirm the day and who is invited with yours.' },
+      { question: 'How early should we book the priest?', answer: 'Temples that publish their services say to book well ahead and to arrange the puja items with the priest before the day. Ask yours how far ahead it takes bookings, how long the ceremony runs, and whether it can be held at the temple, at home or in a hall.' },
+      { question: 'What is the baraat?', answer: 'The groom’s wedding procession, kept in various communities of the subcontinent. In Punjabi custom the milni, where relatives from each side greet each other, takes place as it arrives. Not every family has one, so ask yours, and if so plan its arrival time with the venue and priest.' },
+      { question: 'Do we need a separate civil marriage?', answer: 'The sources we read name no US marriage-license steps for Hindu weddings. Ask your county clerk what a license needs, how long it stays valid and whether your priest can sign it. If your priest cannot, ask the clerk who can, and arrange that before the ceremony day.' }
     ],
     plannerAdds: [
       'Adds the Hindu tradition steps to your plan, each with its source, dated from your wedding day.',
@@ -506,11 +506,11 @@ const traditionLandings: PlannerLanding[] = [
       ]
     },
     faqs: [
-      { question: 'How early should we contact the imam?', answer: 'It differs. The Islamic Foundation asks for at least two weeks before the nikah; the Worcester Islamic Center sets a minimum of one week between first contact and booking. Earlier is safer, and your center’s page is the authority.' },
-      { question: 'Who can be a witness?', answer: 'The sources require two Muslim witnesses, and two of them specify male witnesses. Some centers do not supply witnesses, so ask yours.' },
+      { question: 'How early should we contact the imam?', answer: 'It differs. The Islamic Foundation asks for at least two weeks before the nikah; the Worcester Islamic Center sets a minimum of one week between first contact and booking. Earlier is safer, and your center’s own page is the authority.' },
+      { question: 'Who can be a witness?', answer: 'The sources we read require two Muslim witnesses, and two of them, the Islamic Foundation and the Worcester Islamic Center, specify male witnesses. A wali cannot also be a witness at the Islamic Foundation. Some centers do not supply witnesses, so ask yours and bring their valid ID.' },
       { question: 'What is the mahr and when is it agreed?', answer: 'The mahr is agreed before the ceremony and stated in the paperwork; one center asks for it by email as a monetary amount. The four centers we read agree on that much; what it is, is for the two of you and your imam.' },
-      { question: 'Do we need a civil marriage license too?', answer: 'Centers in the US ask for one from the county or city clerk, with the original going to the imam. Ask your clerk about waiting periods and your center when it needs the original.' },
-      { question: 'What is the walima?', answer: 'The feast after the nikah. Scholars differ on exactly when it is held, so ask your imam before you book a hall.' }
+      { question: 'Do we need a civil marriage license too?', answer: 'Centers in the US ask for a civil license from the county or city clerk, with the original going to the imam: one center asks for it by the nikah date, another on the day. Ask your clerk about waiting periods and how long the license stays valid before you apply.' },
+      { question: 'What is the walima?', answer: 'The walima is the feast that follows the nikah. Scholars differ on exactly when it is held, so ask your imam before you book a hall. Keep it on the same calendar as the nikah, with its own guest count and budget line, so vendor payments do not collide.' }
     ],
     plannerAdds: [
       'Adds the nikah steps to your plan, each with its source, dated from your wedding day.',
@@ -587,11 +587,11 @@ const traditionLandings: PlannerLanding[] = [
       ]
     },
     faqs: [
-      { question: 'What do padrinos and madrinas do?', answer: 'They are sponsors. Some take on a symbol such as the ring, lazo, arras, veil or Bible, and some help pay for costs such as the hall, mariachi or food. What your padrinos do is for your family to agree.' },
-      { question: 'What are the lazo and the arras?', answer: 'The lazo is a blessed cord or rope placed over the couple to represent unity. The arras are blessed coins, traditionally given by the groom to the bride and today possibly by either.' },
-      { question: 'Can we include them in a Catholic Mass?', answer: 'The revised English rite has optional blessings for both. Whether and where your parish includes them is for your priest to say.' },
-      { question: 'Is a civil ceremony needed?', answer: 'In Mexico only the civil ceremony is recognized. In the US a marriage needs a license from the county where you marry. Ask the clerk what applies.' },
-      { question: 'Are these customs the same in every Mexican family?', answer: 'No. They vary by region, family and parish. Treat this page as a list of questions to ask your family and your priest.' }
+      { question: 'What do padrinos and madrinas do?', answer: 'They are sponsors. Some take on a symbol such as the ring, lazo, arras, veil or Bible, and some help pay for costs such as the hall, mariachi or food. What your padrinos do is for your family to agree, so ask them early and give each a clear role.' },
+      { question: 'What are the lazo and the arras?', answer: 'The lazo is a blessed cord or rope placed over the couple to represent unity. The arras are blessed coins, traditionally given by the groom to the bride and today possibly by either; one priest describes thirteen coins. Padrinos often take charge of each, so agree who brings them.' },
+      { question: 'Can we include them in a Catholic Mass?', answer: 'The revised English wedding rite has optional blessings for both: the arras after the rings, and the lazo or veil at the start of the Liturgy of the Eucharist. It describes them as not part of the rite but not contrary to it. Your priest decides whether your parish includes them.' },
+      { question: 'Is a civil ceremony needed?', answer: 'In Mexico only the civil ceremony is recognized, which is a fact about Mexico and not the US. In the US a marriage needs a license from the county where you marry. Ask the county clerk how and when to apply, and what it needs, about four weeks ahead.' },
+      { question: 'Are these customs the same in every Mexican family?', answer: 'No. They vary by region, family and parish, and many are also kept by Hispanic communities beyond Mexico. Sources even differ on when the lazo is placed. Treat this page as a list of questions to ask your family and your priest before you buy or book anything.' }
     ],
     plannerAdds: [
       'Adds the Mexican tradition steps to your plan, each with its source, dated from your wedding day.',
@@ -779,7 +779,7 @@ export const plannerLandings: PlannerLanding[] = [
     ],
     sections: [
       {
-        heading: 'What stops mattering below 50 guests',
+        heading: 'What stops mattering below 50 guests?',
         paragraphs: [
           'A large part of the standard wedding checklist exists to manage crowd logistics. At this size those problems simply do not arise, and continuing to solve them is where small weddings waste money.'
         ],
@@ -793,7 +793,7 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What starts mattering more',
+        heading: 'What starts mattering more?',
         paragraphs: [
           'The things that scale badly downward are the things guests notice most at close range.'
         ],
@@ -806,7 +806,7 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'The courthouse variant',
+        heading: 'What changes with a courthouse wedding?',
         paragraphs: [
           'A courthouse ceremony fixes the one thing weddings usually spend most on deciding: the ceremony is scheduled, brief, legally sufficient, and inexpensive. What remains is entirely optional and entirely yours.',
           'The planning question becomes what the day is around it — a lunch, a dinner, a party later in the year, or nothing at all. Couples who plan the courthouse ceremony and forget to plan the hours either side of it are the ones who report it felt anticlimactic. The ceremony is not the part that needs planning; the day is.'
@@ -820,10 +820,10 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'What counts as a micro wedding?', answer: 'Commonly under about 50 guests, with roughly 20 to 40 the most typical range. The number matters less than the structural shift: below this size, venue options invert and fixed costs stop being spread across a crowd.' },
+      { question: 'What counts as a micro wedding?', answer: 'Commonly a wedding under about 50 guests, with roughly 20 to 40 the most typical range. The number matters less than the structural shift: below this size, venue options invert, fixed costs stop being spread across a crowd, and the guest experience matters more than crowd logistics.' },
       { question: 'Is a micro wedding cheaper per guest?', answer: 'No — per guest it is usually more expensive, because photography, officiant, licence, attire, and coordination cost the same regardless of headcount. The total is lower; the per-head figure is higher, and that is what buys the noticeably better food and room.' },
-      { question: 'Where should you have a micro wedding?', answer: 'Frequently somewhere that is not a wedding venue: a restaurant buyout, a private dining room, a small historic property, or a home. Purpose-built wedding venues are proportioned for larger counts and often impose minimums a small wedding cannot reach.' },
-      { question: 'What do you do after a courthouse wedding?', answer: 'Plan the hours either side deliberately — photography, and somewhere booked immediately afterwards, even if it is one restaurant table. The ceremony is fixed and brief; the day around it is the part that needs planning.' }
+      { question: 'Where should you have a micro wedding?', answer: 'Frequently somewhere that is not a wedding venue: a restaurant buyout, a private dining room, a small historic property or a home. Purpose-built wedding venues are proportioned for larger counts and often impose minimums a small wedding cannot reach. A room that is too large is the most common mistake.' },
+      { question: 'What do you do after a courthouse wedding?', answer: 'Plan the hours either side deliberately — photography, and somewhere booked immediately afterwards, even if it is one restaurant table. The ceremony is fixed and brief; the day around it is the part that needs planning. A restaurant table for eight can be the whole reception.' }
     ],
     plannerAdds: [
       'Re-scores the standard checklist for your actual count, so the crowd-logistics items stop being shown to you at all.',
@@ -851,14 +851,14 @@ export const plannerLandings: PlannerLanding[] = [
     ],
     sections: [
       {
-        heading: 'Why the average wedding cost is a bad number',
+        heading: 'Why is the average wedding cost a bad number?',
         paragraphs: [
           'National wedding averages are widely republished and rarely useful. They mix a 200-guest city hotel with a 40-guest restaurant lunch, they are usually collected from couples who were already engaged with the wedding industry, and they almost never state what is included — attire, rings, honeymoon, and pre-wedding events are in some figures and not others.',
           'Worse, the average functions as an anchor. Once you have read a number, every quote is judged against it rather than against what you actually want. Couples who never learn the average tend to make better decisions, because they judge each quote against their own priorities instead.'
         ]
       },
       {
-        heading: 'The five numbers that decide everything else',
+        heading: 'Which five numbers decide everything else?',
         paragraphs: [
           'None of these is a budget. All of them constrain the budget, and all of them are answerable today without a single vendor conversation.'
         ],
@@ -871,7 +871,7 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What to do before talking to any vendor',
+        heading: 'What should you do before talking to any vendor?',
         paragraphs: [
           'Vendors quote against a brief. With no brief you receive packages, and packages are designed to be compared on price, which is exactly the comparison you are least equipped to make.'
         ],
@@ -883,7 +883,7 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'What a first quote will actually contain',
+        heading: 'What will a first quote actually contain?',
         paragraphs: [
           'Knowing this in advance is most of the reason a first quote is alarming. A venue quote typically excludes tax and service charge — together often 25% or more on top — and may exclude ceremony fee, cake cutting, corkage, security, valet, overtime, vendor meals, and setup and strike labour. A quote is not a total. Ask for the total, in writing, with every add-on named, and compare those.'
         ]
@@ -935,7 +935,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What to bring on the day',
+        heading: 'What do you bring on the day?',
         paragraphs: [
           'Offices differ, so treat this as the list to check against your clerk’s page, not a replacement for it.'
         ],
@@ -949,7 +949,7 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'A plan dated back from your appointment',
+        heading: 'When should each step happen before your appointment?',
         paragraphs: [
           'Count back from the day you want. The spacing below suits an office with a short wait and a 60-day license; stretch it if yours is stricter.'
         ],
@@ -962,7 +962,7 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'Legal day now, party later',
+        heading: 'Can you marry now and hold the party later?',
         paragraphs: [
           'Many couples marry at the courthouse first and hold the celebration months later, for a move, a deployment, a visa timeline or simply to spread the cost. That is two plans with two dates: a short legal plan for the courthouse, and an ordinary wedding plan for the party, without the license tasks.',
           'Give the party its own date in the planner so its tasks are dated from the party, not from the day you signed. Tell guests on the invitation that you are already married, so nobody expects a ceremony they will not see.'
@@ -973,7 +973,7 @@ export const plannerLandings: PlannerLanding[] = [
       { question: 'How much does a courthouse wedding cost?', answer: 'In fees, $35 to about $220 at the four offices we checked on 21 November 2026: a $35 to $98 license, plus $10 to about $120 for a courthouse ceremony where one is offered. Photos, outfits, rings and dinner afterwards are the larger costs, and you choose all of them.' },
       { question: 'Do we need witnesses for a courthouse wedding?', answer: 'It depends on the office. Maricopa County’s justice courts ask for two witnesses aged 18 or over, and Los Angeles County will supply one for $20; a Los Angeles confidential license needs none. Your clerk’s page says what yours requires.' },
       { question: 'Can we get the license and marry on the same day?', answer: 'Sometimes. A Maricopa County license can be used the day you get it, while New York City requires 24 hours between the license and the ceremony unless a judge grants a waiver, and a Cook County license takes effect the day after issue.' },
-      { question: 'Can we have a party after a courthouse wedding?', answer: 'Yes. Treat it as its own event with its own date, so the party plan is dated from the party. Say on the invitation that you are already married.' }
+      { question: 'Can we have a party after a courthouse wedding?', answer: 'Yes. Many couples marry at the courthouse first and celebrate months later. Treat the party as its own event with its own date, so its tasks are dated from the party and the license steps are left out. Say on the invitation that you are already married, so nobody expects a ceremony.' }
     ],
     plannerAdds: [
       'Dates each step from your own appointment, so the license lands inside its validity window.',
@@ -1026,7 +1026,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'The conversation that saves the friendship',
+        heading: 'What should you agree with your maid of honor early?',
         paragraphs: [
           'Most maid-of-honor stress comes from guessing. One short talk soon after she says yes settles it: which of the optional jobs she is taking, who pays for what (her outfit, the shower, her travel), and whether she or someone else is the point person on the day.'
         ],
@@ -1037,17 +1037,17 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'If she is also the one running the day',
+        heading: 'What if she is also the one running the day?',
         paragraphs: [
           'With no coordinator, the person running the day needs the same things a coordinator would bring: the timeline by the minute, every vendor’s arrival time and phone number, what is already paid and what goes in an envelope, and who to call when something runs late. A hand-over packet puts that on paper so she is not ringing the couple during photos.'
         ]
       }
     ],
     faqs: [
-      { question: 'Does the maid of honor have to throw the bridal shower?', answer: 'No. Hosting the shower is a common job but an optional one, and it is often shared with family. Agree early who is hosting and who is paying.' },
-      { question: 'Does the maid of honor pay for her own dress?', answer: 'Usually she does, which is why the cost belongs in the first conversation. If the couple choose an expensive outfit, some offer to pay part of it.' },
-      { question: 'Does the maid of honor have to give a speech?', answer: 'Only if the couple want toasts and she agrees. If she is giving one, a month before is a good time to write it, and two or three minutes is plenty.' },
-      { question: 'What does the maid of honor do on the wedding day?', answer: 'She is with the couple while they get ready, helps with anything they hand her (rings, bouquet, vows, the dress), and does the jobs on her list. If she is also running the day, she needs the timeline and the vendor contacts on paper.' }
+      { question: 'Does the maid of honor have to throw the bridal shower?', answer: 'No. Hosting the shower is a common job but an optional one, and it is often shared with family. It usually falls six to three months before the wedding. Agree early who is hosting, who is paying and what the spending ceiling is, and write the answer down.' },
+      { question: 'Does the maid of honor pay for her own dress?', answer: 'Usually she does, which is why the cost belongs in the first conversation, soon after she says yes. If the couple choose an expensive outfit, some offer to pay part of it. Agree the budget before anything is ordered, nine to six months ahead, so there are no surprises.' },
+      { question: 'Does the maid of honor have to give a speech?', answer: 'Only if the couple want toasts and she agrees; it is an optional job, not a rule. If she is giving one, a month before the wedding is a good time to write it, and two or three minutes is plenty. Ask early, so she has time to practise it.' },
+      { question: 'What does the maid of honor do on the wedding day?', answer: 'She is with the couple while they get ready, helps with anything they hand her, such as rings, bouquet, vows or the dress, and does the jobs on her list. If she is also running the day, she needs the timeline and every vendor contact on paper.' }
     ],
     plannerAdds: [
       'Puts her agreed jobs into the couple’s plan, dated from the real wedding date.',
@@ -1148,7 +1148,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What goes in the hand-over packet',
+        heading: 'What goes in the hand-over packet?',
         paragraphs: [
           'Write it so someone who has never seen your plan could run the day from it.'
         ],
@@ -1162,17 +1162,17 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'Be fair to the person you ask',
+        heading: 'How can you be fair to the person you ask?',
         paragraphs: [
           'Running the day is work. Ask someone who is not in the wedding party, tell them early, give them the packet a week before and walk through it once. Thank them in a way that fits; some couples cover a meal or a gift. Nobody running your day should be learning the plan on the morning.'
         ]
       }
     ],
     faqs: [
-      { question: 'How much does a day-of coordinator cost?', answer: 'Joy’s 2026 cost guide puts the national average for a day-of coordinator at about $1,800 (updated 12 August 2026). Prices vary widely by region and by how many hours are included.' },
-      { question: 'What does a day-of coordinator do?', answer: 'Keeps the timeline, meets the vendors, solves small problems, and makes sure people are paid and fed. Most also confirm vendors in the final weeks.' },
-      { question: 'Can a friend be our day-of coordinator?', answer: 'Yes, with a written hand-over: the timeline, every vendor’s contact and arrival time, what is paid and what is due, and who decides when something changes. Choose someone outside the wedding party.' },
-      { question: 'Does the venue coordinator do the same job?', answer: 'Often not. Many venue contacts look after the building and their own staff. Ask yours exactly what they do on the day before you decide.' }
+      { question: 'How much does a day-of coordinator cost?', answer: 'Joy’s 2026 cost guide puts the national average for a day-of coordinator at about $1,800 (updated 12 August 2026). Prices vary widely by region and by how many hours are included, so ask each coordinator what the fee covers, when they start and whether overtime is billed separately.' },
+      { question: 'What does a day-of coordinator do?', answer: 'Keeps the timeline, meets the vendors, solves small problems before you hear about them, and makes sure the right people are paid and fed. Most also confirm vendors in the final weeks. Without one, each of those jobs needs a named person holding the plan, the contacts and the payment envelopes.' },
+      { question: 'Can a friend be our day-of coordinator?', answer: 'Yes, with a written hand-over: the timeline by the minute, every vendor’s contact and arrival time, what is paid and what is due, the rain plan, and who decides when something changes. Choose someone outside the wedding party, give them the packet a week before and walk through it once.' },
+      { question: 'Does the venue coordinator do the same job?', answer: 'Often not. Many venue contacts look after the building and their own staff, not your other vendors or your timeline. Ask yours exactly what they do on the day before you decide, including who meets each vendor, who moves people along and who hands out the labelled payment envelopes.' }
     ],
     plannerAdds: [
       'Builds your wedding-week list and day timeline from your own date.',
@@ -1204,22 +1204,22 @@ export const plannerLandings: PlannerLanding[] = [
     ],
     sections: [
       {
-        heading: 'If your wedding is less than six months away',
+        heading: 'What if your wedding is less than six months away?',
         paragraphs: [
           'Nothing is skipped; it is compressed. Book the venue and the photographer in the same week, choose attire you can buy rather than order, and send invitations as soon as the venue is confirmed. The dated list does this for you: tasks whose window has passed move to the top as the ones to do first.'
         ]
       },
       {
-        heading: 'Adding your own tasks and traditions',
+        heading: 'How do you add your own tasks and traditions?',
         paragraphs: [
           'Every wedding has tasks no general list knows about: a second ceremony, a family tradition, a dress from abroad. Add them to the window they belong in so they are dated with the rest, and they print on the same page.'
         ]
       }
     ],
     faqs: [
-      { question: 'What should be on a wedding to-do list?', answer: 'Budget and guest count first, then the venue, then photographer, caterer and music, then attire, flowers and guest stays, then invitations, then the marriage license, final headcount and payments, and finally the wedding-week confirmations.' },
-      { question: 'How far ahead should we start the wedding to-do list?', answer: 'Twelve months is comfortable for a large wedding, but any length works. The dates are counted back from your wedding date, so a short engagement simply puts more tasks in the first weeks.' },
-      { question: 'Is there a printable wedding to-do list?', answer: 'Yes. Enter your date, then print the dated list from your browser. The $9 Wedding Checklist PDF is the longer printable version.' }
+      { question: 'What should be on a wedding to-do list?', answer: 'Budget and guest count first, then the venue, then photographer, caterer and music, then attire, flowers and guest stays, then invitations, then the marriage license, final headcount and payments, and finally the wedding-week confirmations. The order matters more than the length, because each booking decides the next.' },
+      { question: 'How far ahead should we start the wedding to-do list?', answer: 'Twelve months is comfortable for a large wedding, but any length works. The dates are counted back from your wedding date, so a short engagement simply puts more tasks in the first weeks. Under six months, book the venue and photographer in the same week and buy attire rather than ordering it.' },
+      { question: 'Is there a printable wedding to-do list?', answer: 'Yes. Enter your wedding date, then print the dated list from your browser, tick it off on the fridge and hand a copy to whoever is helping. No account is needed. The $9 Wedding Checklist PDF is the longer printable version, if you want a working file instead.' }
     ],
     plannerAdds: [
       'Puts a real date on every task from your wedding date, and moves them all if the date changes.',
@@ -1259,14 +1259,14 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the sources describe for the traditional day',
+        heading: 'What do the sources describe for the traditional day?',
         paragraphs: [
           'A University of Texas at Austin description of Yoruba marriage sets out an introduction, where the groom’s family introduces itself and states its intention, a proposal letter and an acceptance letter, and then the engagement, or traditional marriage, where the groom’s family brings the items on the bride’s family’s list. The items it names vary by family.',
           'Among Igbo families the traditional ceremony is often called igba nkwu, “wine carrying”. The bride price agreed between the families is often symbolic and differs by region, and families set their own terms.'
         ]
       },
       {
-        heading: 'Planning both on one calendar',
+        heading: 'How do you plan both on one calendar?',
         paragraphs: [
           'Most of the work is in keeping two events from competing for the same weeks.'
         ],
@@ -1281,10 +1281,10 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'Do we need two separate weddings?', answer: 'Many couples hold the traditional wedding and the white wedding on different days, and some hold both on one day. Either works; what matters is giving each its own date, guest count and budget line.' },
-      { question: 'What is igba nkwu?', answer: 'The Igbo traditional marriage ceremony, often translated as “wine carrying”. The details differ by family and region, so ask both families what they expect.' },
-      { question: 'Who decides the list for the traditional wedding?', answer: 'The bride’s family usually sets the list, and the groom’s family brings the items. What is on it differs by family; ask early so there is time to buy or order everything.' },
-      { question: 'Is the traditional wedding a legal marriage in the US?', answer: 'In the US, a marriage is legal through a license from the county where you marry and the ceremony that follows. Ask the county clerk where you marry what they require.' }
+      { question: 'Do we need two separate weddings?', answer: 'Many couples hold the traditional wedding and the white wedding on different days, and some hold both on one day. Either works; what matters is giving each its own date, guest count and budget line. Fix both dates first, then decide whether guests are invited to one event or both.' },
+      { question: 'What is igba nkwu?', answer: 'The Igbo traditional marriage ceremony, often translated as “wine carrying”. The bride price agreed between the families is often symbolic and differs by region, and families set their own terms. The details of the day differ by family and region, so ask both families what they expect early.' },
+      { question: 'Who decides the list for the traditional wedding?', answer: 'The bride’s family usually sets the list, and the groom’s family brings the items. What is on it differs by family, so ask early, note who is buying each item, and leave time to buy or order everything, especially anything that has to come from abroad.' },
+      { question: 'Is the traditional wedding a legal marriage in the US?', answer: 'In the US, a marriage is legal through a license from the county where you marry and the ceremony that follows. Ask the county clerk where you marry what they require and who can sign, then get the license for whichever ceremony will make your marriage legal there.' }
     ],
     plannerAdds: [
       'Adds the Nigerian traditional pack to your plan, with each step sourced, alongside up to two other traditions.',
@@ -1329,7 +1329,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'How to have the money conversation',
+        heading: 'How do you have the money conversation?',
         paragraphs: [
           'Have it before you book anything. Ask each family separately what they would like to give, in an amount or as a category, and when; then put it in one place so everyone sees the same numbers.'
         ],
@@ -1342,9 +1342,9 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'What does the bride’s family traditionally pay for?', answer: 'By the old division described by the Emily Post Institute, the ceremony and reception and the invitations. Most families now share these costs.' },
-      { question: 'What does the groom’s family traditionally pay for?', answer: 'The rehearsal dinner, the officiant’s fee, the marriage license and the honeymoon, by the old division. Today these are often taken by either family or the couple.' },
-      { question: 'How much do parents usually contribute?', answer: 'An AP report in August 2024, citing The Knot’s editors, said parents on average contribute slightly more than half of the wedding budget. Every family differs.' }
+      { question: 'What does the bride’s family traditionally pay for?', answer: 'By the old division described by the Emily Post Institute, the ceremony and reception and the invitations. Very few families follow it line by line now. Today the ceremony and reception are usually shared by the couple and both families, and the couple often pays for invitations themselves.' },
+      { question: 'What does the groom’s family traditionally pay for?', answer: 'The rehearsal dinner, the officiant’s fee, the marriage license and the honeymoon, by the old division. Today the rehearsal dinner is taken by either family or the couple, and couples usually pay the officiant, license and honeymoon themselves, sometimes with a honeymoon fund.' },
+      { question: 'How much do parents usually contribute?', answer: 'An AP report in August 2024, citing The Knot’s editors, said parents on average contribute slightly more than half of the wedding budget, with couples covering the rest. Every family differs, so ask each one for an amount or a category and a date before you book anything.' }
     ],
     plannerAdds: [
       'Records who is giving what and by when, against your own budget.',
@@ -1387,7 +1387,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What to ask before you hire one',
+        heading: 'What should you ask before you hire one?',
         paragraphs: [
           'The fee only means something next to the hours and the list of what is included.'
         ],
@@ -1400,16 +1400,16 @@ export const plannerLandings: PlannerLanding[] = [
         ]
       },
       {
-        heading: 'Doing it yourselves',
+        heading: 'Can you do it yourselves?',
         paragraphs: [
           'Many couples plan without one. A planner’s real value is the system and the person on the day. You can copy the system: a plan with a date on every task, a payments schedule, a wedding-week sheet and a hand-over packet for whoever runs the day. That is what Dream Wedding gives you, with no planner and no planner’s fee.'
         ]
       }
     ],
     faqs: [
-      { question: 'How much does a wedding planner cost in 2026?', answer: 'Joy’s 2026 guide, updated 12 August 2026, puts the national average near $5,500 for full service, about $3,200 for partial planning and about $1,800 for a day-of coordinator.' },
-      { question: 'Do wedding planners charge a percentage?', answer: 'Some full-service and luxury planners charge 10% to 20% of the total wedding budget, according to the same guide. Others charge a flat fee or by the hour.' },
-      { question: 'How much less is a day-of coordinator than full service?', answer: 'In Joy’s 2026 guide, about $1,800 for a day-of coordinator against a national average near $5,500 for full service, because a day-of coordinator mostly covers the final weeks and the day itself.' }
+      { question: 'How much does a wedding planner cost in 2026?', answer: 'Joy’s 2026 guide, updated 12 August 2026, puts the national average near $5,500 for full service, about $3,200 for partial planning and about $1,800 for a day-of coordinator. Full service ranges from $3,500 to $15,000 or more, and prices vary by region, season and hours.' },
+      { question: 'Do wedding planners charge a percentage?', answer: 'Some full-service and luxury planners charge 10% to 20% of the total wedding budget, according to Joy’s 2026 guide. Others charge a flat fee or by the hour. Before hiring, ask which applies, how many hours are included, and whether they take referral fees from the vendors they recommend.' },
+      { question: 'How much less is a day-of coordinator than full service?', answer: 'In Joy’s 2026 guide, about $1,800 for a day-of coordinator against a national average near $5,500 for full service, a difference of about $3,700. The gap follows the hours: a day-of coordinator mostly covers the final weeks and the day, while full service starts at the venue search.' }
     ],
     plannerAdds: [
       'A plan with a date on every task, from your wedding date.',
@@ -1453,7 +1453,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'If a friend covers the day',
+        heading: 'What if a friend covers the day?',
         paragraphs: [
           'Choose someone who is not in the wedding party and not hosting, because the job needs their full attention for the whole day.'
         ],
@@ -1466,9 +1466,9 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'How much does a day-of coordinator cost?', answer: 'Joy’s 2026 cost guide, updated 12 August 2026, puts a day-of coordinator at around $1,800. Prices vary by region and by the hours included.' },
-      { question: 'When does a day-of coordinator start working?', answer: 'Usually four to six weeks before the wedding, when they collect contracts, confirm vendors and build the timeline. Very little of the job is truly only on the day.' },
-      { question: 'Does the venue coordinator do the same job?', answer: 'Usually not. A venue coordinator looks after the venue’s rules, staff and spaces. Your other vendors, your timeline and your family are normally outside their job, so ask the venue what they cover.' }
+      { question: 'How much does a day-of coordinator cost?', answer: 'Joy’s 2026 cost guide, updated 12 August 2026, puts a day-of coordinator at around $1,800, against about $5,500 for full-service planning. Prices vary by region and by the hours included. It is a published average, not a quote, so ask each coordinator for a written price.' },
+      { question: 'When does a day-of coordinator start working?', answer: 'Usually four to six weeks before the wedding, when they collect contracts and confirm each vendor’s arrival time and balance. Then they write the run of show, walk the venue and lead the rehearsal. Very little of the job is truly only on the day itself.' },
+      { question: 'Does the venue coordinator do the same job?', answer: 'Usually not. A venue coordinator looks after the venue’s rules, staff and spaces. Your other vendors, your timeline and your family are normally outside their job, so ask the venue what it covers, and give every remaining job to a named person before the week of the wedding.' }
     ],
     plannerAdds: [
       'A run of show dated and timed from your own wedding date and ceremony time.',
@@ -1511,7 +1511,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'What the MC should confirm first',
+        heading: 'What should the MC confirm first?',
         paragraphs: [
           'A good script falls apart when the timeline changes and nobody tells the MC.'
         ],
@@ -1525,9 +1525,9 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'Who should be the MC at a wedding?', answer: 'Often the DJ or bandleader, or a confident friend or relative who is comfortable with a microphone and is not giving a long toast themselves.' },
-      { question: 'How long should MC announcements be?', answer: 'Under a minute each. The MC introduces moments; the speeches and the music are the moments.' },
-      { question: 'Does the MC give a toast?', answer: 'Not usually. If the MC is also a close friend giving a toast, keep the two roles separate in the timeline so the toast does not feel rushed.' }
+      { question: 'Who should be the MC at a wedding?', answer: 'Often the DJ or bandleader, or a confident friend or relative who is comfortable with a microphone and is not giving a long toast themselves. Whoever it is needs the final timeline, the correct pronunciation of every name they will say, and a quiet word with the music about cues.' },
+      { question: 'How long should MC announcements be?', answer: 'Under a minute each. The MC introduces moments; the speeches and the music are the moments. In each announcement, say who is speaking or what is happening, where guests should look and what comes next, then hand over the microphone or cue the DJ and step back.' },
+      { question: 'Does the MC give a toast?', answer: 'Not usually. The MC’s job is to introduce each toast, hand over the microphone and take it back afterwards. If the MC is also a close friend giving a toast, keep the two roles separate in the timeline, and name who introduces them, so the toast does not feel rushed.' }
     ],
     plannerAdds: [
       'Your reception timeline, with each MC announcement at its real time.',
@@ -1555,7 +1555,7 @@ export const plannerLandings: PlannerLanding[] = [
     ],
     sections: [
       {
-        heading: 'Things that change the numbers',
+        heading: 'What changes the numbers?',
         paragraphs: [
           'The rule of thumb is a starting point, not a shopping list.'
         ],
@@ -1568,9 +1568,9 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'How many drinks per person at a wedding?', answer: 'The Knot’s bar guide uses one drink per guest per hour, about five drinks per guest over an evening.' },
-      { question: 'How many glasses are in a bottle of wine?', answer: 'About five glasses in a 750ml bottle, according to the same guide.' },
-      { question: 'How many bottles of champagne for a toast?', answer: 'A 750ml bottle pours about six glasses, so divide the number of guests toasting by six and round up.' }
+      { question: 'How many drinks per person at a wedding?', answer: 'The Knot’s bar guide, updated 30 September 2025, uses one drink per guest per hour, about five drinks per guest over an evening. Take guests under drinking age and guests who do not drink out of the count first, and treat the result as a planning estimate, not a promise.' },
+      { question: 'How many glasses are in a bottle of wine?', answer: 'About five glasses in a 750ml bottle, according to The Knot’s bar guide. The same guide counts about 14 drinks in a 750ml bottle of liquor, about 19 in a 1-litre bottle and about 6 glasses of champagne in a 750ml bottle, which is enough to turn drink totals into bottles.' },
+      { question: 'How many bottles of champagne for a toast?', answer: 'A 750ml bottle pours about six glasses, so divide the number of guests toasting by six and round up. For example, 100 guests need 17 bottles. Add the toast on top of your bar total, and ask whether unopened bottles can be returned before you round up further.' }
     ],
     plannerAdds: [
       'The bar total next to your catering and venue costs, so you can see the trade-off.',
@@ -1618,7 +1618,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'Others the same guide covers',
+        heading: 'Who else does the same guide cover?',
         paragraphs: [
           'These come up less often but are easy to forget on the day.'
         ],
@@ -1633,9 +1633,9 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'Do you tip wedding vendors who own the business?', answer: 'It is optional. Many couples tip the staff who work on the day and send owners a thank-you note or review instead.' },
-      { question: 'Do I tip the caterer if there is a service charge?', answer: 'The Knot’s guide says an extra tip is not necessary if gratuity is already in the catering contract. Ask what the service charge covers, because it is not always paid to staff.' },
-      { question: 'When do you give wedding vendors their tips?', answer: 'At the end of each vendor’s work on the day, in a labelled envelope, usually handed out by a parent or the person running the day.' }
+      { question: 'Do you tip wedding vendors who own the business?', answer: 'It is optional. Tipping is a thank-you, not a requirement, and many couples tip the staff who work on the day and send owners a thank-you note or review instead. Check each contract first, because a gratuity or service charge may already be in the price you agreed.' },
+      { question: 'Do I tip the caterer if there is a service charge?', answer: 'The Knot’s guide says an extra tip is not necessary if gratuity is already in the catering contract. Otherwise its published range for catering is 15% to 20%. Ask in writing what the service charge covers, because a service charge is not always paid to the staff.' },
+      { question: 'When do you give wedding vendors their tips?', answer: 'At the end of each vendor’s work on the day. Put each tip in a labelled envelope and give them all to one person, usually a parent or whoever is running the day, so the couple is not carrying cash or being asked who is owed what during the reception.' }
     ],
     plannerAdds: [
       'A tip line for each of your own vendors, inside the budget.',
@@ -1682,7 +1682,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'Red flags worth a question',
+        heading: 'Which red flags are worth a question?',
         paragraphs: [
           'None of these means you should walk away. Each means you should ask before signing.'
         ],
@@ -1696,9 +1696,9 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'Should a lawyer read my wedding contracts?', answer: 'For a large contract, such as a venue, or if anything is unclear, it can be worth it. This checklist helps you ask the right questions but is not legal advice.' },
-      { question: 'Is a wedding deposit refundable?', answer: 'It depends on the contract. Many deposits are non-refundable if you cancel, so check what happens if the vendor cancels too.' },
-      { question: 'What is a service charge on a wedding contract?', answer: 'An added percentage, often on catering or venue costs. It is not always paid to staff, so ask what it covers before deciding whether to tip as well.' }
+      { question: 'Should a lawyer read my wedding contracts?', answer: 'For a large contract, such as a venue, or if anything is unclear, it can be worth it. This checklist helps you ask the right questions, about payments, cancellation, date changes and substitutions, but it is not legal advice. Ask the vendor to answer in writing before you sign.' },
+      { question: 'Is a wedding deposit refundable?', answer: 'It depends on the contract. Many deposits are non-refundable if you cancel, so check what you get back if you cancel and also what happens if the vendor cancels. A deposit that is not refundable even when the vendor cancels is worth questioning before you sign or pay anything.' },
+      { question: 'What is a service charge on a wedding contract?', answer: 'An added percentage, often on catering or venue costs. It is not always paid to staff, so ask what it covers and who receives it before deciding whether to tip as well. Add it, with tax and any other fees, to the quote to see the real total.' }
     ],
     plannerAdds: [
       'Every vendor’s real total, with service charges and tax, in your budget.',
@@ -1738,7 +1738,7 @@ export const plannerLandings: PlannerLanding[] = [
     },
     sections: [
       {
-        heading: 'Passports',
+        heading: 'Which passport form do you need?',
         paragraphs: [
           'The U.S. State Department lists the form by how old your passport is.'
         ],
@@ -1750,9 +1750,9 @@ export const plannerLandings: PlannerLanding[] = [
       }
     ],
     faqs: [
-      { question: 'What should I change first after marriage?', answer: 'Social Security, because many other agencies and banks check names against it. Get certified copies of your marriage certificate before you start.' },
-      { question: 'How long do I wait to change my name with Social Security?', answer: 'The Social Security Administration says to wait at least 30 days after the marriage before applying.' },
-      { question: 'Do I need a new passport after changing my name?', answer: 'You can travel on a passport in your old name if your ticket matches it. To change it, the State Department lists Form DS-5504 if it was issued less than a year ago, or DS-82 or DS-11 otherwise.' }
+      { question: 'What should I change first after marriage?', answer: 'Social Security, because many other agencies and banks check names against it. Get several certified copies of your marriage certificate before you start. Then update your driver’s licence or state ID, your passport, employer payroll, banks and insurance. Rules for licences and IDs vary by state, so check yours.' },
+      { question: 'How long do I wait to change my name with Social Security?', answer: 'The Social Security Administration (8 August 2024) says to wait at least 30 days after the marriage before applying. You need your marriage certificate and identity documents, and you can apply online in participating states or otherwise at a Social Security office. Check the agency’s page before you go.' },
+      { question: 'Do I need a new passport after changing my name?', answer: 'You can travel on a passport in your old name if your ticket matches it. To change it, the State Department lists Form DS-5504 if the passport was issued less than a year ago. Otherwise you renew with Form DS-82 if you qualify, or apply in person with Form DS-11.' }
     ],
     plannerAdds: [
       'Name-change steps dated after your wedding, in the right order.',

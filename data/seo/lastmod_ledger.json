@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "policy": "lastmod_derived_from_committed_content_change",
   "method": "For each path, the date of the oldest commit in the unbroken newest-first run of commits whose content fingerprint equals the current one - that is, the commit that introduced what the page shows now. Derived only from committed history, so it is reproducible and does not track checkout or build time. Paths whose content is not committed yet take the run date (LASTMOD_RUN_AT / AUTHORITY_RUN_AT) and settle once committed.",
-  "generated_from_commit": "e25809341e645ac16312bb3cd3c878769c11d5bd",
+  "generated_from_commit": "fb46e7d75bc6db039754692c07525e5fbcc9061c",
   "shipping_guide_count": 16,
   "paths": {
     "/": {
-      "lastmod": "2026-12-24",
+      "lastmod": "2027-01-01",
       "source": "app/page.tsx"
     },
     "/about": {
@@ -14,8 +14,8 @@
       "source": "app/about/page.tsx"
     },
     "/aisle-planner-promo-code": {
-      "lastmod": "2026-12-28",
-      "source": "app/aisle-planner-promo-code/page.tsx + data/promo-code-pages.ts#slug=aisle-planner-promo-code"
+      "lastmod": "2027-01-02",
+      "source": "app/aisle-planner-promo-code/page.tsx + data/promo-code-pages.ts#slug=aisle-planner-promo-code (uncommitted at generation; pinned to run date)"
     },
     "/amazon/courthouse-wedding-planner": {
       "lastmod": "2026-12-23",
@@ -54,24 +54,24 @@
       "source": "app/app/page.tsx"
     },
     "/appy-couple-promo-code": {
-      "lastmod": "2026-12-28",
-      "source": "app/appy-couple-promo-code/page.tsx + data/promo-code-pages.ts#slug=appy-couple-promo-code"
+      "lastmod": "2027-01-02",
+      "source": "app/appy-couple-promo-code/page.tsx + data/promo-code-pages.ts#slug=appy-couple-promo-code (uncommitted at generation; pinned to run date)"
     },
     "/catholic-wedding-planning-checklist": {
-      "lastmod": "2026-12-24",
-      "source": "app/catholic-wedding-planning-checklist/page.tsx + data/planner-landings.ts#slug=catholic-wedding-planning-checklist"
+      "lastmod": "2027-01-02",
+      "source": "app/catholic-wedding-planning-checklist/page.tsx + data/planner-landings.ts#slug=catholic-wedding-planning-checklist (uncommitted at generation; pinned to run date)"
     },
     "/chinese-tea-ceremony-wedding-checklist": {
-      "lastmod": "2026-12-24",
-      "source": "app/chinese-tea-ceremony-wedding-checklist/page.tsx + data/planner-landings.ts#slug=chinese-tea-ceremony-wedding-checklist"
+      "lastmod": "2027-01-02",
+      "source": "app/chinese-tea-ceremony-wedding-checklist/page.tsx + data/planner-landings.ts#slug=chinese-tea-ceremony-wedding-checklist (uncommitted at generation; pinned to run date)"
     },
     "/courthouse-wedding": {
-      "lastmod": "2026-11-29",
-      "source": "app/courthouse-wedding/page.tsx + data/planner-landings.ts#slug=courthouse-wedding"
+      "lastmod": "2027-01-02",
+      "source": "app/courthouse-wedding/page.tsx + data/planner-landings.ts#slug=courthouse-wedding (uncommitted at generation; pinned to run date)"
     },
     "/day-of-coordinator": {
-      "lastmod": "2026-12-18",
-      "source": "app/day-of-coordinator/page.tsx + data/planner-landings.ts#slug=day-of-coordinator"
+      "lastmod": "2027-01-02",
+      "source": "app/day-of-coordinator/page.tsx + data/planner-landings.ts#slug=day-of-coordinator (uncommitted at generation; pinned to run date)"
     },
     "/disclaimer": {
       "lastmod": "2026-12-24",
@@ -154,56 +154,56 @@
       "source": "data/seo/consolidated_decisions.json#/guides/wedding-seating-chart-template"
     },
     "/hindu-wedding-timeline-and-checklist": {
-      "lastmod": "2026-12-24",
-      "source": "app/hindu-wedding-timeline-and-checklist/page.tsx + data/planner-landings.ts#slug=hindu-wedding-timeline-and-checklist"
+      "lastmod": "2027-01-02",
+      "source": "app/hindu-wedding-timeline-and-checklist/page.tsx + data/planner-landings.ts#slug=hindu-wedding-timeline-and-checklist (uncommitted at generation; pinned to run date)"
     },
     "/is-zola-free": {
-      "lastmod": "2026-12-28",
-      "source": "app/is-zola-free/page.tsx + data/promo-code-pages.ts#slug=is-zola-free"
+      "lastmod": "2027-01-02",
+      "source": "app/is-zola-free/page.tsx + data/promo-code-pages.ts#slug=is-zola-free (uncommitted at generation; pinned to run date)"
     },
     "/jewish-wedding-planning-checklist": {
       "lastmod": "2026-12-27",
       "source": "app/jewish-wedding-planning-checklist/page.tsx + data/planner-landings.ts#slug=jewish-wedding-planning-checklist"
     },
     "/joy-wedding-promo-code": {
-      "lastmod": "2026-12-28",
-      "source": "app/joy-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=joy-wedding-promo-code"
+      "lastmod": "2027-01-02",
+      "source": "app/joy-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=joy-wedding-promo-code (uncommitted at generation; pinned to run date)"
     },
     "/maid-of-honor-duties": {
-      "lastmod": "2026-11-29",
-      "source": "app/maid-of-honor-duties/page.tsx + data/planner-landings.ts#slug=maid-of-honor-duties"
+      "lastmod": "2027-01-02",
+      "source": "app/maid-of-honor-duties/page.tsx + data/planner-landings.ts#slug=maid-of-honor-duties (uncommitted at generation; pinned to run date)"
     },
     "/methodology": {
       "lastmod": "2026-12-25",
       "source": "app/methodology/page.tsx"
     },
     "/mexican-wedding-traditions-checklist": {
-      "lastmod": "2026-12-24",
-      "source": "app/mexican-wedding-traditions-checklist/page.tsx + data/planner-landings.ts#slug=mexican-wedding-traditions-checklist"
+      "lastmod": "2027-01-02",
+      "source": "app/mexican-wedding-traditions-checklist/page.tsx + data/planner-landings.ts#slug=mexican-wedding-traditions-checklist (uncommitted at generation; pinned to run date)"
     },
     "/micro-wedding-planning": {
-      "lastmod": "2026-12-13",
-      "source": "app/micro-wedding-planning/page.tsx + data/planner-landings.ts#slug=micro-wedding-planning"
+      "lastmod": "2027-01-02",
+      "source": "app/micro-wedding-planning/page.tsx + data/planner-landings.ts#slug=micro-wedding-planning (uncommitted at generation; pinned to run date)"
     },
     "/name-change-after-marriage": {
-      "lastmod": "2026-12-18",
-      "source": "app/name-change-after-marriage/page.tsx + data/planner-landings.ts#slug=name-change-after-marriage"
+      "lastmod": "2027-01-02",
+      "source": "app/name-change-after-marriage/page.tsx + data/planner-landings.ts#slug=name-change-after-marriage (uncommitted at generation; pinned to run date)"
     },
     "/nigerian-traditional-and-white-wedding": {
-      "lastmod": "2026-12-23",
-      "source": "app/nigerian-traditional-and-white-wedding/page.tsx + data/planner-landings.ts#slug=nigerian-traditional-and-white-wedding"
+      "lastmod": "2027-01-02",
+      "source": "app/nigerian-traditional-and-white-wedding/page.tsx + data/planner-landings.ts#slug=nigerian-traditional-and-white-wedding (uncommitted at generation; pinned to run date)"
     },
     "/nikah-wedding-planning-checklist": {
-      "lastmod": "2026-12-24",
-      "source": "app/nikah-wedding-planning-checklist/page.tsx + data/planner-landings.ts#slug=nikah-wedding-planning-checklist"
+      "lastmod": "2027-01-02",
+      "source": "app/nikah-wedding-planning-checklist/page.tsx + data/planner-landings.ts#slug=nikah-wedding-planning-checklist (uncommitted at generation; pinned to run date)"
     },
     "/photos": {
       "lastmod": "2026-11-27",
       "source": "app/photos/page.tsx"
     },
     "/planning-wedding-promo-code": {
-      "lastmod": "2026-12-28",
-      "source": "app/planning-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=planning-wedding-promo-code"
+      "lastmod": "2027-01-02",
+      "source": "app/planning-wedding-promo-code/page.tsx + data/promo-code-pages.ts#slug=planning-wedding-promo-code (uncommitted at generation; pinned to run date)"
     },
     "/printable-wedding-checklist": {
       "lastmod": "2026-12-23",
@@ -282,16 +282,16 @@
       "source": "app/terms/page.tsx"
     },
     "/the-knot-alternative": {
-      "lastmod": "2026-12-28",
-      "source": "app/the-knot-alternative/page.tsx + data/promo-code-pages.ts#slug=the-knot-alternative"
+      "lastmod": "2027-01-02",
+      "source": "app/the-knot-alternative/page.tsx + data/promo-code-pages.ts#slug=the-knot-alternative (uncommitted at generation; pinned to run date)"
     },
     "/the-knot-promo-code": {
-      "lastmod": "2026-12-28",
-      "source": "app/the-knot-promo-code/page.tsx + data/promo-code-pages.ts#slug=the-knot-promo-code"
+      "lastmod": "2027-01-02",
+      "source": "app/the-knot-promo-code/page.tsx + data/promo-code-pages.ts#slug=the-knot-promo-code (uncommitted at generation; pinned to run date)"
     },
     "/wedding-alcohol-calculator": {
-      "lastmod": "2026-12-18",
-      "source": "app/wedding-alcohol-calculator/page.tsx + data/planner-landings.ts#slug=wedding-alcohol-calculator"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-alcohol-calculator/page.tsx + data/planner-landings.ts#slug=wedding-alcohol-calculator (uncommitted at generation; pinned to run date)"
     },
     "/wedding-budget-spreadsheet": {
       "lastmod": "2026-12-24",
@@ -310,8 +310,8 @@
       "source": "data/seo/editorial_page_shape.json#wedding-checklist-pdf"
     },
     "/wedding-contract-checklist": {
-      "lastmod": "2026-12-18",
-      "source": "app/wedding-contract-checklist/page.tsx + data/planner-landings.ts#slug=wedding-contract-checklist"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-contract-checklist/page.tsx + data/planner-landings.ts#slug=wedding-contract-checklist (uncommitted at generation; pinned to run date)"
     },
     "/wedding-cost-per-guest": {
       "lastmod": "2026-11-29",
@@ -322,12 +322,12 @@
       "source": "data/seo/consolidated_decisions.json#/wedding-guest-list-template"
     },
     "/wedding-mc-script": {
-      "lastmod": "2026-12-18",
-      "source": "app/wedding-mc-script/page.tsx + data/planner-landings.ts#slug=wedding-mc-script"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-mc-script/page.tsx + data/planner-landings.ts#slug=wedding-mc-script (uncommitted at generation; pinned to run date)"
     },
     "/wedding-planner-cost": {
-      "lastmod": "2026-12-18",
-      "source": "app/wedding-planner-cost/page.tsx + data/planner-landings.ts#slug=wedding-planner-cost"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-planner-cost/page.tsx + data/planner-landings.ts#slug=wedding-planner-cost (uncommitted at generation; pinned to run date)"
     },
     "/wedding-planning-apps-compared": {
       "lastmod": "2026-12-28",
@@ -338,8 +338,8 @@
       "source": "data/seo/consolidated_decisions.json#/wedding-planning-checklist"
     },
     "/wedding-planning-reality-check": {
-      "lastmod": "2026-11-29",
-      "source": "app/wedding-planning-reality-check/page.tsx + data/planner-landings.ts#slug=wedding-planning-reality-check"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-planning-reality-check/page.tsx + data/planner-landings.ts#slug=wedding-planning-reality-check (uncommitted at generation; pinned to run date)"
     },
     "/wedding-seating-chart": {
       "lastmod": "2026-12-18",
@@ -350,32 +350,32 @@
       "source": "data/seo/editorial_page_shape.json#wedding-timeline-template"
     },
     "/wedding-to-do-list": {
-      "lastmod": "2026-12-13",
-      "source": "app/wedding-to-do-list/page.tsx + data/planner-landings.ts#slug=wedding-to-do-list"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-to-do-list/page.tsx + data/planner-landings.ts#slug=wedding-to-do-list (uncommitted at generation; pinned to run date)"
     },
     "/wedding-vendor-tipping-guide": {
-      "lastmod": "2026-12-18",
-      "source": "app/wedding-vendor-tipping-guide/page.tsx + data/planner-landings.ts#slug=wedding-vendor-tipping-guide"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-vendor-tipping-guide/page.tsx + data/planner-landings.ts#slug=wedding-vendor-tipping-guide (uncommitted at generation; pinned to run date)"
     },
     "/wedding-without-a-coordinator": {
-      "lastmod": "2026-11-29",
-      "source": "app/wedding-without-a-coordinator/page.tsx + data/planner-landings.ts#slug=wedding-without-a-coordinator"
+      "lastmod": "2027-01-02",
+      "source": "app/wedding-without-a-coordinator/page.tsx + data/planner-landings.ts#slug=wedding-without-a-coordinator (uncommitted at generation; pinned to run date)"
     },
     "/weddingwire-promo-code": {
-      "lastmod": "2026-12-28",
-      "source": "app/weddingwire-promo-code/page.tsx + data/promo-code-pages.ts#slug=weddingwire-promo-code"
+      "lastmod": "2027-01-02",
+      "source": "app/weddingwire-promo-code/page.tsx + data/promo-code-pages.ts#slug=weddingwire-promo-code (uncommitted at generation; pinned to run date)"
     },
     "/who-pays-for-what-wedding": {
-      "lastmod": "2026-11-29",
-      "source": "app/who-pays-for-what-wedding/page.tsx + data/planner-landings.ts#slug=who-pays-for-what-wedding"
+      "lastmod": "2027-01-02",
+      "source": "app/who-pays-for-what-wedding/page.tsx + data/planner-landings.ts#slug=who-pays-for-what-wedding (uncommitted at generation; pinned to run date)"
     },
     "/zola-alternative": {
-      "lastmod": "2026-12-28",
-      "source": "app/zola-alternative/page.tsx + data/promo-code-pages.ts#slug=zola-alternative"
+      "lastmod": "2027-01-02",
+      "source": "app/zola-alternative/page.tsx + data/promo-code-pages.ts#slug=zola-alternative (uncommitted at generation; pinned to run date)"
     },
     "/zola-promo-code": {
-      "lastmod": "2026-12-28",
-      "source": "app/zola-promo-code/page.tsx + data/promo-code-pages.ts#slug=zola-promo-code"
+      "lastmod": "2027-01-02",
+      "source": "app/zola-promo-code/page.tsx + data/promo-code-pages.ts#slug=zola-promo-code (uncommitted at generation; pinned to run date)"
     },
     "/zola-vs-the-knot": {
       "lastmod": "2026-12-28",
