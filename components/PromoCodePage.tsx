@@ -138,8 +138,8 @@ export function PromoCodePage({ page }: { page: Promo }) {
     </section>}
 
     <section className="rounded-[12px] bg-white p-6 md:p-8" data-testid="promo-faq">
-      <h2 className="font-serif text-2xl md:text-3xl">What else do couples ask?</h2>
-      <dl className="mt-3 space-y-4">{page.faqs.map((item) => <div key={item.question}><dt className="font-bold">{item.question}</dt><dd className="mt-1 text-base leading-7 text-charcoal/80">{item.answer}</dd></div>)}</dl>
+      <h2 className="font-serif text-2xl md:text-3xl">{page.rival} FAQ: what else do couples ask?</h2>
+      <div className="mt-3 space-y-4">{page.faqs.map((item) => <div key={item.question}><h3 className="font-bold">{item.question}</h3><p className="mt-1 text-base leading-7 text-charcoal/80">{item.answer}</p></div>)}</div>
       <ul className="mt-5 text-sm leading-6 text-charcoal/75">
         {page.related.map((link) => <li key={link.slug}><SiteLink href={hrefFrom(HOST, `/${link.slug}`)} data-testid="promo-related" className={`inline-flex min-h-11 items-center ${LINK}`}>{link.label}</SiteLink></li>)}
         <li><Link href="/wedding-checklist" className={`inline-flex min-h-11 items-center ${LINK}`}>The wedding checklist</Link></li>

@@ -155,7 +155,7 @@ const weddingWireLabels: RivalFact[] = [
   fact('Our app’s App Store privacy label has no “Data Used to Track You” section.', 'ours', OUR_APP_LISTING)
 ];
 
-const noPromoOfOurs = { question: 'Is there a Dream Wedding promo code?', answer: 'No. Dream Wedding has no promo codes. The dated plan is free, so there is nothing to enter.' };
+const noPromoOfOurs = { question: 'Is there a Dream Wedding promo code?', answer: 'No. Dream Wedding has no promo codes, and this page does not sell a code for any other company. The dated plan is $0 and needs no account or email to start, so there is nothing to enter. Put in your wedding date and your tasks are dated back from it. The printable copy asks for your email once.' };
 const compared = { slug: COMPARED_SLUG, label: 'Wedding planning apps compared' };
 
 export const promoCodePages: PromoCodePage[] = [
@@ -192,9 +192,9 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'The Knot’s own promo code article', url: 'https://www.theknot.com/content/the-knot-promo-code', saw: `it lists codes for partner brands. Its code for The Knot’s own paper, CYBER50, ended on 1 Dec 2026. We have not tested any of them`, read: READ }
     ] },
     faqs: [
-      { question: 'Is there a The Knot discount code?', answer: `We saw no current one for The Knot’s own orders. CYBER50 had ended on 1 Dec 2026 when we read The Knot’s article on ${READ}. That article listed partner-brand codes; check the dates there.` },
-      { question: 'Does The Knot have a referral code?', answer: `We saw no referral code on The Knot’s App Store listing or its promo code article on ${READ}.` },
-      { question: 'Is there a The Knot student discount?', answer: `We saw no student discount on The Knot’s App Store listing or its promo code article on ${READ}.` },
+      { question: 'Is there a The Knot discount code?', answer: `We saw no current one for The Knot’s own orders. Its code for its own paper, CYBER50, had ended on 1 Dec 2026 when we read The Knot’s promo code article on ${READ}. That article also listed partner-brand codes, which we have not tested, so check the dates shown there.` },
+      { question: 'Does The Knot have a referral code?', answer: `We saw no referral code on The Knot’s App Store listing or its promo code article on ${READ}. The listing shows a free app with no in-app purchases listed, and the article lists codes for partner brands. Offers change, so read both pages again before you order anything.` },
+      { question: 'Is there a The Knot student discount?', answer: `We saw no student discount on The Knot’s App Store listing or its promo code article on ${READ}. We checked those two places only. The app itself is listed as free, so a code would matter for paper or other orders, where The Knot’s own terms for that order apply.` },
       noPromoOfOurs
     ],
     related: [{ slug: 'the-knot-alternative', label: 'The Knot alternative: which to pick' }, { slug: 'weddingwire-promo-code', label: 'WeddingWire promo code: what we found' }, compared]
@@ -224,9 +224,9 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'Zola’s App Store listing', url: zolaIos.url, saw: 'no code shown' }
     ] },
     faqs: [
-      { question: 'Is there a Zola discount code?', answer: `On ${READ} Zola showed TINSEL50 for 50% off holiday card orders of $10 or more, one use, through 15 Jan 2027. It is for cards and paper, not for gifts or cash funds. We have not tested it.` },
-      { question: 'Does Zola have a referral code?', answer: `We saw no referral code on Zola’s home, planning and help pages on ${READ}.` },
-      { question: 'Is there a Zola student discount?', answer: `We saw no student discount on Zola’s home, planning and help pages on ${READ}.` },
+      { question: 'Is there a Zola discount code?', answer: `On ${READ} Zola showed TINSEL50 for 50% off holiday card orders of $10 or more, one use, through 15 Jan 2027. It is for cards and paper, not for gifts or cash funds. Zola also showed 20% off its registry after the wedding. We have not tested the code.` },
+      { question: 'Does Zola have a referral code?', answer: `We saw no referral code on Zola’s home, planning and help pages on ${READ}. What we did see was the TINSEL50 banner for holiday cards and a 20% post-wedding discount on the registry. Offers change, so read Zola’s own pages again on the day you order.` },
+      { question: 'Is there a Zola student discount?', answer: `We saw no student discount on Zola’s home, planning and help pages on ${READ}. Zola’s planning tools, checklist and budget are free to use without one. Paper orders and the app’s paid extras, such as the $14.99 Seating Chart, are where a discount would matter, so check their terms first.` },
       noPromoOfOurs
     ],
     related: [{ slug: 'is-zola-free', label: 'Is Zola free? Each paid extra' }, { slug: 'zola-alternative', label: 'Zola alternative' }, { slug: 'zola-vs-the-knot', label: 'Zola vs The Knot' }, compared]
@@ -269,9 +269,9 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'Joy’s pricing page', url: joyPricing.url, saw: 'no code shown' }
     ] },
     faqs: [
-      { question: 'Is there a Joy discount code?', answer: `We saw no code to type on Joy’s home, registry or pricing page on ${READ}. The registry discount for newlyweds is 20% on eligible items.` },
-      { question: 'Does Joy have a referral code?', answer: `We saw no referral code on Joy’s home, registry, pricing and website pages on ${READ}.` },
-      { question: 'Is there a Joy student discount?', answer: `We saw no student discount on those Joy pages on ${READ}.` },
+      { question: 'Is there a Joy discount code?', answer: `We saw no code to type on Joy’s home, registry or pricing page on ${READ}. Joy’s registry page lists a 20% newlywed discount on eligible items. Joy’s pricing page says Joy is free to use, with optional upgrades such as custom domain names and text messaging, so check what an upgrade costs before ordering.` },
+      { question: 'Does Joy have a referral code?', answer: `We saw no referral code on Joy’s home, registry, pricing and website pages on ${READ}. Joy was running its own Season for Sharing Joy giveaway, which is not a referral code and is not ours. Its rules list an end of 31 Dec 2026 and limits on who can enter, so read them first.` },
+      { question: 'Is there a Joy student discount?', answer: `We saw no student discount on Joy’s home, registry, pricing and website pages on ${READ}. Joy’s pricing page says Joy is free to use, and it lists unlimited guests and multiple editor accounts. The discount we did see is the 20% newlywed discount on eligible registry items, which is not a student offer.` },
       noPromoOfOurs
     ],
     related: [compared, { slug: 'zola-promo-code', label: 'Zola promo code: what we found' }]
@@ -315,9 +315,9 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'Aisle Planner’s home page', url: aisleHome.url, saw: 'no code shown' }
     ] },
     faqs: [
-      { question: 'Is there an Aisle Planner discount code?', answer: `We saw no code on its home or pricing page on ${READ}. The discount shown is 10% for paying yearly.` },
-      { question: 'Does Aisle Planner have a referral code?', answer: `We saw no referral code on its home or pricing page on ${READ}.` },
-      { question: 'Is there an Aisle Planner student discount?', answer: `We saw no student discount on its home or pricing page on ${READ}.` },
+      { question: 'Is there an Aisle Planner discount code?', answer: `We saw no code on its home or pricing page on ${READ}. The discount its pricing page shows is 10% for paying yearly. Plans start at $54.99 a month and it is software for event professionals, with a 30-day trial that asks for a credit card, so cancel before the trial ends.` },
+      { question: 'Does Aisle Planner have a referral code?', answer: `We saw no referral code on its home or pricing page on ${READ}. The pricing page offers a free 30-day trial with a credit card and a 10% saving for paying yearly, and it says you can upgrade, downgrade or cancel anytime. Read that page again before you sign up.` },
+      { question: 'Is there an Aisle Planner student discount?', answer: `We saw no student discount on its home or pricing page on ${READ}. Its home page says it is built for event professionals, so its prices are business plans, priced by how many weddings you run. A couple planning their own wedding can use a $0 dated plan instead, with no card.` },
       noPromoOfOurs
     ],
     related: [compared, { slug: 'planning-wedding-promo-code', label: 'planning.wedding promo code: what we found' }]
@@ -361,9 +361,9 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'Appy Couple’s features page', url: 'https://www.appycouple.com/features/', saw: 'no Appy Couple code' }
     ] },
     faqs: [
-      { question: 'Is there an Appy Couple discount code?', answer: `We saw no code on its pricing, home or features page on ${READ}.` },
-      { question: 'Does Appy Couple have a referral code?', answer: `Its home page offers referral discounts to professionals who join as an Appy Pro (read ${READ}). We saw no referral code for couples.` },
-      { question: 'Is there an Appy Couple student discount?', answer: `We saw no student discount on its pricing, home or features page on ${READ}.` },
+      { question: 'Is there an Appy Couple discount code?', answer: `We saw no code on its pricing, home or features page on ${READ}. The price its pricing page shows is $99 a year or $12 a month, so paying yearly saves $45 over twelve months. Custom domains and matching print invitations cost extra, so add those before you compare totals.` },
+      { question: 'Does Appy Couple have a referral code?', answer: `Its home page offers referral discounts to professionals who join as an Appy Pro (read ${READ}). We saw no referral code for couples on its pricing, home or features page. Offers change, so look at the home page again, and check the $99 a year or $12 a month price before paying.` },
+      { question: 'Is there an Appy Couple student discount?', answer: `We saw no student discount on its pricing, home or features page on ${READ}. Its timeline guide and budget spreadsheet are pages you can read without the paid package. The paid package is $99 a year or $12 a month, and the pricing page says you can cancel at anytime.` },
       noPromoOfOurs
     ],
     related: [compared, { slug: 'joy-wedding-promo-code', label: 'Joy wedding promo code: what we found' }]
@@ -406,9 +406,9 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'planning.wedding’s checklist page', url: pwChecklist.url, saw: 'no code shown' }
     ] },
     faqs: [
-      { question: 'Is there a planning.wedding discount code?', answer: `We saw no code on its pricing page on ${READ}. The lower price shown is $9 for each Premium project after your second.` },
-      { question: 'Does planning.wedding have a referral code?', answer: `We saw no referral code on its home, pricing or checklist page on ${READ}.` },
-      { question: 'Is there a planning.wedding student discount?', answer: `We saw no student discount on those pages on ${READ}. It offers to hear from couples in a hard financial spot.` },
+      { question: 'Is there a planning.wedding discount code?', answer: `We saw no code on its pricing page on ${READ}. The Basic plan is free and Premium is a one-time $29 for each wedding project. The lower price shown is $9 for each Premium project after your second, which most couples planning one wedding will not reach.` },
+      { question: 'Does planning.wedding have a referral code?', answer: `We saw no referral code on its home, pricing or checklist page on ${READ}. Its Basic plan is free, including a checklist that downloads as a PDF or Excel file, so you can try it before paying. Premium is a single payment of $29 per wedding project, not a subscription.` },
+      { question: 'Is there a planning.wedding student discount?', answer: `We saw no student discount on its home, pricing or checklist page on ${READ}. Its pricing page does say couples in a challenging financial situation may reach out about Premium at no cost. The Basic plan is free for everyone and includes a guest list, RSVPs, a checklist and a budget.` },
       noPromoOfOurs
     ],
     related: [compared, { slug: 'aisle-planner-promo-code', label: 'Aisle Planner promo code: what we found' }]
@@ -453,9 +453,9 @@ export const promoCodePages: PromoCodePage[] = [
       { label: 'WeddingWire’s Black Friday article', url: 'https://www.weddingwire.com/wedding-ideas/black-friday-wedding-deals', saw: 'dated November 2022; its old invitation codes are not repeated here' }
     ] },
     faqs: [
-      { question: 'Is there a WeddingWire discount code?', answer: `We found no current one published by WeddingWire on ${READ_24}. Its deals page lists vendor discounts instead.` },
-      { question: 'Does WeddingWire have a referral code?', answer: `We saw no referral code on its home page, deals page or App Store listing on ${READ_24}.` },
-      { question: 'Is there a WeddingWire student discount?', answer: `We saw no student discount on those pages on ${READ_24}. WeddingWire’s planning tools are free.` },
+      { question: 'Is there a WeddingWire discount code?', answer: `We found no current one published by WeddingWire on ${READ_24}. Its “Deals for Weddings” page lists vendor discounts instead, some of them for WeddingWire couples. A vendor deal is between you and that vendor, so read the vendor’s terms and check its dates before you book on the strength of it.` },
+      { question: 'Does WeddingWire have a referral code?', answer: `We saw no referral code on its home page, deals page or App Store listing on ${READ_24}. The listing shows a free app with no in-app purchases listed, and the deals page lists vendor discounts. Offers change, so check those pages again on the day you plan to use one.` },
+      { question: 'Is there a WeddingWire student discount?', answer: `We saw no student discount on WeddingWire’s home page, deals page or App Store listing on ${READ_24}. Its planning tools page says the tools are free, including a checklist, budget, guest list and seating chart, so a student pays nothing to use them and no code is needed.` },
       noPromoOfOurs
     ],
     related: [compared, { slug: 'the-knot-promo-code', label: 'The Knot promo code: what we found' }]
@@ -491,10 +491,10 @@ export const promoCodePages: PromoCodePage[] = [
       after: 'For WeddingWire, look in its guest list tool. Dream Wedding’s planner keeps a guest count only. Our Seating Chart Maker is a paid file with a guest list you fill in yourself; it collects no RSVPs.'
     },
     faqs: [
-      { question: 'Which free wedding planner should I pick instead of The Knot?', answer: 'For a wedding website with online RSVP, Joy or Zola. For a checklist, seating chart and vendor search in one free account, WeddingWire. For a dated plan with no account, Dream Wedding.' },
-      { question: 'Can I move my guest list from The Knot?', answer: 'Zola and Joy both take a spreadsheet upload. Check that you can download your list from The Knot first. Dream Wedding’s planner keeps a guest count only.' },
-      { question: 'Is Dream Wedding part of The Knot?', answer: 'No. Dream Wedding is not affiliated with The Knot Worldwide, and we don’t sell or issue The Knot codes.' },
-      { question: 'Is there a Dream Wedding promo code?', answer: 'No. Dream Wedding has no promo codes. The dated plan is free, so there is nothing to enter.' }
+      { question: 'Which free wedding planner should I pick instead of The Knot?', answer: 'It depends on the job. For a wedding website with online RSVP, pick Joy or Zola. For a checklist, seating chart and vendor search in one free account, pick WeddingWire. For a dated plan and budget split with no account, pick Dream Wedding. If you only want a list you control, use a spreadsheet.' },
+      { question: 'Can I move my guest list from The Knot?', answer: 'Zola and Joy both take a spreadsheet upload, and Joy’s help says the column headings must match its template. First check that you can download your list from The Knot, then count the names before changing anything. Dream Wedding’s planner keeps a guest count only, not a list.' },
+      { question: 'Is Dream Wedding part of The Knot?', answer: 'No. Dream Wedding is not affiliated with The Knot Worldwide, and we don’t sell or issue The Knot codes. We name The Knot to compare the two side by side, using its own listing for its side. Dream Wedding is a dated plan with no account, not a registry or invitation service.' },
+      noPromoOfOurs
     ],
     related: [{ slug: 'the-knot-promo-code', label: 'The Knot promo code: what we found' }, compared]
   },
@@ -522,10 +522,10 @@ export const promoCodePages: PromoCodePage[] = [
       { want: 'A dated plan and a budget split with no account', choose: 'Dream Wedding. Start free, right in your browser.' }
     ],
     faqs: [
-      { question: 'What is a free Zola alternative for planning?', answer: 'Dream Wedding gives a dated checklist and a budget split for $0 with no account. It does not sell invitations, a registry or a wedding website.' },
-      { question: 'Do I have to close my Zola account?', answer: 'No. You can keep Zola for your registry or website and use a dated plan from here beside it.' },
-      { question: 'Is there a Zola discount code?', answer: `On ${READ} Zola showed TINSEL50 for 50% off holiday card orders of $10 or more, one use, through 15 Jan 2027. We have not tested it.` },
-      { question: 'Is there a Dream Wedding promo code?', answer: 'No. Dream Wedding has no promo codes. The dated plan is free, so there is nothing to enter.' }
+      { question: 'What is a free Zola alternative for planning?', answer: 'Dream Wedding gives a dated checklist and a budget split for $0 with no account or email. It dates your tasks back from your wedding day and lets you add your own. It does not sell invitations, a registry or a wedding website, so keep Zola or use Joy for those.' },
+      { question: 'Do I have to close my Zola account?', answer: 'No. You can keep Zola for your registry, wedding website or paper and use a dated plan from here beside it. The plan asks for your date, guest count and budget, and takes nothing from a Zola account. Nothing on this page needs you to move or delete anything.' },
+      { question: 'Is there a Zola discount code?', answer: `On ${READ} Zola showed TINSEL50 for 50% off holiday card orders of $10 or more, one use, through 15 Jan 2027. It applies to cards and paper, not to gifts or cash funds, and we have not tested it. Check Zola’s own page for the terms before ordering.` },
+      noPromoOfOurs
     ],
     related: [{ slug: 'zola-promo-code', label: 'Zola promo code: what we found' }, { slug: 'is-zola-free', label: 'Is Zola free?' }, { slug: 'zola-vs-the-knot', label: 'Zola vs The Knot' }, compared]
   },
@@ -551,10 +551,10 @@ export const promoCodePages: PromoCodePage[] = [
       { heading: 'Is there anything to cancel with Zola?', lead: 'Each paid app extra we read is listed with one price and no monthly or yearly period. Check what your app store receipt says for anything you bought.', facts: [] }
     ],
     faqs: [
-      { question: 'Is the Zola app free to download?', answer: `Yes. On ${READ} its App Store listing showed a free app with paid extras inside.` },
-      { question: 'How much is Zola’s seating chart?', answer: `The App Store listing showed Seating Chart at $14.99 on ${READ}. Zola’s help page says you can try it free with up to 15 guests.` },
-      { question: 'Is there a Zola discount code?', answer: `On ${READ} Zola showed TINSEL50 for 50% off holiday card orders of $10 or more, one use, through 15 Jan 2027. We have not tested it.` },
-      { question: 'Is there a Dream Wedding promo code?', answer: 'No. Dream Wedding has no promo codes. The dated plan is free, so there is nothing to enter.' }
+      { question: 'Is the Zola app free to download?', answer: `Yes. On ${READ} its App Store listing showed a free app with paid extras inside, including a Seating Chart at $14.99, Premium SMS at $59.99 and $79.99, website animations and a disposable camera. Zola’s wedding website, checklist and budget are free to use, and paper orders cost money.` },
+      { question: 'How much is Zola’s seating chart?', answer: `The App Store listing showed Seating Chart at $14.99 on ${READ}. Zola’s help page says you can try the seating chart free with up to 15 guests. It is listed with one price and no monthly or yearly period, so check your app store receipt for what you actually bought.` },
+      { question: 'Is there a Zola discount code?', answer: `On ${READ} Zola showed TINSEL50 for 50% off holiday card orders of $10 or more, one use, through 15 Jan 2027. It is for cards and paper only, so it does not reduce the app’s paid extras or the 2.5% card fee on cash funds. We have not tested it.` },
+      noPromoOfOurs
     ],
     related: [{ slug: 'zola-promo-code', label: 'Zola promo code: what we found' }, { slug: 'zola-alternative', label: 'Zola alternative' }, compared]
   }
