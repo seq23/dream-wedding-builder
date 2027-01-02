@@ -2,7 +2,7 @@
   "id": "87",
   "title": "Maid of honor invoice",
   "slug": "87-maid-of-honor",
-  "seconds": 36.3,
+  "seconds": 47.1,
   "seed": 87,
   "clock": "4:19",
   "hook": "Maid of honor. Then a bill.",
@@ -23,7 +23,8 @@
     { "at": 25.7, "say": "me", "thread": "Tasha", "text": "this I can do like nobody else. I can't do the villa." },
     { "at": 29.8, "typing": "Tasha", "until": 30.9 },
     { "at": 30.9, "say": "them", "thread": "Tasha", "text": "ok. villa request cancelled." },
-    { "at": 33.3, "screen": "end" }
+    { "at": 33.3, "screen": "credits", "lines": ["Starring: Tasha", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 44.1, "screen": "end" }
   ],
   "app": [
     { "at": 13.6, "do": "tasks", "shot": "tasks" },

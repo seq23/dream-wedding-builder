@@ -2,7 +2,7 @@
   "id": "81",
   "title": "We'll see how I feel",
   "slug": "81-well-see-how-i-feel",
-  "seconds": 29.6,
+  "seconds": 40.8,
   "seed": 81,
   "clock": "2:10",
   "hook": "Her whole RSVP:",
@@ -22,7 +22,8 @@
     { "at": 19.9, "typing": "Caterer", "until": 20.7 },
     { "at": 20.7, "say": "them", "thread": "Caterer", "text": "...chicken or salmon for that one?" },
     { "at": 23.8, "banner": "Aunt Bev", "text": "I feel like the salmon.", "for": 3.3 },
-    { "at": 26.6, "screen": "end" }
+    { "at": 26.6, "screen": "credits", "lines": ["Starring: Aunt Bev", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 37.8, "screen": "end" }
   ],
   "app": [
     { "at": 9.4, "do": "section", "window": "1-month", "shot": "r0" },

@@ -2,7 +2,7 @@
   "id": "84",
   "title": "Flowers at the wrong church",
   "slug": "84-wrong-church",
-  "seconds": 35.5,
+  "seconds": 46.3,
   "seed": 84,
   "clock": "11:10",
   "hook": "Our flowers are at a funeral.",
@@ -24,7 +24,8 @@
     { "at": 25.4, "typing": "Dani", "until": 26.3 },
     { "at": 26.3, "say": "them", "thread": "Dani", "text": "found it. nine minutes." },
     { "at": 28.7, "say": "them", "thread": "Dani", "text": "the funeral kept one bouquet. they asked nicely." },
-    { "at": 32.5, "screen": "end" }
+    { "at": 32.5, "screen": "credits", "lines": ["Starring: Dani", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 43.3, "screen": "end" }
   ],
   "app": [
     { "at": 14.6, "do": "section", "window": "wedding-week", "shot": "w0" },

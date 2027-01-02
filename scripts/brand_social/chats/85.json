@@ -2,7 +2,7 @@
   "id": "85",
   "title": "Forty missed calls",
   "slug": "85-forty-missed-calls",
-  "seconds": 34.5,
+  "seconds": 45.3,
   "seed": 85,
   "clock": "6:04",
   "hook": "40 missed calls by 6 a.m.",
@@ -22,7 +22,8 @@
     { "at": 22.5, "say": "them", "thread": "Ava", "text": "Wedding. Who's this?" },
     { "at": 24.6, "say": "them", "thread": "Ava", "text": "...then look under the bed, Uncle." },
     { "at": 27.7, "say": "them", "thread": "Ava", "text": "update: he was wearing them. the whole time." },
-    { "at": 31.5, "screen": "end" }
+    { "at": 31.5, "screen": "credits", "lines": ["Starring: Ava", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 42.3, "screen": "end" }
   ],
   "app": [
     { "at": 11.5, "do": "section", "window": "wedding-week", "shot": "h0" },

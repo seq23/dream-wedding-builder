@@ -2,7 +2,7 @@
   "id": "57",
   "title": "Ninety days is plenty",
   "slug": "57-ninety-days",
-  "seconds": 32.9,
+  "seconds": 44.1,
   "seed": 57,
   "clock": "6:15",
   "hook": "\"Ninety days is plenty.\"",
@@ -22,7 +22,8 @@
     { "at": 23.6, "say": "me", "thread": "Him", "text": "three down before dinner. proud of you." },
     { "at": 26.1, "typing": "Him", "until": 27.1 },
     { "at": 27.1, "say": "them", "thread": "Him", "text": "babe. eighty-nine days is NOTHING." },
-    { "at": 29.9, "screen": "end" }
+    { "at": 29.9, "screen": "credits", "lines": ["Starring: The Groom", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 41.1, "screen": "end" }
   ],
   "app": [
     { "at": 8.7, "do": "section", "window": "1-month", "shot": "m0" },

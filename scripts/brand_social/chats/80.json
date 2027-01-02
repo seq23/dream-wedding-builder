@@ -2,7 +2,7 @@
   "id": "80",
   "title": "Mom invited my ex",
   "slug": "80-mom-invited-my-ex",
-  "seconds": 27.5,
+  "seconds": 38.3,
   "seed": 80,
   "clock": "5:37",
   "hook": "Mom invited my ex.",
@@ -21,7 +21,8 @@
     { "at": 17.2, "say": "me", "thread": "Mom", "text": "We're at eighty. To add him, hand me yours." },
     { "at": 20.3, "typing": "Mom", "until": 21.4 },
     { "at": 21.4, "say": "them", "thread": "Mom", "text": "...he can have chicken at home." },
-    { "at": 24.5, "screen": "end" }
+    { "at": 24.5, "screen": "credits", "lines": ["Starring: Mom", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 35.3, "screen": "end" }
   ],
   "app": [
     { "at": 9.7, "do": "section", "window": "12-plus", "shot": "g0" },

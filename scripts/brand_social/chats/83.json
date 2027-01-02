@@ -2,7 +2,7 @@
   "id": "83",
   "title": "Who is the officiant",
   "slug": "83-who-is-the-officiant",
-  "seconds": 36.2,
+  "seconds": 47,
   "seed": 83,
   "clock": "10:03",
   "hook": "We have no officiant.",
@@ -26,7 +26,8 @@
     { "at": 26.7, "say": "me", "thread": "Dre", "text": "she's seventy." },
     { "at": 28.4, "say": "them", "thread": "Dre", "text": "so yes?" },
     { "at": 30.1, "say": "me", "thread": "Dre", "text": "you're doing the parking. In verse." },
-    { "at": 33.2, "screen": "end" }
+    { "at": 33.2, "screen": "credits", "lines": ["Starring: Dre", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 44, "screen": "end" }
   ],
   "app": [
     { "at": 15, "do": "section", "window": "6-months", "shot": "o0" },

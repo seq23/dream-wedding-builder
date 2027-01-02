@@ -2,7 +2,7 @@
   "id": "86",
   "title": "The grocery bag",
   "slug": "86-grocery-bag",
-  "seconds": 35.1,
+  "seconds": 46.3,
   "seed": 86,
   "clock": "9:48",
   "hook": "He packed. That's the bag.",
@@ -26,7 +26,8 @@
     { "at": 27.2, "typing": "Him", "until": 27.9 },
     { "at": 27.9, "say": "them", "thread": "Him", "text": "toothbrush?" },
     { "at": 29.3, "say": "me", "thread": "Him", "text": "...we are taking the lemon." },
-    { "at": 32.1, "screen": "end" }
+    { "at": 32.1, "screen": "credits", "lines": ["Starring: The Lemon", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 43.3, "screen": "end" }
   ],
   "app": [
     { "at": 17.3, "do": "section", "window": "wedding-week", "shot": "p0" },

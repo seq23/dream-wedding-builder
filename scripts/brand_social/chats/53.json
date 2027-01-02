@@ -2,7 +2,7 @@
   "id": "53",
   "title": "Her best friend's whole reply",
   "slug": "53-wow-that-was-fast",
-  "seconds": 28.4,
+  "seconds": 39.2,
   "seed": 53,
   "clock": "9:12",
   "hook": "Her best friend's whole reply:",
@@ -24,7 +24,8 @@
     { "at": 20.5, "say": "them", "thread": "Mom", "text": "what do I WEAR" },
     { "at": 22.3, "typing": "Mom", "until": 23 },
     { "at": 23, "say": "them", "thread": "Mom", "text": "I'm in the car" },
-    { "at": 25.4, "screen": "end" }
+    { "at": 25.4, "screen": "credits", "lines": ["Starring: Mom", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 36.2, "screen": "end" }
   ],
   "app": [
     { "at": 5.9, "do": "tasks", "shot": "tasks" },

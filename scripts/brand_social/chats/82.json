@@ -2,7 +2,7 @@
   "id": "82",
   "title": "His ex is our singer",
   "slug": "82-his-ex-is-singing",
-  "seconds": 33.6,
+  "seconds": 44.8,
   "seed": 82,
   "clock": "8:26",
   "hook": "Our wedding singer: his ex.",
@@ -23,7 +23,8 @@
     { "at": 25, "say": "me", "thread": "Him", "text": "Louder. She has a microphone." },
     { "at": 27, "typing": "Him", "until": 27.8 },
     { "at": 27.8, "say": "them", "thread": "Him", "text": "ok. NOW I'm on it." },
-    { "at": 30.6, "screen": "end" }
+    { "at": 30.6, "screen": "credits", "lines": ["Starring: His Ex", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 41.8, "screen": "end" }
   ],
   "app": [
     { "at": 11.9, "do": "section", "window": "9-months", "shot": "b0", "tick": [1] },

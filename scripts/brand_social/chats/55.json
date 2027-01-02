@@ -2,7 +2,7 @@
   "id": "55",
   "title": "His mom's champagne dress",
   "slug": "55-its-champagne",
-  "seconds": 35.4,
+  "seconds": 46.6,
   "seed": 55,
   "clock": "11:42",
   "hook": "His mom bought a white dress.",
@@ -24,7 +24,8 @@
     { "at": 26.1, "typing": "Him", "until": 26.8 },
     { "at": 26.8, "say": "them", "thread": "Him", "text": "she picked a new one!" },
     { "at": 29.6, "say": "them", "thread": "Him", "text": "it isn't blue. it's midnight." },
-    { "at": 32.4, "screen": "end" }
+    { "at": 32.4, "screen": "credits", "lines": ["Starring: His Mom", { "part": "Free" }, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", { "part": "Pay once" }, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 43.6, "screen": "end" }
   ],
   "app": [
     { "at": 11.2, "do": "tasks", "shot": "tasks" },
