@@ -19,7 +19,10 @@ on:
         description: Run id of an "iOS store build" simulator run (empty = the newest one with the artifact)
         type: string
         default: ''
-  pull_request:
+  # After merge, never on a pull request: this is a ~20 minute macOS job, and it films the newest store-profile
+  # build from main, not the pull request's code. To try a walk on a branch: gh workflow run with --ref.
+  push:
+    branches: [main]
     paths: ['apps/mobile/.maestro/iap/**', '.github/workflows/ios-iap-shots.yml']
 permissions:
   contents: read

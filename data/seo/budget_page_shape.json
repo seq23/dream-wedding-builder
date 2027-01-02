@@ -4,7 +4,12 @@
     "faqs": [
       {
         "question": "How should I organize wedding budget categories?",
-        "answer": "Group costs by the agreement you will pay, then use subcategories where they clarify a decision. Give each service, such as venue or catering, its own category. Put taxes, delivery and service charges beside the relevant quote so they remain visible when you compare vendors."
+        "answer": "Group costs by the agreement you will pay, then use subcategories where they clarify a decision. Give each service, such as venue or catering, its own category. Put taxes, delivery and service charges beside the relevant quote so they remain visible when you compare vendors.",
+        "steps": [
+          "Group costs by the agreement you will pay, then use subcategories where they clarify a decision.",
+          "Give each service, such as venue or catering, its own category.",
+          "Put taxes, delivery and service charges beside the relevant quote so they remain visible when you compare vendors."
+        ]
       },
       {
         "question": "How do I track deposits and family contributions?",
@@ -28,7 +33,7 @@
       }
     ],
     "published": "2026-07-30",
-    "updated": "2026-12-24",
+    "updated": "2027-01-02",
     "quick_answer_blocks": [
       {
         "lead": "Give every vendor one row with five numbers:",
