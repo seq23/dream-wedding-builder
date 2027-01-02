@@ -37,8 +37,10 @@ export default function More() {
   const [sharing, setSharing] = useState(false);
   const [sharedName, setSharedName] = useState('');
   const [joined, setJoined] = useState(false);
-  const [event, setEvent] = useState<PaidEvent | null>(null);
-  const [date, setDate] = useState<string | null>(null);
+  // undefined: the plan is not read yet, or could not be read. No price is offered then: it may be paid for.
+  const [event, setEvent] = useState<PaidEvent | null | undefined>(undefined);
+  // undefined: not read yet, or the read failed. Only a date read as empty may say "Choose".
+  const [date, setDate] = useState<string | null | undefined>(undefined);
   // Until the phone has been read this screen claims nothing: no "not chosen", no offer to a plan already paid.
   const [ready, setReady] = useState(false);
   const [reminders, setReminders] = useState('');
@@ -69,8 +71,9 @@ export default function More() {
   useFocusEffect(useCallback(() => { if (close === '1') setConfirm(true); }, [close]));
   useFocusEffect(useCallback(() => {
     let active = true;
-    boundedRead(() => Promise.all([savedDate.read(), reminderChoice(), eventStore(AsyncStorage).active(), activePlan(), phoneSharing().then(api => api.read()), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]), undefined, retryStart).then(([d, choice, current, shared, session, ledger, content]) => {
-      if (active) { setFiles(purchasedFiles(ledger, content)); setSharing(!!shared); setSharedName(shared?.event.name ?? ''); setJoined(session?.role === 'joined'); setDate(d); setEvent(current); setReminders(choice === 'enabled' ? 'On' : 'Off'); setReady(true); }
+    // The date, the partner role and the plan are kept as soon as each is read, so one failed setting loses none of them.
+    boundedRead(() => Promise.all([savedDate.read().then(d => { if (active) setDate(d); return d; }), reminderChoice(), eventStore(AsyncStorage).active().then(e => { if (active) setEvent(e); return e; }), activePlan(), phoneSharing().then(api => api.read()).then(s => { if (active) setJoined(s?.role === 'joined'); return s; }), eventStore(AsyncStorage).read(), downloadStore(AsyncStorage).saved().catch(() => null)]), undefined, retryStart).then(([, choice, , shared, , ledger, content]) => {
+      if (active) { setFiles(purchasedFiles(ledger, content)); setSharing(!!shared); setSharedName(shared?.event.name ?? ''); setReminders(choice === 'enabled' ? 'On' : 'Off'); setReady(true); }
     }).catch(() => { if (active) setError('Could not read your settings. Reopen this screen to try again.'); });
     return () => { active = false; };
   }, [sharingRevision]));
@@ -104,12 +107,12 @@ export default function More() {
     catch { setError('Could not open the page. Please try again.'); }
   }
   return <PlannedScreen route="/more">
-    {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
+    {error ? <Text accessibilityRole="alert" style={[type.body, { color: color.redPen }]}>{error}</Text> : null}
     {busy ? <Text style={type.body}>Deleting your plan…</Text> : <>
       {!ready ? (error ? null : <Text style={type.body}>Opening your settings…</Text>) : <Text style={type.body}>{date ? `Wedding date: ${plainDate(date)}` : 'You have not chosen a wedding date yet.'}</Text>}
       {sharedName || event?.fullPlan ? <Text style={type.body}>{sharedName || event?.name}</Text> : null}
       {!joined && event?.fullPlan ? <GoButton href="/more/full-plan" label="Change the wedding’s name ›" /> : null}
-      {!ready && !error ? null : joined ? <Text style={type.sub}>Your partner manages the shared wedding date.</Text> : <GoButton href="/welcome?from=more" label={date ? 'Change the wedding date ›' : 'Choose my wedding date ›'} />}
+      {!ready && !error ? null : joined ? <Text style={type.sub}>Your partner manages the shared wedding date.</Text> : <GoButton href="/welcome?from=more" label={date === null ? 'Choose my wedding date ›' : 'Change the wedding date ›'} />}
       {joined ? null : <GoButton href="/feel" label="Describe my wedding ›" />}
       <GoButton href="/more/packet" label="Print or send my plan ›" />
       <Pressable accessibilityRole="button" disabled={exporting} accessibilityState={{ disabled: exporting }} onPress={() => { void calendar(); }} style={{ minHeight: 48, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>{exporting ? 'Preparing calendar…' : 'Save my calendar file ›'}</Text></Pressable>
@@ -117,11 +120,11 @@ export default function More() {
       {files.ready.map(file => <View key={file.id}>{button(file.label, () => { void openFile(file); })}</View>)}
       {files.missing ? <><Text style={type.sub}>{FILE_MISSING_MESSAGE}</Text><GoButton href="/more/full-plan" label="Restore my purchase ›" /></> : null}
       <Text accessibilityRole="header" style={type.section}>{paid ? 'Your full plan' : 'The full plan'}</Text>
-      {paid || (!ready && !error) ? null : <Text style={type.sub}>Add {fullPlanSummary().short}: {price ? `${price}, paid once` : 'paid once'}.</Text>}
+      {paid || (!ready && !error) ? null : event === undefined ? null : <Text style={type.sub}>Add {fullPlanSummary().short}: {price ? `${price}, paid once` : 'paid once'}.</Text>}
       {paid || (!ready && !error) ? null : <GoButton href="/more/full-plan" label="See the full plan ›" />}
       <GoButton href="/payments" label="Payments ›" />
       <GoButton href="/plan/wedding-week" label="Your wedding week ›" />
-      <GoButton href="/reminders" label={paid ? `Reminders: ${reminders} ›` : 'Reminders ›'} />
+      <GoButton href="/reminders" label={paid && reminders ? `Reminders: ${reminders} ›` : 'Reminders ›'} />
       {twoPhones ? <GoButton href={twoPhones.href} label={twoPhones.label} /> : null}
       {paid ? <GoButton href="/more/full-plan" label="Add printables to my plan ›" /> : null}
       <GoButton href="/more/full-plan?newEvent=1" label="Start a new event ›" />

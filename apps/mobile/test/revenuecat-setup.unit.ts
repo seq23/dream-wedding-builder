@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalog } from '../scripts/revenuecat/setup';
-import { PRODUCTS, offersFor } from '../src/billing/offers';
+import { OFFER_NAME, PRODUCTS, offersFor, type ProductId } from '../src/billing/offers';
 
 // The tool itself and its read-back are tested in seq-bin (tests/store/revenuecat-setup.test.mjs).
 const ids = catalog.products.map(p => p.id);
@@ -13,6 +13,7 @@ test('the RevenueCat catalog matches what the app sells and what each product un
   assert.deepEqual(catalog.offerings.find(o => o.key === 'after_unlock')!.packages, offersFor(['full_plan']));
   assert.deepEqual(catalog.offerings.find(o => o.key === 'new_event')!.packages, offersFor([], true));
   assert.ok(!catalog.bundleId.endsWith('.placeholder'));
+  for (const p of catalog.products) assert.equal(p.name, `${OFFER_NAME[p.id as ProductId]} $${PRODUCTS[p.id as ProductId].priceUsd.toFixed(2)}`, p.id);
 });
 
 test('only dw_new_event is consumable: on Play RevenueCat consumes a one-time purchase not held as non_consumable, and restore would give nothing back', () => {

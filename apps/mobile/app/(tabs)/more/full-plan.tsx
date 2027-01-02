@@ -201,7 +201,7 @@ export default function FullPlan() {
       <Text style={[type.button, { color: color.onBlue, textAlign: 'center' }]}>{keepArrow(buyButtonLabel({ available: purchases.available && (!away || prepaid), preview: PREVIEW, selected, name: selected ? OFFER_NAME[selected] : '', price: products.find(p => p.id === selected)?.price, buying, storeName: Platform.OS === 'android' ? 'Google Play store' : 'App Store' }))}</Text>
     </Pressable>
     {/* Any message about buying sits right under the button she tapped, never scrolled away. */}
-    {error ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{error}</Text> : null}
+    {error ? <Text accessibilityRole="alert" style={[type.body, { color: color.redPen }]}>{error}</Text> : null}
     {!PREVIEW ? <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || !loaded }} disabled={saving || !loaded} onPress={() => { void transact('restore'); }} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={[type.button, { color: color.blue }]}>I already bought this: restore it ›</Text></Pressable> : null}
     {reviewWindow && !locked ? (reviewExpanded ? <View style={{ gap: space[2] }}>
       <Text style={type.subhead}>App review code</Text>
@@ -211,7 +211,7 @@ export default function FullPlan() {
       <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving }} disabled={saving} onPress={() => { void transact('review'); }} style={{ minHeight: 44, justifyContent: 'center' }}>
         <Text style={[type.button, { color: color.blue }]}>{REVIEW_BUTTON} ›</Text>
       </Pressable>
-      {reviewNote ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{reviewNote}</Text> : null}
+      {reviewNote ? <Text accessibilityRole="alert" style={[type.body, { color: color.redPen }]}>{reviewNote}</Text> : null}
     </View> : <Pressable accessibilityRole="button" onPress={() => setReviewExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
       <Text style={[type.sub, { color: color.midnightMuted }]}>{REVIEW_LINK}</Text>
     </Pressable>) : null}
@@ -223,7 +223,7 @@ export default function FullPlan() {
       <Pressable accessibilityRole="button" accessibilityState={{ disabled: saving || cleanWebCode(webCode).length !== 10 }} disabled={saving || cleanWebCode(webCode).length !== 10} onPress={() => { void transact('web'); }} style={{ minHeight: 44, justifyContent: 'center' }}>
         <Text style={[type.button, { color: color.blue }]}>{WEB_UNLOCK_BUTTON} ›</Text>
       </Pressable>
-      {webNote ? <Text accessibilityRole="alert" style={{ color: color.redPen }}>{webNote}</Text> : null}
+      {webNote ? <Text accessibilityRole="alert" style={[type.body, { color: color.redPen }]}>{webNote}</Text> : null}
     </View> : <Pressable accessibilityRole="button" onPress={() => setWebExpanded(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
       <Text style={[type.sub, { color: color.midnightMuted }]}>{WEB_UNLOCK_LINK}</Text>
     </Pressable>) : null}
