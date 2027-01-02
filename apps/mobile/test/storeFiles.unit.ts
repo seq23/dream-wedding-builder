@@ -264,3 +264,12 @@ test('the picture job reads the same kit files the app downloads, and stops on o
   assert.equal(down.status, 1);
   assert.match(down.stderr, /CONTENT_NOT_READ/);
 });
+
+// Run 53245035234: the recording waited for a "Close" button that iOS's share sheet does not have.
+test('the screen recording drags the share sheet down and waits for no Close button', () => {
+  const text = readFileSync(join(root, '.maestro', 'iap', 'review-recording.yaml'), 'utf8');
+  const after = text.split('- tapOn: "Print or send ›"\n')[1] ?? '';
+  const beforePayments = after.split('tapOn: "Payments(')[0] ?? '';
+  assert.match(beforePayments, /^- swipe:\n    start: 50%, \d+%\n    end: 50%, 9\d%$/m, 'dragged down before Payments is tapped');
+  assert.doesNotMatch(text, /"Close"/);
+});

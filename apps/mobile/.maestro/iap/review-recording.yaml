@@ -64,10 +64,23 @@ appId: com.weddingchecklistpdf.dreamwedding
 - scrollUntilVisible:
     element: "Print or send ›"
 - tapOn: "Print or send ›"
+# The iPhone's share sheet has no Close button and its buttons are not the app's to wait for, so it stays on
+# film for eight seconds and is dragged down (the device gate's gesture), twice in case the first is lost.
+# The Payments taps below fail the run if it is still up.
 - extendedWaitUntil:
-    visible: "Close"
-    timeout: 60000
-- tapOn: "Close"
+    visible: "nothing-is-called-this"
+    timeout: 8000
+    optional: true
+- swipe:
+    start: 50%, 45%
+    end: 50%, 97%
+    duration: 400
+- waitForAnimationToEnd
+- swipe:
+    start: 50%, 62%
+    end: 50%, 98%
+    duration: 400
+- waitForAnimationToEnd
 - repeat:
     times: 3
     while:
