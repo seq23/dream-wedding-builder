@@ -1,0 +1,49 @@
+{
+  "id": "52",
+  "title": "Mom saw the ring",
+  "slug": "52-its-your-sisters-year",
+  "seconds": 47.5,
+  "seed": 52,
+  "clock": "7:04",
+  "hook": "Mom saw the ring.",
+  "hookUntil": 13.9,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    { "at": 0, "screen": "chat", "who": "Mom" },
+    { "at": 0, "say": "me", "thread": "Mom", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "them", "thread": "Mom", "text": "Engaged? But it's your sister's year." },
+    { "at": 3.4, "typing": "Mom", "until": 4.5 },
+    { "at": 4.5, "say": "them", "thread": "Mom", "text": "You two can wait." },
+    { "at": 6.9, "until": 8.2, "type": "ok" },
+    { "at": 8.3, "banner": "Him", "text": "♥", "for": 1.4 },
+    { "at": 9.3, "tap": [490,530] },
+    { "at": 9.7, "screen": "chat", "who": "Him" },
+    { "at": 9.8, "say": "me", "thread": "Him", "text": "still the 16th of October?" },
+    { "at": 12.55, "say": "them", "thread": "Him", "text": "obviously." },
+    { "at": 13.9, "screen": "app", "head": ["Our plan","starts today."] },
+    { "at": 18.4, "tap": [468,1193] },
+    { "at": 18.9, "sheet": { "name": "Wedding plan – Oct 16, 2027", "preview": "plan-page1.png", "to": "Mom" } },
+    { "at": 20.9, "tap": [155,1170] },
+    { "at": 21.4, "screen": "chat", "who": "Mom" },
+    { "at": 21.4, "say": "me", "thread": "Mom", "quick": true, "file": { "name": "Wedding plan – Oct 16, 2027", "preview": "plan-page1.png" } },
+    { "at": 21.9, "say": "me", "thread": "Mom", "text": "We're not waiting. We're just not fighting." },
+    { "at": 25.7, "banner": "Sis", "text": "mom sent me that. you're booking a VENUE?? I'm coming" },
+    { "at": 30.2, "banner": "Sis", "text": "ignore mom. it can be OUR year" },
+    { "at": 32.3, "typing": "Mom", "until": 33.5 },
+    { "at": 33.7, "screen": "credits", "lines": ["Starring: Mom", {"part": "Free"}, "Dated checklist", "Budget split", "AI wedding planner", "No account", "Tick it off", "Add your own", "Date moves, tasks move", "Calendar reminders", "Vendor questions", "Print or send", {"part": "Pay once"}, "Budget tracker", "Seating chart maker", "Payment due dates", "Day-of run sheet", "Vendor contacts", "Contract red flags", "Tradition steps"] },
+    { "at": 44.5, "screen": "end" }
+  ],
+  "app": [
+    { "at": 13.9, "do": "phone", "shot": "app-plan.png", "crop": [0, 380, 1206] },
+    { "at": 16.4, "do": "phone", "shot": "app-packet.png", "crop": [0, 1120, 1206] }
+  ],
+  "post": {
+    "caption": "The sister understood the assignment. Free planner at weddingplannerfree.com. #engaged #weddingdrama",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "Would you wait a year?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

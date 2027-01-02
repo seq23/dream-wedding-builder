@@ -1,0 +1,46 @@
+{
+  "id": "55",
+  "title": "His mom's champagne dress",
+  "slug": "55-its-champagne",
+  "seconds": 35.4,
+  "seed": 55,
+  "clock": "11:42",
+  "hook": "His mom bought a white dress.",
+  "hookUntil": 11.2,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    { "at": 0, "screen": "chat", "who": "Him" },
+    { "at": 0, "say": "me", "thread": "Him", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "them", "thread": "Him", "text": "mom says it isn't white. it's champagne." },
+    { "at": 5, "typing": "Him", "until": 5.6 },
+    { "at": 5.6, "say": "me", "thread": "Him", "text": "babe. it's WHITE." },
+    { "at": 7.7, "say": "them", "thread": "Him", "text": "you tell her." },
+    { "at": 9.8, "until": 10.7, "type": "ok" },
+    { "at": 11.2, "screen": "app", "head": ["Put it on","the list."] },
+    { "at": 12.2, "tap": [330,760] },
+    { "at": 20.8, "screen": "chat", "who": "Him" },
+    { "at": 20.8, "say": "me", "thread": "Him", "shot": "added" },
+    { "at": 23.3, "say": "me", "thread": "Him", "text": "called her. some tears. she is changing." },
+    { "at": 26.1, "typing": "Him", "until": 26.8 },
+    { "at": 26.8, "say": "them", "thread": "Him", "text": "she picked a new one!" },
+    { "at": 29.6, "say": "them", "thread": "Him", "text": "it isn't blue. it's midnight." },
+    { "at": 32.4, "screen": "end" }
+  ],
+  "app": [
+    { "at": 11.2, "do": "tasks", "shot": "tasks" },
+    { "at": 12.1, "do": "tasks", "shot": "add" },
+    { "at": 12.7, "do": "tasks", "shot": "form" },
+    { "at": 12.9, "until": 14.7, "do": "type", "text": "Talk to Mom about champagne" },
+    { "at": 15.1, "do": "added", "shot": "added" },
+    { "at": 17.6, "do": "added", "shot": "added", "pan": [17.6,18.3] }
+  ],
+  "post": {
+    "caption": "We take the win. Free planner at weddingplannerfree.com. #motherinlaw #weddinghumor",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "Has anyone worn champagne to your wedding?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

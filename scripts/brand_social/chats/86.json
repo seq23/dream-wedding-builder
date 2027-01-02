@@ -1,0 +1,44 @@
+{
+  "id": "86",
+  "title": "The grocery bag",
+  "slug": "86-grocery-bag",
+  "seconds": 35.1,
+  "seed": 86,
+  "clock": "9:48",
+  "hook": "He packed. That's the bag.",
+  "hookUntil": 17.3,
+  "weddingDate": "2027-10-16",
+  "beats": [
+    { "at": 0, "screen": "chat", "who": "Him" },
+    { "at": 0, "say": "me", "thread": "Him", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "them", "thread": "Him", "text": "all packed. one grocery bag." },
+    { "at": 4.5, "say": "me", "thread": "Him", "text": "for TWO WEEKS??" },
+    { "at": 6.1, "typing": "Him", "until": 6.6 },
+    { "at": 6.6, "say": "them", "thread": "Him", "text": "shorts. three chargers. a lemon." },
+    { "at": 9.4, "say": "me", "thread": "Him", "text": "a LEMON?" },
+    { "at": 11.1, "say": "them", "thread": "Him", "text": "for the fish." },
+    { "at": 13.2, "say": "me", "thread": "Him", "text": "what fish?" },
+    { "at": 14.9, "say": "them", "thread": "Him", "text": "the fish we'll have." },
+    { "at": 17.3, "screen": "app", "head": ["Pack for","the trip."] },
+    { "at": 22.3, "screen": "chat", "who": "Him" },
+    { "at": 22.3, "say": "me", "thread": "Him", "shot": "p1" },
+    { "at": 24.8, "say": "me", "thread": "Him", "text": "I packed eleven pairs of shoes." },
+    { "at": 27.2, "typing": "Him", "until": 27.9 },
+    { "at": 27.9, "say": "them", "thread": "Him", "text": "toothbrush?" },
+    { "at": 29.3, "say": "me", "thread": "Him", "text": "...we are taking the lemon." },
+    { "at": 32.1, "screen": "end" }
+  ],
+  "app": [
+    { "at": 17.3, "do": "section", "window": "wedding-week", "shot": "p0" },
+    { "at": 19.8, "do": "section", "window": "wedding-week", "shot": "p1", "tick": [2] }
+  ],
+  "post": {
+    "caption": "Two packers. One honeymoon. Free planner at weddingplannerfree.com. #honeymoon #weddinghumor",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "What did your partner pack?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}

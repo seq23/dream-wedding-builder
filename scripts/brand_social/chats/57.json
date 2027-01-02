@@ -1,0 +1,42 @@
+{
+  "id": "57",
+  "title": "Ninety days is plenty",
+  "slug": "57-ninety-days",
+  "seconds": 32.9,
+  "seed": 57,
+  "clock": "6:15",
+  "hook": "\"Ninety days is plenty.\"",
+  "hookUntil": 8.7,
+  "weddingDate": "2027-04-03",
+  "beats": [
+    { "at": 0, "screen": "chat", "who": "Him" },
+    { "at": 0, "say": "me", "thread": "Him", "photo": "ring-cc0.jpg" },
+    { "at": 0, "say": "them", "thread": "Him", "text": "relax. ninety days is plenty." },
+    { "at": 3.6, "typing": "Him", "until": 4.2 },
+    { "at": 4.2, "say": "me", "thread": "Him", "text": "open the plan then." },
+    { "at": 6.6, "say": "them", "thread": "Him", "text": "fine. opening it." },
+    { "at": 8.7, "screen": "app", "head": ["One month","before."] },
+    { "at": 18.7, "screen": "chat", "who": "Him" },
+    { "at": 18.7, "say": "them", "thread": "Him", "text": "we need a LICENSE?" },
+    { "at": 21.1, "say": "me", "thread": "Him", "shot": "m3" },
+    { "at": 23.6, "say": "me", "thread": "Him", "text": "three down before dinner. proud of you." },
+    { "at": 26.1, "typing": "Him", "until": 27.1 },
+    { "at": 27.1, "say": "them", "thread": "Him", "text": "babe. eighty-nine days is NOTHING." },
+    { "at": 29.9, "screen": "end" }
+  ],
+  "app": [
+    { "at": 8.7, "do": "section", "window": "1-month", "shot": "m0" },
+    { "at": 11.2, "do": "section", "window": "1-month", "shot": "m1", "tick": [0] },
+    { "at": 13.7, "do": "section", "window": "1-month", "shot": "m2", "tick": [1] },
+    { "at": 16.2, "do": "section", "window": "1-month", "shot": "m3", "tick": [2] }
+  ],
+  "post": {
+    "caption": "Show him the list. Watch him sit down. Free planner at weddingplannerfree.com. #groom #weddingplanning",
+    "isAiGenerated": true,
+    "isBrandOrganic": true,
+    "isBrandedContent": false,
+    "pinnedComment": "What did your partner not know you needed?",
+    "label": "Dramatized story",
+    "sound": "synthesised in code (scripts/brand_social/chat_sound.py); no third-party audio"
+  }
+}
