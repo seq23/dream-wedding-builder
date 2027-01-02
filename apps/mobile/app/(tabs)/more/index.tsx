@@ -37,7 +37,8 @@ export default function More() {
   const [sharing, setSharing] = useState(false);
   const [sharedName, setSharedName] = useState('');
   const [joined, setJoined] = useState(false);
-  const [event, setEvent] = useState<PaidEvent | null>(null);
+  // undefined: the plan is not read yet, or could not be read. No price is offered then: it may be paid for.
+  const [event, setEvent] = useState<PaidEvent | null | undefined>(undefined);
   // undefined: not read yet, or the read failed. Only a date read as empty may say "Choose".
   const [date, setDate] = useState<string | null | undefined>(undefined);
   // Until the phone has been read this screen claims nothing: no "not chosen", no offer to a plan already paid.
@@ -119,11 +120,11 @@ export default function More() {
       {files.ready.map(file => <View key={file.id}>{button(file.label, () => { void openFile(file); })}</View>)}
       {files.missing ? <><Text style={type.sub}>{FILE_MISSING_MESSAGE}</Text><GoButton href="/more/full-plan" label="Restore my purchase ›" /></> : null}
       <Text accessibilityRole="header" style={type.section}>{paid ? 'Your full plan' : 'The full plan'}</Text>
-      {paid || (!ready && !error) ? null : <Text style={type.sub}>Add {fullPlanSummary().short}: {price ? `${price}, paid once` : 'paid once'}.</Text>}
+      {paid || (!ready && !error) || event === undefined ? null : <Text style={type.sub}>Add {fullPlanSummary().short}: {price ? `${price}, paid once` : 'paid once'}.</Text>}
       {paid || (!ready && !error) ? null : <GoButton href="/more/full-plan" label="See the full plan ›" />}
       <GoButton href="/payments" label="Payments ›" />
       <GoButton href="/plan/wedding-week" label="Your wedding week ›" />
-      <GoButton href="/reminders" label={paid ? `Reminders: ${reminders} ›` : 'Reminders ›'} />
+      <GoButton href="/reminders" label={paid && reminders ? `Reminders: ${reminders} ›` : 'Reminders ›'} />
       {twoPhones ? <GoButton href={twoPhones.href} label={twoPhones.label} /> : null}
       {paid ? <GoButton href="/more/full-plan" label="Add printables to my plan ›" /> : null}
       <GoButton href="/more/full-plan?newEvent=1" label="Start a new event ›" />

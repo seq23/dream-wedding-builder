@@ -166,7 +166,7 @@ test('every other screen with a loading line gives up too, and begins a stuck st
   assert.equal(more.match(/\{paid \|\| \(!ready && !error\) \? null : /g)?.length, 2);
 });
 
-test('More offers "Choose" only when the date was read and there is none', () => {
+test('More says nothing about a date or a plan it has not read', () => {
   const more = source('app/(tabs)/more/index.tsx');
   assert.match(more, /label=\{date === null \? 'Choose my wedding date ›' : 'Change the wedding date ›'\}/);
   // Unread is not "none": the screen starts unknown, and keeps the date even when another setting fails.
@@ -174,4 +174,8 @@ test('More offers "Choose" only when the date was read and there is none', () =>
   assert.match(more, /savedDate\.read\(\)\.then\(d => \{ if \(active\) setDate\(d\); return d; \}\)/);
   // A paid plan is not offered for sale again because a reminder setting could not be read.
   assert.match(more, /\.active\(\)\.then\(e => \{ if \(active\) setEvent\(e\); return e; \}\)/);
+  // A plan that could not be read may be paid for: no price is offered. No empty "Reminders:" either.
+  assert.match(more, /\|\| event === undefined \? null : <Text style=\{type\.sub\}>Add /);
+  assert.match(more, /label=\{paid && reminders \? `Reminders: /);
+  assert.match(more, /\[event, setEvent\] = useState<PaidEvent \| null \| undefined>\(undefined\)/);
 });
