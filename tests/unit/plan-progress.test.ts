@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addCustomTask, parseProgress, removeCustomTask, taskKey, toggleDone, emptyProgress } from '@/lib/plan-progress';
+import { addCustomTask, parseProgress, removeCustomTask, taskKey, tickKey, toggleDone, emptyProgress } from '@/lib/plan-progress';
 import { buildIcs, icsText } from '@/lib/plan-ics';
 import { buildDatedPlan } from '@/lib/dated-plan';
 
@@ -11,6 +11,17 @@ describe('dated plan progress (no account)', () => {
     expect(toggleDone(p, '1-month::Pay the balances that fall due', 'x').done).toEqual({});
     expect(parseProgress('{bad')).toEqual(emptyProgress());
     expect(parseProgress(JSON.stringify({ done: { a: 1 }, custom: [{ id: 1 }] }))).toEqual(emptyProgress());
+  });
+
+  it('a task ticked in its own window stays ticked once that window has passed, and can be unticked', () => {
+    const plan = buildDatedPlan('2027-09-04', '2027-01-01');
+    const venue = plan.catchUp.find(t => t.startsWith('Book the venue'))!;
+    const p = toggleDone(emptyProgress(), taskKey('12-plus', venue), 't');
+    const open = plan.catchUp.filter(t => !p.done[tickKey(p, 'catch-up', t)]);
+    expect(open).toHaveLength(plan.catchUp.length - 1);
+    expect(open).not.toContain(venue);
+    expect(toggleDone(p, tickKey(p, 'catch-up', venue), 't').done).toEqual({});
+    expect(tickKey(emptyProgress(), 'catch-up', venue)).toBe(taskKey('catch-up', venue));
   });
 
   it('own tasks are trimmed, capped, and removing one clears its tick', () => {
