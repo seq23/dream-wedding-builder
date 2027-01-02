@@ -102,7 +102,12 @@ The app's Release build runs on two iPhone Simulators against that same server c
 runner (`apps/mobile/scripts/two-phones/server.ts`, this machine only). One phone invites, the
 other joins from the link, the server is taken down, each ticks a different task, and the server
 comes back. `walk.ts` then requires both ticks on both phones, each partner tick named as the
-partner's, and no further writes once both are quiet. `test-build.patch` is what points that one
+partner's, and no further writes once both are quiet.
+
+Each try runs on two new Simulators, booted one at a time, and a phone reaches the walk only once
+`simctl` lists its apps and AXe reads its home screen, twice in a row (`phones.ts`). A walk that
+could not be made (never an app answer) is tried twice more, each time after CoreSimulatorService
+is restarted; three of those stay red (`run.sh`). `test-build.patch` is what points that one
 build at the test server and switches sharing on in it; the walk refuses to run without it, and
 no store build applies it.
 

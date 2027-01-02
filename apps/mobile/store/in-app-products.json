@@ -2,27 +2,27 @@
   "about": "What each in-app purchase is called and says in App Store Connect and Google Play, and its App Review screenshot. The name is the buy screen's own (OFFER_NAME in src/billing/offers.ts); the App Store description is the text entered in App Store Connect (store/paid-files.json storeText where it exists); the Play description is what ~/bin/play-products writes (scripts/store/play-products.mjs reads it from here). The owner or coordinator enters names, descriptions and screenshots in the consoles; no agent does. test/storeFiles.unit.ts holds every line here to the app, the store limits and the screenshot files.",
   "products": {
     "dw_full_plan": {
-      "name": "Full plan",
-      "appStore": "Unlock the full wedding plan for one event",
-      "play": "Payments, your wedding week, the hand-over packet, every tradition pack and reminders, for one wedding.",
+      "name": "Full wedding plan",
+      "appStore": "Payments, wedding week, traditions, all tasks",
+      "play": "Payments, wedding week, traditions, all tasks",
       "reviewShot": "app-store/iap-review/iap-a-first-purchase.png"
     },
     "dw_planner_printables": {
-      "name": "Planner + printables",
+      "name": "Full plan + printables",
       "appStore": "Full plan, every printable and the day-of kit",
-      "play": "Full wedding plan, every printable and the day-of kit together in one purchase.",
+      "play": "Full plan, every printable and the day-of kit",
       "reviewShot": "app-store/iap-review/iap-a-first-purchase.png"
     },
     "dw_printables_topup": {
-      "name": "Printables",
-      "appStore": "Every printable, for Full Plan owners",
-      "play": "Every printable in the collection, for anyone who already owns the Full plan.",
+      "name": "Printables kit",
+      "appStore": "Seating, budget, timeline and venue planners",
+      "play": "Seating, budget, timeline and venue planners",
       "reviewShot": "app-store/iap-review/iap-b-owner-extras.png"
     },
     "dw_day_of_kit": {
-      "name": "Day-of kit",
+      "name": "Wedding day-of kit",
       "appStore": "Run sheet, contact list and day-of checklists",
-      "play": "Run sheet, vendor contact list and day-of checklists to keep your wedding day on track.",
+      "play": "Run sheet, contact list and day-of checklists",
       "reviewShot": "app-store/iap-review/iap-b-owner-extras.png"
     },
     "dw_new_event": {

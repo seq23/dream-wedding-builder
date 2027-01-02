@@ -1,16 +1,15 @@
 # App Review notes (App Store Connect › App Review Information › Notes)
 
-Paste the block below as it stands, with the 1.0 resubmission. It describes the store build, which is the
+Paste the block below as it stands, with version 1.0.4. It describes the store build, which is the
 build everyone gets. `test/storeFiles.unit.ts` checks that every screen name and button quoted in it is
 in the app's code, so a renamed button turns the test red before it reaches a reviewer. Google Play's
 reviewer access (the review code) is in `store/play-console-answers.md` › App access. Nothing here is
 sent by an agent.
 
 Before pasting (App Store Connect, done by the owner or coordinator, never an agent):
-- **In-app purchases:** attach all five to version 1.0: `dw_full_plan`, `dw_planner_printables`,
-  `dw_printables_topup`, `dw_day_of_kit`, `dw_new_event`. Read from App Store Connect on 27 Nov 2026: all
-  five are `READY_TO_SUBMIT`, so they are not in the current 1.0 submission, and a reviewer could not buy
-  what the notes describe. US prices to set in the store (18 Dec 2026, the full plan at $9.99 for good): $9.99, $29.99,
+- **In-app purchases:** `dw_full_plan`, `dw_planner_printables`, `dw_printables_topup`, `dw_day_of_kit`,
+  `dw_new_event`. Read each one's state in App Store Connect first; any that is not Approved is attached to
+  version 1.0.4, or a reviewer cannot buy what the notes describe. US prices to set in the store (18 Dec 2026, the full plan at $9.99 for good): $9.99, $29.99,
   $19.99, $9.99, $9.99, the same as `src/billing/offers.ts`.
 - **IAP review screenshots:** replace the review screenshot on all five IAPs with
   `store/app-store/iap-review/` (the ones in App Store Connect on 27 Nov show 'A second phone for your
@@ -18,22 +17,24 @@ Before pasting (App Store Connect, done by the owner or coordinator, never an ag
   `store/in-app-products.json`: `iap-a-first-purchase.png` on `dw_full_plan` and `dw_planner_printables`,
   `iap-b-owner-extras.png` on `dw_printables_topup` and `dw_day_of_kit`, `iap-c-new-event.png` on
   `dw_new_event`. All three are 1320 × 2868, from the store build on the iOS simulator with App Store prices.
-- **IAP names:** set each IAP's en-US display name to `name` in `store/in-app-products.json`, the buy
-  screen's own words (App Store Connect says "Printables Add-on", "Day-of Kit", "New Event", "Full Plan",
-  "Planner + Printables" today, and Apple's purchase sheet shows those). The descriptions already match.
+  **Retake them before this:** the three files were taken on 27 Nov and show the old buy-screen names and
+  prices. After this change is merged, run "iOS store build" on main with simulator ticked, update the names in
+  `apps/mobile/.maestro/iap/`, then run "iOS IAP review shots" and commit the three new files.
+- **IAP names and descriptions:** with this version, set each IAP's en-US display name to `name` and its
+  description to `appStore` in `store/in-app-products.json`. The names are the buy screen's own words, which
+  changed on 1 Jan 2027, so Apple's purchase sheet shows the older names until they are set.
 - **App Privacy:** add **Sensitive Info** to the label: not linked to you, not used for tracking, purposes
   App Functionality and Other Purposes (the tradition pick sent to the free AI model; the row is in
   `docs/app-privacy.md`, the same choice Play declares as Religious beliefs and Race and ethnicity).
 - **Keywords:** replace them with the line under "Keywords" in `store/app-store-next-version.md`.
 - **Build:** select the new build uploaded from main (its number is on line 1 of the task sheet), not build 12.
-- **Screen recording:** the one attached shows builds 8 to 11. The flows it shows (free description and
-  plan, printing, Payments, the Full plan screen and Apple's purchase sheet) have the same names in the new
-  build; re-record it from the new build if App Review asks.
+- **Screen recording:** the one attached shows builds 8 to 11, with the older purchase names; re-record it
+  from the new build before submitting.
 
 ---
 
 1. SCREEN RECORDING
-Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan) and the Full plan screen with Apple's purchase sheet, where it ends. All options are In-App Purchases submitted with this version. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
+Attached in App Review Information. iOS Simulator, from launch: the free wedding description and dated plan, printing it, Payments (part of the Full plan) and the Full plan screen with Apple's purchase sheet, where it ends. All options are In-App Purchases. No accounts or login, and nothing one user writes is shown to another, so there is no account deletion or blocking. Plan data is erased from More > "Delete my plan from this phone".
 
 2. AI CONTENT AND REPORTING (Guideline 1.2)
 AI writes two things: the wedding description ("Your wedding, described", after step 1) and the optional draft (Plan > "Add my guests, place and budget ›" > "Fill it in from a sentence (free AI)"). Both are marked as AI. "Report this answer" under each opens a pre-filled email to info@weddingplannerfree.com quoting the AI text; the app stores nothing. No email app: the address is shown. Both ask first: nothing goes to AI without a tick (step 1: "Yes, send my answers to the free AI model", under a note naming the providers). Unticked, fixed lists are used.
@@ -45,7 +46,7 @@ Dream Wedding turns a wedding date into a checklist with a real date on every ta
 - First screen "What should your wedding feel like?": choose "I have an idea" or "I don’t know yet", then "Continue · step 1 of 4 ›". The app describes the wedding, then "Keep what you love", then "When is it?": pick any future date and tap "Continue · step 4 of 4 ›". To skip, tap "I already know what I want. Just give me my plan ›".
 - Plan tab: the dated tasks ("Do these next"), ticks, "+ Add your own task", "Print or send my plan ›" (free PDF).
 - Traditions tab: optional tradition packs; one free example task each.
-- Paid content (one-time In-App Purchases, no subscription): More tab > "See the full plan ›" (also from the Payments tab). Choose "Full plan" and tap "Get Full plan · <price> ›". The Full plan unlocks the Payments tab, "Your wedding week ›", the hand-over packet, every tradition pack and reminders. "Planner + printables" is the Full plan plus PDF and spreadsheet files and the Day-of kit, which open from More. Full plan owners are then offered "Printables" and "Day-of kit".
+- Paid content (one-time In-App Purchases, no subscription): More tab > "See the full plan ›" (also from the Payments tab). Choose "Full wedding plan" and tap "Get Full wedding plan · <price> ›". The Full plan unlocks the Payments tab, "Your wedding week ›", the hand-over packet, every tradition pack and reminders. "Full plan + printables" is the Full plan plus PDF and spreadsheet files and the Day-of kit, which open from More. Full plan owners are then offered "Printables kit" and "Wedding day-of kit".
 - New event: More > "Start a new event ›" sells "Full plan for a new event", button "Start my new event ›".
 - Sandbox: sign in with a sandbox Apple Account to buy. Restore: on the same screen, "I already bought this: restore it ›". It restores every purchase.
 

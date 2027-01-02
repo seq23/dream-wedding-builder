@@ -49,8 +49,8 @@ test('every screen name and button the App Review notes quote is in the app', ()
   assert.ok(quoted.length >= 20, `found ${quoted.length} quoted labels`);
   const missing = quoted.filter(q => !appText.includes(q.replace(/'/g, '’')) && !appText.includes(q));
   assert.deepEqual(missing, [], 'labels quoted in the notes but not in the app');
-  // The one templated label: "Get Full plan · <price> ›" is OFFER_NAME + the store price.
-  assert.match(notes, /"Get Full plan · <price> ›"/);
+  // The one templated label: "Get Full wedding plan · <price> ›" is OFFER_NAME + the store price.
+  assert.match(notes, /"Get Full wedding plan · <price> ›"/);
   assert.match(appText, /`Get \$\{name\} · \$\{price\} ›`/);
 });
 

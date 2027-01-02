@@ -1,97 +1,114 @@
-# App Store listing: the text for the 1.0 resubmission
+# App Store listing: the next version's text
 
-**Status: 1.0.1, STORE TEXT AND SHOTS REWRITTEN FOR SEARCH (11 Dec 2026).** 1.0 has been on the App Store since 9 Dec 2026
-(build 16). 1.0.1 carries the new name, subtitle and keywords below (Apple changes those only with a new version) and the
-reordered shots; the promotional text and the Google Play listing (title, short text, description, 8 shots) were changed
-on 11 Dec 2026 and read back. English only: the app ships no other language.
+**Status (1 Jan 2027): approved by her, "yes to dream wedding pics and words" (about 10:15 Central): the pictures as
+committed at 4459a34d, the name, the subtitle and the What's New line. Not yet entered in either store.**
+Apple takes the name, subtitle, keywords, description and pictures only with a new app version; the promotional
+text can change at any time. Nothing here is entered in a console until Sequoia has seen the pictures with the
+words. 1.0.3, live now, carries "Dream Wedding: Checklist". English only: the app ships no other language.
 
-**23 Dec 2026: 1.0.3 carries them.** No app code changed since build 18; the build exists because Apple takes new keywords, description and screenshots only with a new version. What's New is in `store/app-store-release-notes.json`, the pictures are `store/app-store/dream-wedding-01.png` to `10.png`.
+Decided by her on 1 Jan 2027: the name "Dream Wedding Planner & Kits" on both stores (her full phrase, "Dream
+Wedding Planner & Builder Kits", is over both stores' 30 characters and is the first description line) and the
+subtitle "Builder, Budget & Checklist". The website stays Dream Wedding Builder. Fallback only if Apple says the
+name is taken: "Dream Wedding Builder". `config/app-stores.json` `listing_name` changes only once the new
+version is live, because a check compares it with the real listing.
 
-**18 Dec 2026: tradition wording added (text only, no app change).** The promotional text goes live on iOS now (no new version
-needed). The first description paragraph and the keywords (Hindu, Jewish, Catholic, nikah, Muslim, Mexican, Chinese replace
-schedule, day of, payments, small, courthouse and seating) ship with 1.0.3 (1.0.2 was in review when they were written).
-No search-score data exists for the new keywords (the 11 Dec scoring covered the old list); they follow the seven pack names.
-The app dates tradition steps in its plan windows (a year out to wedding week); the text never says day-by-day or multi-day in the app.
-
-## Why the first lines changed
-
-AI answers to "best wedding planner app" and similar questions are built mostly from
-`apps.apple.com` listings (growth research, 21 Nov 2026). The first paragraph now answers the
-buyer's three questions in plain words an answer engine can quote: what it does (a wedding
-checklist dated to your day), who it is for (couples planning their own wedding without a paid
-planner) and the price model (free, no account; the full plan is one payment per wedding, never a
-subscription). No dollar amount is written, so the text stays true when the store price changes
-(the planned rise to $19.99 at about 20 ratings is her call, made in the store).
+Price model, unchanged: free to start; the full plan is one payment per wedding, never a subscription. No price
+word is in the name, subtitle, short text or any picture (App Review 2.3.7).
 
 ## Every promise, and where it is built (ship-ready check 13)
 
 | Line | Built in |
 |---|---|
-| Checklist dated to your day, now / next / catch up | `app/(tabs)/plan/index.tsx` (`planBlocks`, `catchUpRows` in `src/planTasks.ts`) |
+| Wedding checklist with ticks, dated to your day, now / next / catch up, your own tasks | `app/(tabs)/plan/index.tsx` (`planBlocks`, `catchUpRows` in `src/planTasks.ts`) |
+| Print or send the plan; put it on your calendar | `app/(tabs)/more/packet.tsx`; `app/(tabs)/more/index.tsx` calendar file |
 | No account, no email; no vendor ads; we never sell your plan | `src/firstScreen.ts` `NO_ACCOUNT_LINE`; `docs/app-privacy.md` |
+| Wedding budget: each payment's amount and due date; agreed, paid, still owed; past due, next 30 days, later | `app/(tabs)/payments/index.tsx` |
+| Seven tradition packs, each step with its source; one example step free per tradition | `src/traditionPacks.ts` (`TRADITION_PREVIEWS`; `parseTraditionPack` refuses a task with no https `source`), held by `test/traditions.unit.ts` |
+| Who to call, arrival, who calls if late, envelopes | `app/(tabs)/plan/wedding-week.tsx` |
 | One payment per wedding, never a subscription | `src/billing` (one-time products only; `dw_new_event` for a new wedding) |
-| Free copy of your dated tasks to print or send | `app/(tabs)/more/packet.tsx` |
-| One example task for each tradition free; the steps for your traditions, each with its source, in the full plan | `src/traditionPacks.ts` (`TRADITION_PREVIEWS` one `example` per pack; `parseTraditionPack` refuses a task with no https `source`; `addTraditionExample`); `app/(tabs)/traditions/index.tsx` (a full-plan buyer sees every task of the pack with its own "Read the source"), held by `test/traditionSources.unit.ts` |
-| Full-plan list (payments, wedding week, packet, all tasks, reminders, traditions) | `src/billing/offers.ts` `fullPlanSummary`; `app/(tabs)/payments`, `app/(tabs)/plan/wedding-week.tsx`, `app/reminders.tsx`, `src/traditionPacks.ts` (the seven names) |
-| Planner + Printables and Day-of kit lines | `store/paid-files.json` `storeText`, held to the private files by `test/promises.unit.ts` |
-| Photos never leave the phone; only their colors are used | `src/journey.ts` (`SentPhoto` holds loves and colors only); `app/feel.tsx` "Photos stay on your phone; only their colors are used." |
-| Nothing goes to the AI without the tick; without it, fixed lists | `app/feel.tsx` consent tick ("Yes, send my answers to the free AI model"); `src/journey.ts` `consent` |
-| AI planner, three answers a day, then fixed lists | `/lib/wedding-read.ts` `ANSWERS_PER_VISITOR_PER_DAY = 3` |
+| Morning reminder when each set of tasks begins | `app/reminders.tsx` |
+| Full plan + printables and Day-of kit lines | `store/paid-files.json` `storeText`, held to the private files by `test/promises.unit.ts` |
+| Photos never leave the phone; only their colors are used | `src/journey.ts` (`SentPhoto` holds loves and colors only); `app/feel.tsx` |
+| AI only if you say yes, else our own lists | `app/feel.tsx` consent tick; `src/journey.ts` `consent` |
 
-The partner-on-a-second-phone line stays out: store builds have sharing switched off
-(`src/sharingSwitch.ts`). Bring it back only in the version whose store build sets
-`EXPO_PUBLIC_DW_SHARING=1` (its deadline is in the spry brain, 28 Feb 2027).
+Never said (the app does not do them, or store builds switch them off): guest list, RSVP, wedding website,
+registry, a partner on a second phone (`src/sharingSwitch.ts`), vendor search or booking, a human planner,
+"never miss a payment", any rating, rank or number of couples.
 
 ## Name (≤ 30)
 
-Dream Wedding: Checklist
+Dream Wedding Planner & Kits
 
 ## Subtitle (≤ 30)
 
-Planner & budget tracker
-
-The name was "Dream Wedding Builder" and the subtitle "Ideas, planner & checklist" (read from App Store Connect
-11 Dec 2026). "Dream Wedding" alone is also a bridal makeover game with 117,000 ratings, and no couple searches
-"builder"; "wedding checklist", "wedding planner" and "wedding budget tracker" are what they type (the brand name
-stays Dream Wedding, per the Dream Wedding brain's Voice). No price word ("free") in the name or subtitle
-(App Review 2.3.7, the ApprovalPrep rejection of 10 Dec 2026). Changes only with a new App Store version.
+Builder, Budget & Checklist
 
 ## Keywords (≤ 100)
 
-Chosen 11 Dec 2026 from App Store search results (scratchpad scoring of 58 wedding searches: how many ratings the top 10 apps
-have). None repeats a word already in the name ("Dream Wedding: Checklist") or subtitle ("Planner & budget tracker"):
-Apple combines words across the three fields. No "coordinator": the app is software, never a human planner.
+No word repeats the name or subtitle (Apple combines words across the three fields). "checklist" is in the
+subtitle and the app's Plan tab is that checklist. No "coordinator": the app is software, never a human planner.
 
-bride,bridal,to do,timeline,diy,elopement,engaged,hindu,jewish,catholic,nikah,muslim,mexican,chinese
+planning,organizer,timeline,bride,bridal,to do,engaged,elopement,spreadsheet,seating,hindu,nikah
 
 ## Promotional text (≤ 170)
 
-Planning a Hindu, Jewish, Catholic or nikah wedding, or a Mexican or Chinese tea ceremony? A checklist dated to your day, with sourced steps. Free to start, no account.
+Just engaged? See your whole wedding on one page, then get a plan dated to your day. Free to start. No account, no email, no vendor ads.
 
-## Description (≤ 4000) — 3,044 characters
+## Description (≤ 4000) — 2,969 characters
 
-Dream Wedding is a wedding planner and wedding checklist app for couples planning their own wedding without paying a wedding planner, including weddings with Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican or Chinese tea ceremony traditions. Give your wedding date and get a wedding checklist dated to your day: what to do now, what comes next, and what to catch up on if your date is close. Free to download and use with no account and no email, with one example task for each tradition. The full plan adds a wedding budget tracker, payment by payment, and the steps for your traditions, each with its source, and is one payment per wedding, never a subscription.
+Dream Wedding Planner & Builder Kits
+See your whole wedding on one page. Then get a wedding planner and checklist dated to your day.
+Just engaged and not sure where to start? Tap what you love, give your date, and see what to do next and when.
+Free to start. No account. No email. No vendor ads. The full plan keeps your wedding budget: every payment, when it is due and what is still owed.
 
-Not sure what you want yet? Start there.
+SEE IT
+Describe your day in a sentence, add photos you love, or tap "I don't know yet" and choose a season, a place and a mood. Dream Wedding gives you your wedding on one page: the look and feel, your colors, the kinds of places that suit it, ideas to match and the questions to ask. Keep the parts you love and they become tasks in your plan.
 
-Say what you picture in a sentence, add photos you love, or tap "I don't know yet" and choose a season, a setting and a mood. Dream Wedding shows you your wedding on one page: the look and feel, your colors, the kinds of venues that carry it, ideas to match, and what to ask. Keep the parts you love.
+PLAN IT
+Give your date and every task on your wedding checklist gets a date of its own, worked back from your day. Tick off what is done, see what to do now and what comes next, and what to catch up on if your day is close. Add your own tasks. Move the date as often as you like and the plan moves with it. Print it, send it to family or put it on your calendar.
 
-Then give your date. Everything you kept goes into your plan, worked back from your day. Tick tasks off and add your own.
+KNOW WHO IS OWED, AND WHEN
+With the full plan, add each vendor payment with its amount and due date. See what you agreed, what you have paid and what is still owed: past due, due in the next 30 days, and later.
 
-Free: your wedding on one page, your dated plan, ticks and your own tasks, and a copy of your dated tasks to print or send. No account and no password; your plan stays on your phone. Your photos never leave your phone; only their colors are used. Nothing goes to the AI unless you tick yes, and without it your wedding page comes from our fixed lists. No vendor ads, and we never sell your plan.
+HONOR YOUR TRADITIONS
+Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican and Chinese tea ceremony. The steps join your plan at the right time, each with its source. Try one step from each tradition free; the full plan opens them all.
 
-Your wedding budget, one payment at a time (full plan): add each vendor payment with its amount and due date, mark it paid, and see the total agreed, what is paid so far and what is still owed, grouped into past due, due in the next 30 days and later.
+WALK INTO YOUR WEDDING WEEK READY
+Who to call, when they arrive, who calls if they are late and which payments fall due that week, on one sheet. Print the hand-over packet and give it to the person running your day.
 
-The full plan is one payment, no subscription:
-• Your payments and final-payment schedule, dated to your day.
-• Your wedding-week sheet, with who to call.
-• The printable hand-over packet with payments and contacts.
-• Every task from the Wedding Checklist PDF dated to your day, reminders for your dated tasks, and the common steps for your traditions (Catholic, Jewish, Hindu, Muslim nikah, Nigerian traditional, Mexican, Chinese tea ceremony).
+THE FULL PLAN
+The planner's whole system, without the planner's fee.
+• Every payment, with its due date and what is still owed
+• Your wedding-week sheet and hand-over packet
+• Every task in our complete planning list, dated to your day
+• All seven tradition packs
+• A morning reminder when each set of tasks begins
+One payment for your wedding. Never a subscription.
 
-Planner + Printables adds the printable checklist, budget, timeline and seating planners. The Day-of kit adds the day's run sheet and a handoff sheet to print.
+THE KITS
+Want it on paper or in a spreadsheet? Full plan + printables adds the seating chart maker, budget spreadsheet, timeline, venue comparison, vendor and payment trackers, checklist PDF and the day-of kit. The day-of kit has your run sheet, contact list, day-of checklists and handoff sheet.
 
-Who it is for: brides and couples planning a DIY wedding, a small wedding, an elopement or a courthouse wedding, and anyone who just got engaged and wants a wedding to-do list and timeline without signing up for a vendor site.
+YOUR WEDDING STAYS YOURS
+Your plan stays on your phone. Your photos never leave it; only their colors are used. We never sell your plan. Your wedding page is written by an AI planner only if you say yes, or comes from our own lists if you don't.
 
-Your wedding page is written by an AI planner, not a person: three AI answers a day, and after that it comes from our fixed lists. It never names businesses, prices or availability. Dream Wedding is software. It gives general planning steps, not a human planner, vendor bookings or prices. Customs vary by family, region and denomination, so check details with your vendors, officiant, family and county.
+For backyard weddings, big family weddings, elopements and courthouse days. For couples planning it themselves.
+
+Dream Wedding is planning software. Customs vary, so confirm the details with your officiant, family and vendors.
+
+Just got the ring? Start with what you love.
 
 ## End of description
+
+
+## What's New in This Version (≤ 4000)
+
+Clearer names on the buy screen, so you can see what each purchase gets you.
+
+## Also on the next submission
+
+- **Play, content rating:** retake the questionnaire with alcohol references "Yes" (`play-console-answers.md` › Content rating).
+- **Apple, age rating:** on the next iPhone submission answer "Alcohol, Tobacco, or Drug Use or References" as
+  **Infrequent** (alcohol references only). Why: it is true (the "Bar and drinks" tab and a task that names alcohol),
+  it matches Play's answer, and the rating it gives, 13+ (4+ live on 1 Jan 2027), suits a wedding app. Apple's
+  definition: <https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions>.
+  Decided by the coordinating session on 1 Jan 2027.

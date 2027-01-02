@@ -250,7 +250,7 @@ export function fixedRead(a: Answers): WeddingRead {
   return {
     by: 'fixed',
     headline: headlineFor(a),
-    read: `Put together from your answers using fixed lists, without AI${guestsLine}. It leans ${moods.slice(0, 2).map(m => m.toLowerCase()).join(' and ')}${a.colours.length ? `, built around your colors: ${listWords(a.colours)}` : ''}, and everything below can change as you decide more.`,
+    read: `Put together${guestsLine} from your answers, using fixed lists, without AI. It leans ${moods.slice(0, 2).map(m => m.toLowerCase()).join(' and ')}${a.colours.length ? `, built around your colors: ${listWords(a.colours)}` : ''}, and everything below can change as you decide more.`,
     directions: [...moods, 'Relaxed', 'Elegant'].filter((m, i, l) => l.indexOf(m) === i).slice(0, 2).map(m => DIRECTIONS[m]),
     colours: photoPalette(a) ?? PALETTES[a.season === 'Not sure' ? '' : a.season] ?? PALETTES[''],
     venueTypes: venues.map(v => ({ id: v.id, name: v.name, why: v.goodFor })),

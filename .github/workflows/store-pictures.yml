@@ -1,0 +1,83 @@
+# STORE PICTURES: the pictures on the Apple and Google pages.
+# `check` reads every committed picture, the app screen inside it included, and fails on a price,
+# "free" or "no charge" (Apple refuses those words in a screenshot).
+# `render` redraws the pictures from the app's own screens, with an example wedding, and hands them
+# back as an artifact for a person to look at and commit. The repo is public, so only finished
+# pictures are uploaded: never the owner's content, never the text of a screen.
+name: Store pictures
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['apps/mobile/store/**', 'apps/mobile/scripts/store-shots/**', '.github/workflows/store-pictures.yml']
+  push:
+    branches: [main]
+    paths: ['apps/mobile/store/**', 'apps/mobile/scripts/store-shots/**', '.github/workflows/store-pictures.yml']
+permissions:
+  contents: read
+concurrency:
+  group: store-pictures-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: No price, "free" or "no charge" in any store picture
+        run: node apps/mobile/scripts/store-shots/check-pictures.mjs
+  render:
+    # Reads the owner's content from the private bucket, so never for a pull request from a fork.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr poppler-utils
+      - run: npm ci --no-audit --no-fund
+        working-directory: apps/mobile
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Build the app's screens
+        working-directory: apps/mobile
+        env:
+          DW_STORE_CAPTURE: '1'
+        run: npx expo export --platform web --output-dir "$RUNNER_TEMP/web"
+      - name: Read the owner's content into a folder outside the repo
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node apps/mobile/scripts/store-shots/fetch-content.mjs "$RUNNER_TEMP/content"
+      - name: Take the screens
+        working-directory: apps/mobile
+        run: node scripts/store-shots/capture.mjs "$RUNNER_TEMP/web" "$RUNNER_TEMP/content" "$RUNNER_TEMP/screens"
+      - name: Draw the pictures
+        working-directory: apps/mobile
+        run: node scripts/store-shots/compose.mjs "$RUNNER_TEMP/screens" "$RUNNER_TEMP/content"
+      - name: Read the new pictures
+        run: node apps/mobile/scripts/store-shots/check-pictures.mjs
+      - name: Contact sheet
+        working-directory: apps/mobile
+        run: |
+          mkdir -p "$RUNNER_TEMP/out/app-store" "$RUNNER_TEMP/out/google-play"
+          cp store/app-store/dream-wedding-*.png "$RUNNER_TEMP/out/app-store/"
+          cp store/google-play/phone-*.png store/google-play/feature-graphic.png "$RUNNER_TEMP/out/google-play/"
+          node scripts/store-shots/sheet.mjs "$RUNNER_TEMP/out/contact-sheet-apple.png" 330 5 store/app-store/dream-wedding-*.png
+          node scripts/store-shots/sheet.mjs "$RUNNER_TEMP/out/contact-sheet-google.png" 270 4 store/google-play/phone-*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-pictures
+          path: ${{ runner.temp }}/out
+          if-no-files-found: error
