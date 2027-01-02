@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { Platform } from 'react-native';
 import { color } from '../../src/theme';
 import { TABS } from '../../src/screens';
 import { TabLabel } from '../../src/TabLabel';
@@ -15,7 +16,9 @@ export default function TabsLayout() {
       tabBarLabelPosition: 'beside-icon',
       // Our own name, so it stays whole at her text size (src/TabLabel.tsx).
       tabBarLabel: ({ color: tint, children }) => <TabLabel color={tint} tabs={TABS.length}>{children}</TabLabel> }}>
-      {TABS.map(t => <Tabs.Screen key={t.tab} name={t.tab} options={{ title: t.label }} />)}
+      {/* With our own label above, VoiceOver no longer gets "tab, 2 of 4" for free on an iPhone, so it is said here. */}
+      {TABS.map((t, i) => <Tabs.Screen key={t.tab} name={t.tab} options={{ title: t.label,
+        tabBarAccessibilityLabel: Platform.OS === 'ios' ? `${t.label}, tab, ${i + 1} of ${TABS.length}` : undefined }} />)}
     </Tabs>
   );
 }

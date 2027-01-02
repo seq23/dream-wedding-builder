@@ -50,7 +50,7 @@ appId: com.weddingchecklistpdf.dreamwedding
     timeout: 30000
 - scroll
 # Printing it: More > the plan packet > the iPhone's share sheet, then closed.
-- tapOn: "☰ More, tab, 4 of 4"
+- tapOn: "☰ More(, tab, 4 of 4)?"
 - scrollUntilVisible:
     element: "Print or send my plan ›"
 - tapOn: "Print or send my plan ›"
@@ -61,7 +61,7 @@ appId: com.weddingchecklistpdf.dreamwedding
     visible: "Close"
     timeout: 60000
 - tapOn: "Close"
-- tapOn: ".*Payments, tab,.*"
+- tapOn: "Payments(, tab, 3 of 4)?"
 - extendedWaitUntil:
     visible: "See the full plan ›"
     timeout: 30000

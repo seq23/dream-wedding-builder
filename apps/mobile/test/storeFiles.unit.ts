@@ -11,6 +11,7 @@ import { buyLabel, compareLine, OFFER_DETAIL, OFFER_NAME, OFFER_TAG, PRODUCTS, t
 // @ts-ignore plain JavaScript module
 import { catalog as playCatalog } from '../scripts/store/play-products.mjs';
 import { softMin } from '../../../tests/soft-limit';
+import { TABS } from '../src/screens';
 
 const root = join(import.meta.dirname, '..');
 const store = (f: string) => readFileSync(join(root, 'store', f), 'utf8');
@@ -137,6 +138,20 @@ test('the review-picture flows wait for each offer card as the buy screen writes
   const pressed = priced(filmed, 'tapOn|element');
   assert.equal(pressed.length, 2, 'the buy button is scrolled to and tapped');
   assert.ok(pressed.every(p => p.test(button)), `the recording presses "${button}"`);
+});
+
+// An iPhone build says a tab as "Payments, tab, 3 of 4", or, in builds made while our own tab label
+// dropped that ending, as "Payments" alone. A tap that names one form only misses the other.
+test('every tab the review-picture flows tap is found with or without its position ending', () => {
+  const dir = join(root, '.maestro', 'iap');
+  const taps = readdirSync(dir).flatMap(f => [...readFileSync(join(dir, f), 'utf8').matchAll(/^- tapOn: (".*(?:Plan|Traditions|Payments|☰ More)(?:\(|,|\.\*).*")$/gm)]
+    .map(m => ({ f, tap: new RegExp(`^(?:${JSON.parse(m[1]) as string})$`) })));
+  assert.equal(taps.length, 5, 'More in all four flows, and Payments in the recording');
+  for (const { f, tap } of taps) {
+    const i = TABS.findIndex(t => tap.test(t.label));
+    assert.ok(i >= 0, `${f}: ${tap} misses the bare tab name`);
+    assert.ok(tap.test(`${TABS[i].label}, tab, ${i + 1} of ${TABS.length}`), `${f}: ${tap} misses the name with its position`);
+  }
 });
 
 test('the store notes and the device gate call each purchase what the buy screen calls it', () => {

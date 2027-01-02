@@ -12,7 +12,7 @@ appId: com.weddingchecklistpdf.dreamwedding
     visible: "Your plan"
     timeout: 30000
 # The tab's whole accessibility text (Maestro matches the full text; iOS adds the tab role).
-- tapOn: "☰ More, tab, 4 of 4"
+- tapOn: "☰ More(, tab, 4 of 4)?"
 - tapOn: "See the full plan ›"
 # Each offer card is one radio, so iOS reads it as one text: its name, what it holds, then the store price.
 # The price comes from StoreKit through RevenueCat: no price, no shot (the job stops IAP_PRICES_NOT_LOADED).
